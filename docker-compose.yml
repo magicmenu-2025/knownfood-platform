@@ -1,0 +1,27 @@
+name: knownfood
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: knownfood
+      POSTGRES_USER: knownfood
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-knownfood_local}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knownfood -d knownfood"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  localstack:
+    image: localstack/localstack:4.4.0
+    environment:
+      SERVICES: s3,sqs
+      AWS_DEFAULT_REGION: us-east-1
+    ports:
+      - "127.0.0.1:${LOCALSTACK_PORT:-4566}:4566"
+volumes:
+  postgres_data:
