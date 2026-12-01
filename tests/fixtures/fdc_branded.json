@@ -1,0 +1,37 @@
+{
+  "BrandedFoods": [
+    {
+      "fdcId": 9900001,
+      "description": "Crisp Oat Cereal",
+      "brandName": "Canyon Pantry",
+      "gtinUpc": "012345678905",
+      "brandedFoodCategory": "cereal",
+      "packageWeight": "12 OZ",
+      "ingredients": "Whole grain oats, Sugar, Salt",
+      "servingSize": 30,
+      "servingSizeUnit": "G",
+      "labelNutrients": {
+        "calories": {
+          "value": 110
+        },
+        "sodium": {
+          "value": 140
+        },
+        "protein": {
+          "value": 3
+        }
+      }
+    },
+    {
+      "fdcId": 9900002,
+      "description": "Toasted Sesame Crackers",
+      "brandName": "Canyon Pantry",
+      "gtinUpc": "012345678912",
+      "brandedFoodCategory": "snacks",
+      "packageWeight": "8 OZ",
+      "ingredients": "Wheat Flour, Tahini. Contains: Wheat, Sesame",
+      "servingSize": 25,
+      "servingSizeUnit": "g"
+    }
+  ]
+}

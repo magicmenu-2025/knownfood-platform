@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "description": "Half & Half Liquid Creamer 10.5%",
+      "brand": "Glenview Farms",
+      "mfr_num": "HF-1201",
+      "category": "dairy",
+      "pack_size": "12/1 QT",
+      "storage": "REF 33 - 40 DAIRY",
+      "brand_aliases": [
+        "GLNVW FRMS"
+      ],
+      "short_description": "CREAMER, HALF & HALF LIQ 10.5%",
+      "ingredients": "Cream, Milk. Contains: Milk",
+      "serving": {
+        "quantity": 30,
+        "unit": "ML"
+      },
+      "servings_per_purchase_unit": 31,
+      "allergens": {
+        "milk": "C",
+        "sesame": "NII",
+        "eggs": "NK"
+      }
+    },
+    {
+      "description": "Sliced American Cheese",
+      "brand": "Glenview Farms",
+      "mfr_num": "CH-0405",
+      "category": "dairy",
+      "pack_size": "4/5 LB",
+      "storage": "REF 33 - 40 DAIRY",
+      "ingredients": "Milk, Whey, Salt",
+      "serving": {
+        "quantity": 28,
+        "unit": "G"
+      },
+      "nutrients": {
+        "calories": 40,
+        "fat_g": 10.6
+      }
+    },
+    {
+      "description": "Buttermilk Ranch Dressing",
+      "brand": "Glenview Farms",
+      "mfr_num": "RA-0401",
+      "category": "dressings",
+      "pack_size": "4/1 GAL",
+      "storage": "REF 33 - 40 DAIRY",
+      "ingredients": "Buttermilk (Cultured Milk, Salt), Mayonnaise (Egg, Soy Oil)"
+    },
+    {
+      "description": "Peeled Canned Tomatoes",
+      "brand": "Glenview Farms",
+      "mfr_num": "TO-0610",
+      "category": "produce",
+      "pack_size": "6/#10 CN",
+      "storage": "DRY FOOD",
+      "cn_number": "000990",
+      "servings_per_purchase_unit": 24,
+      "ingredients": "Tomatoes, Tomato Juice, Salt"
+    },
+    {
+      "description": "Frozen Chicken Breast",
+      "brand": "Glenview Farms",
+      "mfr_num": "CK-4000",
+      "category": "protein",
+      "pack_size": "40 LB CW",
+      "storage": "FROZEN 0",
+      "pricing_uom": "LB",
+      "ingredients": "Chicken"
+    },
+    {
+      "description": "Thickened Lemon Water",
+      "brand": "Glenview Farms",
+      "mfr_num": "TH-2416",
+      "category": "clinical",
+      "pack_size": "24/16.9 FL OZ",
+      "storage": "DRY FOOD",
+      "item_domain": "beverage",
+      "ingredients": "Water, Modified Corn Starch, Lemon Flavor"
+    },
+    {
+      "description": "Disposable Portion Cups",
+      "brand": "Glenview Farms",
+      "mfr_num": "PC-1212",
+      "category": "disposables",
+      "pack_size": "12/12 EA",
+      "storage": "DRY NONFOOD"
+    }
+  ]
+}

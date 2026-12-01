@@ -1,0 +1,140 @@
+import json
+import logging
+import os
+from datetime import UTC, datetime
+
+from fastapi import FastAPI, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from mangum import Mangum
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.concurrency import run_in_threadpool
+from starlette.middleware.base import RequestResponseEndpoint
+
+from packages.core.db import database_url
+from services.api.auth.meter import AdmissionError, admit, finish
+from services.api.dependencies import DB
+from services.api.routers import keys, products, recalls, resolve, reviews, search
+
+
+class JsonLog(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        envelope = {
+            "time": datetime.fromtimestamp(record.created, UTC).isoformat(),
+            "level": record.levelname,
+            "logger": record.name,
+            "event": record.getMessage(),
+        }
+        return json.dumps(
+            {
+                **envelope,
+                **{
+                    key: getattr(record, key)
+                    for key in ("meter_event", "http")
+                    if hasattr(record, key)
+                },
+            }
+        )
+
+
+LOG = logging.getLogger("knownfood")
+handler_log = logging.StreamHandler()
+handler_log.setFormatter(JsonLog())
+LOG.addHandler(handler_log)
+LOG.setLevel(logging.INFO)
+LOG.propagate = False
+
+
+def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = None) -> FastAPI:
+    app = FastAPI(
+        title="KnownFood API",
+        version="1.0.0",
+        description="Canonical US retail and foodservice product data, provenance and resolution.",
+    )
+    app.state.engine = (
+        engine if engine is not None else create_engine(database_url(), pool_pre_ping=True)
+    )
+    odbl_url = os.getenv("ODBL_FALLBACK_DATABASE_URL")
+    app.state.odbl_engine = (
+        odbl_engine
+        if odbl_engine is not None
+        else (create_engine(odbl_url, pool_pre_ping=True) if odbl_url else None)
+    )
+
+    @app.middleware("http")
+    async def authenticate(request: Request, call_next: RequestResponseEndpoint) -> Response:
+        path, method = request.url.path, request.method
+        key = request.headers.get("X-API-Key")
+        issuance = path == "/v1/keys" and method == "POST"
+        protected = any(
+            (path.startswith("/v1/resolve/"), path.endswith("/reviews"), path == "/v1/keys/usage")
+        )
+        event = None
+        request.state.principal = None
+        if path.startswith("/v1/") and method != "OPTIONS" and not issuance:
+            if protected and not key:
+                return JSONResponse({"detail": "X-API-Key required"}, status_code=401)
+            if key:
+                try:
+                    principal, event = await run_in_threadpool(
+                        admit, app.state.engine, key, f"{method} {path}", path != "/v1/keys/usage"
+                    )
+                    request.state.principal = principal
+                except AdmissionError as exc:
+                    headers = {"Retry-After": str(exc.retry_after)} if exc.retry_after else {}
+                    return JSONResponse(
+                        {"detail": exc.reason}, status_code=exc.status, headers=headers
+                    )
+                except SQLAlchemyError:
+                    return JSONResponse(
+                        {"detail": "Authentication service unavailable"}, status_code=503
+                    )
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+            if issuance or key or path.endswith("/reviews"):
+                response.headers["Cache-Control"] = "private, no-store"
+            return response
+        finally:
+            if event is not None:
+                try:
+                    await run_in_threadpool(finish, app.state.engine, event, status)
+                except SQLAlchemyError:
+                    LOG.error(
+                        "meter_status_update_failed", extra={"http": {"request_id": str(event)}}
+                    )
+            LOG.info(
+                "http_request", extra={"http": {"method": method, "path": path, "status": status}}
+            )
+
+    origins = [
+        value.strip()
+        for value in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
+        if value.strip()
+    ]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type", "X-API-Key"],
+        expose_headers=["X-Data-License", "X-Data-Attribution", "Retry-After"],
+    )
+
+    @app.get("/health", tags=["Health"])
+    def health(db: DB) -> Response:
+        try:
+            db.execute(text("SELECT 1"))
+        except SQLAlchemyError:
+            return JSONResponse({"status": "unavailable"}, status_code=503)
+        return JSONResponse({"status": "ok"})
+
+    for module in (keys, products, recalls, resolve, reviews, search):
+        app.include_router(module.router)
+    return app
+
+
+app = create_app()
+handler = Mangum(app)

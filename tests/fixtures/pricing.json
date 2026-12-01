@@ -1,0 +1,84 @@
+{
+  "baselines": [
+    {
+      "category": "dairy",
+      "source": "USDA_AMS",
+      "series": "synthetic-0",
+      "source_url": "https://www.ams.usda.gov/",
+      "as_of_date": "2026-01-01",
+      "unit": "ml",
+      "dollars_per_unit": 0.004,
+      "synthetic": true
+    },
+    {
+      "category": "dairy",
+      "source": "BLS",
+      "series": "synthetic-1",
+      "source_url": "https://www.bls.gov/",
+      "as_of_date": "2026-01-01",
+      "unit": "lb",
+      "dollars_per_unit": 3.75,
+      "synthetic": true
+    },
+    {
+      "category": "protein",
+      "source": "USDA_AMS",
+      "series": "synthetic-2",
+      "source_url": "https://www.ams.usda.gov/",
+      "as_of_date": "2026-01-01",
+      "unit": "lb",
+      "dollars_per_unit": 3.6,
+      "synthetic": true
+    },
+    {
+      "category": "cereal",
+      "source": "BLS",
+      "series": "synthetic-3",
+      "source_url": "https://www.bls.gov/",
+      "as_of_date": "2026-01-01",
+      "unit": "lb",
+      "dollars_per_unit": 4.5,
+      "synthetic": true
+    },
+    {
+      "category": "snacks",
+      "source": "USDA_AMS",
+      "series": "synthetic-4",
+      "source_url": "https://www.ams.usda.gov/",
+      "as_of_date": "2026-01-01",
+      "unit": "lb",
+      "dollars_per_unit": 6.25,
+      "synthetic": true
+    },
+    {
+      "category": "dressings",
+      "source": "BLS",
+      "series": "synthetic-5",
+      "source_url": "https://www.bls.gov/",
+      "as_of_date": "2026-01-01",
+      "unit": "ml",
+      "dollars_per_unit": 0.006,
+      "synthetic": true
+    },
+    {
+      "category": "clinical",
+      "source": "USDA_AMS",
+      "series": "synthetic-6",
+      "source_url": "https://www.ams.usda.gov/",
+      "as_of_date": "2026-01-01",
+      "unit": "ml",
+      "dollars_per_unit": 0.008,
+      "synthetic": true
+    },
+    {
+      "category": "disposables",
+      "source": "BLS",
+      "series": "synthetic-7",
+      "source_url": "https://www.bls.gov/",
+      "as_of_date": "2026-01-01",
+      "unit": "ea",
+      "dollars_per_unit": 0.08,
+      "synthetic": true
+    }
+  ]
+}

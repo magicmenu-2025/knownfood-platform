@@ -17,3 +17,4 @@ node_modules/
 *.tfstate*
 *.tfvars
 .DS_Store
+.bronze/

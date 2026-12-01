@@ -65,6 +65,10 @@ class ReviewDecision(Identity, Created, Base):
     reviewer_role: Mapped[str]
     decision_status: Mapped[ReviewStatus] = mapped_column(choices(ReviewStatus))
     notes: Mapped[str | None]
+    previous_formulation_id: Mapped[UUID | None] = mapped_column(fk("product_formulations"))
+    resulting_formulation_id: Mapped[UUID | None] = mapped_column(fk("product_formulations"))
+    evidence_id: Mapped[UUID | None] = mapped_column(fk("evidence_artifacts"))
+    changes_jsonb: Mapped[JSONDict | None] = mapped_column(JSONB)
 
 
 class ApiKey(Identity, Created, Base):
@@ -75,6 +79,7 @@ class ApiKey(Identity, Created, Base):
         {"schema": CORE},
     )
     key_hash: Mapped[str] = mapped_column(unique=True)
+    rd_reviewer_id: Mapped[str | None]
     prefix: Mapped[str] = mapped_column(index=True)
     tier: Mapped[ApiTier] = mapped_column(choices(ApiTier))
     monthly_quota: Mapped[int]
