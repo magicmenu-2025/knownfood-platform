@@ -1,0 +1,151 @@
+variable "name" { type = string }
+variable "account" { type = string }
+variable "domain" { type = string }
+variable "api_domain" { type = string }
+variable "cert" { type = string }
+variable "zone" { type = string }
+variable "server_image" { type = string }
+variable "redirect_www" { type = bool }
+resource "aws_s3_bucket" "assets" { bucket = "${var.name}-${var.account}-web" }
+resource "aws_s3_bucket_public_access_block" "assets" {
+  bucket                  = aws_s3_bucket.assets.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+resource "aws_cloudfront_origin_access_control" "assets" {
+  name                              = "${var.name}-assets"
+  origin_access_control_origin_type = "s3"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
+}
+resource "aws_cloudfront_origin_access_control" "server" {
+  name                              = "${var.name}-server"
+  origin_access_control_origin_type = "lambda"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
+}
+resource "aws_iam_role" "server" {
+  name               = "${var.name}-web"
+  assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Service = "lambda.amazonaws.com" }, Action = "sts:AssumeRole" }] })
+}
+resource "aws_cloudwatch_log_group" "web" {
+  name              = "/aws/lambda/${var.name}-web"
+  retention_in_days = 14
+}
+resource "aws_iam_role_policy" "web" {
+  role   = aws_iam_role.server.id
+  policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"], Resource = "${aws_cloudwatch_log_group.web.arn}:*" }] })
+}
+resource "aws_lambda_function" "web" {
+  function_name = "${var.name}-web"
+  package_type  = "Image"
+  image_uri     = var.server_image
+  role          = aws_iam_role.server.arn
+  timeout       = 30
+  memory_size   = 1024
+  environment {
+    variables = { KNOWNFOOD_API_URL = "https://${var.api_domain}", SITE_URL = "https://${var.domain}", PORT = "8080", AWS_LWA_PORT = "8080" }
+  }
+  depends_on = [aws_iam_role_policy.web]
+}
+resource "aws_lambda_function_url" "web" {
+  function_name      = aws_lambda_function.web.function_name
+  authorization_type = "AWS_IAM"
+}
+data "aws_cloudfront_cache_policy" "disabled" { name = "Managed-CachingDisabled" }
+data "aws_cloudfront_cache_policy" "static" { name = "Managed-CachingOptimized" }
+data "aws_cloudfront_origin_request_policy" "forward" { name = "Managed-AllViewerExceptHostHeader" }
+data "aws_cloudfront_response_headers_policy" "headers" { name = "Managed-SecurityHeadersPolicy" }
+resource "aws_cloudfront_distribution" "site" {
+  enabled     = true
+  aliases     = var.redirect_www ? [var.domain, "www.${var.domain}"] : [var.domain]
+  price_class = "PriceClass_100"
+  origin {
+    domain_name              = aws_s3_bucket.assets.bucket_regional_domain_name
+    origin_id                = "assets"
+    origin_access_control_id = aws_cloudfront_origin_access_control.assets.id
+  }
+  origin {
+    domain_name              = trimsuffix(trimprefix(aws_lambda_function_url.web.function_url, "https://"), "/")
+    origin_id                = "next"
+    origin_access_control_id = aws_cloudfront_origin_access_control.server.id
+    custom_origin_config {
+      http_port              = 80
+      https_port             = 443
+      origin_protocol_policy = "https-only"
+      origin_ssl_protocols   = ["TLSv1.2"]
+    }
+  }
+  default_cache_behavior {
+    dynamic "lambda_function_association" {
+      for_each = aws_lambda_function.www_redirect
+      content {
+        event_type = "viewer-request"
+        lambda_arn = lambda_function_association.value.qualified_arn
+      }
+    }
+    target_origin_id           = "next"
+    viewer_protocol_policy     = "redirect-to-https"
+    allowed_methods            = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
+    cached_methods             = ["GET", "HEAD"]
+    cache_policy_id            = data.aws_cloudfront_cache_policy.disabled.id
+    origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.forward.id
+    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.headers.id
+    compress                   = true
+  }
+  ordered_cache_behavior {
+    dynamic "lambda_function_association" {
+      for_each = aws_lambda_function.www_redirect
+      content {
+        event_type = "viewer-request"
+        lambda_arn = lambda_function_association.value.qualified_arn
+      }
+    }
+    path_pattern               = "/_next/static/*"
+    target_origin_id           = "assets"
+    viewer_protocol_policy     = "redirect-to-https"
+    allowed_methods            = ["GET", "HEAD"]
+    cached_methods             = ["GET", "HEAD"]
+    cache_policy_id            = data.aws_cloudfront_cache_policy.static.id
+    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.headers.id
+    compress                   = true
+  }
+  restrictions {
+    geo_restriction { restriction_type = "none" }
+  }
+  viewer_certificate {
+    acm_certificate_arn      = var.cert
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
+  }
+}
+resource "aws_lambda_permission" "url" {
+  action                 = "lambda:InvokeFunctionUrl"
+  function_name          = aws_lambda_function.web.function_name
+  principal              = "cloudfront.amazonaws.com"
+  source_arn             = aws_cloudfront_distribution.site.arn
+  function_url_auth_type = "AWS_IAM"
+}
+resource "aws_lambda_permission" "invoke" {
+  action                   = "lambda:InvokeFunction"
+  function_name            = aws_lambda_function.web.function_name
+  principal                = "cloudfront.amazonaws.com"
+  source_arn               = aws_cloudfront_distribution.site.arn
+  invoked_via_function_url = true
+}
+resource "aws_s3_bucket_policy" "assets" {
+  bucket = aws_s3_bucket.assets.id
+  policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Service = "cloudfront.amazonaws.com" }, Action = "s3:GetObject", Resource = "${aws_s3_bucket.assets.arn}/_next/static/*", Condition = { StringEquals = { "AWS:SourceArn" = aws_cloudfront_distribution.site.arn } } }] })
+}
+resource "aws_route53_record" "site" {
+  zone_id = var.zone
+  name    = var.domain
+  type    = "A"
+  alias {
+    name                   = aws_cloudfront_distribution.site.domain_name
+    zone_id                = aws_cloudfront_distribution.site.hosted_zone_id
+    evaluate_target_health = false
+  }
+}

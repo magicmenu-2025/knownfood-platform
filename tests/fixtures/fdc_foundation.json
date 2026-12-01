@@ -1,0 +1,27 @@
+{
+  "FoundationFoods": [
+    {
+      "fdcId": 9900100,
+      "description": "Tomato, raw",
+      "foodCategory": {
+        "description": "produce"
+      },
+      "foodNutrients": [
+        {
+          "nutrient": {
+            "id": 1008,
+            "unitName": "KCAL"
+          },
+          "amount": 18
+        },
+        {
+          "nutrient": {
+            "id": 1092,
+            "unitName": "MG"
+          },
+          "amount": 237
+        }
+      ]
+    }
+  ]
+}

@@ -8,11 +8,11 @@ version = "0.1.0"
 requires-python = ">=3.11,<3.12"
 dependencies = [
   "SQLAlchemy[asyncio]>=2.0,<2.1", "alembic>=1.13,<2", "psycopg[binary]>=3.1,<4",
-  "pydantic>=2.7,<3", "fastapi>=0.115,<1", "mangum>=0.19,<1", "httpx>=0.27,<1",
+  "pydantic>=2.7,<3", "fastapi>=0.115,<1", "mangum>=0.19,<1", "httpx>=0.27,<1", "boto3>=1.35,<2", "openpyxl>=3.1,<4",
 ]
 
 [project.optional-dependencies]
-dev = ["ruff>=0.9,<1", "mypy>=1.14,<2", "pytest>=8,<10"]
+dev = ["ruff>=0.9,<1", "mypy>=1.14,<2", "pytest>=8,<10", "uvicorn>=0.30,<1"]
 
 [tool.setuptools.packages.find]
 include = ["packages*", "services*"]
@@ -22,6 +22,10 @@ target-version = "py311"
 line-length = 100
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+[[tool.mypy.overrides]]
+module = ["boto3", "openpyxl"]
+ignore_missing_imports = true
+
 [tool.mypy]
 python_version = "3.11"
 strict = true

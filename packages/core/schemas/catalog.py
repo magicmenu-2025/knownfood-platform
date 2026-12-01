@@ -58,10 +58,11 @@ class AllergenAssessmentDTO(Contract):
         expected = declared_source_state(self.source_code_raw)
         if expected is not None and self.state != expected:
             raise ValueError("state contradicts source declaration")
-        if (
-            self.state == AllergenState.VERIFIED_FREE_FROM
-            and self.verification_tier != VerificationTier.VERIFIED
-        ):
+        if self.state == AllergenState.VERIFIED_FREE_FROM and self.verification_tier not in {
+            VerificationTier.VERIFIED,
+            VerificationTier.BRAND_ATTESTED,
+            VerificationTier.RD_REVIEWED,
+        }:
             raise ValueError("free-from claims require verified evidence")
         return self
 
@@ -108,6 +109,7 @@ class FormulationSchema(Contract):
     storage_profile_jsonb: StorageProfile
     packaging_hierarchy_jsonb: PackagingHierarchy
     license_tier: CleanLicense
+    source_evidence_id: UUID | None = None
     content_hash: Text
     anomaly_flags: list[Text] = Field(default_factory=list)
     ingredient_nodes: list[IngredientGraphNode] = Field(default_factory=list)
@@ -244,6 +246,8 @@ class ProductDataSheet(Contract):
         if self.formulation is not None:
             if self.formulation.product_id != self.id:
                 raise ValueError("formulation belongs to a different product")
+            if self.formulation.source_evidence_id is not None:
+                refs.add(self.formulation.source_evidence_id)
             refs.update(a.evidence_id for a in self.formulation.allergen_assessments)
         if not refs.issubset({e.id for e in self.evidence}):
             raise ValueError("missing evidence reference")

@@ -1,0 +1,4 @@
+# Create these first in the dedicated KnownFood account.
+bucket = "knownfood-ACCOUNTID-prod-state"
+dynamodb_table = "knownfood-prod-state-locks"
+allowed_account_ids = ["ACCOUNTID"]

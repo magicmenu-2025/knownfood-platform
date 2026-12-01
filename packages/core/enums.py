@@ -97,6 +97,8 @@ class ApiTier(StrEnum):
 class VerificationTier(StrEnum):
     SOURCE_REPORTED = "source_reported"
     VERIFIED = "verified"
+    BRAND_ATTESTED = "brand_attested"
+    RD_REVIEWED = "rd_reviewed"
 
 
 class ReviewStatus(StrEnum):

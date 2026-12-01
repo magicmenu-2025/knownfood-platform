@@ -17,3 +17,7 @@ node_modules/
 *.tfstate*
 *.tfvars
 .DS_Store
+.bronze/
+*.tsbuildinfo
+backend.hcl
+*.tfplan

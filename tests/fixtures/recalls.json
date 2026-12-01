@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "recall_number": "F-SYNTH-001",
+      "classification": "Class I",
+      "status": "Ongoing",
+      "report_date": "20260101",
+      "reason_for_recall": "Undeclared milk",
+      "product_description": "Canyon Pantry Crisp Oat Cereal, UPC 012345678905",
+      "openfda": {
+        "brand_name": [
+          "Canyon Pantry"
+        ]
+      }
+    }
+  ]
+}

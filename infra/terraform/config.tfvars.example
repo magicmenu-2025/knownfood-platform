@@ -1,0 +1,16 @@
+# Copy to envs/staging/terraform.tfvars and replace every example ID and digest.
+config = {
+  account_id           = "111111111111"
+  magicmenu_account_id = "222222222222"
+  domain               = "staging.knownfood.org"
+  zone_id              = "Z_REPLACE"
+  certificate_arn      = "arn:aws:acm:us-east-1:111111111111:certificate/REPLACE"
+  api_image            = "111111111111.dkr.ecr.us-east-1.amazonaws.com/knownfood-backend@sha256:REPLACE"
+  worker_image         = "111111111111.dkr.ecr.us-east-1.amazonaws.com/knownfood-backend@sha256:REPLACE"
+  worker_repo_arn      = "arn:aws:ecr:us-east-1:111111111111:repository/knownfood-backend"
+  web_image            = "111111111111.dkr.ecr.us-east-1.amazonaws.com/knownfood-web@sha256:REPLACE"
+  api_secret_arn       = "arn:aws:secretsmanager:us-east-1:111111111111:secret:staging/knownfood-api-REPLACE"
+  worker_secret_arn    = "arn:aws:secretsmanager:us-east-1:111111111111:secret:staging/knownfood-ingest-REPLACE"
+  instance_class       = "db.t4g.medium"
+  schedules_enabled    = false
+}

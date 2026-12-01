@@ -1,6 +1,6 @@
 # KnownFood operating contract
 
-KnownFood owns a universal US retail and broadline foodservice product graph, public Product Data Sheets (PDS), and a metered HTTPS API. Senior-living clinical fields and non-food broadline items are first-class. Milestone 1 supplies storage and wire contracts. Implement service behavior only in its assigned milestone.
+KnownFood owns a universal US retail and broadline foodservice product graph, public Product Data Sheets (PDS), and a metered HTTPS API. Senior-living clinical fields and non-food broadline items are first-class. The repository includes the core contracts, data ingestion and metered API through Milestone 5. Implement service behavior in its assigned milestone.
 
 ## Stack and ownership
 
@@ -42,5 +42,11 @@ KnownFood owns a universal US retail and broadline foodservice product graph, pu
 ## Layout and verification
 
 - `packages/core/models` defines persistence, `packages/core/schemas` defines Pydantic contracts, `packages/core/db.py` manages async sessions, and `packages/core/alembic` owns schema changes. Keep published migration revisions self-contained. Use a fresh revision for later changes.
-- `services/api`, `services/pipelines`, `apps/web`, and `infra/terraform` are reserved for the API, ingestion, public PDS site, and AWS environments. Local Compose supplies PostgreSQL 16 and LocalStack S3/SQS.
+- `services/api` and `services/pipelines` own the API and ingestion. `apps/web` and `infra/terraform` own the public PDS site and AWS environments. Local Compose supplies PostgreSQL 16 and LocalStack S3/SQS.
 - Run `ruff check .`, `mypy packages/core` and `pytest` on Python 3.11. Run migration round trips and database checks on PostgreSQL 16 with both extensions installed. Use synthetic or permitted public test inputs. Keep keys hashed and credentials out of source control.
+
+## Milestones 2–4 operations
+
+- The connectors under `services/pipelines/connectors` archive source bytes by checksum before publishing. The Silver and Gold steps under `services/pipelines/enrichment` tie formulation snapshots to source evidence and use a source content hash to preserve review decisions across unchanged replay.
+- `services/api/main.py` owns the FastAPI and Mangum entry points. Public search defaults to verified allergy exclusions. An authenticated RD review of affirmative evidence creates a successor formulation and an append-only audit decision. Treat legacy generic verification as insufficient for strict exclusions.
+- Run `python -m services.pipelines.seed_local` to replay synthetic fixtures. Run `mypy packages/core services/api services/pipelines` to verify application code alongside the core contracts.

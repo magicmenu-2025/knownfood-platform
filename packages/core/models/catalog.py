@@ -131,6 +131,8 @@ class ProductFormulation(Identity, Base):
     storage_profile_jsonb: Mapped[JSONDict] = mapped_column(JSONB)
     packaging_hierarchy_jsonb: Mapped[JSONDict] = mapped_column(JSONB)
     license_tier: Mapped[LicenseTier] = mapped_column(choices(LicenseTier))
+    source_evidence_id: Mapped[UUID | None] = mapped_column(fk("evidence_artifacts"))
+    source_content_hash: Mapped[str | None]
     content_hash: Mapped[str]
     anomaly_flags: Mapped[list[str]] = mapped_column(ARRAY(sa.Text), server_default="{}")
 
@@ -206,7 +208,7 @@ class AllergenAssessment(Identity, Base):
             name="ck_allergen_source_mapping",
         ),
         sa.CheckConstraint(
-            "state <> 'VERIFIED_FREE_FROM' OR verification_tier = 'verified'",
+            "state <> 'VERIFIED_FREE_FROM' OR verification_tier IN ('verified', 'brand_attested', 'rd_reviewed')",
             name="ck_free_from_verification",
         ),
         {"schema": CORE},

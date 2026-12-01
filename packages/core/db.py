@@ -16,6 +16,25 @@ LOCAL_URL = "postgresql+psycopg://knownfood:knownfood_local@127.0.0.1:5432/known
 
 
 def database_url() -> str:
+    secret_id = os.environ.get("DATABASE_SECRET_ARN")
+    if secret_id and not os.environ.get("DATABASE_URL"):
+        import json
+
+        import boto3
+        from sqlalchemy.engine import URL
+
+        secret = json.loads(
+            boto3.client("secretsmanager").get_secret_value(SecretId=secret_id)["SecretString"]
+        )
+        return URL.create(
+            "postgresql+psycopg",
+            username=secret["username"],
+            password=secret["password"],
+            host=os.environ["DATABASE_HOST"],
+            port=5432,
+            database="knownfood",
+            query={"sslmode": "require"},
+        ).render_as_string(hide_password=False)
     url = os.environ.get("DATABASE_URL", LOCAL_URL)
     if make_url(url).drivername != "postgresql+psycopg":
         raise ValueError("DATABASE_URL must use postgresql+psycopg")
