@@ -137,3 +137,41 @@ def search(
         "limit": limit,
         "offset": offset,
     }
+
+
+@router.get("/v1/stats")
+def catalog_stats(db: DB) -> dict[str, int]:
+    """Verified formulations have at least one RD-reviewed or brand-attested assessment."""
+    from packages.core.models import RecallEvent
+
+    verified = (
+        select(AllergenAssessment.id)
+        .where(
+            AllergenAssessment.formulation_id == ProductFormulation.id,
+            AllergenAssessment.verification_tier.in_(
+                [VerificationTier.RD_REVIEWED, VerificationTier.BRAND_ATTESTED]
+            ),
+        )
+        .exists()
+    )
+    counts = db.execute(
+        select(
+            select(func.count())
+            .select_from(CanonicalProduct)
+            .where(CanonicalProduct.status == "active")
+            .scalar_subquery(),
+            select(func.count())
+            .select_from(ProductFormulation)
+            .join(CanonicalProduct, CanonicalProduct.id == ProductFormulation.product_id)
+            .where(ProductFormulation.is_current, CanonicalProduct.status == "active", verified)
+            .scalar_subquery(),
+            select(func.count())
+            .select_from(RecallEvent)
+            .where(
+                func.lower(RecallEvent.status).in_(["ongoing", "active"]),
+                RecallEvent.raw_record["undeclared_allergens"] != [],
+            )
+            .scalar_subquery(),
+        )
+    ).one()
+    return dict(indexed_skus=counts[0], verified_formulations=counts[1], active_recalls=counts[2])

@@ -1,6 +1,6 @@
 # KnownFood operating contract
 
-KnownFood owns a universal US retail and broadline foodservice product graph, public Product Data Sheets (PDS), and a metered HTTPS API. Senior-living clinical fields and non-food broadline items are first-class. The repository includes the core contracts, data ingestion and metered API through Milestone 4. Implement service behavior in its assigned milestone.
+KnownFood owns a universal US retail and broadline foodservice product graph, public Product Data Sheets (PDS), and a metered HTTPS API. Senior-living clinical fields and non-food broadline items are first-class. The repository includes the core contracts, data ingestion and metered API through Milestone 5. Implement service behavior in its assigned milestone.
 
 ## Stack and ownership
 
@@ -42,7 +42,7 @@ KnownFood owns a universal US retail and broadline foodservice product graph, pu
 ## Layout and verification
 
 - `packages/core/models` defines persistence, `packages/core/schemas` defines Pydantic contracts, `packages/core/db.py` manages async sessions, and `packages/core/alembic` owns schema changes. Keep published migration revisions self-contained. Use a fresh revision for later changes.
-- `services/api` and `services/pipelines` own the API and ingestion. `apps/web` and `infra/terraform` are reserved for the public PDS site and AWS environments. Local Compose supplies PostgreSQL 16 and LocalStack S3/SQS.
+- `services/api` and `services/pipelines` own the API and ingestion. `apps/web` and `infra/terraform` own the public PDS site and AWS environments. Local Compose supplies PostgreSQL 16 and LocalStack S3/SQS.
 - Run `ruff check .`, `mypy packages/core` and `pytest` on Python 3.11. Run migration round trips and database checks on PostgreSQL 16 with both extensions installed. Use synthetic or permitted public test inputs. Keep keys hashed and credentials out of source control.
 
 ## Milestones 2–4 operations

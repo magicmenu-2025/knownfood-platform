@@ -1,0 +1,141 @@
+# KnownFood.org · Milestone 5 handoff
+
+The Next.js application in `apps/web` serves public search, Product Data Sheets, recall alerts and a developer portal. It consumes the canonical HTTPS API. Product pages use a one-hour incremental regeneration interval and include Product JSON-LD. The homepage counts a current formulation with at least one RD-reviewed or brand-attested assessment once. The number describes formulation coverage, not verification of every allergen.
+
+## Run locally
+
+Use Python 3.11, Node 22 or newer, Docker Compose and Terraform 1.6 or newer. From the repository root, start the backend in one terminal.
+
+```sh
+cp -n .env.example .env
+docker compose up -d --wait
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[dev]'
+set -a
+. ./.env
+set +a
+alembic upgrade head
+python -m services.pipelines.seed_local
+python -m uvicorn services.api.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal run the following. The standalone `docker-compose` executable also supports the Compose command above.
+
+```sh
+cd apps/web
+npm install
+npm run typecheck
+npm run dev -- --hostname 127.0.0.1 --port 3000
+```
+
+On a Mac with restricted filesystem events, prefix the dev command with `WATCHPACK_POLLING=1000`. Open [the local site](http://127.0.0.1:3000) or [the API docs](http://127.0.0.1:8000/docs). The seed contains ten synthetic product records, a synthetic recall and modeled fixture prices. Searching for “creamer” and excluding sesame returns no strict match. Checking “Include NII” includes the creamer. Selecting an earlier formulation changes its label, nutrition, composition and evidence. Prices and active recalls are product-level information.
+
+## Configuration
+
+| Setting | Consumer and meaning |
+|---|---|
+| `DATABASE_URL` | Local application/Alembic psycopg 3 URL. Takes precedence over secret-based connection settings. |
+| `DATABASE_SECRET_ARN`, `DATABASE_HOST` | AWS runtime reads the named secret containing `username` and `password`, connects with TLS on port 5432 to database `knownfood`. API uses the proxy endpoint. Worker uses the private RDS endpoint. |
+| `ODBL_FALLBACK_DATABASE_URL` | Optional separate, read-only ODbL connection for explicit public/Free API fallback. Public PDS pages and the batch resolver use canonical data. |
+| `CORS_ORIGINS` | Comma-separated origins for direct browser API access. The web console uses an allowlisted same-origin relay. |
+| `POSTGRES_PASSWORD`, `POSTGRES_PORT`, `LOCALSTACK_PORT` | Local Compose password and port overrides. Match the local database URL to any overrides. |
+| `TEST_DATABASE_ADMIN_URL` | Optional separate PostgreSQL 16 test server with permission to create disposable databases and extensions. |
+| `BRONZE_DIR`, `S3_BUCKET_BRONZE` | Archive locally in `.bronze` by default, or use the specified S3 bucket. |
+| `AWS_REGION`, `AWS_ENDPOINT_URL` | Region is `us-east-1`. Endpoint override is for local emulation. |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`, `AWS_PROFILE` | Standard AWS credential chain. Compose uses test credentials for LocalStack. Use a KnownFood deployment profile for Terraform and assigned IAM roles in AWS. |
+| `FDC_API_KEY`, `AMS_API_KEY` | Credentials for selected FDC API IDs and protected AMS reports. Public download URLs can use the bulk connectors. |
+| `FEED_CONFIG_S3_URI`, `FEED_SECRET_ARN` | Worker reads the Silver configuration object. Optional Secrets Manager JSON supplies the FDC/AMS keys. |
+| `KNOWNFOOD_API_URL`, `SITE_URL` | Next server API origin and canonical public site origin. Local defaults are `http://127.0.0.1:8000` and `http://localhost:3000`. Use public HTTPS origins in AWS. |
+| `PORT`, `HOSTNAME`, `AWS_LWA_PORT` | Web container listens on all interfaces on 8080 for Lambda Web Adapter. |
+| Terraform `config` | Copy `infra/terraform/config.tfvars.example` into the selected environment as `terraform.tfvars`. Set both account IDs, domain, zone, certificate, three ECR image digests, worker repo ARN and two database secret ARNs. Optional settings are `feed_secret_arn`, `instance_class` and `schedules_enabled`. Terraform also accepts the object through `TF_VAR_config`. |
+
+## Validate a checkout
+
+```sh
+. .venv/bin/activate
+ruff check .
+mypy packages/core services/api services/pipelines
+pytest
+(cd apps/web && npm install && npm run typecheck && npm run build)
+terraform fmt -check -recursive infra/terraform
+for env in staging prod; do
+  terraform -chdir="infra/terraform/envs/$env" init -backend=false
+  terraform -chdir="infra/terraform/envs/$env" validate
+done
+```
+
+The Python integration suite needs the local database. Terraform validation downloads the provider and checks configuration without AWS credentials. The generated web schema is `apps/web/lib/contracts.ts`. Regenerate it after a wire-contract change with `npx openapi-typescript http://127.0.0.1:8000/openapi.json -o lib/contracts.ts` from the web directory. Search summaries and version-list envelopes are typed in the web client because those API routes expose open JSON objects in OpenAPI.
+
+## Deploy staging in the isolated AWS account
+
+1. **Establish identity and billing.** Select the dedicated KnownFood profile. Verify the actual account with `aws sts get-caller-identity`. Compare against the independently confirmed MagicMenu account ID. All resources run in us-east-1, with CloudFront serving globally. Create a monthly AWS Budget for the credit target and name a recipient for billing and CloudWatch alerts. The provider rejects credentials outside the configured account.
+2. **Bootstrap state.** For each environment create its own private, encrypted, versioned S3 state bucket and on-demand DynamoDB table. Use a string partition key named `LockID`. Grant the deployment identity access to that environment’s state and locks. Copy `backend.hcl.example` to `backend.hcl`, replacing the bucket, table and allowed account ID. These bootstrap resources exist independently of the application stack.
+3. **Prepare DNS, credentials and images.** Use a Route53 public zone controlled by KnownFood. Obtain an issued us-east-1 ACM certificate covering both environment hostnames. Staging defaults for domain `staging.knownfood.org` are `staging.knownfood.org` and `api-staging.knownfood.org`. Production uses `knownfood.org` and `api.knownfood.org`. Create separate Secrets Manager secrets for `knownfood_api` and `knownfood_ingest` with distinct generated passwords and JSON keys `username`, `password`. Use the Secrets Manager service key for these application secrets, as the runtime policies are scoped to GetSecretValue. RDS manages the separate master secret with the database KMS key.
+4. **Build release artifacts.** Create KnownFood ECR repositories for the backend and web, authenticate Docker to the account’s registry, and push single-architecture Linux amd64 images. The API and worker can share the backend digest. The web image includes the standalone Next server and Lambda Web Adapter. Populate the Terraform configuration with immutable image digests.
+
+```sh
+# Set BACKEND_TAG and WEB_TAG to full KnownFood ECR tag references.
+docker buildx build --platform linux/amd64 --provenance=false --push -t "$BACKEND_TAG" .
+docker buildx build --platform linux/amd64 --provenance=false --push -t "$WEB_TAG" apps/web
+```
+
+5. **Initialize, review and deploy.** Fill in `terraform.tfvars` from the example. Keep schedules disabled for first deployment. These commands are the deployment sequence for an authorized operator.
+
+```sh
+cd infra/terraform/envs/staging
+terraform init -reconfigure -backend-config=backend.hcl
+terraform validate
+terraform plan -out=staging.tfplan
+terraform show staging.tfplan
+terraform apply staging.tfplan
+terraform output database_host
+terraform output admin_secret_arn
+```
+
+6. **Initialize PostgreSQL.** On a trusted maintenance runner with private connectivity to the RDS endpoint and the jobs security group, install the backend artifact. Provide its own short-lived IAM access to the RDS master secret and its KMS key. Set `DATABASE_SECRET_ARN` to the master secret and `DATABASE_HOST` to the database endpoint. Run `alembic upgrade head` with `DATABASE_URL` unset. Using that administrator connection, create LOGIN roles `knownfood_api` and `knownfood_ingest`, set their passwords to the corresponding application-secret values, and execute `infra/postgres/application-grants.sql`. The maintenance runner owns migrations. Application roles have no grants on `odbl_isolated`. Verify RDS Proxy target health and API `/health`.
+7. **Publish static assets from the exact web image.** CloudFront serves immutable `/_next/static/*` files from the private web bucket via OAC. The default behavior forwards dynamic requests to the IAM-protected Lambda URL with edge caching disabled. The server regenerates PDS pages hourly and keeps its incremental cache per warm Lambda instance in `/tmp`. A future OpenNext origin can reuse the static/dynamic route split.
+
+```sh
+# WEB_IMAGE is the digest used by Terraform. WEB_BUCKET is knownfood-staging-ACCOUNTID-web.
+docker pull --platform linux/amd64 "$WEB_IMAGE"
+cid=$(docker create --platform linux/amd64 "$WEB_IMAGE")
+asset_dir=$(mktemp -d)
+docker cp "$cid:/opt/site/.next/static/." "$asset_dir"
+docker rm "$cid"
+aws s3 sync "$asset_dir" "s3://$WEB_BUCKET/_next/static/" --cache-control 'public,max-age=31536000,immutable'
+```
+
+8. **Configure ingestion.** Upload `config/feeds.json` to the environment's `normalized-silver` bucket. Its fields are `recall_pages`, `fdc_urls`, `cn_urls`, `pricing` and optional `baseline_key`. Supply approved public bulk sources. Size Fargate memory to the chosen downloads because the current connectors materialize JSON/workbooks in memory. Pricing entries contain a `PriceBaseline` plus a report URL. AMS requires the matching `price_field` and `report_date`. Refresh report dates when publishing a new configuration. The pricing job archives evidence and publishes `indices/latest.json`. Set `baseline_key` to that key after the first successful refresh. A sample source configuration is below.
+
+```json
+{
+  "recall_pages": 1,
+  "fdc_urls": [],
+  "cn_urls": ["https://foodbuyingguide.fns.usda.gov/files/Reports/USDA_FBG_Section2_Vegetables_YldTable.xlsx"],
+  "pricing": []
+}
+```
+
+Send a message such as `{"job":"cn"}` to the environment’s ingestion queue for an initial run. EventBridge Pipes starts a Standard Step Functions execution. The workflow waits for a Spot task and retries failed tasks. The SQS DLQ covers dispatch failures, and a separate CloudWatch alarm tracks failed state-machine executions. After validating configured feeds, enable the daily recall, weekly pricing and monthly FDC schedules with a reviewed plan. API Lambda errors also have an alarm. Attach operational notification actions for the chosen on-call destination.
+
+9. **Run staging acceptance.** Open the public site, check a known product and an unresolved query, inspect a strict allergen exclusion, issue a Free key, exercise batch resolution, and inspect usage. Test an authorized RD credential with product-specific affirmative evidence. Confirm CloudFront response headers and that a key response is never shared between clients. Provision prod through its separate environment configuration, backend and credentials.
+
+### Cost assumptions
+
+The monthly target is approximately $155 for one lightly used MVP environment. The largest baseline costs are RDS compute and storage, RDS Proxy and two Secrets Manager endpoint interfaces. Staging uses single-AZ `db.t4g.medium`, 20 GiB of gp3 storage, no NAT Gateway, on-demand Lambda, and scheduled Spot compute. The worker attaches a public IP solely for outbound feed and registry access with zero inbound security-group rules. API and database traffic stays private. Production enables Multi-AZ, longer backup retention and deletion protection. A second running environment, Multi-AZ, bulk ingestion, traffic and log storage can exceed the target. Price the selected configurations and confirm credit eligibility before deployment. [AWS Pricing Calculator](https://calculator.aws/)
+
+## MagicMenu integration
+
+Keep the API key in MagicMenu’s server-side secret store. Send `X-API-Key` over HTTPS to KnownFood. `POST /v1/resolve/batch` accepts up to 100 ordered line items with GTIN, manufacturer number and brand, or a description and pack size. Results preserve order and carry match method, confidence, canonical product ID, current PDS, six-state allergen assessments, graph summary and modeled price bands. An empty match list is unresolved. Preserve missing nutrients and unknown allergen states through clinical decisions.
+
+`POST /v1/reviews` requires an RD-authorized key and the expected current formulation, product and evidence IDs. Reviewer identity comes from the authenticated credential. A stale version returns HTTP 409. A successful review creates a successor and an audit trail. Free keys have 5,000 monthly calls and 60 RPM, Dev keys have 50,000 and 300 RPM, and Enterprise limits are configurable. Use the `Retry-After` response on HTTP 429. The developer portal lists the requested $49/month Dev tier. Paid provisioning and billing collection remain operator integrations.
+
+The local setup uses synthetic fixture evidence. Keep staging and production ingestion limited to classified sources. [Repository operating contract](AGENTS.md) · [Backend API reference](README.md)
+
+## Handoff verification · December 1, 2026
+
+- Next.js 16.4.6 completed type generation, TypeScript checking and the production build. A request to the built standalone server returned a PDS cache miss, then HTTP 200 with a cache hit and `s-maxage=3600` on the next request.
+- A local Chrome session exercised instant search, PDS JSON-LD, the nutrition basis toggle, formulation selection, strict/NII filtering, active recalls, key issuance, an authenticated batch lookup and mobile layout. The running local API returned 10 indexed products, zero current formulations with verified assessments, and one active synthetic allergen recall.
+- Terraform formatting passed. Staging and prod each initialized with the backend disabled and validated with AWS provider 6.74.0. AWS provisioning and deployed acceptance remain operator steps.
+- Ruff passed, mypy checked 45 Python files, and all 83 pytest cases passed. Starlette emitted one deprecation warning about its test client’s HTTPX integration.

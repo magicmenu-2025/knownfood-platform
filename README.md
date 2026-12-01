@@ -1,6 +1,6 @@
 # KnownFood.org
 
-KnownFood provides deterministic foodservice parsing, public-source ingestion and a metered product API backed by PostgreSQL. The public site and AWS infrastructure are reserved for Milestone 5.
+KnownFood provides deterministic foodservice parsing, public-source ingestion and a metered product API backed by PostgreSQL. The Next.js product index, data sheets, developer portal and isolated AWS environments are documented in [HANDOFF.md](HANDOFF.md).
 
 ## Local development
 

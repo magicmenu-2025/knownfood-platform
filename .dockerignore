@@ -1,0 +1,11 @@
+.git
+.venv
+.bronze
+.env*
+**/node_modules
+**/.next
+**/.terraform
+**/__pycache__
+**/.mypy_cache
+**/.ruff_cache
+*.tfstate*

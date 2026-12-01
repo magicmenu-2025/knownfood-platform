@@ -1,0 +1,4 @@
+# Create these first in the dedicated KnownFood account.
+bucket = "knownfood-ACCOUNTID-staging-state"
+dynamodb_table = "knownfood-staging-state-locks"
+allowed_account_ids = ["ACCOUNTID"]
