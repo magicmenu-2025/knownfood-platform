@@ -57,6 +57,7 @@ On a Mac with restricted filesystem events, prefix the dev command with `WATCHPA
 ruff check .
 mypy packages/core services/api services/pipelines
 pytest
+node --test tests/unit/www_redirect.test.cjs
 (cd apps/web && npm install && npm run typecheck && npm run build)
 terraform fmt -check -recursive infra/terraform
 for env in staging prod; do
@@ -65,13 +66,20 @@ for env in staging prod; do
 done
 ```
 
-The Python integration suite needs the local database. Terraform validation downloads the provider and checks configuration without AWS credentials. The generated web schema is `apps/web/lib/contracts.ts`. Regenerate it after a wire-contract change with `npx openapi-typescript http://127.0.0.1:8000/openapi.json -o lib/contracts.ts` from the web directory. Search summaries and version-list envelopes are typed in the web client because those API routes expose open JSON objects in OpenAPI.
+The Python integration suite needs the local database. Terraform validation downloads the providers and checks configuration without AWS credentials. To run the web module’s production and staging plan tests with a mocked AWS provider, use Terraform 1.7 or newer:
+
+```sh
+terraform -chdir=infra/terraform/modules/web init -backend=false
+terraform -chdir=infra/terraform/modules/web test
+```
+
+The generated web schema is `apps/web/lib/contracts.ts`. Regenerate it after a wire-contract change with `npx openapi-typescript http://127.0.0.1:8000/openapi.json -o lib/contracts.ts` from the web directory. Search summaries and version-list envelopes are typed in the web client because those API routes expose open JSON objects in OpenAPI.
 
 ## Deploy staging in the isolated AWS account
 
 1. **Establish identity and billing.** Select the dedicated KnownFood profile. Verify the actual account with `aws sts get-caller-identity`. Compare against the independently confirmed MagicMenu account ID. All resources run in us-east-1, with CloudFront serving globally. Create a monthly AWS Budget for the credit target and name a recipient for billing and CloudWatch alerts. The provider rejects credentials outside the configured account.
 2. **Bootstrap state.** For each environment create its own private, encrypted, versioned S3 state bucket and on-demand DynamoDB table. Use a string partition key named `LockID`. Grant the deployment identity access to that environment’s state and locks. Copy `backend.hcl.example` to `backend.hcl`, replacing the bucket, table and allowed account ID. These bootstrap resources exist independently of the application stack.
-3. **Prepare DNS, credentials and images.** Use a Route53 public zone controlled by KnownFood. Obtain an issued us-east-1 ACM certificate covering both environment hostnames. Staging defaults for domain `staging.knownfood.org` are `staging.knownfood.org` and `api-staging.knownfood.org`. Production uses `knownfood.org` and `api.knownfood.org`. Create separate Secrets Manager secrets for `knownfood_api` and `knownfood_ingest` with distinct generated passwords and JSON keys `username`, `password`. Use the Secrets Manager service key for these application secrets, as the runtime policies are scoped to GetSecretValue. RDS manages the separate master secret with the database KMS key.
+3. **Prepare DNS, credentials and images.** Use a Route53 public zone controlled by KnownFood. Obtain an issued us-east-1 ACM certificate covering the environment’s website and API names. Staging defaults for domain `staging.knownfood.org` are `staging.knownfood.org` and `api-staging.knownfood.org`. The production certificate must cover `knownfood.org`, `www.knownfood.org` and `api.knownfood.org`. Create separate Secrets Manager secrets for `knownfood_api` and `knownfood_ingest` with distinct generated passwords and JSON keys `username`, `password`. Use the Secrets Manager service key for these application secrets, as the runtime policies are scoped to GetSecretValue. RDS manages the separate master secret with the database KMS key.
 4. **Build release artifacts.** Create KnownFood ECR repositories for the backend and web, authenticate Docker to the account’s registry, and push single-architecture Linux amd64 images. The API and worker can share the backend digest. The web image includes the standalone Next server and Lambda Web Adapter. Populate the Terraform configuration with immutable image digests.
 
 ```sh
@@ -121,6 +129,28 @@ Send a message such as `{"job":"cn"}` to the environment’s ingestion queue for
 
 9. **Run staging acceptance.** Open the public site, check a known product and an unresolved query, inspect a strict allergen exclusion, issue a Free key, exercise batch resolution, and inspect usage. Test an authorized RD credential with product-specific affirmative evidence. Confirm CloudFront response headers and that a key response is never shared between clients. Provision prod through its separate environment configuration, backend and credentials.
 
+### Production www redirect and cutover
+
+Production CloudFront accepts both `knownfood.org` and `www.knownfood.org`. A versioned Lambda@Edge viewer-request handler returns HTTP 308 from the www hostname to the HTTPS apex for both application routes and static assets. It copies the request path and raw query string, including parameter order, repeated keys and percent encoding. The 308 preserves the method and body when a client follows the redirect. Apex traffic passes through the handler to its usual origin. Allow for that invocation cost on production requests.
+
+1. While GoDaddy is authoritative, publish the ACM validation CNAMEs there and in the new public Route 53 zone. Wait for the production certificate to be issued. Copy the domain’s mail and verification records into Route 53. Keep its generated NS and SOA records.
+2. The prod stack creates the CloudFront aliases, a published edge function in us-east-1, and a Route 53 `www` CNAME pointing to the apex. If the same CNAME is already in the **target Route 53 zone**, import it from `infra/terraform/envs/prod` before planning. Replace `ZONEID` with the hosted zone ID. A CNAME only at GoDaddy requires no import.
+
+   ```sh
+   terraform import 'module.platform.module.web.aws_route53_record.www[0]' ZONEID_www.knownfood.org_CNAME
+   ```
+
+3. Apply the reviewed prod plan with an identity permitted to publish Lambda versions, associate Lambda@Edge with CloudFront and create the replication service-linked roles on first use. Wait for the distribution to reach `Deployed`. Set `PROD_CLOUDFRONT_HOST` to its assigned hostname. Test the production certificate and redirect before delegation by connecting directly to CloudFront with the www hostname.
+
+   ```sh
+   curl --path-as-is -sS -D - -o /dev/null \
+     --connect-to "www.knownfood.org:443:${PROD_CLOUDFRONT_HOST}:443" \
+     'https://www.knownfood.org/search?q=cream%20cheese&tag=a&flag&tag=b'
+   ```
+
+   Expect HTTP 308 and `Location: https://knownfood.org/search?q=cream%20cheese&tag=a&flag&tag=b`. Check the apex search page and a real product page separately for HTTP 200 with production data. For that preview the production web server needs public DNS for `api.knownfood.org`; point a temporary GoDaddy `api` CNAME to the API Gateway regional custom-domain target while GoDaddy is authoritative.
+4. After acceptance, switch the GoDaddy nameserver setting to the four servers assigned to the Route 53 public zone. Coordinate any existing DNSSEC DS record with the delegation change. Repeat the same www check without `--connect-to` through public DNS, then follow the redirect to confirm the destination loads.
+
 ### Cost assumptions
 
 The monthly target is approximately $155 for one lightly used MVP environment. The largest baseline costs are RDS compute and storage, RDS Proxy and two Secrets Manager endpoint interfaces. Staging uses single-AZ `db.t4g.medium`, 20 GiB of gp3 storage, no NAT Gateway, on-demand Lambda, and scheduled Spot compute. The worker attaches a public IP solely for outbound feed and registry access with zero inbound security-group rules. API and database traffic stays private. Production enables Multi-AZ, longer backup retention and deletion protection. A second running environment, Multi-AZ, bulk ingestion, traffic and log storage can exceed the target. Price the selected configurations and confirm credit eligibility before deployment. [AWS Pricing Calculator](https://calculator.aws/)
@@ -138,4 +168,5 @@ The local setup uses synthetic fixture evidence. Keep staging and production ing
 - Next.js 16.4.6 completed type generation, TypeScript checking and the production build. A request to the built standalone server returned a PDS cache miss, then HTTP 200 with a cache hit and `s-maxage=3600` on the next request.
 - A local Chrome session exercised instant search, PDS JSON-LD, the nutrition basis toggle, formulation selection, strict/NII filtering, active recalls, key issuance, an authenticated batch lookup and mobile layout. The running local API returned 10 indexed products, zero current formulations with verified assessments, and one active synthetic allergen recall.
 - Terraform formatting passed. Staging and prod each initialized with the backend disabled and validated with AWS provider 6.74.0. AWS provisioning and deployed acceptance remain operator steps.
+- Eight local redirect tests passed, including encoded paths, repeated and bare query parameters, static assets, POST, and apex pass-through. Two Terraform plan tests passed with the AWS provider mocked. The public HTTPS check is documented under [Production www redirect and cutover](#production-www-redirect-and-cutover).
 - Ruff passed, mypy checked 45 Python files, and all 83 pytest cases passed. Starlette emitted one deprecation warning about its test client’s HTTPX integration.

@@ -5,6 +5,7 @@ variable "api_domain" { type = string }
 variable "cert" { type = string }
 variable "zone" { type = string }
 variable "server_image" { type = string }
+variable "redirect_www" { type = bool }
 resource "aws_s3_bucket" "assets" { bucket = "${var.name}-${var.account}-web" }
 resource "aws_s3_bucket_public_access_block" "assets" {
   bucket                  = aws_s3_bucket.assets.id
@@ -59,7 +60,7 @@ data "aws_cloudfront_origin_request_policy" "forward" { name = "Managed-AllViewe
 data "aws_cloudfront_response_headers_policy" "headers" { name = "Managed-SecurityHeadersPolicy" }
 resource "aws_cloudfront_distribution" "site" {
   enabled     = true
-  aliases     = [var.domain]
+  aliases     = var.redirect_www ? [var.domain, "www.${var.domain}"] : [var.domain]
   price_class = "PriceClass_100"
   origin {
     domain_name              = aws_s3_bucket.assets.bucket_regional_domain_name
@@ -78,6 +79,13 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
   default_cache_behavior {
+    dynamic "lambda_function_association" {
+      for_each = aws_lambda_function.www_redirect
+      content {
+        event_type = "viewer-request"
+        lambda_arn = lambda_function_association.value.qualified_arn
+      }
+    }
     target_origin_id           = "next"
     viewer_protocol_policy     = "redirect-to-https"
     allowed_methods            = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
@@ -88,6 +96,13 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
   }
   ordered_cache_behavior {
+    dynamic "lambda_function_association" {
+      for_each = aws_lambda_function.www_redirect
+      content {
+        event_type = "viewer-request"
+        lambda_arn = lambda_function_association.value.qualified_arn
+      }
+    }
     path_pattern               = "/_next/static/*"
     target_origin_id           = "assets"
     viewer_protocol_policy     = "redirect-to-https"

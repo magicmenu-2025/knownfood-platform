@@ -50,6 +50,7 @@ module "api" {
 }
 module "web" {
   source       = "../web"
+  redirect_www = var.env == "prod"
   name         = local.name
   account      = local.c.account_id
   domain       = local.c.domain
