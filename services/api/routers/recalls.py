@@ -32,7 +32,7 @@ def recalls(
             RecallProduct.product_id == product_id
         )
     result = db.scalars(
-        query.order_by(row.report_date.desc().nulls_last(), row.recall_number)
+        query.order_by(row.report_date.desc().nulls_last(), row.source_reference)
         .limit(limit)
         .offset(offset)
     )

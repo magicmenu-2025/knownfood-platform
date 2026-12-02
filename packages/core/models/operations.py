@@ -40,13 +40,26 @@ class PriceEstimate(Identity, Base):
 class RecallEvent(Identity, Base):
     __tablename__ = "recall_events"
     __table_args__ = {"schema": CORE}
-    recall_number: Mapped[str] = mapped_column(unique=True)
+    # The existing unique column holds either an FDA number or a provisional source key.
+    source_reference: Mapped[str] = mapped_column("recall_number", unique=True)
     classification: Mapped[str | None]
     status: Mapped[str | None]
     reason_for_recall: Mapped[str | None]
     report_date: Mapped[date | None]
     raw_record: Mapped[JSONDict] = mapped_column(JSONB)
     evidence_id: Mapped[UUID] = mapped_column(fk("evidence_artifacts"))
+
+    @property
+    def recall_number(self) -> str | None:
+        number = self.raw_record.get("recall_number")
+        if number is None and not self.source_reference.startswith("pending:"):
+            number = self.source_reference
+        return str(number or "").strip() or None
+
+    @property
+    def fda_event_id(self) -> str | None:
+        value = self.raw_record.get("event_id")
+        return str(value or "").strip() or None
 
 
 class RecallProduct(Base):

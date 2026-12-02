@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Search, SlidersHorizontal, ArrowLeft, ArrowRight } from "lucide-react";
 import { Card } from "@/components/Card";
-import { api, sheet, big9, label, type Results, type Recall } from "@/lib/api";
+import {
+  api, sheet, big9, label, recallLabel, recallSource, type Results, type Recall,
+} from "@/lib/api";
 type Params = Record<string, string | string[] | undefined>;
 export default async function SearchPage({
   searchParams,
@@ -61,7 +63,9 @@ export default async function SearchPage({
               <small>
                 {r.classification} · {r.report_date}
               </small>
-              <h3>{r.recall_number}</h3>
+              <h3>
+                {recallSource(r) ? <a href={recallSource(r)}>{recallLabel(r)}</a> : recallLabel(r)}
+              </h3>
               <p>{r.reason_for_recall}</p>
             </article>
           ))}

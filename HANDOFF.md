@@ -170,3 +170,9 @@ The local setup uses synthetic fixture evidence. Keep staging and production ing
 - Terraform formatting passed. Staging and prod each initialized with the backend disabled and validated with AWS provider 6.74.0. AWS provisioning and deployed acceptance remain operator steps.
 - Eight local redirect tests passed, including encoded paths, repeated and bare query parameters, static assets, POST, and apex pass-through. Two Terraform plan tests passed with the AWS provider mocked. The public HTTPS check is documented under [Production www redirect and cutover](#production-www-redirect-and-cutover).
 - Ruff passed, mypy checked 45 Python files, and all 83 pytest cases passed. Starlette emitted one deprecation warning about its test client’s HTTPX integration.
+
+## Staging operations
+
+The staging website and API run in the dedicated KnownFood AWS account `908244053445` in `us-east-1`. GoDaddy serves the two staging hostnames and their certificate-validation records. A $155 monthly budget has 80% and 100% actual-spend notifications. The staging alarm topic covers API errors and ingestion failures. [Staging website](https://staging.knownfood.org) · [Staging API health](https://api-staging.knownfood.org/health)
+
+An active FDA event may have a pending official recall number. API consumers should display `fda_event_id` alongside the pending status when `recall_number` is null. Ingestion matches the event, product and lot when FDA assigns a number, retaining the KnownFood recall ID and product links.
