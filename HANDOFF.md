@@ -2,6 +2,26 @@
 
 The Next.js application in `apps/web` serves public search, Product Data Sheets, recall alerts and a developer portal. It consumes the canonical HTTPS API. Product pages use a one-hour incremental regeneration interval and include Product JSON-LD. The homepage counts a current formulation with at least one RD-reviewed or brand-attested assessment once. The number describes formulation coverage, not verification of every allergen.
 
+## Production operations
+
+KnownFood went live on December 1, 2026, from application commit `496907b` in the dedicated KnownFood AWS account `908244053445` in `us-east-1`. GoDaddy is the registrar. Route 53 zone `Z03335804MS5FNX3K40Y` is authoritative for production and staging DNS. The apex points to CloudFront, `www` is a CNAME to the apex, and `api.knownfood.org` points to the regional API Gateway. [Live site](https://knownfood.org/) · [API health](https://api.knownfood.org/health) · [Deployed application commit](https://github.com/magicmenu-2025/knownfood-platform/commit/496907b1e4ba9a5d2684d235f92a7c411ae10661)
+
+### DNS recheck · December 1, 2026, 9:14–9:15 p.m. MST
+
+Some public DNS answers still contained the former GoDaddy parking addresses, `3.33.130.190` and `15.197.148.33`. Results varied by resolver, hostname, and query.
+
+| DNS check | Observed result |
+| --- | --- |
+| Delegation and authoritative answers | All six sampled `.org` nameservers delegated to the same four Route 53 nameservers. All four served CloudFront addresses for the apex and `www`. |
+| Public resolvers from the deployment machine | All nine directly queried public resolver addresses returned CloudFront for the apex. Google `8.8.8.8` returned parking addresses for `www` on one query and CloudFront on a repeat. Cloudflare DNS over HTTPS returned parking addresses for the apex on one query and for `www` on another. The machine’s default DNS lookup also intermittently returned the old apex addresses. |
+| Independent geographic probes | Apex lookups in Buffalo, Helsinki, Tokyo, Sydney, São Paulo, and Johannesburg all returned addresses in AWS’s published CloudFront ranges. [Globalping measurement](https://globalping.io?measurement=2LFSQgbwnlmT8d2H400021bpO) |
+
+### Production acceptance
+
+- The launch checks passed before delegation and again through public DNS after cutover, including Free key issuance, authenticated batch resolution, usage metering, and reviewer access controls.
+- The 9:15 p.m. MST HTTPS recheck used ordinary DNS and TLS verification. The homepage, search, developer portal, product sheet and stylesheet loaded. The API returned `{"status":"ok"}` and passed product search, strict milk exclusion, graph, formulation history, and recall-evidence checks. It reported **668 indexed products, 15 active allergen recalls, and zero formulations with a verified assessment**. [Product sheet](https://knownfood.org/product/cream-cheese-f0f878db9652) · [Live counts](https://api.knownfood.org/v1/stats)
+- All six `www` cases returned HTTP 308 with the exact expected HTTPS apex URL. Four real search, product, and stylesheet URLs returned HTTP 200 after following the redirect. Two additional cases preserved percent-encoded path characters. For example, `/search?q=cream%20cheese&tag=a&flag&tag=b` retained the encoded space, the bare flag, and both tag values in their original order. [Try the redirect](https://www.knownfood.org/search?q=cream%20cheese&tag=a&flag&tag=b)
+
 ## Run locally
 
 Use Python 3.11, Node 22 or newer, Docker Compose and Terraform 1.6 or newer. From the repository root, start the backend in one terminal.
@@ -133,6 +153,8 @@ Send a message such as `{"job":"cn"}` to the environment’s ingestion queue for
 
 Production CloudFront accepts both `knownfood.org` and `www.knownfood.org`. A versioned Lambda@Edge viewer-request handler returns HTTP 308 from the www hostname to the HTTPS apex for both application routes and static assets. It copies the request path and raw query string, including parameter order, repeated keys and percent encoding. The 308 preserves the method and body when a client follows the redirect. Apex traffic passes through the handler to its usual origin. Allow for that invocation cost on production requests.
 
+The following sequence records the initial cutover. Route 53 now hosts the live zone.
+
 1. While GoDaddy is authoritative, publish the ACM validation CNAMEs there and in the new public Route 53 zone. Wait for the production certificate to be issued. Copy the domain’s mail and verification records into Route 53. Keep its generated NS and SOA records.
 2. The prod stack creates the CloudFront aliases, a published edge function in us-east-1, and a Route 53 `www` CNAME pointing to the apex. If the same CNAME is already in the **target Route 53 zone**, import it from `infra/terraform/envs/prod` before planning. Replace `ZONEID` with the hosted zone ID. A CNAME only at GoDaddy requires no import.
 
@@ -167,12 +189,12 @@ The local setup uses synthetic fixture evidence. Keep staging and production ing
 
 - Next.js 16.4.6 completed type generation, TypeScript checking and the production build. A request to the built standalone server returned a PDS cache miss, then HTTP 200 with a cache hit and `s-maxage=3600` on the next request.
 - A local Chrome session exercised instant search, PDS JSON-LD, the nutrition basis toggle, formulation selection, strict/NII filtering, active recalls, key issuance, an authenticated batch lookup and mobile layout. The running local API returned 10 indexed products, zero current formulations with verified assessments, and one active synthetic allergen recall.
-- Terraform formatting passed. Staging and prod each initialized with the backend disabled and validated with AWS provider 6.74.0. AWS provisioning and deployed acceptance remain operator steps.
+- Terraform formatting passed. Staging and prod each initialized with the backend disabled and validated with AWS provider 6.74.0. The subsequent production deployment and live checks are recorded under [Production operations](#production-operations).
 - Eight local redirect tests passed, including encoded paths, repeated and bare query parameters, static assets, POST, and apex pass-through. Two Terraform plan tests passed with the AWS provider mocked. The public HTTPS check is documented under [Production www redirect and cutover](#production-www-redirect-and-cutover).
 - Ruff passed, mypy checked 45 Python files, and all 83 pytest cases passed. Starlette emitted one deprecation warning about its test client’s HTTPX integration.
 
 ## Staging operations
 
-The staging website and API run in the dedicated KnownFood AWS account `908244053445` in `us-east-1`. GoDaddy serves the two staging hostnames and their certificate-validation records. A $155 monthly budget has 80% and 100% actual-spend notifications. The staging alarm topic covers API errors and ingestion failures. [Staging website](https://staging.knownfood.org) · [Staging API health](https://api-staging.knownfood.org/health)
+The staging website and API run in the dedicated KnownFood AWS account `908244053445` in `us-east-1`. Route 53 serves the two staging hostnames and their certificate-validation records. A $155 monthly budget has 80% and 100% actual-spend notifications. The staging alarm topic covers API errors and ingestion failures. [Staging website](https://staging.knownfood.org) · [Staging API health](https://api-staging.knownfood.org/health)
 
 An active FDA event may have a pending official recall number. API consumers should display `fda_event_id` alongside the pending status when `recall_number` is null. Ingestion matches the event, product and lot when FDA assigns a number, retaining the KnownFood recall ID and product links.
