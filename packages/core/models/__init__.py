@@ -18,6 +18,7 @@ from .operations import (
     RecallProduct,
     ReviewDecision,
 )
+from .supply import SupplierOffer, TraceabilityEvent
 
 __all__ = [
     "AllergenAssessment",
@@ -36,4 +37,6 @@ __all__ = [
     "RecallEvent",
     "RecallProduct",
     "ReviewDecision",
+    "SupplierOffer",
+    "TraceabilityEvent",
 ]

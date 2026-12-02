@@ -1,0 +1,49 @@
+{
+  "offer_id": "00000000-0000-4000-8000-000000000001",
+  "channel_type": "BROADLINE_WHOLESALE",
+  "product_sku_uri": "kf:sku:demo-romaine",
+  "ingredient_concept_uri": "kf:concept:romaine-lettuce",
+  "seller": {
+    "seller_id": "demo-broadline",
+    "seller_type": "DISTRIBUTOR",
+    "dfc_enterprise_uri": "https://example.org/dfc/demo-broadline"
+  },
+  "fulfillment_carrier": {
+    "fulfillment_carrier_id": "demo-cold-fleet",
+    "fulfillment_mode": "DELIVERY",
+    "cold_chain_capability": "REFRIGERATED",
+    "delivery_fee_cents": 1500
+  },
+  "pack_spec": {
+    "si_unit": "g",
+    "quantity_per_unit": 5000,
+    "moq_units": 2
+  },
+  "pricing": {
+    "currency": "USD",
+    "unit_price_cents": 4500,
+    "normalized_price_per_si_unit_cents": 0.9
+  },
+  "availability": {
+    "lead_time_minutes": 1440,
+    "available_units": 40,
+    "geo": {
+      "country_code": "US",
+      "region_codes": [
+        "US-CO"
+      ]
+    }
+  },
+  "safety_and_quality": {
+    "allergen_states": {
+      "peanuts": "UNKNOWN",
+      "sesame": "UNKNOWN"
+    },
+    "verification_tier": 1,
+    "storage_temperature_max_c": 5
+  },
+  "traceability_preview": {
+    "traceability_lot_code": "DEMO-CO-ROMAINE-20260718",
+    "tlc_source_uri": "https://example.org/locations/demo-co-farm"
+  }
+}

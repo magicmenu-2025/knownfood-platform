@@ -1,0 +1,13 @@
+{
+  "commit": "298f11fa7d2f649f49d7e424a0389291eefa87bd",
+  "sha256": {
+    "packages/core/schemas/openfood_v1/offer.v1.json": "2c2ea3dc2cbc0049dfca142c06ad7d93718b8b394fbfa0ae15f9e23dd121682f",
+    "packages/core/schemas/openfood_v1/traceability.v1.json": "ddd7f8699daaed932ac7b42f43a1bf738c2e76a51a5455f856b8a64077c7c25c",
+    "scripts/demo_offers/broadline.json": "3b6b15379e567b765db729bdfbe4568d11240f53578ff6365d890a9c469fc0d8",
+    "scripts/demo_offers/local-colorado.json": "97585fbe84bb1801a3b45d48e2e6124246c7297a940ea573da6f48f958e446ac",
+    "scripts/demo_offers/south-denver-retail.json": "3a78eaf0d74ebe1305217b07188372d01022484bab6896bd2891291298d4123e",
+    "tests/fixtures/openfood_traceability/receiving.json": "969dc41704ce80ec321ca81d1df89788f2cd38e5c1e22bb91c55f10e5f3e2e7b",
+    "tests/fixtures/openfood_traceability/transformation.json": "3dcb5fae2c70eadc5c6cfb1ebf2e368ea46e48cdb563a9cdd5fae07cde82f4be"
+  },
+  "upstream": "https://github.com/dusty-dequine/openfood-schemas"
+}

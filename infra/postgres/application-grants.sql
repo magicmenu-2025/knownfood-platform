@@ -5,7 +5,8 @@ GRANT USAGE ON SCHEMA canonical_core TO knownfood_api, knownfood_ingest;
 GRANT SELECT ON ALL TABLES IN SCHEMA canonical_core TO knownfood_api;
 GRANT INSERT ON canonical_core.api_keys, canonical_core.api_usage_events,
   canonical_core.review_decisions, canonical_core.product_formulations,
-  canonical_core.formulation_ingredient_edges, canonical_core.allergen_assessments TO knownfood_api;
+  canonical_core.formulation_ingredient_edges, canonical_core.allergen_assessments,
+  canonical_core.supplier_offers, canonical_core.traceability_events TO knownfood_api;
 GRANT UPDATE (status_code) ON canonical_core.api_usage_events TO knownfood_api;
 -- Row locks used for metering and reviews require UPDATE privilege on at least one column.
 GRANT UPDATE (id) ON canonical_core.api_keys, canonical_core.canonical_products TO knownfood_api;

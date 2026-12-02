@@ -1,0 +1,52 @@
+{
+  "offer_id": "00000000-0000-4000-8000-000000000002",
+  "channel_type": "LOCAL_PRODUCER_LOT",
+  "product_sku_uri": "kf:sku:demo-romaine",
+  "ingredient_concept_uri": "kf:concept:romaine-lettuce",
+  "seller": {
+    "seller_id": "demo-co-farm",
+    "seller_type": "PRODUCER",
+    "dfc_enterprise_uri": "https://example.org/dfc/demo-co-farm"
+  },
+  "fulfillment_carrier": {
+    "fulfillment_carrier_id": "demo-farm-route",
+    "fulfillment_mode": "DELIVERY",
+    "cold_chain_capability": "REFRIGERATED",
+    "delivery_fee_cents": 700
+  },
+  "pack_spec": {
+    "si_unit": "g",
+    "quantity_per_unit": 2000,
+    "moq_units": 1
+  },
+  "pricing": {
+    "currency": "USD",
+    "unit_price_cents": 2400,
+    "normalized_price_per_si_unit_cents": 1.2
+  },
+  "availability": {
+    "lead_time_minutes": 240,
+    "available_units": 15,
+    "geo": {
+      "country_code": "US",
+      "region_codes": [
+        "US-CO"
+      ],
+      "postal_code_prefixes": [
+        "80"
+      ]
+    }
+  },
+  "safety_and_quality": {
+    "allergen_states": {
+      "peanuts": "UNKNOWN",
+      "sesame": "UNKNOWN"
+    },
+    "verification_tier": 1,
+    "storage_temperature_max_c": 5
+  },
+  "traceability_preview": {
+    "traceability_lot_code": "DEMO-CO-ROMAINE-20260718",
+    "tlc_source_uri": "https://example.org/locations/demo-co-farm"
+  }
+}

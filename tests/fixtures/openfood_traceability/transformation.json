@@ -1,0 +1,68 @@
+{
+  "event_id": "00000000-0000-4000-8000-000000000012",
+  "event_type": "TRANSFORMATION",
+  "event_time": "2026-07-18T18:00:00Z",
+  "product_sku_uri": "kf:sku:demo-romaine",
+  "traceability_lot_code": "DEMO-CO-ROMAINE-20260718-PREP",
+  "tlc_source": {
+    "location_id": "demo-denver-kitchen",
+    "name": "Demo Denver Kitchen",
+    "uri": "https://example.org/locations/demo-denver-kitchen",
+    "region_code": "US-CO",
+    "country_code": "US"
+  },
+  "event_location": {
+    "location_id": "demo-denver-kitchen",
+    "name": "Demo Denver Kitchen",
+    "uri": "https://example.org/locations/demo-denver-kitchen",
+    "region_code": "US-CO",
+    "country_code": "US"
+  },
+  "seller_id": "demo-co-farm",
+  "fulfillment_carrier_id": "demo-farm-route",
+  "kdes": {
+    "product_description": "Synthetic romaine lettuce",
+    "quantity": 2000,
+    "unit_of_measure": "g",
+    "commodity": "lettuce",
+    "variety": "romaine",
+    "farm_location": {
+      "location_id": "demo-co-farm",
+      "name": "Demo Colorado Farm",
+      "uri": "https://example.org/locations/demo-co-farm",
+      "region_code": "US-CO",
+      "country_code": "US"
+    },
+    "harvest_date": "2026-07-18"
+  },
+  "custody_temp_c": 4.4,
+  "librekitchen_run_graph_id": "lk:run:denver-romaine-demo",
+  "reference_documents": [
+    {
+      "document_type": "LOT_RECORD",
+      "document_number": "DEMO-PREP-1",
+      "sha256": "abababababababababababababababababababababababababababababababab"
+    }
+  ],
+  "epcis_metadata": {
+    "epcis_version": "2.0",
+    "event_id_uri": "urn:uuid:00000000-0000-4000-8000-000000000012",
+    "biz_step_uri": "https://ref.gs1.org/cbv/BizStep-commissioning"
+  },
+  "proof_hash_sha256": "abababababababababababababababababababababababababababababababab",
+  "transformation_inputs": [
+    {
+      "traceability_lot_code": "DEMO-CO-ROMAINE-20260718",
+      "product_sku_uri": "kf:sku:demo-romaine",
+      "quantity": 2000,
+      "unit_of_measure": "g",
+      "tlc_source": {
+        "location_id": "demo-co-farm",
+        "name": "Demo Colorado Farm",
+        "uri": "https://example.org/locations/demo-co-farm",
+        "region_code": "US-CO",
+        "country_code": "US"
+      }
+    }
+  ]
+}

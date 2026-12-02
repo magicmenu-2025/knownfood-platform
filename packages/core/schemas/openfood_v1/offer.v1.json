@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/knownfood/offer.v1.json",
+  "title": "SupplierOfferV1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "offer_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "channel_type": {
+      "$ref": "#/$defs/OfferChannel"
+    },
+    "product_sku_uri": {
+      "type": "string",
+      "pattern": "^kf:sku:[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "ingredient_concept_uri": {
+      "type": "string",
+      "pattern": "^kf:concept:[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "seller": {
+      "$ref": "#/$defs/Seller"
+    },
+    "fulfillment_carrier": {
+      "$ref": "#/$defs/FulfillmentCarrier"
+    },
+    "pack_spec": {
+      "$ref": "#/$defs/PackSpec"
+    },
+    "pricing": {
+      "$ref": "#/$defs/OfferPricing"
+    },
+    "availability": {
+      "$ref": "#/$defs/Availability"
+    },
+    "safety_and_quality": {
+      "$ref": "#/$defs/SafetyAndQuality"
+    },
+    "traceability_preview": {
+      "$ref": "#/$defs/TraceabilityPreview"
+    }
+  },
+  "required": [
+    "offer_id",
+    "channel_type",
+    "product_sku_uri",
+    "ingredient_concept_uri",
+    "seller",
+    "fulfillment_carrier",
+    "pack_spec",
+    "pricing",
+    "availability",
+    "safety_and_quality"
+  ],
+  "$defs": {
+    "OfferChannel": {
+      "type": "string",
+      "enum": [
+        "BROADLINE_WHOLESALE",
+        "LOCAL_PRODUCER_LOT",
+        "RETAIL_SINGLE_UNIT"
+      ]
+    },
+    "Seller": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seller_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "seller_type": {
+          "type": "string",
+          "enum": [
+            "DISTRIBUTOR",
+            "PRODUCER",
+            "RETAILER"
+          ]
+        },
+        "dfc_enterprise_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "gln": {
+          "type": "string",
+          "pattern": "^[0-9]{13}$"
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Certification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "seller_id",
+        "seller_type"
+      ]
+    },
+    "FulfillmentCarrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fulfillment_carrier_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "fulfillment_mode": {
+          "type": "string",
+          "enum": [
+            "DELIVERY",
+            "PICKUP",
+            "SHIPMENT"
+          ]
+        },
+        "cold_chain_capability": {
+          "type": "string",
+          "enum": [
+            "AMBIENT",
+            "REFRIGERATED",
+            "FROZEN",
+            "MULTI_TEMPERATURE"
+          ]
+        },
+        "delivery_fee_cents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "beckn_fulfillment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      },
+      "required": [
+        "fulfillment_carrier_id",
+        "fulfillment_mode",
+        "cold_chain_capability",
+        "delivery_fee_cents"
+      ]
+    },
+    "PackSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "si_unit": {
+          "$ref": "#/$defs/SiUnit"
+        },
+        "quantity_per_unit": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "moq_units": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "si_unit",
+        "quantity_per_unit",
+        "moq_units"
+      ]
+    },
+    "OfferPricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string",
+          "const": "USD"
+        },
+        "unit_price_cents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "normalized_price_per_si_unit_cents": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "currency",
+        "unit_price_cents",
+        "normalized_price_per_si_unit_cents"
+      ]
+    },
+    "Availability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lead_time_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "available_units": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "geo": {
+          "$ref": "#/$defs/ServiceArea"
+        },
+        "available_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "available_until": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "lead_time_minutes",
+        "available_units",
+        "geo"
+      ]
+    },
+    "ServiceArea": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "country_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "region_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}-[A-Z0-9]{1,3}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "postal_code_prefixes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{1,10}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "country_code"
+      ]
+    },
+    "SafetyAndQuality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allergen_states": {
+          "$ref": "#/$defs/AllergenStates"
+        },
+        "verification_tier": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "storage_temperature_max_c": {
+          "type": "number",
+          "minimum": -273.15
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Certification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "allergen_states",
+        "verification_tier"
+      ]
+    },
+    "TraceabilityPreview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "traceability_lot_code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "tlc_source_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "harvested_on": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "traceability_lot_code",
+        "tlc_source_uri"
+      ]
+    },
+    "SiUnit": {
+      "type": "string",
+      "enum": [
+        "g",
+        "ml",
+        "each"
+      ]
+    },
+    "AllergenStates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "milk": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "eggs": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "fish": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "crustacean_shellfish": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "tree_nuts": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "peanuts": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "wheat": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "soybeans": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "sesame": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "gluten": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "sulfites": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "mustard": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "celery": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "lupin": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "molluscs": {
+          "$ref": "#/$defs/AllergenState"
+        }
+      },
+      "required": [],
+      "minProperties": 1
+    },
+    "AllergenState": {
+      "type": "string",
+      "enum": [
+        "CONTAINS",
+        "MAY_CONTAIN",
+        "FREE_FROM",
+        "UNKNOWN"
+      ]
+    },
+    "Certification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "certificate_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "expires_on": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "code",
+        "issuer"
+      ]
+    }
+  }
+}

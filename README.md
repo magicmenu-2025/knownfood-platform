@@ -75,3 +75,19 @@ Provision reviewer credentials through the trusted API key administration path b
 - The CN connector reads official CN Label Verification and Food Buying Guide yield workbooks by HTTPS URL or file. It also accepts normalized institutional JSON fixture exports. A purchase-unit yield is recorded separately from the case yield. [USDA CN reports](https://www.fns.usda.gov/cn/labeling/authorized-labels-manufacturers) · [USDA Food Buying Guide exports](https://foodbuyingguide.fns.usda.gov/Appendix/DownLoadFBG)
 - The openFDA connector reads enforcement pages or JSON files. Pricing connectors accept baseline tables from JSON and refresh a selected BLS average-price series or AMS report. Set `AMS_API_KEY` for protected AMS reports and select the matching report field and units. Seed prices are synthetic model inputs and are tagged in the price drivers.
 - `CORS_ORIGINS` is a comma-separated list and defaults to `http://localhost:3000`. `ODBL_FALLBACK_DATABASE_URL` enables a separate read-only connection for explicit public or Free search fallback. Fallback stays off by default. Clients opt in with `include_odbl_fallback=true`. Attributed results arrive in a dedicated response field. The canonical PDS and batch resolver query only canonical tables.
+
+## Supplier offers and traceability
+
+Run `python -m scripts.seed_offers_demo` after migrating to seed synthetic broadline, Colorado producer, and South Denver retail offers. Re-running the seed reuses identical records.
+
+| Endpoint | Behavior |
+| --- | --- |
+| `GET /healthz` | Database readiness check. `GET /health` remains available. |
+| `POST /v1/offers` | Stores an offer with separate seller and carrier. Requires an enterprise API key. |
+| `POST /v1/offers/search` | Filters by SKU, concept, channel, seller, carrier, SI unit, geography, order quantity, lead time, and availability time. All filters are optional. Within each SI unit, results are ordered by normalized price. |
+| `POST /v1/traceability/events` | Appends a tracking event. Requires an enterprise API key. |
+| `GET /v1/traceability/lots/{tlc}` | Returns events in chronological order. Requires an API key. Filter by `tlc_source_uri` when producers reuse a lot code. |
+
+Both write endpoints take the shared v1 payload directly. They return 201 on insert, 200 for an identical retry using the same ID, and 409 if that ID already has a different payload. Offer and event IDs are caller-supplied UUIDs. The API stores the submitted normalized price and proof hash. Their derivation and verification belong to the submitting system.
+
+The [OpenFood snapshot](packages/core/schemas/openfood_v1/snapshot.json) records the upstream commit and hashes of the contract and fixture copies. To update it, run `python scripts/sync_openfood_contracts.py /path/to/openfood-schemas <commit>` and run the integration tests.

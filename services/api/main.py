@@ -16,7 +16,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from packages.core.db import database_url
 from services.api.auth.meter import AdmissionError, admit, finish
 from services.api.dependencies import DB
-from services.api.routers import keys, products, recalls, resolve, reviews, search
+from services.api.routers import keys, products, recalls, resolve, reviews, search, supply
 
 
 class JsonLog(logging.Formatter):
@@ -123,6 +123,7 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
         expose_headers=["X-Data-License", "X-Data-Attribution", "Retry-After"],
     )
 
+    @app.get("/healthz", tags=["Health"])
     @app.get("/health", tags=["Health"])
     def health(db: DB) -> Response:
         try:
@@ -131,7 +132,7 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
             return JSONResponse({"status": "unavailable"}, status_code=503)
         return JSONResponse({"status": "ok"})
 
-    for module in (keys, products, recalls, resolve, reviews, search):
+    for module in (keys, products, recalls, resolve, reviews, search, supply):
         app.include_router(module.router)
     return app
 
