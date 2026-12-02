@@ -46,21 +46,39 @@ resource "aws_lambda_function" "web" {
   timeout       = 30
   memory_size   = 1024
   environment {
-    variables = { KNOWNFOOD_API_URL = "https://${var.api_domain}", SITE_URL = "https://${var.domain}", PORT = "8080", AWS_LWA_PORT = "8080" }
+    variables = { KNOWNFOOD_API_URL = "https://${var.api_domain}", SITE_URL = "https://${var.domain}", PORT = "8080", AWS_LWA_PORT = "8080", AWS_LWA_INVOKE_MODE = "response_stream" }
   }
   depends_on = [aws_iam_role_policy.web]
 }
 resource "aws_lambda_function_url" "web" {
   function_name      = aws_lambda_function.web.function_name
   authorization_type = "AWS_IAM"
+  invoke_mode        = "RESPONSE_STREAM"
 }
 data "aws_cloudfront_cache_policy" "disabled" { name = "Managed-CachingDisabled" }
 data "aws_cloudfront_cache_policy" "static" { name = "Managed-CachingOptimized" }
 data "aws_cloudfront_origin_request_policy" "forward" { name = "Managed-AllViewerExceptHostHeader" }
 data "aws_cloudfront_response_headers_policy" "headers" { name = "Managed-SecurityHeadersPolicy" }
+# Next can serve HTML or a React Server Components response at the same path.
+resource "aws_cloudfront_cache_policy" "public" {
+  name        = "${var.name}-public-pages"
+  min_ttl     = 0
+  default_ttl = 0
+  max_ttl     = 90000
+  parameters_in_cache_key_and_forwarded_to_origin {
+    enable_accept_encoding_gzip   = true
+    enable_accept_encoding_brotli = true
+    cookies_config { cookie_behavior = "none" }
+    query_strings_config { query_string_behavior = "none" }
+    headers_config {
+      header_behavior = "whitelist"
+      headers { items = ["RSC", "Next-Router-State-Tree", "Next-Router-Prefetch", "Next-Router-Segment-Prefetch", "Next-Url"] }
+    }
+  }
+}
 resource "aws_cloudfront_distribution" "site" {
   enabled     = true
-  aliases     = var.redirect_www ? [var.domain, "www.${var.domain}"] : [var.domain]
+  aliases     = [var.domain]
   price_class = "PriceClass_100"
   origin {
     domain_name              = aws_s3_bucket.assets.bucket_regional_domain_name
@@ -79,13 +97,6 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
   default_cache_behavior {
-    dynamic "lambda_function_association" {
-      for_each = aws_lambda_function.www_redirect
-      content {
-        event_type = "viewer-request"
-        lambda_arn = lambda_function_association.value.qualified_arn
-      }
-    }
     target_origin_id           = "next"
     viewer_protocol_policy     = "redirect-to-https"
     allowed_methods            = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
@@ -96,13 +107,6 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
   }
   ordered_cache_behavior {
-    dynamic "lambda_function_association" {
-      for_each = aws_lambda_function.www_redirect
-      content {
-        event_type = "viewer-request"
-        lambda_arn = lambda_function_association.value.qualified_arn
-      }
-    }
     path_pattern               = "/_next/static/*"
     target_origin_id           = "assets"
     viewer_protocol_policy     = "redirect-to-https"
@@ -111,6 +115,33 @@ resource "aws_cloudfront_distribution" "site" {
     cache_policy_id            = data.aws_cloudfront_cache_policy.static.id
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.headers.id
     compress                   = true
+  }
+  dynamic "ordered_cache_behavior" {
+    for_each = ["/product/*", "/sitemap.xml", "/sitemaps/*", "/robots.txt"]
+    content {
+      path_pattern               = ordered_cache_behavior.value
+      target_origin_id           = "next"
+      viewer_protocol_policy     = "redirect-to-https"
+      allowed_methods            = ["GET", "HEAD"]
+      cached_methods             = ["GET", "HEAD"]
+      cache_policy_id            = aws_cloudfront_cache_policy.public.id
+      response_headers_policy_id = data.aws_cloudfront_response_headers_policy.headers.id
+      compress                   = true
+    }
+  }
+  dynamic "ordered_cache_behavior" {
+    for_each = ["/api/*", "/developers", "/developers/*"]
+    content {
+      path_pattern               = ordered_cache_behavior.value
+      target_origin_id           = "next"
+      viewer_protocol_policy     = "redirect-to-https"
+      allowed_methods            = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
+      cached_methods             = ["GET", "HEAD"]
+      cache_policy_id            = data.aws_cloudfront_cache_policy.disabled.id
+      origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.forward.id
+      response_headers_policy_id = data.aws_cloudfront_response_headers_policy.headers.id
+      compress                   = true
+    }
   }
   restrictions {
     geo_restriction { restriction_type = "none" }

@@ -12,5 +12,10 @@ config = {
   api_secret_arn       = "arn:aws:secretsmanager:us-east-1:111111111111:secret:staging/knownfood-api-REPLACE"
   worker_secret_arn    = "arn:aws:secretsmanager:us-east-1:111111111111:secret:staging/knownfood-ingest-REPLACE"
   instance_class       = "db.t4g.medium"
-  schedules_enabled    = false
+  worker_cpu                   = 1024
+  worker_memory                = 2048
+  worker_ephemeral_storage_gib = 30
+  # Staging only. Uses weekday business hours in America/Denver.
+  enable_offhours_rds_stop = false
+  schedules_enabled        = false
 }

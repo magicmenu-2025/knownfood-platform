@@ -6,5 +6,12 @@ export default {
   output: "standalone",
   outputFileTracingRoot: root,
   turbopack: { root },
+  env: { KNOWNFOOD_WEB_BUILD_DATE: new Date().toISOString() },
+  async headers() {
+    return [
+      { source: "/product/:slug", headers: [{ key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" }] },
+      { source: "/robots.txt", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400" }] },
+    ];
+  },
   poweredByHeader: false,
 };

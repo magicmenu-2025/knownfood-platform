@@ -9,6 +9,16 @@ variable "db_host" { type = string }
 variable "schedules_enabled" { type = bool }
 variable "feed_secret" { type = string }
 variable "feed_config" { type = string }
+variable "worker_cpu" { type = number }
+variable "worker_memory" { type = number }
+variable "alert_topic_arn" { type = string }
+variable "worker_ephemeral_storage_gib" {
+  type = number
+  validation {
+    condition     = floor(var.worker_ephemeral_storage_gib) == var.worker_ephemeral_storage_gib && var.worker_ephemeral_storage_gib >= 20 && var.worker_ephemeral_storage_gib <= 200
+    error_message = "Fargate scratch storage accepts 20–200 whole GiB."
+  }
+}
 variable "ingest_batch_size" {
   type    = number
   default = 1000
@@ -95,9 +105,24 @@ resource "aws_iam_role_policy" "task" {
   { Effect = "Allow", Action = "secretsmanager:GetSecretValue", Resource = compact([var.secret, var.feed_secret]) }] })
 }
 resource "aws_ecs_task_definition" "bulk" {
-  family                   = var.name
-  cpu                      = 1024
-  memory                   = 4096
+  family = var.name
+  cpu    = var.worker_cpu
+  memory = var.worker_memory
+  dynamic "ephemeral_storage" {
+    for_each = var.worker_ephemeral_storage_gib == 20 ? [] : [var.worker_ephemeral_storage_gib]
+    content { size_in_gib = ephemeral_storage.value }
+  }
+  lifecycle {
+    precondition {
+      condition = contains(lookup({
+        "256"   = [512, 1024, 2048], "512" = range(1024, 4097, 1024),
+        "1024"  = range(2048, 8193, 1024), "2048" = range(4096, 16385, 1024),
+        "4096"  = range(8192, 30721, 1024), "8192" = range(16384, 61441, 4096),
+        "16384" = range(32768, 122881, 8192)
+      }, tostring(var.worker_cpu), []), var.worker_memory)
+      error_message = "Choose a supported Fargate CPU and memory (MiB) combination."
+    }
+  }
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
   execution_role_arn       = aws_iam_role.exec.arn
@@ -132,7 +157,7 @@ resource "aws_sfn_state_machine" "ingest" {
   depends_on = [aws_iam_role_policy.state]
 }
 resource "aws_cloudwatch_event_rule" "schedule" {
-  for_each            = { recalls = "cron(0 6 * * ? *)", pricing = "cron(0 7 ? * MON *)", fdc = "cron(0 8 1 * ? *)" }
+  for_each            = { recalls = "cron(0 6 * * ? *)", pricing = "cron(0 7 ? * MON *)", fdc = "cron(0 8 1 * ? *)", cn = "cron(0 8 2 * ? *)" }
   name                = "${var.name}-${each.key}"
   schedule_expression = each.value
   state               = var.schedules_enabled ? "ENABLED" : "DISABLED"
@@ -146,6 +171,8 @@ resource "aws_cloudwatch_event_target" "enqueue" {
   rule     = each.value.name
   arn      = aws_sqs_queue.ingress.arn
   input    = jsonencode({ job = each.key })
+  dead_letter_config { arn = aws_sqs_queue.dlq.arn }
+  depends_on = [aws_sqs_queue_policy.event_dlq]
 }
 resource "aws_iam_role" "pipe" {
   name               = "${var.name}-pipe"
@@ -183,4 +210,26 @@ resource "aws_cloudwatch_metric_alarm" "ingest_failures" {
   threshold           = 1
   comparison_operator = "GreaterThanOrEqualToThreshold"
   treat_missing_data  = "notBreaching"
+}
+
+resource "aws_sqs_queue_policy" "event_dlq" {
+  queue_url = aws_sqs_queue.dlq.id
+  policy = jsonencode({ Version = "2012-10-17", Statement = [{
+    Effect   = "Allow", Principal = { Service = "events.amazonaws.com" }, Action = "sqs:SendMessage",
+    Resource = aws_sqs_queue.dlq.arn, Condition = { ArnEquals = { "aws:SourceArn" = [for r in aws_cloudwatch_event_rule.schedule : r.arn] } }
+  }] })
+}
+
+resource "aws_cloudwatch_metric_alarm" "dead_letters" {
+  alarm_name          = "${var.name}-ingestion-dlq"
+  namespace           = "AWS/SQS"
+  metric_name         = "ApproximateNumberOfMessagesVisible"
+  dimensions          = { QueueName = aws_sqs_queue.dlq.name }
+  statistic           = "Maximum"
+  period              = 60
+  evaluation_periods  = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  threshold           = 1
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = compact([var.alert_topic_arn])
 }
