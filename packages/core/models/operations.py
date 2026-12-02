@@ -34,6 +34,9 @@ class PriceEstimate(Identity, Base):
     confidence_score: Mapped[Decimal] = mapped_column(sa.Numeric)
     methodology_version: Mapped[str]
     as_of_date: Mapped[date]
+    recorded_at: Mapped[datetime] = mapped_column(
+        sa.DateTime(timezone=True), server_default=sa.func.now()
+    )
     drivers_jsonb: Mapped[JSONDict] = mapped_column(JSONB)
 
 

@@ -16,7 +16,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from packages.core.db import database_url
 from services.api.auth.meter import AdmissionError, admit, finish
 from services.api.dependencies import DB
-from services.api.routers import keys, products, recalls, resolve, reviews, search
+from services.api.routers import keys, products, recalls, resolve, reviews, search, sitemap
 
 
 class JsonLog(logging.Formatter):
@@ -67,6 +67,9 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
     async def authenticate(request: Request, call_next: RequestResponseEndpoint) -> Response:
         path, method = request.url.path, request.method
         key = request.headers.get("X-API-Key")
+        sitemap_read = method == "GET" and path.startswith("/v1/sitemap/")
+        if sitemap_read:
+            key = None
         issuance = path == "/v1/keys" and method == "POST"
         protected = any(
             (path.startswith("/v1/resolve/"), path.endswith("/reviews"), path == "/v1/keys/usage")
@@ -131,7 +134,7 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
             return JSONResponse({"status": "unavailable"}, status_code=503)
         return JSONResponse({"status": "ok"})
 
-    for module in (keys, products, recalls, resolve, reviews, search):
+    for module in (keys, products, recalls, resolve, reviews, search, sitemap):
         app.include_router(module.router)
     return app
 

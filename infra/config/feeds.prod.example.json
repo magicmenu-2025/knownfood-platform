@@ -1,0 +1,85 @@
+{
+  "fdc_urls": [
+    "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+    "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+    "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_json_2026-10-29.zip"
+  ],
+  "cn_urls": [
+    "https://www.fns.usda.gov/sites/default/files/resource-files/cnl-verificationreport-nov.xlsx",
+    "https://foodbuyingguide.fns.usda.gov/files/Reports/USDA_FBG_Section2_Vegetables_YldTable.xlsx"
+  ],
+  "recall_url": "https://api.fda.gov/food/enforcement.json",
+  "recall_pages": 1,
+  "pricing": [
+    {
+      "url": "https://mpr.datamart.ams.usda.gov/services/v1.1/reports/2453/Ground%20Beef",
+      "price_field": "weighted_average",
+      "report_date": "latest",
+      "lookback_days": 30,
+      "unit_multiplier": "0.01",
+      "row_filter": {
+        "trim_description": "Ground Beef 73%"
+      },
+      "baseline": {
+        "source": "USDA_AMS",
+        "series": "LM_XB403 Ground Beef 73%",
+        "source_url": "https://mpr.datamart.ams.usda.gov/services/v1.1/reports/2453/Ground%20Beef",
+        "category": "ground beef",
+        "as_of_date": "2026-10-30",
+        "unit": "lb",
+        "dollars_per_unit": "2.7171",
+        "channel": "foodservice_broadline"
+      }
+    },
+    {
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data",
+      "report_date": "latest",
+      "baseline": {
+        "source": "BLS",
+        "series": "CUUR0000SAF11",
+        "source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SAF11",
+        "category": "ground beef",
+        "as_of_date": "2026-10-01",
+        "unit": "lb",
+        "dollars_per_unit": "6.755",
+        "channel": "retail",
+        "anchor_date": "2026-10-01",
+        "anchor_index": "322.876",
+        "anchor_source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/APU0000703112"
+      }
+    },
+    {
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data",
+      "report_date": "latest",
+      "baseline": {
+        "source": "BLS",
+        "series": "WPU022",
+        "source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/WPU022",
+        "category": "ground beef",
+        "as_of_date": "2026-10-01",
+        "unit": "lb",
+        "dollars_per_unit": "2.7171",
+        "channel": "foodservice_broadline",
+        "anchor_date": "2026-10-01",
+        "anchor_index": "255.182",
+        "anchor_source_url": "https://mpr.datamart.ams.usda.gov/services/v1.1/reports/2453/Ground%20Beef?q=report_date=10/30/2026"
+      }
+    },
+    {
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data",
+      "report_date": "latest",
+      "baseline": {
+        "source": "BLS",
+        "series": "APU0000703112",
+        "source_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/APU0000703112",
+        "category": "ground beef",
+        "as_of_date": "2026-10-01",
+        "unit": "lb",
+        "dollars_per_unit": "6.755",
+        "channel": "retail"
+      }
+    }
+  ],
+  "baseline_key": "indices/latest.json",
+  "public_bids": []
+}

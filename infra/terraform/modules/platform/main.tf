@@ -1,6 +1,6 @@
 variable "env" { type = string }
 variable "config" {
-  type = object({ account_id = string, zone_id = string, certificate_arn = string, domain = string, api_image = string, worker_image = string, worker_repo_arn = string, web_image = string, api_secret_arn = string, worker_secret_arn = string, instance_class = optional(string, "db.t4g.medium"), schedules_enabled = optional(bool, false), feed_secret_arn = optional(string, "") })
+  type = object({ account_id = string, zone_id = string, certificate_arn = string, domain = string, api_image = string, worker_image = string, worker_repo_arn = string, web_image = string, api_secret_arn = string, worker_secret_arn = string, instance_class = optional(string, "db.t4g.medium"), ingest_batch_size = optional(number, 1000), schedules_enabled = optional(bool, false), feed_secret_arn = optional(string, "") })
 }
 locals {
   c          = var.config
@@ -22,6 +22,7 @@ module "database" {
   api_secret_arn = local.c.api_secret_arn
 }
 module "datalake" {
+  ingest_batch_size = local.c.ingest_batch_size
   feed_secret       = local.c.feed_secret_arn
   source            = "../datalake"
   name              = local.name

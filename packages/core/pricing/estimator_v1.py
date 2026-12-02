@@ -14,7 +14,7 @@ D = Decimal
 
 class PriceBaseline(Contract):
     category: str
-    source: Literal["USDA_AMS", "BLS"]
+    source: Literal["USDA_AMS", "BLS", "PUBLIC_BID"]
     series: str
     source_url: str
     as_of_date: date
@@ -22,6 +22,11 @@ class PriceBaseline(Contract):
     dollars_per_unit: Decimal = Field(gt=0)
     index_ratio: Decimal = Field(default=D(1), gt=0)
     synthetic: bool = False
+    region: str = "US"
+    channel: Channel | None = None
+    anchor_source_url: str | None = None
+    anchor_index: Decimal | None = Field(default=None, gt=0)
+    anchor_date: date | None = None
 
 
 def estimate_price(
@@ -43,15 +48,21 @@ def estimate_price(
         row
         for row in baselines
         if row.category.casefold() == category.casefold()
+        and row.region == region
+        and row.channel in (None, channel)
         and row.as_of_date <= as_of
         and quantities[row.unit]
     ]
     if not eligible:
         return None
-    row = max(eligible, key=lambda x: (x.as_of_date, x.source, x.series))
+    row = max(eligible, key=lambda x: (x.as_of_date, x.anchor_index is None, x.source, x.series))
     quantity = D(str(quantities[row.unit]))
     units = pack.case_count or 1
-    scale = D(1) if channel == Channel.RETAIL else max(D("0.72"), D(1) - D("0.025") * (units - 1))
+    scale = (
+        D(1)
+        if channel == Channel.RETAIL or row.source == "PUBLIC_BID"
+        else max(D("0.72"), D(1) - D("0.025") * (units - 1))
+    )
     base = row.dollars_per_unit * row.index_ratio * scale
     uom = pack.pricing_uom or (
         PricingUOM.CS if channel == Channel.FOODSERVICE_BROADLINE else PricingUOM.EA

@@ -8,7 +8,8 @@ GRANT INSERT ON canonical_core.api_keys, canonical_core.api_usage_events,
   canonical_core.formulation_ingredient_edges, canonical_core.allergen_assessments TO knownfood_api;
 GRANT UPDATE (status_code) ON canonical_core.api_usage_events TO knownfood_api;
 -- Row locks used for metering and reviews require UPDATE privilege on at least one column.
-GRANT UPDATE (id) ON canonical_core.api_keys, canonical_core.canonical_products TO knownfood_api;
+GRANT UPDATE (id) ON canonical_core.api_keys TO knownfood_api;
+GRANT UPDATE (updated_at) ON canonical_core.canonical_products TO knownfood_api;
 GRANT UPDATE (is_current,effective_to) ON canonical_core.product_formulations TO knownfood_api;
 GRANT SELECT, INSERT ON canonical_core.brands, canonical_core.canonical_products,
   canonical_core.product_identifiers, canonical_core.product_formulations,
@@ -17,4 +18,5 @@ GRANT SELECT, INSERT ON canonical_core.brands, canonical_core.canonical_products
   canonical_core.recall_events, canonical_core.recall_products, canonical_core.price_estimates TO knownfood_ingest;
 GRANT UPDATE ON canonical_core.brands, canonical_core.canonical_products, canonical_core.recall_events TO knownfood_ingest;
 GRANT UPDATE (is_current,effective_to) ON canonical_core.product_formulations TO knownfood_ingest;
+GRANT SELECT, INSERT, UPDATE ON canonical_core.ingest_checkpoints TO knownfood_ingest;
 COMMIT;

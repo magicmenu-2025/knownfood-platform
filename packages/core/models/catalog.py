@@ -40,6 +40,14 @@ class CanonicalProduct(Identity, Created, Base):
             postgresql_using="gin",
             postgresql_ops={"short_description": "gin_trgm_ops"},
         ),
+        sa.Index(
+            "ix_active_sitemap",
+            "created_at",
+            "id",
+            postgresql_include=["slug", "updated_at"],
+            postgresql_where=sa.text("status = 'active'"),
+        ),
+        sa.Index("ix_active_modified", "updated_at", postgresql_where=sa.text("status = 'active'")),
         sa.Index("ix_product_search", "search_tsv", postgresql_using="gin"),
         {"schema": CORE},
     )
@@ -178,7 +186,11 @@ class FormulationIngredientEdge(Identity, Base):
 
 class EvidenceArtifact(Identity, Base):
     __tablename__ = "evidence_artifacts"
-    __table_args__ = (sa.CheckConstraint(CLEAN, name="ck_evidence_clean_license"), {"schema": CORE})
+    __table_args__ = (
+        sa.CheckConstraint(CLEAN, name="ck_evidence_clean_license"),
+        sa.Index("ix_evidence_replay", "checksum", sa.text("md5(raw_excerpt_jsonb::text)")),
+        {"schema": CORE},
+    )
     source_system: Mapped[str]
     source_url: Mapped[str]
     s3_raw_key: Mapped[str]
@@ -233,3 +245,11 @@ class OffProduct(Identity, Base):
     source_url: Mapped[str]
     retrieved_at: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True))
     license_tier: Mapped[LicenseTier] = mapped_column(choices(LicenseTier))
+
+
+class IngestCheckpoint(Base):
+    __tablename__ = "ingest_checkpoints"
+    __table_args__ = {"schema": CORE}
+    source_url: Mapped[str] = mapped_column(sa.Text, primary_key=True)
+    checksum: Mapped[str] = mapped_column(sa.Text, primary_key=True)
+    processed: Mapped[int] = mapped_column(sa.BigInteger)

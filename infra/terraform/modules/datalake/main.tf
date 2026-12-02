@@ -9,6 +9,14 @@ variable "db_host" { type = string }
 variable "schedules_enabled" { type = bool }
 variable "feed_secret" { type = string }
 variable "feed_config" { type = string }
+variable "ingest_batch_size" {
+  type    = number
+  default = 1000
+  validation {
+    condition     = var.ingest_batch_size >= 1 && var.ingest_batch_size <= 2500 && floor(var.ingest_batch_size) == var.ingest_batch_size
+    error_message = "Choose an integer ingestion batch size between 1 and 2500."
+  }
+}
 resource "aws_s3_bucket" "lake" {
   for_each = toset(["raw-bronze", "normalized-silver", "exports-gold"])
   bucket   = "${var.name}-${var.account}-${each.key}"
@@ -80,6 +88,9 @@ resource "aws_iam_role_policy" "task" {
   role = aws_iam_role.task.id
   policy = jsonencode({ Version = "2012-10-17", Statement = [
     { Effect = "Allow", Action = "s3:PutObject", Resource = ["${aws_s3_bucket.lake["raw-bronze"].arn}/*", "${aws_s3_bucket.lake["normalized-silver"].arn}/indices/latest.json"] },
+    { Effect = "Allow", Action = "s3:ListBucket", Resource = aws_s3_bucket.lake["raw-bronze"].arn, Condition = { StringLike = { "s3:prefix" = ["usda_fdc/*", "usda_cn/*", "public_bids/*"] } } },
+    { Effect = "Allow", Action = "s3:AbortMultipartUpload", Resource = "${aws_s3_bucket.lake["raw-bronze"].arn}/*" },
+    { Effect = "Allow", Action = "s3:ListBucket", Resource = aws_s3_bucket.lake["normalized-silver"].arn, Condition = { StringLike = { "s3:prefix" = "indices/*" } } },
     { Effect = "Allow", Action = "s3:GetObject", Resource = ["${aws_s3_bucket.lake["normalized-silver"].arn}/config/feeds.json", "${aws_s3_bucket.lake["normalized-silver"].arn}/indices/*"] },
   { Effect = "Allow", Action = "secretsmanager:GetSecretValue", Resource = compact([var.secret, var.feed_secret]) }] })
 }
@@ -93,7 +104,7 @@ resource "aws_ecs_task_definition" "bulk" {
   task_role_arn            = aws_iam_role.task.arn
   container_definitions = jsonencode([{ name = "ingest", image = var.image, essential = true,
     entryPoint  = ["python", "-m", "services.pipelines.run_job"],
-    environment = [for k, v in { DATABASE_HOST = var.db_host, DATABASE_SECRET_ARN = var.secret, S3_BUCKET_BRONZE = aws_s3_bucket.lake["raw-bronze"].id, FEED_CONFIG_S3_URI = var.feed_config, FEED_SECRET_ARN = var.feed_secret } : { name = k, value = v }],
+    environment = [for k, v in { INGEST_BATCH_SIZE = tostring(var.ingest_batch_size), DATABASE_HOST = var.db_host, DATABASE_SECRET_ARN = var.secret, S3_BUCKET_BRONZE = aws_s3_bucket.lake["raw-bronze"].id, FEED_CONFIG_S3_URI = var.feed_config, FEED_SECRET_ARN = var.feed_secret } : { name = k, value = v }],
   logConfiguration = { logDriver = "awslogs", options = { "awslogs-group" = aws_cloudwatch_log_group.jobs.name, "awslogs-region" = "us-east-1", "awslogs-stream-prefix" = "jobs" } } }])
 }
 resource "aws_iam_role" "state" {

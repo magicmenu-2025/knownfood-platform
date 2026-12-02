@@ -123,6 +123,7 @@ def review(payload: ReviewRequest, request: Request, db: DB) -> dict[str, Any]:
         changes["cleared_nutrition_flags"] = sorted(cleared)
     now = db.scalar(select(func.clock_timestamp()))
     assert now is not None
+    product.updated_at = now
     edges = graph_edges(db, row.id)
     row.is_current = False
     row.effective_to = now

@@ -1,6 +1,8 @@
 import hashlib
 import json
 import os
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -54,6 +56,10 @@ def archive(
             with NamedTemporaryFile(dir=destination.parent, delete=False) as stream:
                 stream.write(payload)
             Path(stream.name).replace(destination)
+    return Bronze(key, digest, public_url(url), datetime.now(UTC), source, tier)
+
+
+def public_url(url: str) -> str:
     parts = urlsplit(url)
     fields = [
         (name, value)
@@ -61,10 +67,9 @@ def archive(
         if name.lower()
         not in {"api_key", "apikey", "access_token", "key", "token", "password", "secret"}
     ]
-    public_url = urlunsplit(
+    return urlunsplit(
         (parts.scheme, parts.netloc.rsplit("@", 1)[-1], parts.path, urlencode(fields), "")
     )
-    return Bronze(key, digest, public_url, datetime.now(UTC), source, tier)
 
 
 def fetch(
@@ -79,38 +84,69 @@ def fetch(
     if path is not None:
         return path.read_bytes()
 
-    def approved(target: httpx.URL) -> bool:
+    with response_stream(url, params=params, method=method, body=body, auth=auth) as response:
+        return response.read()
+
+
+@contextmanager
+def response_stream(
+    url: str,
+    *,
+    params: dict[str, str | int] | None = None,
+    method: str = "GET",
+    body: JSONDict | None = None,
+    auth: tuple[str, str] | None = None,
+    public_bid: bool = False,
+) -> Iterator[httpx.Response]:
+    def approved(target: httpx.URL, previous: httpx.URL | None) -> bool:
         domains = ("usda.gov", "bls.gov", "fda.gov")
         return (
             target.scheme == "https"
             and not target.userinfo
-            and any(
-                target.host == domain or target.host.endswith("." + domain) for domain in domains
+            and (
+                public_bid
+                and target.host.endswith(".gov")
+                or (
+                    previous is not None
+                    and previous.host in {"www.fna.usda.gov", "www.fns.usda.gov"}
+                    and target.host == "fna-bwbufwdzbabpezgc.z01.azurefd.us"
+                    and target.path.startswith("/sites/default/files/")
+                )
+                or any(
+                    target.host == domain or target.host.endswith("." + domain)
+                    for domain in domains
+                )
             )
         )
 
+    previous: httpx.URL | None = None
     target = httpx.URL(url)
     with httpx.Client(timeout=90, follow_redirects=False) as client:
         for _ in range(5):
-            if not approved(target):
+            if not approved(target, previous):
                 raise ValueError(
                     "Public-domain live sources must use official USDA, FDA or BLS HTTPS URLs"
                 )
-            response = client.request(method, target, params=params, json=body, auth=auth)
-            destination = response.next_request
-            if destination is None:
-                break
-            if destination.url.host != target.host:
-                auth = None
-            target = destination.url
-            method = destination.method
-            body = body if method == "POST" else None
-            params = None
-        else:
-            raise ValueError("Too many redirects from source")
-    if not response.is_success:
-        raise ValueError(f"Official source returned HTTP {response.status_code} ({target.host})")
-    return response.content
+            with client.stream(method, target, params=params, json=body, auth=auth) as response:
+                destination = response.next_request
+                if destination is None:
+                    if not response.is_success:
+                        raise SourceHTTPError(response.status_code, target.host)
+                    yield response
+                    return
+                if destination.url.host != target.host:
+                    auth = None
+                previous, target = target, destination.url
+                method = destination.method
+                body = body if method == "POST" else None
+                params = None
+        raise ValueError("Too many redirects from source")
+
+
+class SourceHTTPError(ValueError):
+    def __init__(self, status: int, host: str):
+        self.status = status
+        super().__init__(f"Official source returned HTTP {status} ({host})")
 
 
 def load(
@@ -122,25 +158,10 @@ def load(
     method: str = "GET",
     body: JSONDict | None = None,
     auth: tuple[str, str] | None = None,
-    zipped_json: bool = False,
 ) -> tuple[Bronze, Any]:
     payload = fetch(url, path, params=params, method=method, body=body, auth=auth)
-    extension = "json"
-    if zipped_json and payload.startswith(b"PK"):
-        from io import BytesIO
-        from zipfile import ZipFile
-
-        with ZipFile(BytesIO(payload)) as bundle:
-            files = [entry for entry in bundle.namelist() if entry.lower().endswith(".json")]
-            if len(files) != 1:
-                raise ValueError("Expected exactly one FoodData Central JSON file in the archive")
-            parsed = json.loads(bundle.read(files[0]))
-        extension = "zip"
-    else:
-        parsed = json.loads(payload)
-    return archive(
-        payload, source, url, LicenseTier.PUBLIC_DOMAIN_US_GOV, extension=extension
-    ), parsed
+    bronze = archive(payload, source, url, LicenseTier.PUBLIC_DOMAIN_US_GOV)
+    return bronze, json.loads(payload)
 
 
 def rows(payload: Any, *keys: str) -> list[JSONDict]:

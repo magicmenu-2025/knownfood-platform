@@ -24,6 +24,7 @@ variable "config" {
     api_secret_arn       = string
     worker_secret_arn    = string
     instance_class       = optional(string, "db.t4g.medium")
+    ingest_batch_size    = optional(number, 1000)
     schedules_enabled    = optional(bool, false)
     feed_secret_arn      = optional(string, "")
   })

@@ -114,16 +114,30 @@ docker rm "$cid"
 aws s3 sync "$asset_dir" "s3://$WEB_BUCKET/_next/static/" --cache-control 'public,max-age=31536000,immutable'
 ```
 
-8. **Configure ingestion.** Upload `config/feeds.json` to the environment's `normalized-silver` bucket. Its fields are `recall_pages`, `fdc_urls`, `cn_urls`, `pricing` and optional `baseline_key`. Supply approved public bulk sources. Size Fargate memory to the chosen downloads because the current connectors materialize JSON/workbooks in memory. Pricing entries contain a `PriceBaseline` plus a report URL. AMS requires the matching `price_field` and `report_date`. Refresh report dates when publishing a new configuration. The pricing job archives evidence and publishes `indices/latest.json`. Set `baseline_key` to that key after the first successful refresh. A sample source configuration is below.
+8. **Configure ingestion.** Upload the reviewed feed template to `config/feeds.json` in the environment’s `normalized-silver` bucket. It includes pinned USDA Foundation, SR Legacy and Branded JSON archives, the CN label and Food Buying Guide workbooks, openFDA enforcement pages, and rolling AMS and BLS series. Replace release URLs when USDA publishes a new bulk archive or CN workbook. [Production feed template](infra/config/feeds.prod.example.json)
 
-```json
-{
-  "recall_pages": 1,
-  "fdc_urls": [],
-  "cn_urls": ["https://foodbuyingguide.fns.usda.gov/files/Reports/USDA_FBG_Section2_Vegetables_YldTable.xlsx"],
-  "pricing": []
-}
-```
+Apply Alembic revision `0003` and rerun `infra/postgres/application-grants.sql` as the migration owner before rolling out the worker and API images. Apply the corresponding Terraform task policy and task definition. The worker uses bounded chunks for downloads, hashes the complete file, checks for an existing Bronze object, and uploads from disk. Allow temporary disk space for the largest compressed input. The supported FDC bulk format is JSON, either raw or a single JSON member in a ZIP.
+
+| Queue message | Worker behavior |
+| --- | --- |
+| `{"job":"fdc"}` / `{"job":"cn"}` | Stream a source, resolve identifiers together and commit each batch with its source URL, checksum and row offset. |
+| `{"job":"recalls"}` | Read the configured number of openFDA pages and publish recall evidence. |
+| `{"job":"pricing"}` | Refresh government series and public awards, publish `indices/latest.json` in Silver, then reprice active products. |
+| `{"job":"reprice_all"}` | Reprice from the existing Silver snapshot in batches of 2,500. |
+
+`INGEST_BATCH_SIZE` defaults to 1,000 and accepts 1–2,500. Terraform exposes it as `config.ingest_batch_size`. To resume a Spot interruption, submit the same job. The worker reparses the archive, skips committed offsets and publishes the remaining records. A new archive checksum causes a fresh comparison with current formulation hashes. Batch logs include the cumulative processed count, batch inserts, versions, unchanged rows, checkpoint skips, anomalies, elapsed seconds and process peak RSS.
+
+AMS resolves the latest comparable report in a 30-day window by default. The template selects 73% ground beef and converts the AMS hundredweight quotation to dollars per pound. The BLS average price is in dollars per pound. The food-at-home CPI and meat/poultry/fish PPI scale dated retail and wholesale dollar benchmarks using their reference-month index values. `FEED_SECRET_ARN` can supply `AMS_API_KEY` for protected MARS sections. A timeout or server error retains the last valid series. A cold start with no observations fails before publication. Products without a comparable category, unit and pack receive no new estimate.
+
+For a public institutional award, add a `public_bids` entry with the official public URL, a single comparable commodity category, `license_tier` of `PUBLIC_DOMAIN_US_GOV`, and the documented `public_domain_basis`. Use CSV or XLSX columns `brand`, `mfr_num` or `gtin`, `description`, `pack_size`, `unit_price`, `pricing_uom`, `region`, and `bid_date`. Store identifiers as text to retain leading zeros. Calibration uses the most recent award date for each region and physical unit and applies to broadline estimates in that region.
+
+**Sitemap API for Prompt A2.** `GET /v1/sitemap/manifest?shard_size=25000` returns `total_products`, `shard_size`, `total_shards`, and `last_modified` (null for an empty catalog). Use that same size with `GET /v1/sitemap/shards/{shard_index}`. Indices start at zero. Each page returns `shard_index`, `count`, and `items` containing `slug` and `updated_at` in ascending creation-time and product-UUID order. Both reads use active canonical products, require no credentials, and advertise a one-hour public cache. An empty or out-of-range shard returns 404. Sizes outside 1–50,000 return 422. Each request reads one database snapshot. A later catalog change can shift page boundaries between requests.
+
+**Phase A1 verification, December 1, 2026.** Local Python 3.11 and PostgreSQL 16 passed Alembic upgrade, downgrade and schema comparison, Ruff, mypy (52 source files), and all 96 tests. The 5,000-record ZIP expanded beyond 100 MiB. Ten 500-record transactions produced 5,000 products and formulations at 30.9 MiB peak traced Python heap. Replay produced zero additional versions at 28.3 MiB. A separate interruption test resumed with a different batch size.
+
+A disposable 500,000-active-product database served the final 25,000-item shard with two index-only scans and zero heap fetches. PostgreSQL measured 80.8 ms for the shard query and 50.7 ms for the manifest. The warm local HTTP request for the 1.65 MB shard took 155.3 ms including serialization and transfer. The numbered shard first locates its boundary by position in the covering index, then reads the page by key.
+
+Live-source smoke tests archived all three template FDC releases and both USDA workbooks locally and parsed the first product from each. The pricing worker consumed the live AMS report and three BLS series, wrote the Silver snapshot in LocalStack, and produced retail and foodservice estimates in disposable PostgreSQL. A standalone repricing run wrote zero duplicates. LocalStack also verified the archived SHA-256 and multipart upload of a 10 MiB file.
 
 Send a message such as `{"job":"cn"}` to the environment’s ingestion queue for an initial run. EventBridge Pipes starts a Standard Step Functions execution. The workflow waits for a Spot task and retries failed tasks. The SQS DLQ covers dispatch failures, and a separate CloudWatch alarm tracks failed state-machine executions. After validating configured feeds, enable the daily recall, weekly pricing and monthly FDC schedules with a reviewed plan. API Lambda errors also have an alarm. Attach operational notification actions for the chosen on-call destination.
 
