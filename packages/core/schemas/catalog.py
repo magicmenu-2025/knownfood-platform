@@ -206,7 +206,8 @@ class PriceEstimateDTO(Contract):
 
 class RecallDTO(Contract):
     id: UUID
-    recall_number: Text
+    recall_number: Text | None
+    fda_event_id: Text | None = None
     classification: str | None
     status: str | None
     reason_for_recall: str | None

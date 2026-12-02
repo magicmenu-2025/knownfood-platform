@@ -9,8 +9,12 @@ from packages.core.models import (
     EvidenceArtifact,
     PriceEstimate,
     ProductFormulation,
+    RecallEvent,
     RecallProduct,
 )
+from packages.core.schemas.catalog import RecallDTO
+from services.api.routers.recalls import recalls
+from services.pipelines.connectors import openfda_recalls
 from services.pipelines.connectors.usda_cn import ingest
 from services.pipelines.enrichment.publish_gold import publish_gold
 from services.pipelines.seed_local import FIXTURE_DATE, FIXTURES, seed
@@ -48,3 +52,35 @@ def test_seed_and_reformulation(db, monkeypatch, tmp_path):
             [],
             FIXTURE_DATE,
         )
+
+
+def test_pending_recalls_replay_and_number_assignment(db, monkeypatch, tmp_path):
+    monkeypatch.setenv("BRONZE_DIR", str(tmp_path))
+    seed(db)
+    source = openfda_recalls.ingest(FIXTURES / "recalls.json")[0]
+    row = {**source.row, "event_id": "100345", "recall_number": "", "code_info": "lot A"}
+    pending = replace(source, row=row)
+    openfda_recalls.publish(db, pending)
+    record = db.scalars(
+        select(RecallEvent).where(RecallEvent.raw_record["event_id"].astext == "100345")
+    ).one()
+    original_id = record.id
+    # Existing releases stored one blank key. It must be readable before replay.
+    record.source_reference = ""
+    db.flush()
+    item = next(r for r in recalls(db)["results"] if r["id"] == original_id)
+    assert item["recall_number"] is None and item["fda_event_id"] == "100345"
+    openfda_recalls.publish(db, pending)
+    openfda_recalls.publish(db, replace(source, row={**row, "code_info": "lot B"}))
+    openfda_recalls.publish(db, replace(source, row={**row, "recall_number": "F-TEST-002"}))
+    openfda_recalls.publish(db, pending)
+    records = list(
+        db.scalars(select(RecallEvent).where(RecallEvent.raw_record["event_id"].astext == "100345"))
+    )
+    assert len(records) == 2
+    assert (
+        record.id == original_id and RecallDTO.model_validate(record).recall_number == "F-TEST-002"
+    )
+    assert db.scalar(select(RecallProduct.product_id).where(RecallProduct.recall_id == original_id))
+    other = next(r for r in records if r.id != original_id)
+    assert other.recall_number is None and other.raw_record["code_info"] == "lot B"

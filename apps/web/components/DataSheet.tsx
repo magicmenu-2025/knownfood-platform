@@ -6,6 +6,8 @@ import {
   clinical,
   label,
   money,
+  recallLabel,
+  recallSource,
   type Form,
   type Sheet,
   type Evidence,
@@ -287,17 +289,12 @@ export function DataSheet({
           <div className="notice" key={r.id}>
             <TriangleAlert />
             <span>
-              <b>Active recall · {r.recall_number}</b>
+              <b>Active recall · {recallLabel(r)}</b>
               <br />
               {r.reason_for_recall}{" "}
-              <a
-                href={
-                  "https://api.fda.gov/food/enforcement.json?search=" +
-                  encodeURIComponent('recall_number:"' + r.recall_number + '"')
-                }
-              >
-                openFDA record ↗
-              </a>
+              {(r.recall_number || r.fda_event_id) && (
+                <a href={recallSource(r)}>openFDA record ↗</a>
+              )}
             </span>
           </div>
         ))}

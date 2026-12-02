@@ -3,6 +3,21 @@ export type Sheet = components["schemas"]["ProductDataSheet"];
 export type Form = components["schemas"]["FormulationSchema"];
 export type Evidence = components["schemas"]["EvidenceReference"];
 export type Recall = components["schemas"]["RecallDTO"];
+export function recallLabel(recall: Recall) {
+  if (recall.recall_number) return recall.recall_number;
+  return recall.fda_event_id
+    ? `FDA event ${recall.fda_event_id} · Recall number pending`
+    : "Recall number pending";
+}
+
+export function recallSource(recall: Recall) {
+  const field = recall.recall_number ? "recall_number" : "event_id";
+  const value = recall.recall_number || recall.fda_event_id;
+  if (!value) return undefined;
+  return "https://api.fda.gov/food/enforcement.json?search=" +
+    encodeURIComponent(`${field}:"${value}"`);
+}
+
 export type Hit = {
   id: string;
   slug: string;

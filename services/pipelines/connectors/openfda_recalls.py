@@ -1,3 +1,5 @@
+import hashlib
+import json
 import re
 from dataclasses import dataclass
 from datetime import datetime
@@ -58,13 +60,45 @@ def ingest(path: Path | None = None, *, url: str = URL, pages: int = 1) -> list[
     return result
 
 
+def _source_reference(row: JSONDict) -> str:
+    # An FDA event can cover multiple products and lots before numbers are assigned.
+    identity = [row.get(k) for k in ("event_id", "product_description", "code_info")]
+    if not identity[0] or not identity[1]:
+        identity.extend(row.get(k) for k in ("recalling_firm", "recall_initiation_date"))
+    digest = hashlib.sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()
+    return "pending:" + digest
+
+
+def _existing(db: Session, row: JSONDict, number: str, provisional: str) -> RecallEvent | None:
+    if number:
+        numbered = db.scalar(select(RecallEvent).where(RecallEvent.source_reference == number))
+        if numbered is not None:
+            return numbered
+    pending = db.scalar(select(RecallEvent).where(RecallEvent.source_reference == provisional))
+    if pending is not None:
+        return pending
+    if not row.get("event_id") or not row.get("product_description"):
+        return None
+    # Recover legacy blank keys, and recognize pending replays after numbering.
+    query = select(RecallEvent)
+    for key in ("event_id", "product_description", "code_info"):
+        query = query.where(RecallEvent.raw_record[key].astext.is_not_distinct_from(row.get(key)))
+    if number:
+        query = query.where(RecallEvent.source_reference == "")
+    return db.scalar(query.order_by(RecallEvent.source_reference).limit(1))
+
+
 def publish(db: Session, recall: Recall) -> None:
     db.execute(text("SELECT pg_advisory_xact_lock(846301)"))
     row = recall.row
     evidence = evidence_for(db, recall.bronze, row)
     stamp = row.get("report_date")
     report_date = datetime.strptime(stamp, "%Y%m%d").date() if stamp else None
-    record = db.scalar(select(RecallEvent).where(RecallEvent.recall_number == row["recall_number"]))
+    number = str(row.get("recall_number") or "").strip()
+    provisional = _source_reference(row)
+    record = _existing(db, row, number, provisional)
+    if record is not None and record.recall_number and not number:
+        return
     details = dict(
         classification=row.get("classification"),
         status=row.get("status"),
@@ -79,12 +113,13 @@ def publish(db: Session, recall: Recall) -> None:
         },
     )
     if record is None:
-        record = RecallEvent(recall_number=row["recall_number"], **details)
+        record = RecallEvent(source_reference=number or provisional, **details)
         db.add(record)
         db.flush()
     else:
         if record.report_date and report_date and report_date < record.report_date:
             return
+        record.source_reference = number or provisional
         for key, value in details.items():
             setattr(record, key, value)
     products: set[UUID] = set()
