@@ -211,6 +211,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/sitemap/manifest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Manifest */
+        get: operations["manifest_v1_sitemap_manifest_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/sitemap/shards/{shard_index}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Shard */
+        get: operations["shard_v1_sitemap_shards__shard_index__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -442,6 +476,17 @@ export interface components {
             line_index: number;
             /** Matches */
             matches: components["schemas"]["Match"][];
+        };
+        /** Manifest */
+        Manifest: {
+            /** Total Products */
+            total_products: number;
+            /** Shard Size */
+            shard_size: number;
+            /** Total Shards */
+            total_shards: number;
+            /** Last Modified */
+            last_modified: string | null;
         };
         /** Match */
         Match: {
@@ -689,6 +734,25 @@ export interface components {
              * @enum {string}
              */
             unit: "g" | "ml" | "ea";
+        };
+        /** SitemapItem */
+        SitemapItem: {
+            /** Slug */
+            slug: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** SitemapShard */
+        SitemapShard: {
+            /** Shard Index */
+            shard_index: number;
+            /** Count */
+            count: number;
+            /** Items */
+            items: components["schemas"]["SitemapItem"][];
         };
         /** StorageProfile */
         StorageProfile: {
@@ -1089,6 +1153,70 @@ export interface operations {
                     "application/json": {
                         [key: string]: number;
                     };
+                };
+            };
+        };
+    };
+    manifest_v1_sitemap_manifest_get: {
+        parameters: {
+            query?: {
+                shard_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Manifest"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    shard_v1_sitemap_shards__shard_index__get: {
+        parameters: {
+            query?: {
+                shard_size?: number;
+            };
+            header?: never;
+            path: {
+                shard_index: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SitemapShard"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

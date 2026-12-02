@@ -12,20 +12,26 @@ terraform {
 }
 variable "config" {
   type = object({
-    account_id           = string
-    magicmenu_account_id = string
-    zone_id              = string
-    certificate_arn      = string
-    domain               = string
-    api_image            = string
-    worker_image         = string
-    worker_repo_arn      = string
-    web_image            = string
-    api_secret_arn       = string
-    worker_secret_arn    = string
-    instance_class       = optional(string, "db.t4g.medium")
-    schedules_enabled    = optional(bool, false)
-    feed_secret_arn      = optional(string, "")
+    account_id                   = string
+    magicmenu_account_id         = string
+    zone_id                      = string
+    certificate_arn              = string
+    domain                       = string
+    api_image                    = string
+    worker_image                 = string
+    worker_repo_arn              = string
+    web_image                    = string
+    api_secret_arn               = string
+    worker_secret_arn            = string
+    enable_offhours_rds_stop     = optional(bool, false)
+    instance_class               = optional(string, "db.t4g.medium")
+    worker_cpu                   = optional(number, 1024)
+    worker_memory                = optional(number, 2048)
+    worker_ephemeral_storage_gib = optional(number, 30)
+    ingest_alert_topic_arn       = optional(string, "")
+    ingest_batch_size            = optional(number, 1000)
+    schedules_enabled            = optional(bool, false)
+    feed_secret_arn              = optional(string, "")
   })
   validation {
     condition     = can(regex("^[0-9]{12}$", var.config.account_id)) && can(regex("^[0-9]{12}$", var.config.magicmenu_account_id)) && var.config.account_id != var.config.magicmenu_account_id

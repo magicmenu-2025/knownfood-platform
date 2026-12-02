@@ -1,3 +1,4 @@
+import { productUrl } from "@/lib/sitemap";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,13 +19,14 @@ async function get(slug: string) {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await get((await params).slug);
+  const canonical = productUrl(p.slug);
+  const description = p.short_description ||
+    "Ingredient, allergen, nutrition and provenance information for " + p.canonical_name;
   return {
     title: p.canonical_name,
-    description:
-      p.short_description ||
-      "Ingredient, allergen, nutrition and provenance information for " +
-        p.canonical_name,
-    alternates: { canonical: "/product/" + p.slug },
+    description,
+    alternates: { canonical },
+    openGraph: { type: "website", title: p.canonical_name, description, url: canonical, siteName: "KnownFood.org" },
   };
 }
 export default async function Product({ params }: Props) {
@@ -36,6 +38,8 @@ export default async function Product({ params }: Props) {
   const ld = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": productUrl(p.slug) + "#product",
+    url: productUrl(p.slug),
     name: p.canonical_name,
     description: p.short_description || undefined,
     brand: p.brand

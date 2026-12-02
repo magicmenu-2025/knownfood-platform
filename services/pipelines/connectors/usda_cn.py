@@ -1,17 +1,17 @@
-import json
 import re
+from collections.abc import Iterator
 from datetime import date
-from io import BytesIO
 from pathlib import Path
 
-from packages.core.enums import AllergenCode, IdentifierType, ItemDomain, LicenseTier, PricingUOM
+from packages.core.enums import AllergenCode, IdentifierType, ItemDomain, PricingUOM
 from packages.core.models.base import JSONDict
 from packages.core.parsers.pack_size import MASS, VOLUME
 from packages.core.schemas.catalog import ProductIdentifierDTO
 from packages.core.schemas.profiles import Nutrients, Serving
 from services.pipelines.enrichment.normalize_silver import RawProduct
 
-from .source import Bronze, archive, fetch, rows
+from .bulk import archived_file, csv_rows, json_items
+from .source import Bronze
 from .usda_fdc import gtin_identifiers
 
 URL = "https://foodbuyingguide.fns.usda.gov/"
@@ -61,11 +61,11 @@ def parse(row: JSONDict, bronze: Bronze) -> RawProduct:
     )
 
 
-def _xlsx(payload: bytes) -> list[JSONDict]:
+def _xlsx(path: Path) -> Iterator[JSONDict]:
     from openpyxl import load_workbook
 
-    workbook = load_workbook(BytesIO(payload), read_only=True, data_only=True)
-    result: list[JSONDict] = []
+    stream = path.open("rb")
+    workbook = load_workbook(stream, read_only=True, data_only=True)
     recognized = False
     try:
         for sheet in workbook:
@@ -83,39 +83,35 @@ def _xlsx(payload: bytes) -> list[JSONDict]:
                 if row.get("CN #") and row.get("Product Description"):
                     code = str(row["CN #"]).zfill(6)
                     label = row.get("Serving Size") or ""
-                    result.append(
-                        {
-                            "cn_number": code,
-                            "description": row["Product Description"],
-                            "brand": row.get("Company Name"),
-                            "category": "child nutrition",
-                            "serving": _serving(label),
-                            "workbook_row": row,
-                        }
-                    )
+                    yield {
+                        "cn_number": code,
+                        "description": row["Product Description"],
+                        "brand": row.get("Company Name"),
+                        "category": "child nutrition",
+                        "serving": _serving(label),
+                        "workbook_row": row,
+                    }
                 elif row.get("Food As Purchased (AP)") and row.get("Purchase Unit"):
                     label = str(row.get("Serving Size per Meal Contribution") or "").strip()
                     purchase = str(row["Purchase Unit"]).strip()
                     count = row.get("Servings per Purchase Unit, Edible Portion (EP)")
-                    result.append(
-                        {
-                            "description": f"{row['Food As Purchased (AP)']} — {purchase} — {label}".strip(
-                                " —"
-                            ),
-                            "category": row.get("Meal Category") or "food buying guide",
-                            "pack_size": _purchase_pack(purchase),
-                            "servings_per_purchase_unit": float(count)
-                            if isinstance(count, (int, float)) and count > 0
-                            else None,
-                            "serving": _serving(label),
-                            "workbook_row": row,
-                        }
-                    )
+                    yield {
+                        "description": f"{row['Food As Purchased (AP)']} — {purchase} — {label}".strip(
+                            " —"
+                        ),
+                        "category": row.get("Meal Category") or "food buying guide",
+                        "pack_size": _purchase_pack(purchase),
+                        "servings_per_purchase_unit": float(count)
+                        if isinstance(count, (int, float)) and count > 0
+                        else None,
+                        "serving": _serving(label),
+                        "workbook_row": row,
+                    }
     finally:
         workbook.close()
+        stream.close()
     if not recognized:
         raise ValueError("Expected a USDA CN verification or Food Buying Guide yield workbook")
-    return result
 
 
 def _purchase_pack(value: str) -> str:
@@ -152,17 +148,14 @@ def _serving(label: str) -> JSONDict | None:
     return {"quantity": quantity, "unit": "ml" if unit == "ml" else "g"}
 
 
-def ingest(path: Path | None = None, *, url: str = URL) -> list[RawProduct]:
+def ingest(path: Path | None = None, *, url: str = URL) -> Iterator[RawProduct]:
     if path is None and url == URL:
         raise ValueError("Supply a USDA CN verification or FBG workbook URL, or a replay file")
-    payload = fetch(url, path)
-    workbook = payload.startswith(b"PK")
-    records = _xlsx(payload) if workbook else rows(json.loads(payload), "items", "results")
-    bronze = archive(
-        payload,
-        "usda_cn",
-        url,
-        LicenseTier.PUBLIC_DOMAIN_US_GOV,
-        extension="xlsx" if workbook else "json",
-    )
-    return [parse(row, bronze) for row in records]
+    with archived_file("usda_cn", url, path) as (bronze, spool):
+        if bronze.key.endswith(".json"):
+            with spool.open("rb") as stream:
+                for row in json_items(stream, {"items", "results"}, "description"):
+                    yield parse(row, bronze)
+        else:
+            for row in _xlsx(spool) if bronze.key.endswith(".xlsx") else csv_rows(spool):
+                yield parse(row, bronze)

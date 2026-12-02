@@ -145,6 +145,7 @@ def product_sheet(db: Session, product: CanonicalProduct) -> ProductDataSheet:
             PriceEstimate.region_code,
             PriceEstimate.pricing_uom,
             PriceEstimate.as_of_date.desc(),
+            PriceEstimate.recorded_at.desc(),
             PriceEstimate.id.desc(),
         )
     )

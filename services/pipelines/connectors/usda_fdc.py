@@ -1,6 +1,8 @@
 import os
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+from zipfile import ZipFile
 
 from packages.core.enums import IdentifierType
 from packages.core.models.base import JSONDict
@@ -8,7 +10,8 @@ from packages.core.schemas.catalog import ProductIdentifierDTO
 from packages.core.schemas.profiles import Nutrients, Serving
 from services.pipelines.enrichment.normalize_silver import RawProduct
 
-from .source import Bronze, load, rows
+from .bulk import archived_file, json_items
+from .source import Bronze
 
 URL = "https://api.nal.usda.gov/fdc/v1/foods"
 NUTRIENTS = {
@@ -124,7 +127,7 @@ def parse(row: JSONDict, bronze: Bronze) -> RawProduct:
 
 def ingest(
     path: Path | None = None, *, ids: list[int] | None = None, url: str = URL
-) -> list[RawProduct]:
+) -> Iterator[RawProduct]:
     if path is None and url == URL and not ids:
         raise ValueError("Supply FoodData Central IDs or a bulk JSON URL")
     params: dict[str, str | int] | None = (
@@ -133,18 +136,24 @@ def ingest(
     single = path is None and url == URL and ids is not None and len(ids) == 1
     if single and ids:
         url = f"{URL.removesuffix('/foods')}/food/{ids[0]}"
-    bronze, payload = load(
+    roots = {"BrandedFoods", "FoundationFoods", "SRLegacyFoods", "SurveyFoods", "foods"}
+    with archived_file(
         "usda_fdc",
         url,
         path,
         params=params,
         method="POST" if ids and path is None and not single else "GET",
         body={"fdcIds": ids} if ids and path is None and not single else None,
-        zipped_json=True,
-    )
-    return [
-        parse(row, bronze)
-        for row in rows(
-            payload, "BrandedFoods", "FoundationFoods", "SRLegacyFoods", "SurveyFoods", "foods"
-        )
-    ]
+    ) as (bronze, spool):
+        if bronze.key.endswith(".zip"):
+            with ZipFile(spool) as archive:
+                names = [n for n in archive.namelist() if n.lower().endswith(".json")]
+                if len(names) != 1:
+                    raise ValueError("Expected one FDC bulk JSON member")
+                with archive.open(names[0]) as member:
+                    for row in json_items(member, roots, "fdcId"):
+                        yield parse(row, bronze)
+        else:
+            with spool.open("rb") as stream:
+                for row in json_items(stream, roots, "fdcId"):
+                    yield parse(row, bronze)

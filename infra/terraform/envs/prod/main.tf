@@ -12,20 +12,25 @@ terraform {
 }
 variable "config" {
   type = object({
-    account_id           = string
-    magicmenu_account_id = string
-    zone_id              = string
-    certificate_arn      = string
-    domain               = string
-    api_image            = string
-    worker_image         = string
-    worker_repo_arn      = string
-    web_image            = string
-    api_secret_arn       = string
-    worker_secret_arn    = string
-    instance_class       = optional(string, "db.t4g.medium")
-    schedules_enabled    = optional(bool, false)
-    feed_secret_arn      = optional(string, "")
+    account_id                   = string
+    magicmenu_account_id         = string
+    zone_id                      = string
+    certificate_arn              = string
+    domain                       = string
+    api_image                    = string
+    worker_image                 = string
+    worker_repo_arn              = string
+    web_image                    = string
+    api_secret_arn               = string
+    worker_secret_arn            = string
+    instance_class               = optional(string, "db.t4g.medium")
+    worker_cpu                   = optional(number, 1024)
+    worker_memory                = optional(number, 2048)
+    worker_ephemeral_storage_gib = optional(number, 30)
+    ingest_alert_topic_arn       = optional(string, "")
+    ingest_batch_size            = optional(number, 1000)
+    schedules_enabled            = optional(bool, false)
+    feed_secret_arn              = optional(string, "")
   })
   validation {
     condition     = can(regex("^[0-9]{12}$", var.config.account_id)) && can(regex("^[0-9]{12}$", var.config.magicmenu_account_id)) && var.config.account_id != var.config.magicmenu_account_id
@@ -49,10 +54,15 @@ provider "aws" {
     tags = { Project = "knownfood", Environment = "prod", BillingEntity = "knownfood-nonprofit" }
   }
 }
+variable "prepare_www_transfer" {
+  type    = bool
+  default = false
+}
 module "platform" {
-  source = "../../modules/platform"
-  env    = "prod"
-  config = var.config
+  prepare_www_transfer = var.prepare_www_transfer
+  source               = "../../modules/platform"
+  env                  = "prod"
+  config               = var.config
 }
 output "database_host" { value = module.platform.database_host }
 output "admin_secret_arn" { value = module.platform.admin_secret_arn }

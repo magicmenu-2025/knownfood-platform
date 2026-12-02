@@ -3,7 +3,8 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import Text, cast, func, insert, literal, select
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session
 
 from packages.core.enums import AllergenCode, IdentifierType, ItemDomain, LicenseTier, PricingUOM
@@ -105,6 +106,8 @@ def evidence_for(db: Session, bronze: Bronze, excerpt: JSONDict) -> UUID:
             EvidenceArtifact.source_url == bronze.source_url,
             EvidenceArtifact.checksum == bronze.checksum,
             EvidenceArtifact.license_tier == bronze.license_tier,
+            func.md5(cast(EvidenceArtifact.raw_excerpt_jsonb, Text))
+            == func.md5(cast(literal(excerpt, type_=JSONB), Text)),
             EvidenceArtifact.raw_excerpt_jsonb == excerpt,
         )
     )
@@ -212,11 +215,15 @@ def add_assessments(
 ) -> None:
     from packages.core.models import AllergenAssessment
 
-    for row in assessments:
-        db.add(
-            AllergenAssessment(
-                formulation_id=formulation_id,
-                **row.model_dump(exclude={"confidence_score"}),
-                confidence_score=Decimal(str(row.confidence_score)),
-            )
+    if assessments:
+        db.execute(
+            insert(AllergenAssessment),
+            [
+                dict(
+                    formulation_id=formulation_id,
+                    **row.model_dump(exclude={"confidence_score"}),
+                    confidence_score=Decimal(str(row.confidence_score)),
+                )
+                for row in assessments
+            ],
         )

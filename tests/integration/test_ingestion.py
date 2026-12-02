@@ -30,7 +30,7 @@ def test_seed_and_reformulation(db, monkeypatch, tmp_path):
     assert seed(db) == (10, 0)
     assert [db.scalar(select(func.count()).select_from(table)) for table in tables] == counts
     assert list(tmp_path.rglob("*.json"))
-    row = ingest(FIXTURES / "usda_cn.json")[0]
+    row = next(ingest(FIXTURES / "usda_cn.json"))
     pid, changed = publish_gold(db, replace(row, ingredients="Milk, Cream, Salt"), [], FIXTURE_DATE)
     assert changed
     versions = list(
@@ -84,3 +84,68 @@ def test_pending_recalls_replay_and_number_assignment(db, monkeypatch, tmp_path)
     assert db.scalar(select(RecallProduct.product_id).where(RecallProduct.recall_id == original_id))
     other = next(r for r in records if r.id != original_id)
     assert other.recall_number is None and other.raw_record["code_info"] == "lot B"
+
+
+def test_checkpoint_resumes_across_batch_sizes_and_releases(db, tmp_path, monkeypatch):
+    import json
+
+    from services.pipelines.connectors.usda_fdc import ingest
+    from services.pipelines.enrichment.batches import ingest_batches
+
+    monkeypatch.setenv("BRONZE_DIR", str(tmp_path / "bronze"))
+    with db.begin():
+        old_products = db.scalar(select(func.count()).select_from(CanonicalProduct))
+        old_versions = db.scalar(select(func.count()).select_from(ProductFormulation))
+    path = tmp_path / "foods.json"
+    rows = [{"fdcId": 900 + i, "description": f"Product {i}"} for i in range(5)]
+    path.write_text(json.dumps(rows))
+
+    def interrupted():
+        for i, row in enumerate(ingest(path)):
+            if i == 3:
+                raise RuntimeError("Spot stopped")
+            yield row
+
+    with pytest.raises(RuntimeError, match="Spot stopped"):
+        ingest_batches(db, interrupted(), [], FIXTURE_DATE, 2)
+    with db.begin():
+        assert db.scalar(select(func.count()).select_from(CanonicalProduct)) == old_products + 2
+    assert ingest_batches(db, ingest(path), [], FIXTURE_DATE, 3) == 5
+    rows[-1]["ingredients"] = "Sesame"
+    path.write_text(json.dumps(rows))
+    assert ingest_batches(db, ingest(path), [], FIXTURE_DATE, 2) == 5
+    with db.begin():
+        assert db.scalar(select(func.count()).select_from(CanonicalProduct)) == old_products + 5
+        assert db.scalar(select(func.count()).select_from(ProductFormulation)) == old_versions + 6
+
+
+def test_duplicate_gtin_across_batch_and_replay(db, tmp_path, monkeypatch):
+    import json
+
+    from services.pipelines.connectors.usda_fdc import ingest
+    from services.pipelines.enrichment.batches import ingest_batches
+
+    monkeypatch.setenv("BRONZE_DIR", str(tmp_path / "bronze"))
+    path = tmp_path / "duplicate.json"
+    first = {"fdcId": 990123, "description": "One product", "gtinUpc": "000000990123"}
+    path.write_text(json.dumps([first, {**first, "ingredients": "Milk"}]))
+    for size in (2, 1):
+        assert ingest_batches(db, ingest(path), [], FIXTURE_DATE, size) == 2
+    with db.begin():
+        products = list(
+            db.scalars(
+                select(CanonicalProduct).where(CanonicalProduct.canonical_name == "One product")
+            )
+        )
+        assert len(products) == 1
+        versions = list(
+            db.scalars(
+                select(ProductFormulation)
+                .where(ProductFormulation.product_id == products[0].id)
+                .order_by(ProductFormulation.version_num)
+            )
+        )
+        assert [(v.version_num, v.ingredient_statement_raw, v.is_current) for v in versions] == [
+            (1, None, False),
+            (2, "Milk", True),
+        ]

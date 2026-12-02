@@ -1,4 +1,5 @@
 from datetime import date
+from itertools import chain
 from pathlib import Path
 
 from sqlalchemy import create_engine
@@ -15,17 +16,20 @@ FIXTURE_DATE = date(2026, 1, 1)
 
 def seed(db: Session, fixtures: Path = FIXTURES) -> tuple[int, int]:
     bronze, baselines = pricing_indices.ingest(fixtures / "pricing.json")
-    for row in baselines:
-        evidence_for(db, bronze, row.model_dump(mode="json"))
-    products = (
-        usda_fdc.ingest(fixtures / "fdc_branded.json")
-        + usda_fdc.ingest(fixtures / "fdc_foundation.json")
-        + usda_cn.ingest(fixtures / "usda_cn.json")
+    for baseline in baselines:
+        evidence_for(db, bronze, baseline.model_dump(mode="json"))
+    products = chain(
+        usda_fdc.ingest(fixtures / "fdc_branded.json"),
+        usda_fdc.ingest(fixtures / "fdc_foundation.json"),
+        usda_cn.ingest(fixtures / "usda_cn.json"),
     )
-    changes = sum(publish_gold(db, row, baselines, FIXTURE_DATE)[1] for row in products)
+    total = changes = 0
+    for row in products:
+        total += 1
+        changes += publish_gold(db, row, baselines, FIXTURE_DATE)[1]
     for recall in openfda_recalls.ingest(fixtures / "recalls.json"):
         openfda_recalls.publish(db, recall)
-    return len(products), changes
+    return total, changes
 
 
 def main() -> None:
