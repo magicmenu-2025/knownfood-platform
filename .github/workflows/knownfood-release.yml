@@ -1,0 +1,110 @@
+name: Publish KnownFood release
+
+on:
+  workflow_run:
+    workflows: [KnownFood foundation CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: knownfood-release-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      AWS_REGION: us-east-1
+      AWS_ACCOUNT_ID: '908244053445'
+      REGISTRY: 908244053445.dkr.ecr.us-east-1.amazonaws.com
+      RELEASE: ${{ github.event.workflow_run.head_sha }}
+      STAGING_ASSET_BUCKET: knownfood-staging-908244053445-web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Confirm CI tested the current main commit
+        id: source
+        shell: bash
+        run: |
+          [[ "$RELEASE" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$(git rev-parse HEAD)" != "$RELEASE" ]]; then
+            echo 'The main branch advanced. Wait for its CI run.'
+            exit 1
+          fi
+      - name: Build release containers
+        shell: bash
+        run: |
+          docker buildx build --platform linux/amd64 --load --provenance=false --sbom=false \
+            --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-web:$RELEASE" apps/web
+          docker buildx build --platform linux/amd64 --load --provenance=false --sbom=false \
+            --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-backend:$RELEASE" .
+          for name in knownfood-web knownfood-backend; do
+            test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$name:$RELEASE")" = linux/amd64
+          done
+          docker run --detach --name knownfood-release-health --publish 127.0.0.1:8080:8080 \
+            -e NEXT_PUBLIC_MOCK_MODE=false "knownfood-web:$RELEASE"
+          curl --fail --retry 20 --retry-all-errors --retry-delay 1 --max-time 4 http://127.0.0.1:8080/api/health
+        # The production build receives no public demo build variables.
+      - name: Publish tested images and stage exact-image assets
+        # AWS only grants this job an expiring, repository-scoped publishing session.
+        env:
+          PUBLISH_ROLE: arn:aws:iam::908244053445:role/knownfood-github-release-publish
+        shell: bash
+        run: |
+          set +x
+          oidc_url="$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com"
+          oidc_token="$(curl --fail --silent --show-error --header "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$oidc_url" | jq -er '.value')"
+          echo "::add-mask::$oidc_token"
+          credential_file="$RUNNER_TEMP/knownfood-oidc-token"
+          umask 077
+          printf '%s' "$oidc_token" > "$credential_file"
+          trap 'rm -f "$credential_file"; docker logout "$REGISTRY" >/dev/null 2>&1 || true' EXIT
+          export AWS_ROLE_ARN="$PUBLISH_ROLE" AWS_WEB_IDENTITY_TOKEN_FILE="$credential_file"
+          test "$(aws sts get-caller-identity --query Account --output text)" = "$AWS_ACCOUNT_ID"
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+
+          for name in knownfood-web knownfood-backend; do
+            if ! digest="$(aws ecr describe-images --repository-name "$name" --image-ids "imageTag=$RELEASE" \
+                --query 'imageDetails[0].imageDigest' --output text 2>"$RUNNER_TEMP/knownfood-ecr-error")"; then
+              if ! grep -q ImageNotFoundException "$RUNNER_TEMP/knownfood-ecr-error"; then
+                cat "$RUNNER_TEMP/knownfood-ecr-error" >&2
+                exit 1
+              fi
+              docker tag "$name:$RELEASE" "$REGISTRY/$name:$RELEASE"
+              docker push "$REGISTRY/$name:$RELEASE"
+              digest="$(aws ecr describe-images --repository-name "$name" --image-ids "imageTag=$RELEASE" \
+                --query 'imageDetails[0].imageDigest' --output text)"
+            fi
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            published="$REGISTRY/$name@$digest"
+            docker pull --platform linux/amd64 "$published"
+            test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$published")" = "$RELEASE"
+            test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$published")" = linux/amd64
+            printf '%s\n' "$published" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$name" == knownfood-web ]]; then web_image="$published"; fi
+          done
+
+          asset_dir="$(mktemp -d)"
+          container="$(docker create --platform linux/amd64 "$web_image")"
+          docker cp "$container:/opt/site/.next/static/." "$asset_dir/"
+          docker rm "$container"
+          aws s3 sync "$asset_dir/" "s3://$STAGING_ASSET_BUCKET/_next/static/" \
+            --cache-control 'public,max-age=31536000,immutable'
+          (
+            cd "$asset_dir"
+            find . -type f -printf '%P\n' | LC_ALL=C sort
+          ) > "$RUNNER_TEMP/knownfood-static-files.txt"
+          test -s "$RUNNER_TEMP/knownfood-static-files.txt"
+          aws s3 cp "$RUNNER_TEMP/knownfood-static-files.txt" \
+            "s3://$STAGING_ASSET_BUCKET/releases/$RELEASE/static-files.txt" \
+            --content-type text/plain --cache-control no-store
+    permissions:
+      contents: read
+      id-token: write
