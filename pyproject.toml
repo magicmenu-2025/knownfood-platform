@@ -20,6 +20,8 @@ include = ["packages*", "services*"]
 [tool.ruff]
 target-version = "py311"
 line-length = 100
+# The pinned LibreKitchen platform retains its own independent tool configuration.
+extend-exclude = ["platforms/librekitchen"]
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
 [[tool.mypy.overrides]]

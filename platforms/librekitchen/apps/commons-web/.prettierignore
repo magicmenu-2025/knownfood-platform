@@ -1,0 +1,9 @@
+node_modules
+.next
+public
+src/types/openfood
+src/lib/seed.json
+pnpm-lock.yaml
+test-results
+playwright-report
+next-env.d.ts

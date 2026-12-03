@@ -1,0 +1,84 @@
+{
+  "event_id": "00000000-0000-4000-8000-000000000011",
+  "event_type": "RECEIVING",
+  "event_time": "2026-07-18T17:00:00Z",
+  "product_sku_uri": "kf:sku:demo-romaine",
+  "traceability_lot_code": "DEMO-CO-ROMAINE-20260718",
+  "tlc_source": {
+    "location_id": "demo-co-farm",
+    "name": "Demo Colorado Farm",
+    "uri": "https://example.org/locations/demo-co-farm",
+    "region_code": "US-CO",
+    "country_code": "US"
+  },
+  "event_location": {
+    "location_id": "demo-denver-kitchen",
+    "name": "Demo Denver Kitchen",
+    "uri": "https://example.org/locations/demo-denver-kitchen",
+    "region_code": "US-CO",
+    "country_code": "US"
+  },
+  "seller_id": "demo-co-farm",
+  "fulfillment_carrier_id": "demo-farm-route",
+  "kdes": {
+    "product_description": "Synthetic romaine lettuce",
+    "quantity": 2000,
+    "unit_of_measure": "g",
+    "commodity": "lettuce",
+    "variety": "romaine",
+    "farm_location": {
+      "location_id": "demo-co-farm",
+      "name": "Demo Colorado Farm",
+      "uri": "https://example.org/locations/demo-co-farm",
+      "region_code": "US-CO",
+      "country_code": "US"
+    },
+    "harvest_date": "2026-07-18"
+  },
+  "custody_temp_c": 4.4,
+  "librekitchen_run_graph_id": "lk:run:denver-romaine-demo",
+  "reference_documents": [
+    {
+      "document_type": "ASN",
+      "document_number": "DEMO-ASN-401"
+    }
+  ],
+  "immediate_previous_source": {
+    "location_id": "demo-co-farm",
+    "name": "Demo Colorado Farm",
+    "uri": "https://example.org/locations/demo-co-farm",
+    "region_code": "US-CO",
+    "country_code": "US"
+  },
+  "epcis_metadata": {
+    "epcis_version": "2.0",
+    "event_id_uri": "urn:uuid:00000000-0000-4000-8000-000000000011",
+    "biz_step_uri": "https://ref.gs1.org/cbv/BizStep-receiving"
+  },
+  "epcis_document_jsonld": {
+    "@context": "https://ref.gs1.org/standards/epcis/epcis-context.jsonld",
+    "type": "EPCISDocument",
+    "schemaVersion": "2.0",
+    "creationDate": "2026-07-18T17:00:00Z",
+    "epcisBody": {
+      "eventList": [
+        {
+          "type": "ObjectEvent",
+          "eventTime": "2026-07-18T17:00:00Z",
+          "eventTimeZoneOffset": "-06:00",
+          "eventID": "urn:uuid:00000000-0000-4000-8000-000000000011",
+          "bizStep": "https://ref.gs1.org/cbv/BizStep-receiving",
+          "action": "OBSERVE",
+          "quantityList": [
+            {
+              "epcClass": "urn:epc:class:lgtin:0012345.067890.DEMO",
+              "quantity": 2,
+              "uom": "KGM"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "proof_hash_sha256": "abababababababababababababababababababababababababababababababab"
+}

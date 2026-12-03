@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/librekitchen/ops.v1.json",
+  "title": "KitchenOpsV1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/KitchenTwin"
+    },
+    {
+      "$ref": "#/$defs/RunGraph"
+    },
+    {
+      "$ref": "#/$defs/TelemetryEvent"
+    },
+    {
+      "$ref": "#/$defs/ComplianceAssertion"
+    }
+  ],
+  "$defs": {
+    "KitchenTwin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "KITCHEN_TWIN"
+        },
+        "kitchen_twin_id": {
+          "type": "string",
+          "pattern": "^lk:twin:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "time_zone": {
+          "type": "string",
+          "pattern": "^(?:UTC|[A-Za-z_+-]+(?:/[A-Za-z0-9_+-]+)+)$"
+        },
+        "stations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Station"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "kitchen_twin_id",
+        "name",
+        "time_zone",
+        "stations"
+      ]
+    },
+    "Station": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "station_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HardwareCapability"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "station_id",
+        "capabilities",
+        "capacity"
+      ]
+    },
+    "RunGraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "RUN_GRAPH"
+        },
+        "run_graph_id": {
+          "type": "string",
+          "pattern": "^lk:run:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "kitchen_twin_id": {
+          "type": "string",
+          "pattern": "^lk:twin:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "recipe_uri": {
+          "type": "string",
+          "pattern": "^lk:dag:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "recipe_revision_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PLANNED",
+            "RUNNING",
+            "COMPLETED",
+            "FAILED",
+            "CANCELLED"
+          ]
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NodeAssignment"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "run_graph_id",
+        "kitchen_twin_id",
+        "recipe_uri",
+        "recipe_revision_id",
+        "created_at",
+        "status",
+        "assignments"
+      ]
+    },
+    "NodeAssignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "station_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "planned_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "planned_end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "node_id",
+        "station_id",
+        "planned_start",
+        "planned_end"
+      ]
+    },
+    "TelemetryEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "TELEMETRY_EVENT"
+        },
+        "telemetry_event_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "run_graph_id": {
+          "type": "string",
+          "pattern": "^lk:run:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "station_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "metric": {
+          "$ref": "#/$defs/TelemetryMetric"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "Cel",
+            "s",
+            "g",
+            "mL",
+            "1"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "telemetry_event_id",
+        "run_graph_id",
+        "node_id",
+        "station_id",
+        "observed_at",
+        "metric",
+        "value",
+        "unit"
+      ]
+    },
+    "ComplianceAssertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "COMPLIANCE_ASSERTION"
+        },
+        "assertion_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "run_graph_id": {
+          "type": "string",
+          "pattern": "^lk:run:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "asserted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rule_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "INDETERMINATE"
+          ]
+        },
+        "telemetry_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "proof_hash_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "type",
+        "assertion_id",
+        "run_graph_id",
+        "asserted_at",
+        "rule_uri",
+        "node_id",
+        "status",
+        "telemetry_event_ids",
+        "proof_hash_sha256"
+      ]
+    },
+    "HardwareCapability": {
+      "type": "string",
+      "enum": [
+        "DRY_HEAT",
+        "STEAM",
+        "COMBI_HEAT",
+        "INDUCTION",
+        "MICROWAVE",
+        "PRESSURE_COOK",
+        "BLEND",
+        "CHILL",
+        "FREEZE",
+        "MIX",
+        "HOLD_HOT",
+        "HOLD_COLD",
+        "MANUAL_PREP",
+        "VENTILATION",
+        "THERMOMETER"
+      ]
+    },
+    "TelemetryMetric": {
+      "type": "string",
+      "enum": [
+        "TEMPERATURE",
+        "DURATION",
+        "MASS",
+        "VOLUME",
+        "COUNT"
+      ]
+    }
+  }
+}

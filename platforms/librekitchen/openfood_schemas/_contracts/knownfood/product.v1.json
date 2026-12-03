@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/knownfood/product.v1.json",
+  "title": "ProductV1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/IngredientConcept"
+    },
+    {
+      "$ref": "#/$defs/ProductSku"
+    }
+  ],
+  "$defs": {
+    "IngredientConcept": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "INGREDIENT_CONCEPT"
+        },
+        "concept_uri": {
+          "type": "string",
+          "pattern": "^kf:concept:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "foodon_iri": {
+          "type": "string",
+          "format": "iri",
+          "pattern": "^https?://purl\\.obolibrary\\.org/obo/FOODON_[0-9]{8}$"
+        },
+        "usda_fdc_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "si_base_unit": {
+          "$ref": "#/$defs/SiUnit"
+        },
+        "density_g_per_ml": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "botanical_plant_species_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "iri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_fsma_204_ftl_covered": {
+          "type": "boolean"
+        },
+        "intrinsic_allergens": {
+          "$ref": "#/$defs/AllergenStates"
+        },
+        "nutrition_per_100g": {
+          "$ref": "#/$defs/NutritionPer100g"
+        }
+      },
+      "required": [
+        "type",
+        "concept_uri",
+        "name",
+        "foodon_iri",
+        "usda_fdc_id",
+        "si_base_unit",
+        "density_g_per_ml",
+        "botanical_plant_species_id",
+        "is_fsma_204_ftl_covered",
+        "intrinsic_allergens",
+        "nutrition_per_100g"
+      ]
+    },
+    "ProductSku": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "PRODUCT_SKU"
+        },
+        "sku_uri": {
+          "type": "string",
+          "pattern": "^kf:sku:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "ingredient_concept_uri": {
+          "type": "string",
+          "pattern": "^kf:concept:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "gtin": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{8}|[0-9]{12,14})$"
+        },
+        "gs1_digital_link": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/?#]+/01/[0-9]{14}(?:[/?#]|$)"
+        },
+        "dfc_enterprise_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "allergens": {
+          "$ref": "#/$defs/AllergenStates"
+        },
+        "verification_tier": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "present_additives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:e[0-9]{3,4}[a-z]?|ins-[0-9]{3,4}[a-z]?|cas-[0-9]{2,7}-[0-9]{2}-[0-9])$"
+          },
+          "uniqueItems": true
+        },
+        "upf_score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Certification"
+          },
+          "uniqueItems": true
+        },
+        "dietary_laws": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CulturalLaw"
+          },
+          "uniqueItems": true
+        },
+        "source_doc_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "type",
+        "sku_uri",
+        "name",
+        "ingredient_concept_uri",
+        "dfc_enterprise_uri",
+        "allergens",
+        "verification_tier",
+        "present_additives",
+        "upf_score",
+        "certifications",
+        "dietary_laws",
+        "source_doc_sha256"
+      ],
+      "if": {
+        "not": {
+          "required": [
+            "gtin"
+          ]
+        }
+      },
+      "then": {
+        "required": [
+          "gs1_digital_link"
+        ]
+      }
+    },
+    "SiUnit": {
+      "type": "string",
+      "enum": [
+        "g",
+        "ml",
+        "each"
+      ]
+    },
+    "AllergenStates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "milk": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "eggs": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "fish": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "crustacean_shellfish": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "tree_nuts": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "peanuts": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "wheat": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "soybeans": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "sesame": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "gluten": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "sulfites": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "mustard": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "celery": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "lupin": {
+          "$ref": "#/$defs/AllergenState"
+        },
+        "molluscs": {
+          "$ref": "#/$defs/AllergenState"
+        }
+      },
+      "required": [],
+      "minProperties": 1
+    },
+    "AllergenState": {
+      "type": "string",
+      "enum": [
+        "CONTAINS",
+        "MAY_CONTAIN",
+        "FREE_FROM",
+        "UNKNOWN"
+      ]
+    },
+    "NutritionPer100g": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calories": {
+          "type": "number",
+          "minimum": 0
+        },
+        "protein_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "carbs_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fat_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fiber_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sodium_mg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sugars_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "added_sugars_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "saturated_fat_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "potassium_mg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "phosphorus_mg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "calcium_mg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "iron_mg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "vitamin_d_mcg": {
+          "type": "number",
+          "minimum": 0
+        },
+        "vitamin_k_mcg": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "minProperties": 1
+    },
+    "Certification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "certificate_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "expires_on": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "code",
+        "issuer"
+      ]
+    },
+    "CulturalLaw": {
+      "type": "string",
+      "enum": [
+        "HALAL",
+        "KOSHER",
+        "JAIN",
+        "HINDU_VEGETARIAN"
+      ]
+    }
+  }
+}

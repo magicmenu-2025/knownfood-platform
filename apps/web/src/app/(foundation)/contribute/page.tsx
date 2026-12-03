@@ -1,0 +1,89 @@
+// Render editorial metadata with the deployment runtime SITE_URL.
+export const dynamic = "force-dynamic";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { BookOpen, FlaskConical, Sprout, PencilLine } from "lucide-react";
+import { ContributionForm } from "@/components/contribution-form";
+
+export const metadata: Metadata = {
+  title: "Contribute to Knowing Food",
+  description:
+    "Prepare a contribution brief for food information, recipes, kitchen research or corrections. Keep sources and sharing rights clear.",
+  alternates: { canonical: "/contribute" },
+};
+
+export default function ContributePage() {
+  return (
+    <div className="foundation-page">
+      <header className="editorial-section">
+        <p className="page-kicker">CONTRIBUTE TO THE COMMONS</p>
+        <h1 className="editorial-title">
+          Bring what you know
+          <br />
+          <em>to the table.</em>
+        </h1>
+        <p className="editorial-lead">
+          A useful commons grows through the people who know their food, care about
+          their recipes, and learn from their kitchens.
+        </p>
+      </header>
+
+      <section className="editorial-section" aria-labelledby="ways-heading">
+        <p className="section-eyebrow">MANY WAYS TO HELP</p>
+        <h2 id="ways-heading" className="section-title">Start with the knowledge you can share.</h2>
+        <div className="editorial-grid">
+          <article className="editorial-panel">
+            <Sprout size={24} aria-hidden="true" />
+            <h3>Product information</h3>
+            <p>
+              Help document ingredients, product specifications and sourcing
+              context, whether you are a manufacturer, supplier or local producer.
+            </p>
+          </article>
+          <article className="editorial-panel">
+            <BookOpen size={24} aria-hidden="true" />
+            <h3>Recipes</h3>
+            <p>
+              Share a recipe you created or are authorized to contribute, including
+              its quantities, methods, yield and source information.
+            </p>
+          </article>
+          <article className="editorial-panel">
+            <FlaskConical size={24} aria-hidden="true" />
+            <h3>Kitchen knowledge</h3>
+            <p>
+              Document research or measured observations with enough context to
+              understand the conditions, result and limitations.
+            </p>
+          </article>
+          <article className="editorial-panel">
+            <PencilLine size={24} aria-hidden="true" />
+            <h3>Corrections</h3>
+            <p>
+              Identify a missing source, unclear instruction or product record that
+              needs attention. Include a record link and supporting evidence.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section className="editorial-section" aria-labelledby="brief-heading">
+        <p className="section-eyebrow">YOUR CONTRIBUTION BRIEF</p>
+        <h2 id="brief-heading" className="section-title">Give your knowledge some context.</h2>
+        <p>
+          Use this form to prepare a contribution or research partnership brief
+          you can review and share.
+          Downloading creates a JSON file on your device. It does not upload your
+          information, submit a contribution or grant a license.
+        </p>
+        <p className="subtle-note">
+          Include material you are authorized to share. Leave out health
+          information, credentials, private employee records and confidential
+          commercial terms. Read our{" "}
+          <Link className="text-link" href="/transparency">sources and privacy principles</Link>.
+        </p>
+        <ContributionForm />
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,734 @@
+/* Original KnownFood product and API styles, scoped to the food surface. */
+.knownfood-surface {
+  --ink: #172f27;
+  --green: #245742;
+  --line: #d5d8cd;
+  --muted: #56685c;
+  --paper: #faf9f3;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+}
+.knownfood-surface * {
+  box-sizing: border-box;
+}
+.knownfood-surface {
+  margin: 0;
+}
+.knownfood-surface a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.knownfood-surface a:hover {
+  text-decoration: underline;
+}
+.knownfood-surface button,
+.knownfood-surface a,
+.knownfood-surface input,
+.knownfood-surface select,
+.knownfood-surface textarea,
+.knownfood-surface summary {
+  outline-offset: 4px;
+}
+.knownfood-surface button {
+  cursor: pointer;
+}
+.knownfood-surface button:disabled {
+  opacity: 0.65;
+}
+.knownfood-surface .wrap {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+.knownfood-surface header {
+  border-bottom: 1px solid var(--line);
+}
+.knownfood-surface nav,
+.knownfood-surface footer .wrap,
+.knownfood-surface .sectionhead,
+.knownfood-surface .sheetbar,
+.knownfood-surface .panelhead,
+.knownfood-surface .cardtop,
+.knownfood-surface .cardfoot,
+.knownfood-surface .row,
+.knownfood-surface .pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.knownfood-surface nav {
+  height: 78px;
+}
+.knownfood-surface .wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-family: "Instrument Serif", serif;
+  font-size: 33px;
+  letter-spacing: -1px;
+  font-weight: 400;
+}
+.knownfood-surface .wordmark svg {
+  margin-right: 8px;
+  color: #477048;
+}
+.knownfood-surface .wordmark span {
+  color: #708575;
+}
+.knownfood-surface .navlinks,
+.knownfood-surface .pills,
+.knownfood-surface .examples,
+.knownfood-surface .badges,
+.knownfood-surface .sectionhead a,
+.knownfood-surface .devlink,
+.knownfood-surface button,
+.knownfood-surface .notice,
+.knownfood-surface .panelhead,
+.knownfood-surface .pager a,
+.knownfood-surface aside h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.knownfood-surface .navlinks {
+  gap: 25px;
+  font-size: 14px;
+}
+.knownfood-surface .devlink {
+  border: 1px solid #abbbaa;
+  padding: 8px 14px;
+  border-radius: 5px;
+}
+.knownfood-surface .hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 6%;
+  align-items: center;
+  padding: 54px 0 32px;
+}
+.knownfood-surface .kicker,
+.knownfood-surface h4,
+.knownfood-surface legend {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.knownfood-surface .kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #44634f;
+}
+.knownfood-surface .dot {
+  background: #56875c;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+}
+.knownfood-surface h1,
+.knownfood-surface h2,
+.knownfood-surface h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.knownfood-surface .hero h1 {
+  font-size: clamp(64px, 7.5vw, 110px);
+  margin: 18px 0;
+}
+.knownfood-surface .hero em {
+  color: #4a734e;
+}
+.knownfood-surface .lede {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 540px;
+  margin-bottom: 24px;
+}
+.knownfood-surface .hero figure {
+  margin: 0;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e0e3d5;
+}
+.knownfood-surface .hero figure img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+.knownfood-surface .hero figcaption {
+  background: #263f31;
+  color: #fff9eb;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  font-size: 12px;
+}
+.knownfood-surface .hero figcaption span:last-child {
+  margin-left: auto;
+  font-style: italic;
+}
+.knownfood-surface .searchbox {
+  position: relative;
+}
+.knownfood-surface .searchline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 15px;
+  border: 1px solid #94a591;
+  border-radius: 7px;
+  background: #fff;
+}
+.knownfood-surface .searchline input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 8px 0;
+}
+.knownfood-surface .searchline button,
+.knownfood-surface button {
+  border: 0;
+  background: var(--green);
+  color: white;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+}
+.knownfood-surface .examples {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.knownfood-surface .examples a,
+.knownfood-surface .mission a,
+.knownfood-surface .panel a {
+  text-decoration: underline;
+}
+.knownfood-surface .suggest {
+  position: absolute;
+  z-index: 3;
+  background: white;
+  border: 1px solid var(--line);
+  width: 100%;
+  box-shadow: 0 8px 25px #14271822;
+}
+.knownfood-surface .suggest a {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+.knownfood-surface .pills {
+  flex-wrap: wrap;
+  margin: 10px 0 24px;
+}
+.knownfood-surface .pills a,
+.knownfood-surface .pills button {
+  font-size: 13px;
+  border-radius: 20px;
+  padding: 7px 13px;
+  border: 1px solid #c0cabb;
+  background: #f1f3e9;
+  color: var(--ink);
+}
+.knownfood-surface .pills a:hover,
+.knownfood-surface .pills button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.knownfood-surface .stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--line);
+  padding: 20px 0;
+}
+.knownfood-surface .stats > div {
+  display: grid;
+  grid-template-columns: 28px auto;
+  column-gap: 10px;
+  align-items: center;
+  border-right: 1px solid var(--line);
+  padding-left: 8%;
+}
+.knownfood-surface .stats > div:last-child {
+  border: none;
+}
+.knownfood-surface .stats strong {
+  font:
+    38px "Instrument Serif",
+    serif;
+}
+.knownfood-surface .stats span {
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--muted);
+}
+.knownfood-surface .sectionhead {
+  margin: 38px 0 18px;
+}
+.knownfood-surface .sectionhead a {
+  font-size: 14px;
+}
+.knownfood-surface h2 {
+  font-size: 37px;
+}
+.knownfood-surface h3 {
+  font-size: 27px;
+}
+.knownfood-surface .cards,
+.knownfood-surface .tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.knownfood-surface .card,
+.knownfood-surface .panel,
+.knownfood-surface aside {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fffef9;
+  padding: 22px;
+}
+.knownfood-surface .card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.knownfood-surface .card:hover {
+  border-color: #859d84;
+  text-decoration: none;
+}
+.knownfood-surface .iconbox {
+  display: grid;
+  place-items: center;
+  background: #e7eedf;
+  color: #4d744e;
+  border-radius: 5px;
+  width: 42px;
+  height: 42px;
+}
+.knownfood-surface .tag,
+.knownfood-surface .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.knownfood-surface .tag {
+  color: #526342;
+  background: #eef0e3;
+}
+.knownfood-surface .card p,
+.knownfood-surface .panel p,
+.knownfood-surface .mission p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.knownfood-surface .card p {
+  margin: 0;
+}
+.knownfood-surface .cardfoot {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: auto;
+  font-size: 14px;
+}
+.knownfood-surface .badges {
+  flex-wrap: wrap;
+}
+.knownfood-surface .contains,
+.knownfood-surface .notice {
+  background: #f9e4df;
+  color: #862e27;
+}
+.knownfood-surface .may {
+  background: #faeac3;
+  color: #744a0a;
+}
+.knownfood-surface .nii {
+  background: #e3ecf8;
+  color: #354f74;
+}
+.knownfood-surface .free {
+  background: #dcefe1;
+  color: #185b37;
+}
+.knownfood-surface .unknown {
+  background: #e9eae4;
+  color: #4c544d;
+}
+.knownfood-surface small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.knownfood-surface .mission {
+  display: flex;
+  gap: 20px;
+  padding: 32px;
+  background: #e5ebdf;
+  border-radius: 6px;
+  margin: 35px 0;
+}
+.knownfood-surface .mission h2 {
+  font-size: 30px;
+}
+.knownfood-surface .mission p {
+  max-width: 850px;
+}
+.knownfood-surface .sub {
+  padding-block: 36px;
+}
+.knownfood-surface .sub h1 {
+  font-size: clamp(44px, 6vw, 78px);
+  margin: 18px 0;
+}
+.knownfood-surface .sub .kicker {
+  margin-top: 22px;
+}
+.knownfood-surface .searchlayout {
+  margin: 22px 0;
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  gap: 24px;
+}
+.knownfood-surface .searchlayout aside {
+  align-self: start;
+}
+.knownfood-surface .group,
+.knownfood-surface fieldset,
+.knownfood-surface .toggle {
+  display: block;
+  margin-block: 16px;
+}
+.knownfood-surface .group,
+.knownfood-surface legend {
+  font-weight: 600;
+}
+.knownfood-surface legend {
+  margin-bottom: 8px;
+}
+.knownfood-surface fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 6px 0;
+  text-transform: capitalize;
+  font-size: 14px;
+}
+.knownfood-surface input[type="checkbox"] {
+  accent-color: var(--green);
+}
+.knownfood-surface select,
+.knownfood-surface textarea,
+.knownfood-surface .panel input {
+  padding: 8px;
+  border: 1px solid #a7b2a6;
+  border-radius: 4px;
+  background: white;
+  max-width: 100%;
+}
+.knownfood-surface .group select,
+.knownfood-surface .panel label select,
+.knownfood-surface .panel label textarea,
+.knownfood-surface .panel label input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+}
+.knownfood-surface .panel textarea {
+  min-height: 80px;
+}
+.knownfood-surface .searchlayout .results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.knownfood-surface aside button {
+  margin: 14px 8px 0 0;
+}
+.knownfood-surface aside a {
+  font-size: 13px;
+  text-decoration: underline;
+}
+.knownfood-surface .pager {
+  justify-content: center;
+  margin: 20px;
+}
+.knownfood-surface .sheetbar {
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+}
+.knownfood-surface .sheetbar select {
+  margin-left: 6px;
+}
+.knownfood-surface .panel {
+  margin-block: 16px;
+}
+.knownfood-surface .panelhead {
+  justify-content: flex-start;
+}
+.knownfood-surface .panel h4 {
+  margin: 20px 0 8px;
+}
+.knownfood-surface .matrix,
+.knownfood-surface .clinical {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.knownfood-surface .matrix > div,
+.knownfood-surface .clinical > div {
+  background: #fffef9;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+  text-transform: capitalize;
+}
+.knownfood-surface .matrix + small,
+.knownfood-surface .panel > small {
+  margin-top: 10px;
+}
+.knownfood-surface .twocol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.knownfood-surface .panel .row {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.knownfood-surface .clinical strong {
+  font-size: 15px;
+}
+.knownfood-surface .fact {
+  border-block: 3px solid var(--ink);
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 23px;
+}
+.knownfood-surface .notice {
+  padding: 13px;
+  border-radius: 4px;
+  margin-block: 14px;
+}
+.knownfood-surface .tree,
+.knownfood-surface .tree ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+.knownfood-surface .tree summary {
+  cursor: pointer;
+}
+.knownfood-surface .tree li {
+  padding: 4px;
+}
+.knownfood-surface .tiers {
+  grid-template-columns: repeat(4, 1fr);
+}
+.knownfood-surface .tiers strong {
+  display: block;
+  font:
+    32px "Instrument Serif",
+    serif;
+  margin-top: 14px;
+}
+.knownfood-surface .key,
+.knownfood-surface pre {
+  display: block;
+  background: #1e352a;
+  color: #eaf4df;
+  padding: 14px;
+  border-radius: 5px;
+  overflow: auto;
+  max-height: 450px;
+  margin: 14px 0;
+  font-size: 13px;
+}
+.knownfood-surface .panel label {
+  display: block;
+  margin-block: 8px;
+}
+.knownfood-surface .panel p {
+  margin: 10px 0;
+}
+.knownfood-surface footer {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 22px 0;
+}
+.knownfood-surface footer span,
+.knownfood-surface footer a:last-child {
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .knownfood-surface .hero {
+    gap: 20px;
+  }
+  .knownfood-surface .hero figure img {
+    height: 310px;
+  }
+  .knownfood-surface .searchlayout {
+    grid-template-columns: 190px 1fr;
+  }
+  .knownfood-surface .cards,
+  .knownfood-surface .tiers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .knownfood-surface .searchlayout .results {
+    grid-template-columns: 1fr;
+  }
+  .knownfood-surface .twocol {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .knownfood-surface nav {
+    height: auto;
+    padding: 13px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .knownfood-surface .navlinks {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .knownfood-surface .wordmark {
+    font-size: 27px;
+  }
+  .knownfood-surface .devlink {
+    padding: 5px;
+  }
+  .knownfood-surface .hero,
+  .knownfood-surface .searchlayout,
+  .knownfood-surface .cards,
+  .knownfood-surface .tiers {
+    grid-template-columns: 1fr;
+  }
+  .knownfood-surface .hero {
+    padding: 28px 0 12px;
+  }
+  .knownfood-surface .hero figure img {
+    height: 185px;
+  }
+  .knownfood-surface .hero h1 {
+    font-size: 67px;
+  }
+  .knownfood-surface .stats > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .knownfood-surface .stats strong {
+    font-size: 30px;
+  }
+  .knownfood-surface .stats span {
+    font-size: 11px;
+  }
+  .knownfood-surface .matrix,
+  .knownfood-surface .clinical {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .knownfood-surface .panel,
+  .knownfood-surface .card,
+  .knownfood-surface aside {
+    padding: 16px;
+  }
+  .knownfood-surface .sub h1 {
+    overflow-wrap: anywhere;
+  }
+  .knownfood-surface .sheetbar,
+  .knownfood-surface footer .wrap {
+    flex-wrap: wrap;
+  }
+  .knownfood-surface .sectionhead h2 {
+    font-size: 31px;
+  }
+  .knownfood-surface .tiers {
+    gap: 0;
+  }
+  .knownfood-surface .hero .lede {
+    font-size: 17px;
+  }
+}
+
+/* The shared LibreKitchen stylesheet has form and layout defaults. Keep those
+   defaults from changing the original product-sheet and catalog controls. */
+.knownfood-surface {
+  color-scheme: light;
+  font-family: var(--sans);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.knownfood-surface .wrap {
+  padding-inline: 0;
+}
+.knownfood-surface .searchlayout {
+  grid-template-columns: 235px minmax(0, 1fr);
+}
+.knownfood-surface .searchlayout > section,
+.knownfood-surface .twocol > section {
+  min-width: 0;
+}
+.knownfood-surface input[type="checkbox"] {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+.knownfood-surface .toggle,
+.knownfood-surface .sheetbar label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.knownfood-surface .sheetbar label {
+  flex-wrap: wrap;
+}
+.knownfood-surface .sheetbar select {
+  width: auto;
+  margin: 0;
+}
+.knownfood-surface .tag,
+.knownfood-surface .badge {
+  border: 0;
+}
+.knownfood-surface .panel .row {
+  margin: 0;
+}
+.knownfood-surface .tiers .panel {
+  min-width: 0;
+}
+.knownfood-surface .key {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .knownfood-surface .searchlayout {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .knownfood-surface .searchlayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

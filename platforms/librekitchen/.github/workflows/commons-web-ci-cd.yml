@@ -1,0 +1,114 @@
+name: Commons web CI and deployment
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Deployment environment
+        type: choice
+        required: true
+        options: [staging, prod]
+permissions:
+  contents: read
+
+jobs:
+  commons-web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/commons-web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_MOCK_MODE: "true"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: apps/commons-web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: apps/commons-web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm lint && pnpm test:unit && pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: commons-web-browser-traces
+          path: apps/commons-web/test-results
+          if-no-files-found: ignore
+          retention-days: 5
+      - run: docker build -t librekitchen-web:ci .
+      - run: |
+          docker run -d --name commons --publish 127.0.0.1:3000:3000 librekitchen-web:ci
+          curl --fail --retry 12 --retry-all-errors --retry-delay 1 http://localhost:3000/api/health
+
+  configuration:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (vars.AWS_DEPLOY_ENVIRONMENT == 'staging' || vars.AWS_DEPLOY_ENVIRONMENT == 'prod')))
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment || vars.AWS_DEPLOY_ENVIRONMENT }}
+    outputs:
+      enabled: ${{ steps.settings.outputs.enabled }}
+    steps:
+      - id: settings
+        env:
+          ROLE: ${{ vars.AWS_ROLE_APP_DEPLOY }}
+        run: |
+          if [ -n "$ROLE" ]; then echo 'enabled=true' >> "$GITHUB_OUTPUT"; fi
+
+  release:
+    needs: [commons-web, configuration]
+    if: needs.configuration.outputs.enabled == 'true'
+    runs-on: ubuntu-24.04-arm
+    environment: ${{ inputs.environment || vars.AWS_DEPLOY_ENVIRONMENT }}
+    concurrency:
+      group: librekitchen-deploy-${{ inputs.environment || vars.AWS_DEPLOY_ENVIRONMENT }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ENVIRONMENT: ${{ inputs.environment || vars.AWS_DEPLOY_ENVIRONMENT }}
+      DOMAIN: ${{ vars.LIBREKITCHEN_DOMAIN || 'librekitchen.org' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_APP_DEPLOY }}
+          aws-region: us-east-1
+          allowed-account-ids: '935087864170'
+          mask-aws-account-id: true
+      - id: login
+        uses: aws-actions/amazon-ecr-login@v2
+      - uses: docker/setup-buildx-action@v4
+      - name: Check immutable release tag
+        id: existing
+        run: |
+          repo="librekitchen-web-$ENVIRONMENT"
+          digest=$(aws ecr batch-get-image --repository-name "$repo" --image-ids imageTag="$GITHUB_SHA" --query 'images[0].imageId.imageDigest' --output text)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Publish ARM64 image
+        if: steps.existing.outputs.digest == 'None'
+        uses: docker/build-push-action@v7
+        with:
+          context: apps/commons-web
+          file: apps/commons-web/Dockerfile
+          platforms: linux/arm64
+          provenance: false
+          sbom: false
+          push: true
+          tags: ${{ steps.login.outputs.registry }}/librekitchen-web-${{ env.ENVIRONMENT }}:${{ github.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'boto3>=1.35,<2'
+      - name: Roll out verified digest and smoke test
+        run: |
+          digest=$(aws ecr describe-images --repository-name "librekitchen-web-$ENVIRONMENT" --image-ids imageTag="$GITHUB_SHA" --query 'imageDetails[0].imageDigest' --output text)
+          python infra/scripts/deploy.py web "$ENVIRONMENT" "$digest" "$DOMAIN"

@@ -12,26 +12,46 @@ terraform {
 }
 variable "config" {
   type = object({
-    account_id                   = string
-    magicmenu_account_id         = string
-    zone_id                      = string
-    certificate_arn              = string
-    domain                       = string
-    api_image                    = string
-    worker_image                 = string
-    worker_repo_arn              = string
-    web_image                    = string
-    api_secret_arn               = string
-    worker_secret_arn            = string
-    instance_class               = optional(string, "db.t4g.medium")
-    worker_cpu                   = optional(number, 1024)
-    worker_memory                = optional(number, 2048)
-    worker_ephemeral_storage_gib = optional(number, 30)
-    ingest_alert_topic_arn       = optional(string, "")
-    ingest_batch_size            = optional(number, 1000)
-    schedules_enabled            = optional(bool, false)
-    feed_secret_arn              = optional(string, "")
+    account_id                      = string
+    magicmenu_account_id            = string
+    zone_id                         = string
+    certificate_arn                 = string
+    domain                          = string
+    web_domain                      = optional(string)
+    web_zone_id                     = optional(string)
+    web_certificate_arn             = optional(string)
+    librekitchen_api_url            = optional(string, "https://api.librekitchen.org")
+    librekitchen_ws_url             = optional(string, "wss://ws.librekitchen.org")
+    librekitchen_ws_transport       = optional(string, "apigateway")
+    librekitchen_mock_mode          = optional(bool, false)
+    knownfood_offers_api_url        = optional(string, "")
+    reservation_partners_secret_arn = optional(string, "")
+    api_image                       = string
+    worker_image                    = string
+    worker_repo_arn                 = string
+    web_image                       = string
+    api_secret_arn                  = string
+    worker_secret_arn               = string
+    instance_class                  = optional(string, "db.t4g.medium")
+    worker_cpu                      = optional(number, 1024)
+    worker_memory                   = optional(number, 2048)
+    worker_ephemeral_storage_gib    = optional(number, 30)
+    ingest_alert_topic_arn          = optional(string, "")
+    ingest_batch_size               = optional(number, 1000)
+    schedules_enabled               = optional(bool, false)
+    feed_secret_arn                 = optional(string, "")
   })
+  validation {
+    condition = (
+      alltrue([for value in [var.config.web_domain, var.config.web_zone_id, var.config.web_certificate_arn] : value == null]) ||
+      alltrue([for value in [var.config.web_domain, var.config.web_zone_id, var.config.web_certificate_arn] : try(trimspace(value) != "", false)])
+    )
+    error_message = "Set web_domain, web_zone_id and web_certificate_arn together to nonempty values, or omit all three to retain the existing web domain."
+  }
+  validation {
+    condition     = var.config.web_certificate_arn == null || can(regex("^arn:aws:acm:us-east-1:${var.config.account_id}:certificate/[A-Za-z0-9-]+$", var.config.web_certificate_arn))
+    error_message = "The optional web certificate must be a us-east-1 ACM certificate owned by the KnownFood account."
+  }
   validation {
     condition     = can(regex("^[0-9]{12}$", var.config.account_id)) && can(regex("^[0-9]{12}$", var.config.magicmenu_account_id)) && var.config.account_id != var.config.magicmenu_account_id
     error_message = "Supply distinct verified KnownFood and MagicMenu account IDs."

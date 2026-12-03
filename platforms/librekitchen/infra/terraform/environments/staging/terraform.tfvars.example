@@ -1,0 +1,10 @@
+environment = "staging"
+nat_mode = "fck_nat"
+enable_ecs_web = true
+enable_rds_proxy = false
+alert_email = "dusty+librekitchen@magicmenu.ai"
+# First apply only. Enable both after NS delegation and immutable image publication.
+enable_dns_validation_wait = false
+enable_compute = false
+# api_image = "@sha256:<release digest>"
+# web_image = "@sha256:<release digest>"

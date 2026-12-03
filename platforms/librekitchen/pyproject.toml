@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "librekitchen-platform"
+version = "0.4.0"
+description = "LibreKitchen versioned recipe commons"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.13,<2",
+    "asyncpg>=0.29,<1",
+    "cryptography>=43,<50",
+    "fastapi>=0.115,<1",
+    "httpx>=0.27,<1",
+    "jsonschema[format]>=4.23,<5",
+    "mangum>=0.19,<1",
+    "pydantic>=2.9,<3",
+    "pydantic-settings>=2.5,<3",
+    "semver>=3,<4",
+    "sqlalchemy[asyncio]>=2.0,<2.1",
+    "aiomqtt>=2.3,<3",
+    "websockets>=14,<17",
+    "uvicorn>=0.30,<1",
+]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.35,<2", "awslambdaric>=3.1,<5"]
+dev = ["fhirclient>=4.3,<5", "mypy>=1.12,<2", "pytest>=8,<10", "pytest-asyncio>=0.24,<2", "ruff>=0.9,<1"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "openfood_schemas*", "scripts*", "services*"]
+
+[tool.setuptools.package-data]
+openfood_schemas = ["py.typed", "_contracts/knownfood/*.json", "_contracts/librekitchen/*.json"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["openfood_schemas"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+follow_imports = "silent"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
