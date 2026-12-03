@@ -62,3 +62,17 @@ it("rejects a non-JSON body before sending a request", async () => {
   ).rejects.toThrow("Request body must be JSON serializable");
   expect(upstream).not.toHaveBeenCalled();
 });
+
+it("surfaces an unconnected offer service message to the preview instead of empty offers", async () => {
+  const detail = "A supplier-offer service is not connected for this site. Current supplier quotes are unavailable.";
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json(
+    { code: "SUPPLIER_OFFERS_NOT_CONNECTED", detail },
+    { status: 503 },
+  )));
+  await expect(
+    request({ demo: false, apiKey: "" }, "offers/search", {
+      ingredient_concept_uri: "kf:concept:pepitas",
+      channel_type: "RETAIL_SINGLE_UNIT",
+    }),
+  ).rejects.toThrow(detail);
+});

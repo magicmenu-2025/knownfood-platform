@@ -1,32 +1,34 @@
 variable "env" { type = string }
 variable "config" {
   type = object({
-    worker_cpu                   = optional(number, 1024)
-    worker_memory                = optional(number, 2048)
-    worker_ephemeral_storage_gib = optional(number, 30)
-    ingest_alert_topic_arn       = optional(string, "")
-    enable_offhours_rds_stop     = optional(bool, false)
-    account_id                   = string
-    zone_id                      = string
-    certificate_arn              = string
-    domain                       = string
-    web_domain                   = optional(string)
-    web_zone_id                  = optional(string)
-    web_certificate_arn          = optional(string)
-    librekitchen_api_url         = optional(string, "https://api.librekitchen.org")
-    librekitchen_ws_url          = optional(string, "wss://ws.librekitchen.org")
-    librekitchen_ws_transport    = optional(string, "apigateway")
-    librekitchen_mock_mode       = optional(bool, false)
-    api_image                    = string
-    worker_image                 = string
-    worker_repo_arn              = string
-    web_image                    = string
-    api_secret_arn               = string
-    worker_secret_arn            = string
-    instance_class               = optional(string, "db.t4g.medium")
-    ingest_batch_size            = optional(number, 1000)
-    schedules_enabled            = optional(bool, false)
-    feed_secret_arn              = optional(string, "")
+    worker_cpu                      = optional(number, 1024)
+    worker_memory                   = optional(number, 2048)
+    worker_ephemeral_storage_gib    = optional(number, 30)
+    ingest_alert_topic_arn          = optional(string, "")
+    enable_offhours_rds_stop        = optional(bool, false)
+    account_id                      = string
+    zone_id                         = string
+    certificate_arn                 = string
+    domain                          = string
+    web_domain                      = optional(string)
+    web_zone_id                     = optional(string)
+    web_certificate_arn             = optional(string)
+    librekitchen_api_url            = optional(string, "https://api.librekitchen.org")
+    librekitchen_ws_url             = optional(string, "wss://ws.librekitchen.org")
+    librekitchen_ws_transport       = optional(string, "apigateway")
+    librekitchen_mock_mode          = optional(bool, false)
+    knownfood_offers_api_url        = optional(string, "")
+    reservation_partners_secret_arn = optional(string, "")
+    api_image                       = string
+    worker_image                    = string
+    worker_repo_arn                 = string
+    web_image                       = string
+    api_secret_arn                  = string
+    worker_secret_arn               = string
+    instance_class                  = optional(string, "db.t4g.medium")
+    ingest_batch_size               = optional(number, 1000)
+    schedules_enabled               = optional(bool, false)
+    feed_secret_arn                 = optional(string, "")
   })
   validation {
     condition = (
@@ -100,20 +102,22 @@ variable "prepare_www_transfer" {
   default = false
 }
 module "web" {
-  prepare_www_transfer      = var.prepare_www_transfer
-  source                    = "../web"
-  redirect_www              = var.env == "prod"
-  name                      = local.name
-  account                   = local.c.account_id
-  domain                    = local.web_domain
-  api_domain                = local.api_domain
-  cert                      = local.web_certificate_arn
-  zone                      = local.web_zone_id
-  server_image              = local.c.web_image
-  librekitchen_api_url      = local.c.librekitchen_api_url
-  librekitchen_ws_url       = local.c.librekitchen_ws_url
-  librekitchen_ws_transport = local.c.librekitchen_ws_transport
-  librekitchen_mock_mode    = local.c.librekitchen_mock_mode
+  prepare_www_transfer            = var.prepare_www_transfer
+  source                          = "../web"
+  redirect_www                    = var.env == "prod"
+  name                            = local.name
+  account                         = local.c.account_id
+  domain                          = local.web_domain
+  api_domain                      = local.api_domain
+  cert                            = local.web_certificate_arn
+  zone                            = local.web_zone_id
+  server_image                    = local.c.web_image
+  librekitchen_api_url            = local.c.librekitchen_api_url
+  librekitchen_ws_url             = local.c.librekitchen_ws_url
+  librekitchen_ws_transport       = local.c.librekitchen_ws_transport
+  librekitchen_mock_mode          = local.c.librekitchen_mock_mode
+  knownfood_offers_api_url        = local.c.knownfood_offers_api_url
+  reservation_partners_secret_arn = local.c.reservation_partners_secret_arn
 }
 output "database_host" { value = module.database.host }
 output "admin_secret_arn" { value = module.database.admin_secret_arn }

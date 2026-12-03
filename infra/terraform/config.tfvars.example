@@ -9,6 +9,8 @@ config = {
   # Use knowingfood.org in prod or staging.knowingfood.org in staging.
   # Keep domain, zone_id and certificate_arn above for the existing API.
   # The web certificate must cover the chosen web hostname and, in prod, www.
+  # This override replaces existing web aliases/records; prepare legacy-host
+  # continuity before cutover. It does not itself create old-domain redirects.
   # web_domain          = "staging.knowingfood.org"
   # web_zone_id         = "Z_REPLACE"
   # web_certificate_arn = "arn:aws:acm:us-east-1:111111111111:certificate/REPLACE"
@@ -20,6 +22,13 @@ config = {
   # librekitchen_ws_url       = "wss://ws.librekitchen.org"
   # librekitchen_ws_transport = "apigateway" # Use native only for a native WS backend.
   # librekitchen_mock_mode    = false        # true explicitly selects fixture mode.
+  # The food product API does not implement supplier-offer search. Leave empty
+  # until a separate compatible offer service has been verified.
+  # knownfood_offers_api_url = "https://offers.example.org"
+  # Optional guest-reservation partner map. Create the secret outside Terraform
+  # using aws/secretsmanager encryption; include its complete generated suffix.
+  # The module grants read access to only this KnownFood-owned us-east-1 secret.
+  # reservation_partners_secret_arn = "arn:aws:secretsmanager:us-east-1:111111111111:secret:staging/knownfood-reservations-a1B2c3"
   api_image            = "111111111111.dkr.ecr.us-east-1.amazonaws.com/knownfood-backend@sha256:REPLACE"
   worker_image         = "111111111111.dkr.ecr.us-east-1.amazonaws.com/knownfood-backend@sha256:REPLACE"
   worker_repo_arn      = "arn:aws:ecr:us-east-1:111111111111:repository/knownfood-backend"

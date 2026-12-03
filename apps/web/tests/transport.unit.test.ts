@@ -6,17 +6,32 @@ import { NextRequest } from "next/server";
 import { GET as stream } from "../src/app/api/telemetry/[twinId]/route";
 import { GET, POST } from "../src/app/api/platform/v1/[...path]/route";
 import { backend, websocketBase } from "../src/lib/server";
+vi.mock("server-only", () => ({}));
 const twin = "00000000-0000-4000-8000-000000000001",
   reservation = "00000000-0000-4000-8000-000000000002",
+  approvedRevision = "00000000-0000-4000-8000-000000000003",
   site = "https://knowingfood.org";
 const context = (path: string) => ({
   params: Promise.resolve({ path: path.split("/") }),
 });
+const offerRequest = () =>
+  new NextRequest("http://127.0.0.1:8080/api/platform/v1/offers/search", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-api-key": "private-workspace-key",
+      origin: site,
+    },
+    body: '{"ingredient_concept_uri":"kf:concept:pepitas","channel_type":"RETAIL_SINGLE_UNIT"}',
+  });
 beforeEach(() => {
   vi.stubEnv("SITE_URL", site);
   vi.stubEnv("LIBREKITCHEN_API_URL", undefined);
   vi.stubEnv("LIBREKITCHEN_WS_URL", undefined);
   vi.stubEnv("KNOWNFOOD_API_URL", undefined);
+  vi.stubEnv("KNOWNFOOD_OFFERS_API_URL", undefined);
+  vi.stubEnv("RESERVATION_PARTNERS_SECRET_ARN", undefined);
+  vi.stubEnv("RESERVATION_PARTNERS_JSON", undefined);
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -57,7 +72,7 @@ it.each([
 it("scopes guest handoff credentials to the configured twin, dish and resulting card", async () => {
   vi.stubEnv(
     "RESERVATION_PARTNERS_JSON",
-    JSON.stringify({ [twin]: { apiKey: "partner-key", menu: ["approved"] } }),
+    JSON.stringify({ [twin]: { apiKey: "partner-key", menu: [approvedRevision] } }),
   );
   const upstream = vi.fn(async () => Response.json({ id: reservation }));
   vi.stubGlobal("fetch", upstream);
@@ -83,7 +98,7 @@ it("scopes guest handoff credentials to the configured twin, dish and resulting 
     );
   expect((await submit("other")).status).toBe(403);
   expect(upstream).not.toHaveBeenCalled();
-  const result = await submit("approved");
+  const result = await submit(approvedRevision);
   expect(upstream).toHaveBeenCalledWith(
     expect.stringContaining("/v1/reservations/persona-handoff"),
     expect.objectContaining({
@@ -117,52 +132,96 @@ it("scopes guest handoff credentials to the configured twin, dish and resulting 
     expect.objectContaining({ headers: {} }),
   );
 });
-it("keeps KnownFood offer search public even with a workspace key", async () => {
+it.each([undefined, ""])("reports an unconnected offer service without falling back to the product API (%s)", async (configured) => {
+  vi.stubEnv("KNOWNFOOD_OFFERS_API_URL", configured);
+  vi.stubEnv("KNOWNFOOD_API_URL", "https://runtime-products.example/v1");
+  vi.stubEnv("NEXT_PUBLIC_KNOWNFOOD_API_URL", "https://build-products.example/v1");
+  const upstream = vi.fn();
+  vi.stubGlobal("fetch", upstream);
+  const response = await POST(offerRequest(), context("offers/search"));
+  expect(response.status).toBe(503);
+  expect(response.headers.get("cache-control")).toBe("private, no-store");
+  expect(await response.json()).toEqual({
+    code: "SUPPLIER_OFFERS_NOT_CONNECTED",
+    detail: "A supplier-offer service is not connected for this site. Current supplier quotes are unavailable.",
+  });
+  expect(upstream).not.toHaveBeenCalled();
+});
+it.each([
+  ["https://offers.example", "https://offers.example/v1/offers/search"],
+  ["https://offers.example/v1/", "https://offers.example/v1/offers/search"],
+  ["https://offers.example/staging/v1", "https://offers.example/staging/v1/offers/search"],
+])("uses the explicit offer service without forwarding the workspace key (%s)", async (configured, endpoint) => {
   const upstream = vi.fn(async () => Response.json({ results: [] }));
   vi.stubGlobal("fetch", upstream);
-  vi.stubEnv("NEXT_PUBLIC_KNOWNFOOD_API_URL", "https://knownfood.example/v1");
-  await POST(
-    new NextRequest("http://site", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": "private",
-        origin: site,
-      },
-      body: '{"ingredient_concept_uri":"kf:concept:pepitas","channel_type":"RETAIL_SINGLE_UNIT"}',
-    }),
-    context("offers/search"),
-  );
+  vi.stubEnv("KNOWNFOOD_OFFERS_API_URL", configured);
+  vi.stubEnv("KNOWNFOOD_API_URL", "https://runtime-products.example/v1");
+  vi.stubEnv("NEXT_PUBLIC_KNOWNFOOD_API_URL", "https://build-products.example/v1");
+  const response = await POST(offerRequest(), context("offers/search"));
   expect(upstream).toHaveBeenCalledWith(
-    "https://knownfood.example/v1/offers/search",
+    endpoint,
     expect.objectContaining({
       headers: { "Content-Type": "application/json" },
+      method: "POST",
+      body: '{"ingredient_concept_uri":"kf:concept:pepitas","channel_type":"RETAIL_SINGLE_UNIT"}',
+      cache: "no-store",
+      redirect: "error",
     }),
   );
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({ results: [] });
 });
-it("uses runtime service origins before build-time public fallbacks", async () => {
+it.each([
+  "not a URL",
+  "http://offers.example",
+  "https://user:secret@offers.example",
+  "https://offers.example?token=secret",
+  "https://offers.example#fragment",
+])("rejects an invalid offer service connection without a request (%s)", async (configured) => {
+  vi.stubEnv("KNOWNFOOD_OFFERS_API_URL", configured);
+  const upstream = vi.fn();
+  vi.stubGlobal("fetch", upstream);
+  const response = await POST(offerRequest(), context("offers/search"));
+  expect(response.status).toBe(503);
+  expect(await response.json()).toMatchObject({
+    code: "SUPPLIER_OFFERS_CONFIGURATION_INVALID",
+  });
+  expect(upstream).not.toHaveBeenCalled();
+});
+it.each([404, 500])("reports offer service failure without inventing an empty result (HTTP %s)", async (status) => {
+  vi.stubEnv("KNOWNFOOD_OFFERS_API_URL", "https://offers.example");
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ detail: "Not Found" }, { status })));
+  const response = await POST(offerRequest(), context("offers/search"));
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({
+    code: "SUPPLIER_OFFERS_UNAVAILABLE",
+    detail: "Supplier-offer search is unavailable. No current supplier quotes could be retrieved.",
+  });
+});
+it("reports an incompatible offer response instead of interpreting it as no matches", async () => {
+  vi.stubEnv("KNOWNFOOD_OFFERS_API_URL", "https://offers.example");
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ items: [] })));
+  const response = await POST(offerRequest(), context("offers/search"));
+  expect(response.status).toBe(503);
+  expect(await response.json()).toMatchObject({ code: "SUPPLIER_OFFERS_UNAVAILABLE" });
+});
+it("reports an unreachable offer service without exposing the connection error", async () => {
+  vi.stubEnv("KNOWNFOOD_OFFERS_API_URL", "https://offers.example");
+  vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("private connection details"); }));
+  const response = await POST(offerRequest(), context("offers/search"));
+  expect(response.status).toBe(503);
+  expect(await response.json()).toEqual({
+    code: "SUPPLIER_OFFERS_UNAVAILABLE",
+    detail: "Supplier-offer search is unavailable. No current supplier quotes could be retrieved.",
+  });
+});
+it("uses runtime LibreKitchen service origins before build-time public fallbacks", () => {
   vi.stubEnv("LIBREKITCHEN_API_URL", "https://runtime-libre.example/v1/");
   vi.stubEnv("NEXT_PUBLIC_LIBREKITCHEN_API_URL", "https://build-libre.example");
   vi.stubEnv("LIBREKITCHEN_WS_URL", "wss://runtime-socket.example/staging/");
   vi.stubEnv("NEXT_PUBLIC_LIBREKITCHEN_WS_URL", "wss://build-socket.example");
-  vi.stubEnv("KNOWNFOOD_API_URL", "https://runtime-food.example/v1/");
-  vi.stubEnv("NEXT_PUBLIC_KNOWNFOOD_API_URL", "https://build-food.example");
   expect(backend()).toBe("https://runtime-libre.example");
   expect(websocketBase()).toBe("wss://runtime-socket.example/staging");
-  const upstream = vi.fn(async () => Response.json({ results: [] }));
-  vi.stubGlobal("fetch", upstream);
-  await POST(
-    new NextRequest("http://127.0.0.1:8080/api/platform/v1/offers/search", {
-      method: "POST",
-      headers: { "content-type": "application/json", origin: site },
-      body: "{}",
-    }),
-    context("offers/search"),
-  );
-  expect(upstream).toHaveBeenCalledWith(
-    "https://runtime-food.example/v1/offers/search",
-    expect.any(Object),
-  );
   vi.stubEnv("LIBREKITCHEN_API_URL", undefined);
   vi.stubEnv("LIBREKITCHEN_WS_URL", undefined);
   expect(backend()).toBe("https://build-libre.example");

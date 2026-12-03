@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import seed from "../src/lib/seed.json";
 import {
   bounds,
@@ -8,6 +8,7 @@ import {
 } from "../src/lib/domain";
 import type { Dag, Diet, Reading } from "../src/types/api";
 import { cardTicket } from "../src/lib/server";
+vi.mock("server-only", () => ({}));
 const dags = seed.dags as unknown as Dag[],
   diets = seed.diets as unknown as Diet[];
 describe("compiler projections", () => {

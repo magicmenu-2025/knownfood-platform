@@ -34,10 +34,30 @@ variable "librekitchen_mock_mode" {
   type    = bool
   default = false
 }
+variable "knownfood_offers_api_url" {
+  description = "Optional verified supplier-offer service base URL; empty disables live offer preview."
+  type        = string
+  default     = ""
+  nullable    = false
+  validation {
+    condition     = var.knownfood_offers_api_url == "" || can(regex("^https://[^/?#@[:space:]]+(/[^?#[:space:]]*)?$", var.knownfood_offers_api_url))
+    error_message = "Use an HTTPS offer-service base URL without credentials, query parameters or fragments, or leave it empty."
+  }
+}
+variable "reservation_partners_secret_arn" {
+  description = "Optional full ARN of the KnownFood-owned, us-east-1 Secrets Manager partner JSON secret, encrypted with aws/secretsmanager."
+  type        = string
+  default     = ""
+  nullable    = false
+  validation {
+    condition     = var.reservation_partners_secret_arn == "" || can(regex("^arn:aws:secretsmanager:us-east-1:[0-9]{12}:secret:[A-Za-z0-9/_+=.@-]+-[A-Za-z0-9]{6}$", var.reservation_partners_secret_arn))
+    error_message = "Use a complete us-east-1 Secrets Manager secret ARN including its generated six-character suffix, or leave it empty."
+  }
+}
 locals {
   # Preserve the pinned LibreKitchen deployment's public service endpoints and
   # live-only mode. Each KnownFood environment can override these independently.
-  web_environment = {
+  web_environment = merge({
     KNOWNFOOD_API_URL         = "https://${var.api_domain}"
     SITE_URL                  = "https://${var.domain}"
     PORT                      = "8080"
@@ -47,7 +67,11 @@ locals {
     LIBREKITCHEN_WS_URL       = var.librekitchen_ws_url
     LIBREKITCHEN_WS_TRANSPORT = var.librekitchen_ws_transport
     NEXT_PUBLIC_MOCK_MODE     = tostring(var.librekitchen_mock_mode)
-  }
+    }, var.knownfood_offers_api_url == "" ? {} : {
+    KNOWNFOOD_OFFERS_API_URL = var.knownfood_offers_api_url
+    }, var.reservation_partners_secret_arn == "" ? {} : {
+    RESERVATION_PARTNERS_SECRET_ARN = var.reservation_partners_secret_arn
+  })
 }
 resource "aws_s3_bucket" "assets" { bucket = "${var.name}-${var.account}-web" }
 resource "aws_s3_bucket_public_access_block" "assets" {
@@ -81,6 +105,27 @@ resource "aws_iam_role_policy" "web" {
   role   = aws_iam_role.server.id
   policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"], Resource = "${aws_cloudwatch_log_group.web.arn}:*" }] })
 }
+resource "aws_iam_role_policy" "reservation_partners" {
+  count = var.reservation_partners_secret_arn == "" ? 0 : 1
+  name  = "${var.name}-reservation-partners"
+  role  = aws_iam_role.server.id
+  # Derived from IAM Policy Autopilot's GetSecretValue analysis. The supported
+  # secret uses aws/secretsmanager; no customer-managed KMS grant is required.
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["secretsmanager:GetSecretValue"]
+      Resource = [var.reservation_partners_secret_arn]
+    }]
+  })
+  lifecycle {
+    precondition {
+      condition     = startswith(var.reservation_partners_secret_arn, "arn:aws:secretsmanager:us-east-1:${var.account}:secret:")
+      error_message = "The reservation-partner secret must belong to this KnownFood account."
+    }
+  }
+}
 resource "aws_lambda_function" "web" {
   function_name = "${var.name}-web"
   package_type  = "Image"
@@ -91,7 +136,7 @@ resource "aws_lambda_function" "web" {
   environment {
     variables = local.web_environment
   }
-  depends_on = [aws_iam_role_policy.web]
+  depends_on = [aws_iam_role_policy.web, aws_iam_role_policy.reservation_partners]
 }
 resource "aws_lambda_function_url" "web" {
   function_name      = aws_lambda_function.web.function_name

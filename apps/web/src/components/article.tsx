@@ -593,7 +593,12 @@ function Offers({
   });
   return (
     <div className="stack">
-      <h3>KnownFood offers</h3>
+      <h3>Supplier offers</h3>
+      <p className="muted">
+        {s.demo
+          ? "These sample offers demonstrate comparison across channels; they are not current supplier quotes."
+          : "Preview offers across channels when a supplier-offer service is connected. KnownFood product price estimates are modeled benchmarks, not supplier quotes or confirmation of availability."}
+      </p>
       <label>
         Ingredient
         <select
@@ -610,7 +615,11 @@ function Offers({
           ))}
         </select>
       </label>
-      <button disabled={offers.isPending} onClick={() => offers.mutate()}>
+      <button
+        type="button"
+        disabled={offers.isPending}
+        onClick={() => offers.mutate()}
+      >
         Preview multi-channel offers
       </button>
       <ErrorText error={offers.error} />

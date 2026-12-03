@@ -1,4 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { reservationPartner } from "./reservation-partners";
+export { ReservationPartnersError } from "./reservation-partners";
 export const environment = (name: string) => process.env[name];
 const loopbackHosts = ["localhost", "127.0.0.1", "[::1]"];
 export function backend() {
@@ -81,12 +83,8 @@ export async function demoMode() {
     return true;
   }
 }
-type Partner = { apiKey: string; menu: string[]; name?: string };
-export function partner(twin: string): Partner | undefined {
-  const partners: Record<string, Partner> = JSON.parse(
-    process.env.RESERVATION_PARTNERS_JSON || "{}",
-  );
-  return Object.hasOwn(partners, twin) ? partners[twin] : undefined;
+export async function partner(twin: string) {
+  return reservationPartner(twin);
 }
 export function cardTicket(
   key: string,
@@ -98,18 +96,19 @@ export function cardTicket(
     .update(JSON.stringify(["prep-card", twin, id, expiry]))
     .digest("hex");
 }
-export function ticketKey(cookie: string, id: string) {
-  const [twin, end, signature] = cookie.split(".");
-  const p = partner(twin),
+export async function ticketKey(cookie: string, id: string) {
+  const [twin, end, signature, extra] = cookie.split("."),
     exp = Number(end);
   if (
-    !p ||
+    extra !== undefined ||
     !Number.isSafeInteger(exp) ||
     Date.now() >= exp ||
     !signature ||
     !/^[a-f0-9]{64}$/.test(signature)
   )
     return;
+  const p = await partner(twin);
+  if (!p) return;
   if (
     timingSafeEqual(
       Buffer.from(signature),

@@ -76,16 +76,17 @@ These are the existing displayed service tiers; this integration does not activa
 | Variable | Scope and behavior |
 | --- | --- |
 | `SITE_URL` | Established server runtime canonical website origin and the trusted origin for LibreKitchen browser mutations. Set it explicitly in production. Metadata falls back through `NEXT_PUBLIC_SITE_URL` to `https://knowingfood.org`, but that fallback does not authorize production mutations. Use an absolute HTTP(S) origin, with HTTPS in production. |
-| `KNOWNFOOD_API_URL` | Established server runtime origin for KnownFood product, search, recall and sitemap requests; it also takes precedence for LibreKitchen offer search. The product client defaults to `http://127.0.0.1:8000` when unset; production uses `https://api.knownfood.org`. Supply an origin without `/v1`. |
+| `KNOWNFOOD_API_URL` | Established server runtime origin for KnownFood product, search, recall and sitemap requests. The product client defaults to `http://127.0.0.1:8000` when unset; production uses `https://api.knownfood.org`. Supply an origin without `/v1`. |
 | `NEXT_PUBLIC_SITE_URL` | Secondary metadata-origin fallback; `SITE_URL` takes precedence. It does not replace the trusted `SITE_URL` required by production mutation checks. |
 | `LIBREKITCHEN_API_URL` | Preferred server runtime LibreKitchen API origin, optionally ending in `/v1`. Falls back to `NEXT_PUBLIC_LIBREKITCHEN_API_URL`, then `https://api.librekitchen.org`. |
 | `NEXT_PUBLIC_LIBREKITCHEN_API_URL` | Compatibility fallback used only when `LIBREKITCHEN_API_URL` is unset. Contains no credential. |
 | `LIBREKITCHEN_WS_URL` | Preferred server runtime WebSocket origin. Falls back to `NEXT_PUBLIC_LIBREKITCHEN_WS_URL`, then the resolved LibreKitchen API origin with `ws` or `wss`. Use the actual deployed socket hostname when a distinct gateway is exposed. |
 | `NEXT_PUBLIC_LIBREKITCHEN_WS_URL` | Compatibility fallback used only when `LIBREKITCHEN_WS_URL` is unset. |
 | `LIBREKITCHEN_WS_TRANSPORT` | Set `apigateway` for the API Gateway socket query format; otherwise the native `/v1/telemetry/stream/[twinId]` path is used. |
-| `NEXT_PUBLIC_KNOWNFOOD_API_URL` | Lower-precedence compatibility fallback for LibreKitchen offer search when `KNOWNFOOD_API_URL` is unset; offer search then defaults to `https://api.knownfood.org`. It cannot override the configured server origin. The primary product client uses `KNOWNFOOD_API_URL` and its local default. |
+| `KNOWNFOOD_OFFERS_API_URL` | Optional server-only base URL of a verified supplier-offer service, optionally ending in `/v1`. Without it, live offer preview returns a structured unavailable response. It does not fall back to the product API or a public build variable, and workspace API keys are never forwarded to it. |
 | `NEXT_PUBLIC_MOCK_MODE` | `true` selects LibreKitchen fixtures; `false` selects live mode. If unset, catalog transport failure, malformed catalog, 404 or server failure can select the labeled demonstration. This setting does not provide food-index fixtures. |
-| `RESERVATION_PARTNERS_JSON` | Server-only partner configuration keyed by twin UUID, with `apiKey`, allowed revision UUIDs in `menu`, and optional `name`. Inject from the secret store; never place keys in `NEXT_PUBLIC_*` configuration. |
+| `RESERVATION_PARTNERS_SECRET_ARN` | Preferred server-only full Secrets Manager ARN. The web runtime reads `AWSCURRENT` using its IAM role and caches validated partner configuration for 60 seconds. A configured secret takes precedence over local JSON and fails closed if unavailable or invalid. |
+| `RESERVATION_PARTNERS_JSON` | Explicit local-development compatibility configuration, used only when no secret ARN is configured. JSON map keyed by twin UUID, with `apiKey`, allowed revision UUIDs in `menu`, and optional `name`. Never put keys in `NEXT_PUBLIC_*` variables or commit real partner values. |
 
 Configure each API origin for its own service. The presence of a shared navbar does not merge credentials. A KnownFood key is not a LibreKitchen operator key, and neither should be replaced with a MagicMenu service credential.
 
@@ -97,8 +98,18 @@ The active Terraform deployment explicitly supplies the separate LibreKitchen en
 | `librekitchen_ws_url` | `wss://ws.librekitchen.org` |
 | `librekitchen_ws_transport` | `apigateway` |
 | `librekitchen_mock_mode` | `false` |
+| `knownfood_offers_api_url` | Empty; live supplier-offer preview is unavailable until a compatible service is connected. |
+| `reservation_partners_secret_arn` | Empty; no secret-read permission is granted. |
 
-These defaults match the preserved LibreKitchen deployment. Its API Gateway WebSocket service uses the separate `ws` hostname; the API hostname with native WebSocket transport is not equivalent. Override the endpoints explicitly for a separate staging backend, or set `librekitchen_mock_mode = true` for an isolated fixture workspace. The website-domain override does not change these service settings. Partner credentials remain separately configured.
+These defaults match the preserved LibreKitchen deployment. Its API Gateway WebSocket service uses the separate `ws` hostname; the API hostname with native WebSocket transport is not equivalent. Override the endpoints explicitly for a separate staging backend, or set `librekitchen_mock_mode = true` for an isolated fixture workspace. The website-domain override does not change these service settings. For authenticated staging acceptance, use an isolated service environment or an explicitly authorized test workspace; the default service endpoints are live. Product price estimates are not supplier offers, and configuring the web offer origin does not change the LibreKitchen backend’s own upstream dependencies.
+
+### Reservation-partner configuration
+
+For deployed guest reservations, place the partner map in a **KnownFood-owned `us-east-1` Secrets Manager secret** encrypted with the AWS managed `aws/secretsmanager` key. Set that full ARN, including its generated suffix, in `config.reservation_partners_secret_arn` for the chosen environment. Terraform supplies the ARN to the Lambda and grants only `secretsmanager:GetSecretValue` on that exact resource. The secret value never enters Terraform variables, state, the Lambda environment, or the browser bundle. A custom KMS key would require an explicitly reviewed, key-specific grant; this module does not grant broad KMS access. See the [AWS permission contract](https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_GetSecretValue.html).
+
+The secret must contain a JSON object keyed by kitchen twin UUID. Each entry has a nonempty `apiKey`, an array of permitted recipe revision UUIDs in `menu`, and an optional display `name`. Use a separate, appropriately scoped partner credential for the intended workspace. An empty map disables all guest partners.
+
+The server validates the entire map, shares concurrent refreshes, and caches a successful read for at most 60 seconds per warm process. AWS reads have a five-second deadline. On expiry, a failed refresh does not serve stale credentials or fall back to `RESERVATION_PARTNERS_JSON`. The reservation page and API show sanitized unavailable responses; secret values and SDK error details are not logged or returned. Changing `AWSCURRENT` takes effect after each process’s cache expires. Rotating a partner key invalidates prep-card cookies signed with the previous key after that refresh, so plan active-reservation continuity before rotation. Removing a partner also takes effect within that cache window.
 
 ## Authentication, demonstrations and evidence
 
@@ -122,7 +133,7 @@ docker build --platform linux/amd64 -t knowingfood-web apps/web
 
 This Dockerfile builds the standalone Next.js server with npm, retains the Lambda Web Adapter and listens on port 8080. The existing deployment copies the server to writable `/tmp` for Next's incremental cache. Continue publishing `/_next/static` assets from the exact image used by the deployment, as described in [HANDOFF.md](../../HANDOFF.md). The imported LibreKitchen Dockerfile is a separate preserved deployment artifact.
 
-Set production configuration through the existing KnownFood runtime. The canonical-domain rollout requires a reviewed staging release, TLS coverage, DNS and CloudFront configuration, metadata and sitemap checks, private-cookie and streaming checks, and an old-domain transition plan. See [the foundation deployment notes](../../docs/KNOWINGFOOD_FOUNDATION.md#canonical-domain-rollout).
+Set production configuration through the existing KnownFood runtime. The canonical-domain rollout requires a reviewed staging release, TLS coverage, DNS and CloudFront configuration, metadata and sitemap checks, private-cookie and streaming checks, and an old-domain transition plan. See [the foundation deployment notes](../../docs/KNOWINGFOOD_FOUNDATION.md#canonical-domain-rollout) and [the current release-readiness record](../../docs/RELEASE_READINESS.md).
 
 ## Source and organizational status
 

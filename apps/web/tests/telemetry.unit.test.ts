@@ -2,6 +2,8 @@ import type { EventEmitter } from "node:events";
 import { afterEach, beforeEach, expect, it, vi, type Mock } from "vitest";
 import { GET } from "../src/app/api/telemetry/[twinId]/route";
 
+vi.mock("server-only", () => ({}));
+
 type Socket = EventEmitter & {
   readyState: number;
   url: string;
