@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Developers — Build on the commons",
   description:
-    "Explore the Knowing Food and LibreKitchen APIs, create a Community food API key, and understand published access tiers, data contracts and provenance.",
+    "Explore the KnownFood and LibreKitchen APIs, create a Community food API key, and understand published access tiers, data contracts and provenance.",
   alternates: { canonical: "/developers" },
 };
 

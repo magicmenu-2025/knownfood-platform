@@ -1,8 +1,14 @@
-# Knowing Food release readiness
+# KnownFood release readiness
 
 This record covers the foundation/LibreKitchen integration in [PR #5](https://github.com/magicmenu-2025/knownfood-platform/pull/5). Observations below were made on **December 2, 2026, Mountain time**. They are a point-in-time release assessment, not a claim that the proposed site has been deployed.
 
-## Release status
+## Current naming decision — December 3, 2026
+
+The current public name and domain remain **KnownFood.org** and `https://knownfood.org`; staging remains `https://staging.knownfood.org`. The Knowing Food rename and `knowingfood.org` cutover are deferred. Keep the optional `web_domain`, `web_zone_id` and `web_certificate_arn` overrides unset for this release. New-domain DNS, certificate and legacy-host transition work is a later change, not a gate for releasing on the current domain.
+
+The source integration has merged through [PR #5](https://github.com/magicmenu-2025/knownfood-platform/pull/5), merge commit `406815f5e04e94b263a34ee195cfdabf51b80eb1`. The observations below remain the December 2 historical assessment; re-read deployed resources and service responses before using them as a current blocker or deployment inventory.
+
+## Historical release status — December 2, 2026
 
 The source integration, imported-source audit and fixture workflows are reviewable in the PR. Production release remains gated on the correct AWS account context, the existing food API's sitemap implementation, staging acceptance and a verified domain transition. The current production websites have not been changed by this work.
 
@@ -65,6 +71,6 @@ When no ARN is configured, Terraform adds neither the environment variable nor t
 
 ## Release procedure
 
-Use [the foundation rollout sequence](KNOWINGFOOD_FOUNDATION.md#canonical-domain-rollout) and [the active web runtime contract](../apps/web/README.md#runtime-configuration). First resolve the real staging sitemap API dependency, publish static assets from the exact immutable web image, and accept the existing staging hostname through its actual CloudFront path. Then prepare DNS/TLS and legacy-host continuity before opting production into `knowingfood.org`.
+Use [the foundation rollout sequence](KNOWINGFOOD_FOUNDATION.md#canonical-domain-rollout) and [the active web runtime contract](../apps/web/README.md#runtime-configuration). First resolve the real staging sitemap API dependency, publish static assets from the exact immutable web image, and accept the existing staging hostname through its actual CloudFront path. For this release, retain the existing KnownFood.org production hostname, DNS and certificate after staging acceptance. The separate Knowing Food/new-domain transition remains deferred.
 
 Do not run the historical Phase A handoff wholesale: it includes backend/worker, migration and ingestion changes beyond this web release. A source merge, a successful fixture test or a parked domain's HTTPS response does not complete the deployment gates above.

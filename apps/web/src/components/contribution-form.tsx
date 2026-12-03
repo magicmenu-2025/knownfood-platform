@@ -119,7 +119,7 @@ export function ContributionForm() {
       const link = document.createElement("a");
       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
       link.href = downloadUrl;
-      link.download = `knowingfood-${slug || "contribution"}.json`;
+      link.download = `knownfood-${slug || "contribution"}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();

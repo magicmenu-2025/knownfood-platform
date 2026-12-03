@@ -117,11 +117,11 @@ export function Shell({
       <Context.Provider value={{ demo, apiKey: key }}>
         <header className="mast foundation-mast">
           <div className="mast-inner">
-            <Link className="brand foundation-brand" href="/" aria-label="Knowing Food home">
+            <Link className="brand foundation-brand" href="/" aria-label="KnownFood.org home">
               <span className="mark">
                 <Sprout size={27} strokeWidth={1.5} />
               </span>
-              Knowing Food<span className="foundation-brand-org">.org</span>
+              KnownFood<span className="foundation-brand-org">.org</span>
             </Link>
             <nav
               className={menu ? "expanded" : ""}
@@ -187,11 +187,11 @@ export function Shell({
         </header>
         <main id="content">{children}</main>
         <footer className="foundation-footer">
-          <div className="foundation-container footer-main"><div className="footer-mission"><Link href="/" className="foundation-brand"><Sprout size={27} strokeWidth={1.5} />Knowing Food</Link><p>Food knowledge,<br />for the common good.</p><span>One shared foundation.<br />Food. Recipes. Kitchens.</span></div>
-            <div><h2>The commons</h2><Link href="/food">Knowing Food</Link><Link href="/recipes">Knowing Recipes</Link><Link href="/kitchens">Knowing Kitchens</Link><Link href="/search">Food index</Link></div>
+          <div className="foundation-container footer-main"><div className="footer-mission"><Link href="/" className="foundation-brand"><Sprout size={27} strokeWidth={1.5} />KnownFood.org</Link><p>Food knowledge,<br />for the common good.</p><span>One shared foundation.<br />Food. Recipes. Kitchens.</span></div>
+            <div><h2>The commons</h2><Link href="/food">KnownFood.org</Link><Link href="/recipes">Knowing Recipes</Link><Link href="/kitchens">Knowing Kitchens</Link><Link href="/search">Food index</Link></div>
             <div><h2>The foundation</h2><Link href="/about">Our purpose</Link><Link href="/transparency">Trust & transparency</Link><Link href="/contribute">Contribute knowledge</Link><Link href="/developers">For developers</Link></div>
             <div><h2>LibreKitchen</h2><Link href="/diets">Diet protocols</Link><Link href="/ops/twins/kitchen">Kitchen operations</Link><Link href="/reserve/kitchen">Reservations</Link><a href="https://spec.librekitchen.org">Interchange contracts <ArrowUpRight size={12} /></a></div>
-          </div><div className="foundation-container footer-bottom"><span>© {new Date().getFullYear()} Knowing Food initiative</span><span>Data and software retain their respective licenses.</span><Link href="/transparency#organizational-status">Organizational status <ArrowUpRight size={12} /></Link></div>
+          </div><div className="foundation-container footer-bottom"><span>© {new Date().getFullYear()} KnownFood initiative</span><span>Data and software retain their respective licenses.</span><Link href="/transparency#organizational-status">Organizational status <ArrowUpRight size={12} /></Link></div>
         </footer>
         {auth && (
           <Modal

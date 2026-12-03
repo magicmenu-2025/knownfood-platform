@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SearchBox } from "@/components/SearchBox";
 import { ArrowRight, ArrowUpRight, Fingerprint, Leaf, ShieldQuestion, Truck } from "lucide-react";
-export const metadata: Metadata = { title: "Knowing Food — Ingredients, products and sources", description: "Explore food product identities, ingredients, nutrition, allergen evidence and sourcing across retail and commercial foodservice.", alternates: { canonical: "/food" } };
+export const metadata: Metadata = { title: "KnownFood.org — Ingredients, products and sources", description: "Explore food product identities, ingredients, nutrition, allergen evidence and sourcing across retail and commercial foodservice.", alternates: { canonical: "/food" } };
 
 export default function FoodPage() {
   return <div className="foundation-page">

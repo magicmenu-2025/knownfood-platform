@@ -1,4 +1,5 @@
 import { productUrl } from "@/lib/sitemap";
+import { SITE_NAME } from "@/lib/site";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: p.canonical_name,
     description,
     alternates: { canonical },
-    openGraph: { type: "website", title: p.canonical_name, description, url: canonical, siteName: "Knowing Food" },
+    openGraph: { type: "website", title: p.canonical_name, description, url: canonical, siteName: SITE_NAME },
   };
 }
 export default async function Product({ params }: Props) {

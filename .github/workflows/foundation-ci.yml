@@ -1,4 +1,4 @@
-name: Knowing Food foundation CI
+name: KnownFood foundation CI
 
 on:
   pull_request:

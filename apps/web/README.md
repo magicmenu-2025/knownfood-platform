@@ -1,6 +1,6 @@
-# Knowing Food web application
+# KnownFood.org web application
 
-The active Next.js application for the proposed Knowing Food umbrella nonprofit combines the existing KnownFood product experience with the LibreKitchen recipe and operational workspaces. The intended canonical domain is `knowingfood.org`; the existing KnownFood deployment continues to supply its runtime configuration until a reviewed rollout changes it.
+The active Next.js application for the proposed KnownFood umbrella nonprofit combines the existing KnownFood product experience with the LibreKitchen recipe and operational workspaces. The current public name and canonical domain are **KnownFood.org** and `https://knownfood.org`. Keep staging at `https://staging.knownfood.org`. The Knowing Food rename and `knowingfood.org` transition are deferred; environment-specific runtime configuration remains authoritative.
 
 Repository access is restored, and this application is integrated into `magicmenu-2025/knownfood-platform` for the foundation pull request. The complete original LibreKitchen snapshot remains unchanged at [`../../platforms/librekitchen`](../../platforms/librekitchen/). That snapshot is a separate source archive, not this application's build directory.
 
@@ -75,7 +75,7 @@ These are the existing displayed service tiers; this integration does not activa
 
 | Variable | Scope and behavior |
 | --- | --- |
-| `SITE_URL` | Established server runtime canonical website origin and the trusted origin for LibreKitchen browser mutations. Set it explicitly in production. Metadata falls back through `NEXT_PUBLIC_SITE_URL` to `https://knowingfood.org`, but that fallback does not authorize production mutations. Use an absolute HTTP(S) origin, with HTTPS in production. |
+| `SITE_URL` | Established server runtime canonical website origin and the trusted origin for LibreKitchen browser mutations. Set it explicitly in production. Metadata falls back through `NEXT_PUBLIC_SITE_URL` to `https://knownfood.org`, but that fallback does not authorize production mutations. Use an absolute HTTP(S) origin, with HTTPS in production. |
 | `KNOWNFOOD_API_URL` | Established server runtime origin for KnownFood product, search, recall and sitemap requests. The product client defaults to `http://127.0.0.1:8000` when unset; production uses `https://api.knownfood.org`. Supply an origin without `/v1`. |
 | `NEXT_PUBLIC_SITE_URL` | Secondary metadata-origin fallback; `SITE_URL` takes precedence. It does not replace the trusted `SITE_URL` required by production mutation checks. |
 | `LIBREKITCHEN_API_URL` | Preferred server runtime LibreKitchen API origin, optionally ending in `/v1`. Falls back to `NEXT_PUBLIC_LIBREKITCHEN_API_URL`, then `https://api.librekitchen.org`. |
@@ -133,7 +133,7 @@ docker build --platform linux/amd64 -t knowingfood-web apps/web
 
 This Dockerfile builds the standalone Next.js server with npm, retains the Lambda Web Adapter and listens on port 8080. The existing deployment copies the server to writable `/tmp` for Next's incremental cache. Continue publishing `/_next/static` assets from the exact image used by the deployment, as described in [HANDOFF.md](../../HANDOFF.md). The imported LibreKitchen Dockerfile is a separate preserved deployment artifact.
 
-Set production configuration through the existing KnownFood runtime. The canonical-domain rollout requires a reviewed staging release, TLS coverage, DNS and CloudFront configuration, metadata and sitemap checks, private-cookie and streaming checks, and an old-domain transition plan. See [the foundation deployment notes](../../docs/KNOWINGFOOD_FOUNDATION.md#canonical-domain-rollout) and [the current release-readiness record](../../docs/RELEASE_READINESS.md).
+Set production configuration through the existing KnownFood runtime, with `SITE_URL=https://knownfood.org` in production and `SITE_URL=https://staging.knownfood.org` in staging. Keep the optional `web_domain`, `web_zone_id` and `web_certificate_arn` overrides unset for this release. Verify metadata, sitemaps, private cookies and streaming at the existing hostnames after staging acceptance. The Knowing Food rename and new-domain TLS/DNS/redirect transition are deferred. See [the foundation deployment notes](../../docs/KNOWINGFOOD_FOUNDATION.md#canonical-domain-rollout) and [the release-readiness record](../../docs/RELEASE_READINESS.md).
 
 ## Source and organizational status
 
