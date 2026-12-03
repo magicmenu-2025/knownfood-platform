@@ -249,16 +249,18 @@ test("a contribution requires sharing permission and downloads a local, unsubmit
     }
   });
   const downloadButton = page.getByRole("button", { name: "Download contribution brief", exact: true });
+  // Accessible names exclude the aria-hidden asterisks in required-field labels.
+  const title = page.getByRole("textbox", { name: "Brief title", exact: true });
   await downloadButton.click();
-  await expect(page.getByLabel("Brief title", { exact: true })).toBeFocused();
+  await expect(title).toBeFocused();
 
-  await page.getByLabel("Brief title", { exact: true }).fill("Lentil soup research note");
-  await page.getByLabel("Contribution type", { exact: true }).selectOption("recipe");
+  await title.fill("Lentil soup research note");
+  await page.getByRole("combobox", { name: "Contribution type", exact: true }).selectOption("recipe");
   await page.getByLabel(/Contributor or organization/).fill("Community Test Kitchen");
   await page.getByLabel(/Source or record link/).fill("https://example.org/recipes/lentil-soup");
-  await page.getByLabel("Describe the contribution", { exact: true }).fill("An original recipe with documented quantities, methods and tested yield.");
-  await page.getByLabel("Basis for sharing", { exact: true }).selectOption("original");
-  await page.getByLabel("Sources, permission and restrictions", { exact: true }).fill("Created by our kitchen and authorized for a contribution review. License terms have not been agreed.");
+  await page.getByRole("textbox", { name: "Describe the contribution", exact: true }).fill("An original recipe with documented quantities, methods and tested yield.");
+  await page.getByRole("combobox", { name: "Basis for sharing", exact: true }).selectOption("original");
+  await page.getByRole("textbox", { name: "Sources, permission and restrictions", exact: true }).fill("Created by our kitchen and authorized for a contribution review. License terms have not been agreed.");
   await page.getByLabel(/Requested attribution/).fill("Community Test Kitchen");
 
   const permission = page.getByRole("checkbox", { name: /I am authorized to share/ });

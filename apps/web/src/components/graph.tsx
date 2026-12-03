@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   ReactFlow,
@@ -11,6 +11,7 @@ import {
   type Node,
   type NodeProps,
   type Edge,
+  type OnNodesChange,
 } from "@xyflow/react";
 import { showNumber, titleCase, ingredient } from "@/lib/domain";
 import type { Graph, Run } from "@/types/api";
@@ -106,11 +107,28 @@ export function GraphCanvas({
   links: Connection[];
   label: string;
 }) {
+  const [sizes, setSizes] = useState<Record<string, { width: number; height: number }>>({});
+  const measureNodes = useCallback<OnNodesChange>((changes) => {
+    setSizes((current) => {
+      let next = current;
+      for (const change of changes) {
+        if (change.type !== "dimensions" || !change.dimensions) continue;
+        const { width, height } = change.dimensions;
+        if (!width || !height) continue;
+        if (current[change.id]?.width === width && current[change.id]?.height === height) continue;
+        if (next === current) next = { ...current };
+        next[change.id] = { width, height };
+      }
+      return next;
+    });
+  }, []);
   const ids = cards.map((c) => c.id),
+    layoutNodes = ids.map((id) => ({ id, width: sizes[id]?.width ?? 0, height: sizes[id]?.height ?? 0 })),
     layoutEdges = links.map((e) => [e.from_node_id, e.to_node_id]),
-    signature = JSON.stringify([ids, layoutEdges]);
+    signature = JSON.stringify([layoutNodes, layoutEdges]);
   const layout = useQuery({
     queryKey: ["elk", signature],
+    enabled: ids.every((id) => Boolean(sizes[id])),
     staleTime: Infinity,
     queryFn: async () => {
       const ELK = (await import("elkjs/lib/elk.bundled.js")).default;
@@ -122,7 +140,9 @@ export function GraphCanvas({
           "elk.spacing.nodeNode": "16",
           "elk.layered.spacing.nodeNodeBetweenLayers": "64",
         },
-        children: ids.map((id) => ({ id, width: 178, height: 82 })),
+        // Wrapped labels, annotations and subrecipe controls have different heights.
+        // Use React Flow's measured dimensions so adjacent nodes cannot cover them.
+        children: layoutNodes,
         edges: layoutEdges.map(([from, to], i) => ({
           id: "e" + i,
           sources: [from],
@@ -154,15 +174,20 @@ export function GraphCanvas({
   }));
   return (
     <div aria-label={label}>
-      <div className="graph">
-        {layout.data ? (
+      <div className="graph" style={{ position: "relative" }}>
+        <div
+          style={{ height: "100%", opacity: layout.data ? 1 : 0 }}
+          aria-hidden={!layout.data}
+          inert={!layout.data}
+        >
           <ReactFlow
-            key={signature}
-            nodes={cards.map((c) => ({
+            key={signature + (layout.data ? ":ready" : ":measuring")}
+            nodes={cards.map((c, i) => ({
               ...c,
               type: cardTypes[c.data.kind] ?? "RunNodeCard",
-              position: layout.data[c.id],
+              position: layout.data?.[c.id] ?? { x: i * 200, y: 0 },
             }))}
+            onNodesChange={measureNodes}
             edges={edges}
             nodeTypes={nodeTypes}
             fitView
@@ -174,8 +199,9 @@ export function GraphCanvas({
             <Background />
             <Controls showInteractive={false} />
           </ReactFlow>
-        ) : (
-          <p>
+        </div>
+        {!layout.data && (
+          <p role="status" style={{ position: "absolute", top: 0, left: 16 }}>
             {layout.error ? "Graph layout unavailable" : "Laying out graph…"}
           </p>
         )}

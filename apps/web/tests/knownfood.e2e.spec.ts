@@ -113,7 +113,8 @@ test("the original Community key and batch console use only the synthetic API", 
   const console = access.locator("section.panel").filter({ has: page.getByRole("heading", { name: "Food API console", exact: true }) });
   await console.getByLabel("Endpoint", { exact: true }).selectOption("batch");
   await expect(console.getByLabel("API key", { exact: true })).toHaveValue(fakeKey);
-  await console.getByLabel("Request JSON", { exact: true }).fill(JSON.stringify({ items: [{ gtin }, { gtin: "00000000000000" }, { gtin }] }));
+  // The accessible name excludes the textarea's initial JSON inside its label.
+  await console.getByRole("textbox", { name: "Request JSON", exact: true }).fill(JSON.stringify({ items: [{ gtin }, { gtin: "00000000000000" }, { gtin }] }));
   await console.getByRole("button", { name: "Run request", exact: true }).click();
   const output = console.locator("pre[aria-live=polite]");
   await expect(output).toContainText("200 OK");
