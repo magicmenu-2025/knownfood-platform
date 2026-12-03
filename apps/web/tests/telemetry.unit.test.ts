@@ -30,7 +30,7 @@ vi.mock("ws", async () => {
 const twin = "00000000-0000-4000-8000-000000000001";
 const context = () => ({ params: Promise.resolve({ twinId: twin }) });
 const request = (signal?: AbortSignal) =>
-  new Request("https://knowingfood.org/api/telemetry/" + twin, {
+  new Request("https://knownfood.org/api/telemetry/" + twin, {
     headers: { "x-api-key": "test-workspace-key" },
     signal,
   });

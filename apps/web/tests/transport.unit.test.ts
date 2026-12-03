@@ -10,7 +10,7 @@ vi.mock("server-only", () => ({}));
 const twin = "00000000-0000-4000-8000-000000000001",
   reservation = "00000000-0000-4000-8000-000000000002",
   approvedRevision = "00000000-0000-4000-8000-000000000003",
-  site = "https://knowingfood.org";
+  site = "https://knownfood.org";
 const context = (path: string) => ({
   params: Promise.resolve({ path: path.split("/") }),
 });
@@ -231,11 +231,11 @@ it("uses runtime LibreKitchen service origins before build-time public fallbacks
 });
 it.each([
   "https://attacker.example",
-  "http://knowingfood.org",
-  "https://knowingfood.org:444",
-  "https://knowingfood.org.attacker.example",
-  "https://knowingfood.org/path",
-  "https://user@knowingfood.org",
+  "http://knownfood.org",
+  "https://knownfood.org:444",
+  "https://knownfood.org.attacker.example",
+  "https://knownfood.org/path",
+  "https://user@knownfood.org",
   "null",
   "not a URL",
   undefined,

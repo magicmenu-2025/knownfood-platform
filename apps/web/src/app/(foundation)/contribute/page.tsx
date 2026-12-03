@@ -6,7 +6,7 @@ import { BookOpen, FlaskConical, Sprout, PencilLine } from "lucide-react";
 import { ContributionForm } from "@/components/contribution-form";
 
 export const metadata: Metadata = {
-  title: "Contribute to Knowing Food",
+  title: "Contribute to KnownFood.org",
   description:
     "Prepare a contribution brief for food information, recipes, kitchen research or corrections. Keep sources and sharing rights clear.",
   alternates: { canonical: "/contribute" },

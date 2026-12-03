@@ -1,6 +1,6 @@
-# Knowing Food
+# KnownFood.org
 
-The proposed Knowing Food umbrella nonprofit connects food knowledge, recipe knowledge and kitchen knowledge through one public website. The active application remains [`apps/web`](apps/web/README.md), combining KnownFood's product data sheets and search with LibreKitchen's recipe catalog and authorized kitchen workspaces. The intended canonical domain is `knowingfood.org`; this pull request does not itself change the live deployment or DNS.
+The proposed KnownFood umbrella nonprofit connects food knowledge, recipe knowledge and kitchen knowledge through one public website. The active application remains [`apps/web`](apps/web/README.md), combining KnownFood's product data sheets and search with LibreKitchen's recipe catalog and authorized kitchen workspaces. The current public name and canonical domain are **KnownFood.org** and `https://knownfood.org`. The Knowing Food rename and `knowingfood.org` domain transition are deferred; the existing KnownFood staging and production hostnames remain the release targets.
 
 The full LibreKitchen source is preserved unchanged under [`platforms/librekitchen`](platforms/librekitchen/). Its backend, credentials, migrations and deployment remain separate. See the [foundation architecture and rollout notes](docs/KNOWINGFOOD_FOUNDATION.md) and the [source import and rights record](docs/LIBREKITCHEN_IMPORT.md). Verify all 220 imported files with `python tools/check_librekitchen_import.py`.
 

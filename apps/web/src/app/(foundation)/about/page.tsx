@@ -5,9 +5,9 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen, Sprout, Utensils } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About Knowing Food",
+  title: "About KnownFood.org",
   description:
-    "A public-interest home for knowledge about food, recipes and kitchens. Learn about Knowing Food’s mission and intended nonprofit model.",
+    "A public-interest home for knowledge about food, recipes and kitchens. Learn about KnownFood’s mission and intended nonprofit model.",
   alternates: { canonical: "/about" },
 };
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
           feeding others put that knowledge to work.
         </p>
         <p>
-          Knowing Food’s mission is to advance food knowledge, culinary education
+          KnownFood’s mission is to advance food knowledge, culinary education
           and informed food choices through the collection, organization and
           sharing of information about food and cooking. The project is designed
           for cooks, dietitians, producers, researchers and developers, across
@@ -56,7 +56,7 @@ export default function AboutPage() {
         <div className="editorial-grid">
           <article className="editorial-panel">
             <Sprout size={24} aria-hidden="true" />
-            <h3>Knowing Food</h3>
+            <h3>KnownFood.org</h3>
             <p>
               What is this food? Product identities, ingredients, nutrition and
               sourcing context help us understand the things we purchase.
@@ -96,7 +96,7 @@ export default function AboutPage() {
           Shared knowledge, sustained with care.
         </h2>
         <p>
-          Knowing Food is being developed around a nonprofit mission. Our intended
+          KnownFood is being developed around a nonprofit mission. Our intended
           model combines public exploration with paid data services for
           organizations that need higher volumes, curated delivery and support.
           Revenue would support the work of maintaining useful, well-documented
@@ -116,7 +116,7 @@ export default function AboutPage() {
           A foundation many applications can build on.
         </h2>
         <p>
-          MagicMenu is a commercial kitchen intelligence platform. Knowing Food’s
+          MagicMenu is a commercial kitchen intelligence platform. KnownFood’s
           intended role is to steward reusable culinary knowledge; applications
           such as MagicMenu can develop their own planning, optimization and
           execution capabilities on top of it.

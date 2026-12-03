@@ -7,16 +7,16 @@ import "@xyflow/react/xy-theme.css";
 import "./globals.css";
 import "./foundation.css";
 import "./knownfood.css";
-import { SITE_ORIGIN, SITE_DESCRIPTION } from "@/lib/site";
+import { SITE_NAME, SITE_ORIGIN, SITE_DESCRIPTION } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Knowing Food — Food knowledge, for the common good",
-    template: "%s · Knowing Food",
+    default: `${SITE_NAME} — Food knowledge, for the common good`,
+    template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  openGraph: { title: "Knowing Food", description: SITE_DESCRIPTION, siteName: "Knowing Food", locale: "en_US", type: "website", images: [{ url: "/tomatoes.jpg", alt: "Knowing Food — food knowledge for the common good" }] },
-  twitter: { card: "summary_large_image", title: "Knowing Food", description: SITE_DESCRIPTION, images: ["/tomatoes.jpg"] },
+  openGraph: { title: SITE_NAME, description: SITE_DESCRIPTION, siteName: SITE_NAME, locale: "en_US", type: "website", images: [{ url: "/tomatoes.jpg", alt: `${SITE_NAME} — food knowledge for the common good` }] },
+  twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images: ["/tomatoes.jpg"] },
 };
 export default function Layout({
   children,

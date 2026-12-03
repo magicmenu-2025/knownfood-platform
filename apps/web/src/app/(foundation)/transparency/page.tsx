@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Transparency and principles",
   description:
-    "Knowing Food’s principles for sources, licenses, evidence, privacy and public-interest stewardship.",
+    "KnownFood’s principles for sources, licenses, evidence, privacy and public-interest stewardship.",
   alternates: { canonical: "/transparency" },
 };
 
@@ -75,7 +75,7 @@ export default function TransparencyPage() {
         <p className="section-eyebrow">04 / PUBLIC-INTEREST STEWARDSHIP</p>
         <h2 id="governance-heading" className="section-title">A mission that stands on its own.</h2>
         <p>
-          Knowing Food is being developed with an intended nonprofit structure.
+          KnownFood is being developed with an intended nonprofit structure.
           Formal governance and tax-exemption information will be published when
           finalized. This site does not establish tax-exempt status, promise
           tax-deductibility, assign intellectual property or replace a licensing

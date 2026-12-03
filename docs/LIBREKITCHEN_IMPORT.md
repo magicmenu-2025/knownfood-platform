@@ -11,7 +11,7 @@ The complete LibreKitchen source snapshot is preserved under [`platforms/libreki
 
 The source inventories are [`knownfood-source-manifest.json`](knownfood-source-manifest.json) and [`librekitchen-source-manifest.json`](librekitchen-source-manifest.json). Each entry records its original path, Git mode, blob SHA and byte count. The KnownFood inventory describes the starting baseline; intentional changes to its active web application and root documentation are part of this integration. The LibreKitchen inventory describes an immutable import.
 
-Repository access is restored. Both snapshots were retrieved through the authenticated GitHub connector and every downloaded file was checked against its Git blob SHA before integration. This documentation accompanies preparation of the Knowing Food pull request against `magicmenu-2025/knownfood-platform`; a source import is not evidence that the PR has merged or that either service has been redeployed.
+Repository access is restored. Both snapshots were retrieved through the authenticated GitHub connector and every downloaded file was checked against its Git blob SHA before integration. The source integration merged through [PR #5](https://github.com/magicmenu-2025/knownfood-platform/pull/5) against `magicmenu-2025/knownfood-platform`. The current public name and domain remain KnownFood.org; the Knowing Food rename is deferred. A source import or merge does not establish that either service has been redeployed.
 
 ## Reproduce the immutable import audit
 

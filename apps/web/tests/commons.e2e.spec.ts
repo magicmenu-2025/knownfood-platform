@@ -270,7 +270,7 @@ test("a contribution requires sharing permission and downloads a local, unsubmit
   const downloaded = page.waitForEvent("download");
   await downloadButton.click();
   const download = await downloaded;
-  expect(download.suggestedFilename()).toBe("knowingfood-lentil-soup-research-note.json");
+  expect(download.suggestedFilename()).toBe("knownfood-lentil-soup-research-note.json");
   const path = await download.path();
   expect(path).not.toBeNull();
   if (!path) throw new Error("The contribution download was not available.");
