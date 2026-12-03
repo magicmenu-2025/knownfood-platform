@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: librekitchen
+      POSTGRES_USER: librekitchen
+      POSTGRES_PASSWORD: librekitchen
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55436}:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U librekitchen -d librekitchen"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "127.0.0.1:${MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./mosquitto/local.conf:/mosquitto/config/mosquitto.conf:ro
+
+  api:
+    build: .
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://librekitchen:librekitchen@postgres:5432/librekitchen
+      - KNOWNFOOD_API_URL=${KNOWNFOOD_API_URL:-http://host.docker.internal:8001}
+      - SCOPED_TOKEN_SECRET
+      - KNOWNFOOD_PROFILE_PATH
+      - KNOWNFOOD_API_KEY
+      - KNOWNFOOD_CONCEPT_PATH
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/healthz", timeout=2)
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  db:

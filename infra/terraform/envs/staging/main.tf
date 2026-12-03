@@ -17,6 +17,13 @@ variable "config" {
     zone_id                      = string
     certificate_arn              = string
     domain                       = string
+    web_domain                   = optional(string)
+    web_zone_id                  = optional(string)
+    web_certificate_arn          = optional(string)
+    librekitchen_api_url         = optional(string, "https://api.librekitchen.org")
+    librekitchen_ws_url          = optional(string, "wss://ws.librekitchen.org")
+    librekitchen_ws_transport    = optional(string, "apigateway")
+    librekitchen_mock_mode       = optional(bool, false)
     api_image                    = string
     worker_image                 = string
     worker_repo_arn              = string
@@ -33,6 +40,17 @@ variable "config" {
     schedules_enabled            = optional(bool, false)
     feed_secret_arn              = optional(string, "")
   })
+  validation {
+    condition = (
+      alltrue([for value in [var.config.web_domain, var.config.web_zone_id, var.config.web_certificate_arn] : value == null]) ||
+      alltrue([for value in [var.config.web_domain, var.config.web_zone_id, var.config.web_certificate_arn] : try(trimspace(value) != "", false)])
+    )
+    error_message = "Set web_domain, web_zone_id and web_certificate_arn together to nonempty values, or omit all three to retain the existing web domain."
+  }
+  validation {
+    condition     = var.config.web_certificate_arn == null || can(regex("^arn:aws:acm:us-east-1:${var.config.account_id}:certificate/[A-Za-z0-9-]+$", var.config.web_certificate_arn))
+    error_message = "The optional web certificate must be a us-east-1 ACM certificate owned by the KnownFood account."
+  }
   validation {
     condition     = can(regex("^[0-9]{12}$", var.config.account_id)) && can(regex("^[0-9]{12}$", var.config.magicmenu_account_id)) && var.config.account_id != var.config.magicmenu_account_id
     error_message = "Supply distinct verified KnownFood and MagicMenu account IDs."

@@ -1,0 +1,20 @@
+FROM python:3.11-slim AS wheels
+WORKDIR /build
+COPY pyproject.toml README.md ./
+COPY app ./app
+COPY services ./services
+COPY scripts ./scripts
+COPY openfood_schemas ./openfood_schemas
+RUN pip install --no-cache-dir --prefix=/install '.[aws]'
+
+FROM python:3.11-slim
+WORKDIR /var/task
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PGSSLROOTCERT=/opt/combined-ca.pem
+COPY --from=wheels /install/ /usr/local/
+ADD https://truststore.pki.rds.amazonaws.com/us-east-1/us-east-1-bundle.pem /tmp/rds-ca.pem
+RUN cat /etc/ssl/certs/ca-certificates.crt /tmp/rds-ca.pem > /opt/combined-ca.pem && chmod 0444 /opt/combined-ca.pem
+COPY alembic.ini ./
+COPY alembic ./alembic
+USER 10001:10001
+ENTRYPOINT ["python","-m","awslambdaric"]
+CMD ["app.lambda_handler.handler"]

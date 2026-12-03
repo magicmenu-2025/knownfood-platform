@@ -1,0 +1,23 @@
+{
+  "type": "INGREDIENT_CONCEPT",
+  "concept_uri": "kf:concept:romaine-lettuce",
+  "name": "Romaine lettuce",
+  "foodon_iri": "http://purl.obolibrary.org/obo/FOODON_00003421",
+  "usda_fdc_id": 169247,
+  "si_base_unit": "g",
+  "density_g_per_ml": null,
+  "botanical_plant_species_id": "https://www.wikidata.org/entity/Q83193",
+  "is_fsma_204_ftl_covered": true,
+  "intrinsic_allergens": {
+    "peanuts": "FREE_FROM",
+    "sesame": "UNKNOWN"
+  },
+  "nutrition_per_100g": {
+    "calories": 17,
+    "protein_g": 1.23,
+    "carbs_g": 3.29,
+    "fat_g": 0.3,
+    "fiber_g": 2.1,
+    "sodium_mg": 8
+  }
+}

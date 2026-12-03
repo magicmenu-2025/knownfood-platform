@@ -1,0 +1,21 @@
+module "platform" {
+  source                         = "../../modules/platform"
+  environment                    = var.environment
+  domain_name                    = var.domain_name
+  nat_mode                       = var.nat_mode
+  vpc_cidr                       = var.vpc_cidr
+  db_instance_class              = var.db_instance_class
+  enable_rds_proxy               = var.enable_rds_proxy
+  enable_dns_validation_wait     = var.enable_dns_validation_wait
+  enable_compute                 = var.enable_compute
+  enable_ecs_web                 = var.enable_ecs_web
+  alert_email                    = var.alert_email
+  api_image                      = var.api_image
+  web_image                      = var.web_image
+  knownfood_api_url              = var.knownfood_api_url
+  reserved_concurrent_executions = var.reserved_concurrent_executions
+  create_oidc_provider           = var.create_oidc_provider
+  manage_plan_role               = var.manage_plan_role
+  existing_anomaly_monitor_arn   = var.existing_anomaly_monitor_arn
+  repos                          = var.repos
+}

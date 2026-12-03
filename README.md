@@ -1,3 +1,13 @@
+# Knowing Food
+
+The proposed Knowing Food umbrella nonprofit connects food knowledge, recipe knowledge and kitchen knowledge through one public website. The active application remains [`apps/web`](apps/web/README.md), combining KnownFood's product data sheets and search with LibreKitchen's recipe catalog and authorized kitchen workspaces. The intended canonical domain is `knowingfood.org`; this pull request does not itself change the live deployment or DNS.
+
+The full LibreKitchen source is preserved unchanged under [`platforms/librekitchen`](platforms/librekitchen/). Its backend, credentials, migrations and deployment remain separate. See the [foundation architecture and rollout notes](docs/KNOWINGFOOD_FOUNDATION.md) and the [source import and rights record](docs/LIBREKITCHEN_IMPORT.md). Verify all 220 imported files with `python tools/check_librekitchen_import.py`.
+
+The original KnownFood documentation follows and remains the reference for its API, ingestion and database. Updated frontend paths and commands are in the [web application README](apps/web/README.md).
+
+---
+
 # KnownFood.org
 
 KnownFood provides deterministic foodservice parsing, public-source ingestion and a metered product API backed by PostgreSQL. The Next.js product index, data sheets, developer portal and isolated AWS environments are documented in [HANDOFF.md](HANDOFF.md).

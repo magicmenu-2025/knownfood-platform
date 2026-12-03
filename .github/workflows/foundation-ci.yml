@@ -1,0 +1,104 @@
+name: Knowing Food foundation CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foundation-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/web
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_MOCK_MODE: "true"
+      SITE_URL: http://127.0.0.1:3415
+      KNOWNFOOD_API_URL: http://127.0.0.1:4020
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck && npm run lint && npm run test:unit && npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify foundation, KnownFood and LibreKitchen journeys
+        run: npm run test:e2e
+      - name: Preserve browser review evidence
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: foundation-browser-evidence
+          path: apps/web/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Build the existing Lambda web image
+        run: docker build -t knowingfood-web:ci .
+      - name: Check standalone container health
+        run: |
+          docker run -d --name foundation --publish 127.0.0.1:8080:8080 knowingfood-web:ci
+          curl --fail --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:8080/api/health
+
+  knownfood-backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: knownfood
+          POSTGRES_PASSWORD: knownfood_local
+          POSTGRES_DB: knownfood
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U knownfood -d knownfood"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: postgresql+psycopg://knownfood:knownfood_local@127.0.0.1:5432/knownfood
+      TEST_DATABASE_ADMIN_URL: postgresql+psycopg://knownfood:knownfood_local@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff check .
+      - run: mypy packages/core services/api services/pipelines
+      - run: pytest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: node --test tests/unit/www_redirect.test.cjs
+      - name: Verify the complete pinned LibreKitchen import
+        run: python tools/check_librekitchen_import.py
+
+  terraform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.2
+      - name: Check changed Terraform formatting
+        run: terraform fmt -check infra/terraform/modules/platform/main.tf infra/terraform/modules/web/main.tf infra/terraform/envs/staging/main.tf infra/terraform/envs/prod/main.tf
+      - name: Validate both KnownFood environments without backend access
+        run: |
+          terraform -chdir=infra/terraform/envs/staging init -backend=false -input=false
+          terraform -chdir=infra/terraform/envs/staging validate
+          terraform -chdir=infra/terraform/envs/prod init -backend=false -input=false
+          terraform -chdir=infra/terraform/envs/prod validate

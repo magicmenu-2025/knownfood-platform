@@ -6,6 +6,49 @@ variable "cert" { type = string }
 variable "zone" { type = string }
 variable "server_image" { type = string }
 variable "redirect_www" { type = bool }
+variable "librekitchen_api_url" {
+  type    = string
+  default = "https://api.librekitchen.org"
+  validation {
+    condition     = can(regex("^https://[^/?#@[:space:]]+(/[^?#[:space:]]*)?$", var.librekitchen_api_url))
+    error_message = "Use an HTTPS LibreKitchen API base URL without credentials, query parameters or fragments."
+  }
+}
+variable "librekitchen_ws_url" {
+  type    = string
+  default = "wss://ws.librekitchen.org"
+  validation {
+    condition     = can(regex("^wss://[^/?#@[:space:]]+(/[^?#[:space:]]*)?$", var.librekitchen_ws_url))
+    error_message = "Use a WSS LibreKitchen WebSocket base URL without credentials, query parameters or fragments."
+  }
+}
+variable "librekitchen_ws_transport" {
+  type    = string
+  default = "apigateway"
+  validation {
+    condition     = contains(["apigateway", "native"], var.librekitchen_ws_transport)
+    error_message = "LibreKitchen WebSocket transport must be apigateway or native."
+  }
+}
+variable "librekitchen_mock_mode" {
+  type    = bool
+  default = false
+}
+locals {
+  # Preserve the pinned LibreKitchen deployment's public service endpoints and
+  # live-only mode. Each KnownFood environment can override these independently.
+  web_environment = {
+    KNOWNFOOD_API_URL         = "https://${var.api_domain}"
+    SITE_URL                  = "https://${var.domain}"
+    PORT                      = "8080"
+    AWS_LWA_PORT              = "8080"
+    AWS_LWA_INVOKE_MODE       = "response_stream"
+    LIBREKITCHEN_API_URL      = var.librekitchen_api_url
+    LIBREKITCHEN_WS_URL       = var.librekitchen_ws_url
+    LIBREKITCHEN_WS_TRANSPORT = var.librekitchen_ws_transport
+    NEXT_PUBLIC_MOCK_MODE     = tostring(var.librekitchen_mock_mode)
+  }
+}
 resource "aws_s3_bucket" "assets" { bucket = "${var.name}-${var.account}-web" }
 resource "aws_s3_bucket_public_access_block" "assets" {
   bucket                  = aws_s3_bucket.assets.id
@@ -46,7 +89,7 @@ resource "aws_lambda_function" "web" {
   timeout       = 30
   memory_size   = 1024
   environment {
-    variables = { KNOWNFOOD_API_URL = "https://${var.api_domain}", SITE_URL = "https://${var.domain}", PORT = "8080", AWS_LWA_PORT = "8080", AWS_LWA_INVOKE_MODE = "response_stream" }
+    variables = local.web_environment
   }
   depends_on = [aws_iam_role_policy.web]
 }

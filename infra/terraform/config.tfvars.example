@@ -5,6 +5,21 @@ config = {
   domain               = "staging.knownfood.org"
   zone_id              = "Z_REPLACE"
   certificate_arn      = "arn:aws:acm:us-east-1:111111111111:certificate/REPLACE"
+  # Future web-domain opt-in: supply all three verified values together.
+  # Use knowingfood.org in prod or staging.knowingfood.org in staging.
+  # Keep domain, zone_id and certificate_arn above for the existing API.
+  # The web certificate must cover the chosen web hostname and, in prod, www.
+  # web_domain          = "staging.knowingfood.org"
+  # web_zone_id         = "Z_REPLACE"
+  # web_certificate_arn = "arn:aws:acm:us-east-1:111111111111:certificate/REPLACE"
+  # Optional server runtime overrides. Defaults preserve the pinned LibreKitchen
+  # deployment's public services and live-only mode; they do not follow domain.
+  # Set environment-specific endpoints here if staging uses a different backend.
+  # Keep workspace and restaurant credentials in their independent secret stores.
+  # librekitchen_api_url      = "https://api.librekitchen.org"
+  # librekitchen_ws_url       = "wss://ws.librekitchen.org"
+  # librekitchen_ws_transport = "apigateway" # Use native only for a native WS backend.
+  # librekitchen_mock_mode    = false        # true explicitly selects fixture mode.
   api_image            = "111111111111.dkr.ecr.us-east-1.amazonaws.com/knownfood-backend@sha256:REPLACE"
   worker_image         = "111111111111.dkr.ecr.us-east-1.amazonaws.com/knownfood-backend@sha256:REPLACE"
   worker_repo_arn      = "arn:aws:ecr:us-east-1:111111111111:repository/knownfood-backend"

@@ -1,0 +1,109 @@
+import { NextRequest, NextResponse } from "next/server";
+import {
+  backend,
+  environment,
+  cardTicket,
+  partner,
+  ticketKey,
+} from "@/lib/server";
+import type { Handoff } from "@/types/api";
+export const dynamic = "force-dynamic";
+const read =
+  /^(?:dags(?:\/[a-z0-9-]+(?:\/pull-requests)?)?|diets(?:\/[a-z0-9-]+)?|twins|revisions\/[\da-f-]+\/verify|runs\/[\da-f-]+(?:\/(?:compliance|fhir-intake))?|reservations\/[\da-f-]+\/prep-card)$/;
+const write =
+  /^(?:offers\/search|sourcing\/consolidate-prep-window|personas|personas\/[\da-f-]+\/tokens\/compile|compile\/evaluate|diets\/check-conflicts|reservations\/persona-handoff|pull-requests\/[\da-f-]+\/merge|revisions\/[\da-f-]+\/ratings|dags\/[\da-f-]+\/forks)$/;
+async function proxy(
+  req: NextRequest,
+  ctx: { params: Promise<{ path: string[] }> },
+) {
+  const { path } = await ctx.params;
+  const route = path.join("/"),
+    post = req.method === "POST";
+  if (!(post ? write : read).test(route))
+    return NextResponse.json({ detail: "Unknown route" }, { status: 404 });
+  if (
+    post &&
+    req.headers.get("origin") &&
+    new URL(req.headers.get("origin")!).host !==
+      (req.headers.get("host") ?? req.nextUrl.host)
+  )
+    return new Response(null, { status: 403 });
+  let apiKey = req.headers.get("x-api-key") || "",
+    guest = "",
+    raw: string | undefined;
+  if (post) {
+    if (!req.headers.get("content-type")?.startsWith("application/json"))
+      return new Response(null, { status: 415 });
+    raw = await req.text();
+    if (raw.length > 200000) return new Response(null, { status: 413 });
+  }
+  if (!apiKey && route === "reservations/persona-handoff") {
+    let body: Handoff;
+    try {
+      body = JSON.parse(raw!);
+    } catch {
+      return new Response(null, { status: 400 });
+    }
+    const p = body && partner(body.twin_id);
+    if (!p || !p.menu.includes(body.dag_revision_id))
+      return NextResponse.json(
+        { detail: "Restaurant has not enabled this menu for guest handoff" },
+        { status: 403 },
+      );
+    guest = body.twin_id;
+    apiKey = p.apiKey;
+  }
+  if (!post && !apiKey && path[0] === "reservations") {
+    apiKey =
+      ticketKey(req.cookies.get("lk_card_" + path[1])?.value || "", path[1]) ||
+      "";
+  }
+  const offer = route === "offers/search",
+    base = offer
+      ? (
+          environment("NEXT_PUBLIC_KNOWNFOOD_API_URL") ||
+          "https://api.knownfood.org"
+        )
+          .replace(/\/$/, "")
+          .replace(/\/v1$/, "")
+      : backend();
+  try {
+    const r = await fetch(base + "/v1/" + route + req.nextUrl.search, {
+      method: req.method,
+      headers: {
+        ...(post ? { "Content-Type": "application/json" } : {}),
+        ...(!offer && apiKey ? { "X-API-Key": apiKey } : {}),
+      },
+      body: raw,
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(20000),
+    });
+    const payload = await r.json();
+    const response = NextResponse.json(payload, {
+      status: r.status,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+    if (guest && r.ok && typeof payload.id === "string") {
+      const exp = Date.now() + 86400000;
+      response.cookies.set(
+        "lk_card_" + payload.id,
+        [guest, exp, cardTicket(apiKey, guest, payload.id, exp)].join("."),
+        {
+          httpOnly: true,
+          secure: req.nextUrl.protocol === "https:",
+          sameSite: "strict",
+          path: "/api/platform/v1/reservations/" + payload.id,
+          maxAge: 86400,
+        },
+      );
+    }
+    return response;
+  } catch {
+    return NextResponse.json(
+      { detail: "Upstream service unavailable" },
+      { status: 502 },
+    );
+  }
+}
+export { proxy as GET, proxy as POST };

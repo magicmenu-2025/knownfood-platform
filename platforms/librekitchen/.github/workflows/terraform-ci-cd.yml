@@ -1,0 +1,141 @@
+name: Terraform checks and deployment
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+    inputs:
+      environment:
+        required: true
+        type: choice
+        options: [staging, prod]
+      apply:
+        description: Apply the reviewed environment configuration
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive infra/terraform
+      - name: Initialize providers and validate each root without AWS credentials
+        run: |
+          export TF_PLUGIN_CACHE_DIR="$RUNNER_TEMP/providers"
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
+          for root in infra/terraform/{bootstrap,environments/staging,environments/prod} infra/terraform; do
+            terraform -chdir="$root" init -backend=false -lockfile=readonly
+            terraform -chdir="$root" validate
+          done
+          terraform -chdir=infra/terraform test
+      - name: Check workflow syntax
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo rhysd/actionlint:1.7.12 -shellcheck= -pyflakes= .github/workflows/*.yml infra/docs/schemas-ci-cd.yml
+
+  configuration:
+    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment || 'staging' }}-plan
+    outputs:
+      plan: ${{ steps.cfg.outputs.plan }}
+    steps:
+      - id: cfg
+        env:
+          ROLE: ${{ vars.AWS_ROLE_TF_PLAN }}
+        run: |
+          if [ -n "$ROLE" ]; then echo 'plan=true' >> "$GITHUB_OUTPUT"; fi
+
+  plan:
+    needs: [offline, configuration]
+    if: needs.configuration.outputs.plan == 'true'
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment || 'staging' }}-plan
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    env:
+      ENVIRONMENT: ${{ inputs.environment || 'staging' }}
+      CONFIG: ${{ vars.TERRAFORM_TFVARS_JSON || '{}' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_TF_PLAN }}
+          aws-region: us-east-1
+          allowed-account-ids: '935087864170'
+          mask-aws-account-id: true
+      - name: Plan against locked remote state
+        run: |
+          cd "infra/terraform/environments/$ENVIRONMENT"
+          printf '%s' "$CONFIG" > "$RUNNER_TEMP/settings.tfvars.json"
+          terraform init -lockfile=readonly
+          terraform plan -no-color -lock-timeout=3m -var-file="$RUNNER_TEMP/settings.tfvars.json" -out="$RUNNER_TEMP/plan" > "$RUNNER_TEMP/details"
+          grep -E '^Plan:|^No changes\.' "$RUNNER_TEMP/details" > "$RUNNER_TEMP/summary" || echo 'Plan completed.' > "$RUNNER_TEMP/summary"
+      - name: Comment change counts on the PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/summary"
+
+  apply-configuration:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.apply
+    environment: ${{ inputs.environment }}
+    runs-on: ubuntu-24.04
+    outputs:
+      enabled: ${{ steps.cfg.outputs.enabled }}
+    steps:
+      - id: cfg
+        env:
+          ROLE: ${{ vars.AWS_ROLE_TF_APPLY }}
+        run: |
+          if [ -n "$ROLE" ]; then echo 'enabled=true' >> "$GITHUB_OUTPUT"; fi
+
+  apply:
+    needs: [offline, plan, apply-configuration]
+    if: needs.apply-configuration.outputs.enabled == 'true'
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment }}
+    concurrency:
+      group: librekitchen-deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ENVIRONMENT: ${{ inputs.environment }}
+      CONFIG: ${{ vars.TERRAFORM_TFVARS_JSON || '{}' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_TF_APPLY }}
+          aws-region: us-east-1
+          allowed-account-ids: '935087864170'
+          mask-aws-account-id: true
+      - name: Apply the plan for the approved main revision
+        run: |
+          cd "infra/terraform/environments/$ENVIRONMENT"
+          printf '%s' "$CONFIG" > "$RUNNER_TEMP/settings.tfvars.json"
+          terraform init -lockfile=readonly
+          terraform plan -lock-timeout=3m -var-file="$RUNNER_TEMP/settings.tfvars.json" -out="$RUNNER_TEMP/approved"
+          terraform apply -lock-timeout=3m "$RUNNER_TEMP/approved"

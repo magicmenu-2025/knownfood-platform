@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/librekitchen/persona.v1.json",
+  "title": "PersonaV1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/FoodPersona"
+    },
+    {
+      "$ref": "#/$defs/ScopedConstraintTokenPayload"
+    }
+  ],
+  "$defs": {
+    "FoodPersona": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "FOOD_PERSONA"
+        },
+        "persona_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "allergies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PersonaAllergy"
+          },
+          "uniqueItems": true
+        },
+        "drug_nutrient_flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DrugNutrientFlag"
+          },
+          "uniqueItems": true
+        },
+        "iddsi": {
+          "$ref": "#/$defs/Iddsi"
+        },
+        "linked_diet_uris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^lk:diet:[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "flourishing_goals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FlourishingGoal"
+          },
+          "uniqueItems": true
+        },
+        "cultural_laws": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CulturalLaw"
+          },
+          "uniqueItems": true
+        },
+        "reheat_equipment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReheatCapability"
+          },
+          "uniqueItems": true
+        },
+        "fhir_nutrition_order_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FhirNutritionOrderRef"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "persona_id",
+        "allergies",
+        "drug_nutrient_flags",
+        "linked_diet_uris",
+        "flourishing_goals",
+        "cultural_laws",
+        "reheat_equipment"
+      ]
+    },
+    "ScopedConstraintTokenPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "SCOPED_CONSTRAINT_TOKEN"
+        },
+        "per_meal_nutrient_envelope": {
+          "$ref": "#/$defs/NutrientEnvelope"
+        },
+        "daily_nutrient_envelope": {
+          "$ref": "#/$defs/NutrientEnvelope"
+        },
+        "allergen_exclusions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PersonaAllergy"
+          },
+          "uniqueItems": true
+        },
+        "additive_exclusions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AdditiveCode"
+          },
+          "uniqueItems": true
+        },
+        "iddsi": {
+          "$ref": "#/$defs/Iddsi"
+        },
+        "cultural_laws": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CulturalLaw"
+          },
+          "uniqueItems": true
+        },
+        "reheat_capability": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReheatCapability"
+          },
+          "uniqueItems": true
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ConstraintConflict"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "allergen_exclusions",
+        "additive_exclusions",
+        "cultural_laws",
+        "reheat_capability",
+        "conflicts"
+      ]
+    },
+    "PersonaAllergy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allergen": {
+          "$ref": "#/$defs/Allergen"
+        },
+        "cross_contact_zero": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allergen",
+        "cross_contact_zero"
+      ]
+    },
+    "DrugNutrientFlag": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "medication_code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "nutrient": {
+          "$ref": "#/$defs/Nutrient"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "LIMIT",
+            "AVOID",
+            "REVIEW",
+            "KEEP_CONSISTENT"
+          ]
+        }
+      },
+      "required": [
+        "medication_code",
+        "nutrient",
+        "action"
+      ]
+    },
+    "FlourishingGoal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "goal": {
+          "type": "string",
+          "enum": [
+            "PLANT_DIVERSITY",
+            "FIBER",
+            "GLYCEMIC_BALANCE",
+            "PROTEIN_ADEQUACY"
+          ]
+        },
+        "target": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "goal"
+      ]
+    },
+    "FhirNutritionOrderRef": {
+      "type": "string",
+      "pattern": "^(?:https://[^\\s?#]+/)?NutritionOrder/[A-Za-z0-9.-]{1,64}(?:/_history/[A-Za-z0-9.-]{1,64})?$"
+    },
+    "ConstraintConflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": [
+            "NUTRIENT",
+            "ALLERGEN",
+            "ADDITIVE",
+            "IDDSI",
+            "CULTURAL_LAW",
+            "REHEAT"
+          ]
+        },
+        "resolution": {
+          "type": "string",
+          "enum": [
+            "UNRESOLVED",
+            "MOST_RESTRICTIVE",
+            "REVIEW_REQUIRED"
+          ]
+        },
+        "nutrient": {
+          "$ref": "#/$defs/Nutrient"
+        },
+        "allergen": {
+          "$ref": "#/$defs/Allergen"
+        }
+      },
+      "required": [
+        "dimension",
+        "resolution"
+      ]
+    },
+    "AdditiveCode": {
+      "type": "string",
+      "pattern": "^(?:e[0-9]{3,4}[a-z]?|ins-[0-9]{3,4}[a-z]?|cas-[0-9]{2,7}-[0-9]{2}-[0-9])$"
+    },
+    "Allergen": {
+      "type": "string",
+      "enum": [
+        "milk",
+        "eggs",
+        "fish",
+        "crustacean_shellfish",
+        "tree_nuts",
+        "peanuts",
+        "wheat",
+        "soybeans",
+        "sesame",
+        "gluten",
+        "sulfites",
+        "mustard",
+        "celery",
+        "lupin",
+        "molluscs"
+      ]
+    },
+    "Nutrient": {
+      "type": "string",
+      "enum": [
+        "calories",
+        "protein_g",
+        "carbs_g",
+        "fat_g",
+        "fiber_g",
+        "sodium_mg",
+        "sugars_g",
+        "added_sugars_g",
+        "saturated_fat_g",
+        "potassium_mg",
+        "phosphorus_mg",
+        "calcium_mg",
+        "iron_mg",
+        "vitamin_d_mcg",
+        "vitamin_k_mcg"
+      ]
+    },
+    "Iddsi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "food_level": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 7
+            },
+            {
+              "type": "string",
+              "const": "regular_easy_to_chew"
+            }
+          ]
+        },
+        "drink_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      },
+      "required": [],
+      "minProperties": 1
+    },
+    "ReheatCapability": {
+      "type": "string",
+      "enum": [
+        "OVEN",
+        "MICROWAVE",
+        "STOVETOP",
+        "STEAM",
+        "HOT_WATER_BATH",
+        "NONE"
+      ]
+    },
+    "CulturalLaw": {
+      "type": "string",
+      "enum": [
+        "HALAL",
+        "KOSHER",
+        "JAIN",
+        "HINDU_VEGETARIAN"
+      ]
+    },
+    "NutrientEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calories": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "protein_g": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "carbs_g": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "fat_g": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "fiber_g": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "sodium_mg": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "sugars_g": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "added_sugars_g": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "saturated_fat_g": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "potassium_mg": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "phosphorus_mg": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "calcium_mg": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "iron_mg": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "vitamin_d_mcg": {
+          "$ref": "#/$defs/NutrientLimit"
+        },
+        "vitamin_k_mcg": {
+          "$ref": "#/$defs/NutrientLimit"
+        }
+      },
+      "required": [],
+      "minProperties": 1
+    },
+    "NutrientLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "minProperties": 1
+    }
+  }
+}

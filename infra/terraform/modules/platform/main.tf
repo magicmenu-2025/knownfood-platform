@@ -10,6 +10,13 @@ variable "config" {
     zone_id                      = string
     certificate_arn              = string
     domain                       = string
+    web_domain                   = optional(string)
+    web_zone_id                  = optional(string)
+    web_certificate_arn          = optional(string)
+    librekitchen_api_url         = optional(string, "https://api.librekitchen.org")
+    librekitchen_ws_url          = optional(string, "wss://ws.librekitchen.org")
+    librekitchen_ws_transport    = optional(string, "apigateway")
+    librekitchen_mock_mode       = optional(bool, false)
     api_image                    = string
     worker_image                 = string
     worker_repo_arn              = string
@@ -21,11 +28,25 @@ variable "config" {
     schedules_enabled            = optional(bool, false)
     feed_secret_arn              = optional(string, "")
   })
+  validation {
+    condition = (
+      alltrue([for value in [var.config.web_domain, var.config.web_zone_id, var.config.web_certificate_arn] : value == null]) ||
+      alltrue([for value in [var.config.web_domain, var.config.web_zone_id, var.config.web_certificate_arn] : try(trimspace(value) != "", false)])
+    )
+    error_message = "Set web_domain, web_zone_id and web_certificate_arn together to nonempty values, or omit all three to retain the existing web domain."
+  }
+  validation {
+    condition     = var.config.web_certificate_arn == null || can(regex("^arn:aws:acm:us-east-1:${var.config.account_id}:certificate/[A-Za-z0-9-]+$", var.config.web_certificate_arn))
+    error_message = "The optional web certificate must be a us-east-1 ACM certificate owned by the KnownFood account."
+  }
 }
 locals {
-  c          = var.config
-  name       = "knownfood-${var.env}"
-  api_domain = var.env == "prod" ? "api.${local.c.domain}" : "api-${local.c.domain}"
+  c                   = var.config
+  name                = "knownfood-${var.env}"
+  api_domain          = var.env == "prod" ? "api.${local.c.domain}" : "api-${local.c.domain}"
+  web_domain          = coalesce(local.c.web_domain, local.c.domain)
+  web_zone_id         = coalesce(local.c.web_zone_id, local.c.zone_id)
+  web_certificate_arn = coalesce(local.c.web_certificate_arn, local.c.certificate_arn)
 }
 module "network" {
   source = "../network"
@@ -70,7 +91,7 @@ module "api" {
   secret     = local.c.api_secret_arn
   proxy      = module.database.proxy
   domain     = local.api_domain
-  web_domain = local.c.domain
+  web_domain = local.web_domain
   cert       = local.c.certificate_arn
   zone       = local.c.zone_id
 }
@@ -79,16 +100,20 @@ variable "prepare_www_transfer" {
   default = false
 }
 module "web" {
-  prepare_www_transfer = var.prepare_www_transfer
-  source               = "../web"
-  redirect_www         = var.env == "prod"
-  name                 = local.name
-  account              = local.c.account_id
-  domain               = local.c.domain
-  api_domain           = local.api_domain
-  cert                 = local.c.certificate_arn
-  zone                 = local.c.zone_id
-  server_image         = local.c.web_image
+  prepare_www_transfer      = var.prepare_www_transfer
+  source                    = "../web"
+  redirect_www              = var.env == "prod"
+  name                      = local.name
+  account                   = local.c.account_id
+  domain                    = local.web_domain
+  api_domain                = local.api_domain
+  cert                      = local.web_certificate_arn
+  zone                      = local.web_zone_id
+  server_image              = local.c.web_image
+  librekitchen_api_url      = local.c.librekitchen_api_url
+  librekitchen_ws_url       = local.c.librekitchen_ws_url
+  librekitchen_ws_transport = local.c.librekitchen_ws_transport
+  librekitchen_mock_mode    = local.c.librekitchen_mock_mode
 }
 output "database_host" { value = module.database.host }
 output "admin_secret_arn" { value = module.database.admin_secret_arn }
