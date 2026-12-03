@@ -9,7 +9,9 @@ The GitHub OIDC provider in account `908244053445` uses `https://token.actions.g
 | Claim | Required value |
 | --- | --- |
 | `token.actions.githubusercontent.com:aud` | `sts.amazonaws.com` |
-| `token.actions.githubusercontent.com:sub` | `repo:magicmenu-2025/knownfood-platform:ref:refs/heads/main` |
+| `token.actions.githubusercontent.com:sub` | `repo:magicmenu-2025@228758178/knownfood-platform@1479895351:ref:refs/heads/main` |
+
+Use the immutable GitHub subject shown above. Its organization and repository IDs bind publishing access to this repository instance.
 
 Allow `ecr:GetAuthorizationToken` on `*` (the API has no resource scope). On the two KnownFood ECR repository ARNs allow `ecr:DescribeImages`, `ecr:BatchCheckLayerAvailability`, `ecr:GetDownloadUrlForLayer`, `ecr:BatchGetImage`, `ecr:InitiateLayerUpload`, `ecr:UploadLayerPart`, `ecr:CompleteLayerUpload` and `ecr:PutImage`. On the staging web bucket allow `s3:ListBucket` with prefix `_next/static/*`, and `s3:PutObject` on its `_next/static/*` and `releases/*/static-files.txt` object ARNs. The publisher does not have Lambda, Terraform state, DB, secret or production S3 write access. Protect changes to main and the publishing workflow through the normal PR review path.
 
