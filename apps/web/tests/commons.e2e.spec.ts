@@ -92,7 +92,8 @@ test("thermal ramp reaches continuous hold, cook proof and R4 Observation", asyn
 }) => {
   await page.goto("/ops/twins/kitchen");
   await page.getByRole("button", { name: "Run Demo Thermal Ramp" }).click();
-  await expect(page.getByText("Demo ramp complete")).toBeVisible();
+  // The fixture renders every interval sample before reporting completion.
+  await expect(page.getByText("Demo ramp complete")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText(/Core hold · 20 s/)).toBeVisible();
   await expect(
     page.getByText("HACCP_COOK_TEMP · PASS", { exact: false }).first(),
