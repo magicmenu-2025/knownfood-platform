@@ -36,6 +36,22 @@ Money = Annotated[Decimal, Field(ge=0)]
 Percentage = Annotated[float, Field(ge=0, le=100)]
 
 
+class NutrientLocator(Contract):
+    field: str
+    derivation: str | None = None
+
+
+class FdcNutritionSource(Contract):
+    fdc_id: int
+    record_url: str
+    published: str | None = None
+    modified: str | None = None
+    evidence_id: UUID
+    retrieved_at: AwareDatetime
+    checksum: Text
+    fields: dict[str, NutrientLocator]
+
+
 class EvidenceReference(Contract):
     id: UUID
     source_system: Text
@@ -110,6 +126,7 @@ class FormulationSchema(Contract):
     packaging_hierarchy_jsonb: PackagingHierarchy
     license_tier: CleanLicense
     source_evidence_id: UUID | None = None
+    fdc_nutrition_source: FdcNutritionSource | None = None
     content_hash: Text
     anomaly_flags: list[Text] = Field(default_factory=list)
     ingredient_nodes: list[IngredientGraphNode] = Field(default_factory=list)

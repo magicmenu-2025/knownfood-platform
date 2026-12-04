@@ -240,6 +240,11 @@ def resolve_product(
         raise ValueError("source identifiers point to different canonical products")
     if found:
         return batch.products[found[0]]
+    # Different USDA trade identities can have identical names and package descriptions.
+    if raw.evidence.source_system == "usda_fdc" and any(
+        i.identifier_type == IdentifierType.GTIN_14 for i in raw.identifiers
+    ):
+        return None
     # Require a known brand and comparable pack before a name-only merge.
     if brand_id is None or not raw.pack:
         return None

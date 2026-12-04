@@ -335,6 +335,33 @@ export interface components {
             /** Checksum */
             checksum: string;
         };
+        /** FdcNutritionSource */
+        FdcNutritionSource: {
+            /** Fdc Id */
+            fdc_id: number;
+            /** Record Url */
+            record_url: string;
+            /** Published */
+            published?: string | null;
+            /** Modified */
+            modified?: string | null;
+            /**
+             * Evidence Id
+             * Format: uuid
+             */
+            evidence_id: string;
+            /**
+             * Retrieved At
+             * Format: date-time
+             */
+            retrieved_at: string;
+            /** Checksum */
+            checksum: string;
+            /** Fields */
+            fields: {
+                [key: string]: components["schemas"]["NutrientLocator"];
+            };
+        };
         /** FormulationSchema */
         FormulationSchema: {
             /**
@@ -370,6 +397,7 @@ export interface components {
             license_tier: "PUBLIC_DOMAIN_US_GOV" | "PUBLIC_FACTUAL_CLEAN" | "BRAND_CONTRIBUTED_COMMERCIAL";
             /** Source Evidence Id */
             source_evidence_id?: string | null;
+            fdc_nutrition_source?: components["schemas"]["FdcNutritionSource"] | null;
             /** Content Hash */
             content_hash: string;
             /** Anomaly Flags */
@@ -512,6 +540,13 @@ export interface components {
             ingredient_dag_summary: {
                 [key: string]: number;
             };
+        };
+        /** NutrientLocator */
+        NutrientLocator: {
+            /** Field */
+            field: string;
+            /** Derivation */
+            derivation?: string | null;
         };
         /** Nutrients */
         Nutrients: {
