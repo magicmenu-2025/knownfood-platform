@@ -1,0 +1,196 @@
+{
+  "id": "KFS-3201",
+  "title": "Beef, Ground",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Ground beef as defined by the federal standard, by lean point, in bulk or patties.",
+  "references": [
+    {
+      "ref": "9 CFR 319.15(a)",
+      "title": "Chopped beef, ground beef",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "USDA AMS IMPS Series 100, Item 136",
+      "title": "Ground beef",
+      "owner": "USDA AMS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-5002",
+      "internal": true
+    },
+    {
+      "ref": "KTM-2002",
+      "internal": true
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-3201",
+  "data": {
+    "concepts": [
+      "kf:concept:ground-beef"
+    ],
+    "attributes": [
+      {
+        "key": "fat_pct_max",
+        "label": "Fat, max %",
+        "values": "10 | 15 | 20 | 27"
+      },
+      {
+        "key": "form",
+        "label": "Form",
+        "values": "bulk | patty"
+      },
+      {
+        "key": "patty_oz",
+        "label": "Patty weight, oz",
+        "values": "nominal, or none"
+      },
+      {
+        "key": "state",
+        "label": "State",
+        "values": "fresh | frozen"
+      },
+      {
+        "key": "pack",
+        "label": "Pack",
+        "values": "unit and case"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-3201-0001",
+        "config_no": "0001",
+        "values": {
+          "fat_pct_max": 20,
+          "form": "bulk",
+          "patty_oz": "none",
+          "state": "fresh",
+          "pack": "10 lb chub"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-3201-0002",
+        "config_no": "0002",
+        "values": {
+          "fat_pct_max": 20,
+          "form": "patty",
+          "patty_oz": 4,
+          "state": "frozen",
+          "pack": "10 lb case"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-3201-0003",
+        "config_no": "0003",
+        "values": {
+          "fat_pct_max": 10,
+          "form": "bulk",
+          "patty_oz": "none",
+          "state": "frozen",
+          "pack": "5 lb chub"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-3201-0004",
+        "config_no": "0004",
+        "values": {
+          "fat_pct_max": 15,
+          "form": "bulk",
+          "patty_oz": "none",
+          "state": "fresh",
+          "pack": "10 lb chub"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Identity",
+        "requirement": "Ground beef as the standard defines it: no added water, phosphates, binders or extenders, and not more than 30% fat.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "9 CFR 319.15(a)",
+        "basis": "S"
+      },
+      {
+        "id": "R2",
+        "characteristic": "Fat",
+        "requirement": "Lot result not more than the configuration's maximum.",
+        "criticality": "major",
+        "method": "KTM-5002",
+        "source": "USDA AMS IMPS Item 136",
+        "basis": "S",
+        "equivalency": true
+      },
+      {
+        "id": "R3",
+        "characteristic": "Patty weight",
+        "requirement": "At least 90% of patties within 0.25 oz of nominal.",
+        "criticality": "minor",
+        "method": "KTM-2002",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      },
+      {
+        "id": "R4",
+        "characteristic": "Pathogen control",
+        "requirement": "Each lot is covered by the maker's verified programme for Shiga toxin-producing E. coli, with a certificate.",
+        "criticality": "safety",
+        "method": "Maker's certificate with each lot",
+        "source": "USDA FSIS policy on E. coli O157:H7 in raw ground beef",
+        "basis": "S"
+      },
+      {
+        "id": "R5",
+        "characteristic": "Temperature at receipt",
+        "requirement": "Fresh: 41 °F (5 °C) or below. Frozen: hard frozen with no sign of thawing.",
+        "criticality": "safety",
+        "method": "KTM-3001",
+        "source": "FDA Food Code 2026, 3-202.11",
+        "basis": "S"
+      },
+      {
+        "id": "R6",
+        "characteristic": "Raw",
+        "requirement": "Shall be cooked under KPS-3101 Class G before service.",
+        "criticality": "safety",
+        "method": "Recipe check under KSP-0006",
+        "source": "KFF",
+        "basis": "P"
+      },
+      {
+        "id": "R7",
+        "characteristic": "Cooking yield",
+        "requirement": "Within the acceptance limits of the qualification dataset for the configuration.",
+        "criticality": "major",
+        "method": "KTM-2003",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      }
+    ],
+    "allergen": {
+      "intrinsic": [],
+      "config_dependent": [],
+      "notes": [
+        "Single-ingredient by definition. A seasoned patty or one with a binder is not ground beef and is a different KFS."
+      ]
+    },
+    "qualification_dataset": "KQD-3201"
+  }
+}

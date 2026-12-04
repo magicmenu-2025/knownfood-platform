@@ -1,0 +1,40 @@
+{
+  "id": "KTM-5002",
+  "title": "Fat Content of Ground Meat",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Adopts a public laboratory method for total fat in ground meat and defines how a lean-point configuration is verified.",
+  "references": [
+    {
+      "ref": "USDA FSIS Chemistry Laboratory Guidebook",
+      "title": "Fat determination methods",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "9 CFR 319.15",
+      "title": "Miscellaneous beef products: chopped beef, ground beef, hamburger",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "USDA AMS IMPS Series 100, Item 136",
+      "title": "Ground beef",
+      "owner": "USDA AMS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-5002",
+  "data": {
+    "adoption": "referenced"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "KTM-1002",
+  "title": "Surface Sampling for Allergen Residue",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines swab sampling of food-contact surfaces for validation and verification of allergen changeover cleaning.",
+  "references": [
+    {
+      "ref": "CXC 80-2020",
+      "title": "Code of Practice on Food Allergen Management for Food Business Operators",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "cite"
+    },
+    {
+      "ref": "KPS-8101",
+      "internal": true
+    },
+    {
+      "ref": "KTM-7301",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-1002",
+  "data": {
+    "adoption": "kff"
+  }
+}

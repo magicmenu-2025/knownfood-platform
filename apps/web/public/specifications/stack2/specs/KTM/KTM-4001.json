@@ -1,0 +1,30 @@
+{
+  "id": "KTM-4001",
+  "title": "IDDSI Flow Test for Liquids (Adopted by Reference)",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Adopts the IDDSI Flow Test for classifying drinks and liquidised foods at IDDSI Levels 0 to 4. The IDDSI procedure and criteria are referenced and not restated.",
+  "references": [
+    {
+      "ref": "IDDSI Framework and Testing Methods, current version",
+      "title": "International Dysphagia Diet Standardisation Initiative: Flow Test",
+      "owner": "IDDSI",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KPS-6301",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-4001",
+  "data": {
+    "adoption": "referenced"
+  }
+}

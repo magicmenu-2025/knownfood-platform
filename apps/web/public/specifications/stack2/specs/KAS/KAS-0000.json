@@ -1,0 +1,86 @@
+{
+  "id": "KAS-0000",
+  "title": "Allergen Specification Framework",
+  "type": "KAS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines the allergen classes KFF uses for products, process outputs and servings; the evidence each class requires; the reference-dose basis and action-level computation; the test, sampling and qualification requirements for the tested classes; what testing cannot establish; and the limits on claim language. KAS-0001 to KAS-0015 apply it to each allergen.",
+  "references": [
+    {
+      "ref": "FALCPA (21 U.S.C. 321(qq), 343(w))",
+      "title": "Food Allergen Labeling and Consumer Protection Act of 2004, as amended by the FASTER Act of 2021",
+      "owner": "US Congress",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 101.91",
+      "title": "Gluten-free labeling of food",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "CXS 1-1985 (amended 2026), Annex",
+      "title": "Guidelines on the use of precautionary allergen labelling",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "adopt"
+    },
+    {
+      "ref": "CXC 80-2020",
+      "title": "Code of Practice on Food Allergen Management for Food Business Operators",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "cite"
+    },
+    {
+      "ref": "FAO/WHO Risk Assessment of Food Allergens, Parts 1-5",
+      "title": "Expert consultation reports",
+      "owner": "FAO/WHO",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "cite"
+    },
+    {
+      "ref": "FDA Food Code 2026",
+      "title": "Model Food Code, including the Major Food Allergen Framework annex",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "VITAL 4.0",
+      "title": "Voluntary Incidental Trace Allergen Labelling",
+      "owner": "Allergen Bureau",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0003",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0006",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0001",
+      "internal": true
+    }
+  ],
+  "source": "src/KAS/KAS-0000.md",
+  "source_sha256": "f352cd8dde9cd5fee289e55b13684123cae3f21f4a3e12ff2e1ff39a2752fcb5",
+  "type_name": "Allergen Specification",
+  "uri": "kf:spec:kas-0000",
+  "data": {}
+}

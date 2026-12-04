@@ -1,0 +1,204 @@
+{
+  "id": "KFS-5101",
+  "title": "Oil, Vegetable, Frying",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Refined, bleached and deodorized vegetable oil for deep-frying, by botanical source and additives.",
+  "references": [
+    {
+      "ref": "21 U.S.C. 321(qq)(2)",
+      "title": "Definition of major food allergen: exclusion of highly refined oils",
+      "owner": "US Congress",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 101.4(b)(14)",
+      "title": "Designation of fat and oil ingredients",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 173.340",
+      "title": "Defoaming agents",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "AOCS Official Methods",
+      "title": "Free fatty acids; peroxide value",
+      "owner": "AOCS",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KAS-0006",
+      "internal": true
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-5101",
+  "data": {
+    "concepts": [
+      "kf:concept:frying-oil"
+    ],
+    "attributes": [
+      {
+        "key": "source",
+        "label": "Botanical source",
+        "values": "soybean | canola | high-oleic soybean"
+      },
+      {
+        "key": "refinement",
+        "label": "Refinement",
+        "values": "RBD (refined, bleached, deodorized)"
+      },
+      {
+        "key": "antifoam",
+        "label": "Antifoam (dimethylpolysiloxane)",
+        "values": "yes | no"
+      },
+      {
+        "key": "antioxidant",
+        "label": "Antioxidant (TBHQ)",
+        "values": "yes | no"
+      },
+      {
+        "key": "pack",
+        "label": "Pack",
+        "values": "container"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-5101-0001",
+        "config_no": "0001",
+        "values": {
+          "source": "soybean",
+          "refinement": "RBD",
+          "antifoam": "yes",
+          "antioxidant": "yes",
+          "pack": "35 lb"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-5101-0002",
+        "config_no": "0002",
+        "values": {
+          "source": "canola",
+          "refinement": "RBD",
+          "antifoam": "yes",
+          "antioxidant": "no",
+          "pack": "35 lb"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-5101-0003",
+        "config_no": "0003",
+        "values": {
+          "source": "high-oleic soybean",
+          "refinement": "RBD",
+          "antifoam": "yes",
+          "antioxidant": "no",
+          "pack": "35 lb"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-5101-0004",
+        "config_no": "0004",
+        "values": {
+          "source": "canola",
+          "refinement": "RBD",
+          "antifoam": "no",
+          "antioxidant": "no",
+          "pack": "35 lb"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Source and refinement",
+        "requirement": "Oil of the declared source only, fully refined, bleached and deodorized. The maker states the refining steps in writing.",
+        "criticality": "safety",
+        "method": "Maker's signed statement; label review",
+        "source": "KFF",
+        "basis": "D"
+      },
+      {
+        "id": "R2",
+        "characteristic": "Free fatty acids",
+        "requirement": "Not more than 0.05% as oleic acid at packing.",
+        "criticality": "major",
+        "method": "Maker's certificate of analysis (AOCS method)",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      },
+      {
+        "id": "R3",
+        "characteristic": "Peroxide value",
+        "requirement": "Not more than 1.0 meq/kg at packing.",
+        "criticality": "major",
+        "method": "Maker's certificate of analysis (AOCS method)",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      },
+      {
+        "id": "R4",
+        "characteristic": "Partially hydrogenated oil",
+        "requirement": "None.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "FDA determination on partially hydrogenated oils",
+        "basis": "S"
+      },
+      {
+        "id": "R5",
+        "characteristic": "Additives",
+        "requirement": "Exactly those in the configuration.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "KFF",
+        "basis": "D"
+      },
+      {
+        "id": "R6",
+        "characteristic": "No other oils",
+        "requirement": "No peanut, tree nut or sesame oil, blended or carried over. Shared filling lines are disclosed.",
+        "criticality": "safety",
+        "method": "Maker's signed statement",
+        "source": "KFF",
+        "basis": "D"
+      }
+    ],
+    "allergen": {
+      "intrinsic": [],
+      "config_dependent": [],
+      "source_flags": {
+        "soybeans": [
+          "0001",
+          "0003"
+        ]
+      },
+      "notes": [
+        "Soybean configurations carry the flag derived_from_allergen_source for soy. By statute a highly refined oil is not a major food allergen, so the flag does not make the class AX-C. The class rests on the maker's refinement statement and other evidence, and the flag is always shown.",
+        "An oil that is cold-pressed, expeller-pressed or extruded is not highly refined and does not conform to this KFS.",
+        "In use, the oil takes on the class of everything fried in it. That is governed by KPS-4101, not by this specification."
+      ]
+    },
+    "qualification_dataset": "KQD-5101"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "KTM-2003",
+  "title": "Cooking Yield",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines how as-purchased, edible-portion and cooked yields are measured at a site so that they can enter the handbook with a stated basis.",
+  "references": [
+    {
+      "ref": "USDA Agriculture Handbook 102",
+      "title": "Food Yields Summarized by Different Stages of Preparation",
+      "owner": "USDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "model"
+    },
+    {
+      "ref": "USDA Food Buying Guide for Child Nutrition Programs",
+      "title": "Yield data",
+      "owner": "USDA FNS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "model"
+    },
+    {
+      "ref": "KHB-0001",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-2003",
+  "data": {
+    "adoption": "kff"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "KTM-2001",
+  "title": "Net Weight, Drained Weight and Glaze",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Adopts public procedures for checking the net contents of packaged food, the drained weight of food packed in liquid, and the net weight of glazed frozen food.",
+  "references": [
+    {
+      "ref": "NIST Handbook 133",
+      "title": "Checking the Net Contents of Packaged Goods",
+      "owner": "NIST",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR Part 155",
+      "title": "Canned vegetables: standards of identity, quality and fill of container",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "USDA AMS grade standards",
+      "title": "US standards for grades of processed fruits and vegetables",
+      "owner": "USDA AMS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-2001",
+  "data": {
+    "adoption": "referenced"
+  }
+}

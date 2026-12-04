@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/kff/kcc.v1.json",
+  "title": "KffCertificateOfConformanceV1",
+  "description": "A certificate of conformance for one lot (KSP-0004 section 7).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kcc_id": {
+      "type": "string",
+      "pattern": "^KCC-R[0-9]{7}$"
+    },
+    "spec_id": {
+      "type": "string",
+      "pattern": "^KFS-[0-9]{4}-[0-9]{4}$"
+    },
+    "spec_rev": {
+      "type": "string",
+      "pattern": "^(NC|[A-HJ-NPRT-WY]{1,2})$"
+    },
+    "kqp_id": {
+      "type": "string",
+      "pattern": "^KQP-R[0-9]{7}$"
+    },
+    "gtin": {
+      "type": "string",
+      "pattern": "^[0-9]{8,14}$"
+    },
+    "lot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "production_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "quantity": {
+      "type": "string"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "pattern": "^R[0-9]+$"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "laboratory": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requirement",
+          "value",
+          "method"
+        ]
+      }
+    },
+    "allergen_statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "peanuts": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "tree_nuts": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "milk": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "eggs": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "wheat": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "soybeans": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "fish": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "crustacean_shellfish": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "sesame": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "gluten": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "sulfites": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "mustard": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "celery": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "lupin": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "molluscs": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        }
+      }
+    },
+    "lot_deviation": {
+      "type": "string"
+    },
+    "traceability": {
+      "type": "object"
+    },
+    "signed_by": {
+      "type": "string"
+    },
+    "signed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "kcc_id",
+    "spec_id",
+    "spec_rev",
+    "kqp_id",
+    "gtin",
+    "lot",
+    "allergen_statement",
+    "signed_by",
+    "signed_at"
+  ]
+}

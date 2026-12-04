@@ -1,0 +1,103 @@
+{
+  "id": "KPS-5301",
+  "title": "Reheating for Hot Holding",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Reheating of cooked and cooled food, and of commercially processed ready-to-eat food, for hot holding.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-403.11",
+      "title": "Reheating for hot holding",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-5301",
+  "data": {
+    "classes": [
+      {
+        "code": "K",
+        "name": "Cooked and cooled on site",
+        "description": "165 °F for 15 seconds."
+      },
+      {
+        "code": "C",
+        "name": "Commercially processed, ready to eat, from an intact package",
+        "description": "135 °F."
+      },
+      {
+        "code": "M",
+        "name": "Reheated in a microwave",
+        "description": "165 °F in all parts, with a 2-minute covered stand."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Internal temperature, Class K and M",
+        "limit": "165 °F (74 °C) for 15 seconds in all parts.",
+        "criticality": "safety",
+        "monitor": "KTM-3001; every batch",
+        "source": "FDA Food Code 2026, 3-403.11"
+      },
+      {
+        "id": "R2",
+        "parameter": "Internal temperature, Class C",
+        "limit": "135 °F (57 °C) or above.",
+        "criticality": "safety",
+        "monitor": "KTM-3001; every batch",
+        "source": "FDA Food Code 2026, 3-403.11"
+      },
+      {
+        "id": "R3",
+        "parameter": "Time to temperature",
+        "limit": "The time between 41 °F and the class limit does not exceed 2 hours.",
+        "criticality": "safety",
+        "monitor": "Clock",
+        "source": "FDA Food Code 2026, 3-403.11"
+      },
+      {
+        "id": "R4",
+        "parameter": "Single reheat",
+        "limit": "A batch is reheated once. This is a KFF limit and is stricter than the Food Code.",
+        "criticality": "major",
+        "monitor": "Batch label",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "Food at or above the class limit, ready for hot holding.",
+      "allergen": "Join of input and station under KSP-0006.",
+      "texture": "Not established. Texture-modified food is re-tested after reheating.",
+      "nutrition": "Calculated with a retention factor for reheating.",
+      "yield": "Evaporation loss from KHB where recorded.",
+      "lethality": "Met when R1 or R2 is recorded within limits."
+    },
+    "dag": {
+      "operations": [
+        "HEAT"
+      ],
+      "capabilities": [
+        "DRY_HEAT",
+        "STEAM",
+        "COMBI_HEAT",
+        "INDUCTION",
+        "MICROWAVE",
+        "THERMOMETER"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": null
+  }
+}

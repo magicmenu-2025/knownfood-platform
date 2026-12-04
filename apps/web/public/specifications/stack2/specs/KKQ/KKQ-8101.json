@@ -1,0 +1,76 @@
+{
+  "id": "KKQ-8101",
+  "title": "Allergen Changeover Cleaning Programme",
+  "type": "KKQ",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Qualifies a site's changeover cleaning under KPS-8101 for named equipment and allergens, so that a recorded changeover may clear a station's allergen exposure.",
+  "references": [
+    {
+      "ref": "KKQ-0001",
+      "internal": true
+    },
+    {
+      "ref": "KPS-8101",
+      "internal": true
+    },
+    {
+      "ref": "KTM-1002",
+      "internal": true
+    },
+    {
+      "ref": "KTM-7301",
+      "internal": true
+    },
+    {
+      "ref": "CXC 80-2020",
+      "title": "Code of Practice on Food Allergen Management for Food Business Operators",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "cite"
+    }
+  ],
+  "source": "KKQ/qualifications.yaml",
+  "source_sha256": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+  "type_name": "Kitchen/Plant Qualification",
+  "uri": "kf:spec:kkq-8101",
+  "data": {
+    "applies_to": [
+      "KPS-8101"
+    ],
+    "audit": [
+      {
+        "item": "Validation report for every combination in scope",
+        "method": "Document review; check that the worst-case food is justified",
+        "criticality": "safety"
+      },
+      {
+        "item": "Changeover records complete for 30 days",
+        "method": "Compare with production records: every transition from an AX-C food to another has a record",
+        "criticality": "safety"
+      },
+      {
+        "item": "Routine verification done at the R3 frequency with controls recorded",
+        "method": "Document review",
+        "criticality": "safety"
+      },
+      {
+        "item": "Observed changeover follows the cleaning sheet",
+        "method": "Observation of one full changeover",
+        "criticality": "safety"
+      },
+      {
+        "item": "Auditor swabs 5 sites after the observed changeover",
+        "method": "KTM-1002",
+        "criticality": "safety"
+      },
+      {
+        "item": "Devices in date, stored as the maker directs, positive control run per lot",
+        "method": "Observation and records",
+        "criticality": "major"
+      }
+    ]
+  }
+}

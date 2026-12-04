@@ -1,0 +1,77 @@
+{
+  "id": "KKQ-4101",
+  "title": "Dedicated Fryer Station",
+  "type": "KKQ",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Qualifies a fryer, its oil and its utensils as reserved for an allow-list of foods, so that KPS-4101 Class D may be relied on for the allergens named.",
+  "references": [
+    {
+      "ref": "KKQ-0001",
+      "internal": true
+    },
+    {
+      "ref": "KPS-4101",
+      "internal": true
+    },
+    {
+      "ref": "KPS-8101",
+      "internal": true
+    },
+    {
+      "ref": "KFS-5101",
+      "internal": true
+    },
+    {
+      "ref": "KAS-0000",
+      "internal": true
+    },
+    {
+      "ref": "KTM-1001",
+      "internal": true
+    }
+  ],
+  "source": "KKQ/qualifications.yaml",
+  "source_sha256": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+  "type_name": "Kitchen/Plant Qualification",
+  "uri": "kf:spec:kkq-4101",
+  "data": {
+    "applies_to": [
+      "KPS-4101"
+    ],
+    "audit": [
+      {
+        "item": "Vessel, barrier and landing area as required",
+        "method": "Observation",
+        "criticality": "safety"
+      },
+      {
+        "item": "Utensils and filter equipment marked, present, and not found at another fryer",
+        "method": "Observation on arrival, before staff are told the scope",
+        "criticality": "safety"
+      },
+      {
+        "item": "Allow-list current; every listed product's label matches its KQP entry",
+        "method": "Check every listed product in store",
+        "criticality": "safety"
+      },
+      {
+        "item": "Oil change, filter and top-up logs complete for 30 days",
+        "method": "Document review",
+        "criticality": "major"
+      },
+      {
+        "item": "No unlisted food fried",
+        "method": "Compare 14 days of production records and tickets with the allow-list",
+        "criticality": "safety"
+      },
+      {
+        "item": "Operators state the breach rule correctly",
+        "method": "Interview",
+        "criticality": "safety"
+      }
+    ]
+  }
+}

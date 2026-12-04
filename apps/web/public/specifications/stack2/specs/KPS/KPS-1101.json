@@ -1,0 +1,133 @@
+{
+  "id": "KPS-1101",
+  "title": "Receiving and Lot Capture",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Receiving of food against a KFS configuration: identity, label, lot, temperature and condition are checked and recorded before the food enters storage.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-201.11, 3-202.11 to 3-202.18",
+      "title": "Sources; specifications for receiving",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR Part 1 Subpart S",
+      "title": "Additional traceability records for certain foods",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "GS1 General Specifications",
+      "title": "Application identifiers (01), (10), (11), (13), (15)",
+      "owner": "GS1",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KSP-0004",
+      "internal": true
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-1101",
+  "data": {
+    "classes": [
+      {
+        "code": "A",
+        "name": "Ambient",
+        "description": "Shelf-stable foods."
+      },
+      {
+        "code": "R",
+        "name": "Refrigerated",
+        "description": "Foods that need temperature control."
+      },
+      {
+        "code": "F",
+        "name": "Frozen",
+        "description": "Frozen foods."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Listing",
+        "limit": "Every accepted product has an active KQP entry for the ordered configuration, or is received as a substitution with its level and allergen classes shown to the person who approves it.",
+        "criticality": "safety",
+        "monitor": "Every line",
+        "source": "KSP-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Label match",
+        "limit": "Ingredient and allergen statements identical to the listed ones. On any difference the product's classes become AX-U for this lot and the KQP entry is suspended.",
+        "criticality": "safety",
+        "monitor": "Every line; every delivery",
+        "source": "KSP-0004 section 8"
+      },
+      {
+        "id": "R3",
+        "parameter": "Temperature, Class R",
+        "limit": "41 °F (5 °C) or below, except where the KFS states a different legal limit, as for milk and shell eggs.",
+        "criticality": "safety",
+        "monitor": "KTM-3001; every refrigerated product",
+        "source": "FDA Food Code 2026, 3-202.11"
+      },
+      {
+        "id": "R4",
+        "parameter": "Frozen state, Class F",
+        "limit": "Hard frozen. No sign of thawing and refreezing.",
+        "criticality": "safety",
+        "monitor": "Every frozen product",
+        "source": "FDA Food Code 2026, 3-202.11"
+      },
+      {
+        "id": "R5",
+        "parameter": "Lot capture",
+        "limit": "GTIN, lot and date recorded for every case line.",
+        "criticality": "major",
+        "monitor": "Every line",
+        "source": "21 CFR Part 1 Subpart S"
+      },
+      {
+        "id": "R6",
+        "parameter": "Package integrity",
+        "limit": "As the KFS states.",
+        "criticality": "safety",
+        "monitor": "Every line",
+        "source": "KFS"
+      }
+    ],
+    "output": {
+      "state": "The food, unchanged, held under an identified lot.",
+      "allergen": "The lot's classes are those on its KQP entry, as modified by R2. Receiving adds nothing and removes nothing.",
+      "texture": "Not applicable.",
+      "nutrition": "Unchanged.",
+      "yield": "100%.",
+      "lethality": "Unchanged."
+    },
+    "dag": {
+      "operations": [],
+      "capabilities": [
+        "THERMOMETER",
+        "MANUAL_PREP"
+      ],
+      "proposed": [
+        "operation RECEIVE"
+      ]
+    },
+    "paired_kkq": null
+  }
+}

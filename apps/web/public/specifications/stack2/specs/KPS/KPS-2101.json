@@ -1,0 +1,81 @@
+{
+  "id": "KPS-2101",
+  "title": "Produce Washing",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Washing of whole raw fruits and vegetables before cutting, combining, cooking or serving.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-302.15, 7-204.12",
+      "title": "Washing fruits and vegetables; chemicals for washing",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-2101",
+  "data": {
+    "classes": [
+      {
+        "code": "W",
+        "name": "Potable water wash",
+        "description": "Running potable water."
+      },
+      {
+        "code": "C",
+        "name": "Wash with an approved produce-wash chemical",
+        "description": "Used as its label directs."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Wash before cutting",
+        "limit": "Every item washed before it is cut, combined, cooked or served.",
+        "criticality": "safety",
+        "monitor": "Every batch",
+        "source": "FDA Food Code 2026, 3-302.15"
+      },
+      {
+        "id": "R2",
+        "parameter": "Chemical concentration, Class C",
+        "limit": "Within the range on the product label.",
+        "criticality": "safety",
+        "monitor": "Test strip, each sink fill",
+        "source": "FDA Food Code 2026, 7-204.12"
+      },
+      {
+        "id": "R3",
+        "parameter": "Temperature after cutting",
+        "limit": "Cut melons, tomatoes and leafy greens at 41 °F (5 °C) or below within the time KPS-5101 allows from ambient.",
+        "criticality": "safety",
+        "monitor": "KTM-3001",
+        "source": "FDA Food Code 2026, 3-501.14, 3-501.16"
+      }
+    ],
+    "output": {
+      "state": "Washed, cut or whole produce.",
+      "allergen": "Join of input and station under KSP-0006. Washing is never credited with removing an allergen.",
+      "texture": "Not applicable.",
+      "nutrition": "Unchanged.",
+      "yield": "From KHB, by item and trim.",
+      "lethality": "Washing is not a lethality step."
+    },
+    "dag": {
+      "operations": [],
+      "capabilities": [
+        "MANUAL_PREP"
+      ],
+      "proposed": [
+        "operation WASH"
+      ]
+    },
+    "paired_kkq": null
+  }
+}

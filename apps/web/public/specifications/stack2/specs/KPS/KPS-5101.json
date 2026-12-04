@@ -1,0 +1,94 @@
+{
+  "id": "KPS-5101",
+  "title": "Cooling of Cooked Food",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Two-stage cooling of cooked food that needs temperature control, and cooling of food prepared from ambient ingredients.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-501.14, 3-501.15",
+      "title": "Cooling; cooling methods",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "FSIS Stabilization Guideline for Meat and Poultry Products (Revised Appendix B)",
+      "title": "Cooling of cooked meat and poultry",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-5101",
+  "data": {
+    "classes": [
+      {
+        "code": "C",
+        "name": "Cooked food",
+        "description": "Cooled from 135 °F."
+      },
+      {
+        "code": "A",
+        "name": "Food made from ambient ingredients",
+        "description": "For example a salad made from canned tuna."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "First stage, Class C",
+        "limit": "From 135 °F (57 °C) to 70 °F (21 °C) within 2 hours.",
+        "criticality": "safety",
+        "monitor": "KTM-3001 at 2 hours",
+        "source": "FDA Food Code 2026, 3-501.14"
+      },
+      {
+        "id": "R2",
+        "parameter": "Total, Class C",
+        "limit": "To 41 °F (5 °C) or below within 6 hours of reaching 135 °F.",
+        "criticality": "safety",
+        "monitor": "KTM-3001 at the end",
+        "source": "FDA Food Code 2026, 3-501.14"
+      },
+      {
+        "id": "R3",
+        "parameter": "Class A",
+        "limit": "To 41 °F (5 °C) or below within 4 hours of preparation.",
+        "criticality": "safety",
+        "monitor": "KTM-3001 at the end",
+        "source": "FDA Food Code 2026, 3-501.14"
+      }
+    ],
+    "output": {
+      "state": "Food at 41 °F or below, date-marked.",
+      "allergen": "Join of input and station under KSP-0006.",
+      "texture": "Not established. Texture is re-tested after reheating.",
+      "nutrition": "Unchanged.",
+      "yield": "Unchanged unless drained.",
+      "lethality": "Unchanged. Cooling limits growth of spore-formers that survive cooking."
+    },
+    "dag": {
+      "operations": [
+        "COOL",
+        "CHILL"
+      ],
+      "capabilities": [
+        "CHILL",
+        "THERMOMETER"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": null
+  }
+}

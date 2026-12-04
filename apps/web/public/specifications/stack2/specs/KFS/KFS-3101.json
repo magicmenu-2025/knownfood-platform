@@ -1,0 +1,267 @@
+{
+  "id": "KFS-3101",
+  "title": "Chicken Breast, Boneless, Skinless",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Raw boneless, skinless chicken breast portions. Added solution is a configuration attribute, because it changes yield, sodium and allergen content.",
+  "references": [
+    {
+      "ref": "9 CFR 381.170",
+      "title": "Standards for kinds and classes, and for cuts of raw poultry",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "9 CFR 381.117(h)",
+      "title": "Descriptive designation for raw poultry products containing added solutions",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "9 CFR 441.10",
+      "title": "Retained water",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "US Classes, Standards and Grades for Poultry (AMS 70)",
+      "title": "Poultry grade standards",
+      "owner": "USDA AMS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-2001",
+      "internal": true
+    },
+    {
+      "ref": "KTM-2002",
+      "internal": true
+    },
+    {
+      "ref": "KTM-5001",
+      "internal": true
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-3101",
+  "data": {
+    "concepts": [
+      "kf:concept:chicken-breast"
+    ],
+    "attributes": [
+      {
+        "key": "portion_oz",
+        "label": "Portion, oz",
+        "values": "nominal, or a range for random weight"
+      },
+      {
+        "key": "tolerance_oz",
+        "label": "Portion tolerance, oz",
+        "values": "plus or minus"
+      },
+      {
+        "key": "state",
+        "label": "State",
+        "values": "raw fresh | raw IQF"
+      },
+      {
+        "key": "solution_pct_max",
+        "label": "Added solution, max %",
+        "values": "0 | 15"
+      },
+      {
+        "key": "solution",
+        "label": "Solution ingredients",
+        "values": "none, or the declared list"
+      },
+      {
+        "key": "glaze_pct_max",
+        "label": "Glaze, max %",
+        "values": "for IQF"
+      },
+      {
+        "key": "pack",
+        "label": "Pack",
+        "values": "case"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-3101-0001",
+        "config_no": "0001",
+        "values": {
+          "portion_oz": "6",
+          "tolerance_oz": 0.5,
+          "state": "raw IQF",
+          "solution_pct_max": 0,
+          "solution": "none",
+          "glaze_pct_max": 2,
+          "pack": "10 lb case"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-3101-0002",
+        "config_no": "0002",
+        "values": {
+          "portion_oz": "6",
+          "tolerance_oz": 0.5,
+          "state": "raw IQF",
+          "solution_pct_max": 15,
+          "solution": "water, salt, sodium phosphates",
+          "glaze_pct_max": 2,
+          "pack": "10 lb case"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-3101-0003",
+        "config_no": "0003",
+        "values": {
+          "portion_oz": "4",
+          "tolerance_oz": 0.5,
+          "state": "raw IQF",
+          "solution_pct_max": 0,
+          "solution": "none",
+          "glaze_pct_max": 2,
+          "pack": "10 lb case"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-3101-0004",
+        "config_no": "0004",
+        "values": {
+          "portion_oz": "6 to 9",
+          "tolerance_oz": 0,
+          "state": "raw fresh",
+          "solution_pct_max": 0,
+          "solution": "none",
+          "glaze_pct_max": 0,
+          "pack": "40 lb case"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Identity",
+        "requirement": "Breast meat of chicken, boneless and skinless, as the cut is defined.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "9 CFR 381.170",
+        "basis": "S"
+      },
+      {
+        "id": "R2",
+        "characteristic": "Added solution",
+        "requirement": "The percentage declared in the product name does not exceed the configuration's maximum. A 0% configuration carries no added-solution statement.",
+        "criticality": "major",
+        "method": "KTM-5001",
+        "source": "9 CFR 381.117(h)",
+        "basis": "D",
+        "equivalency": true
+      },
+      {
+        "id": "R3",
+        "characteristic": "Solution ingredients",
+        "requirement": "Exactly those in the configuration. Every component of each compound ingredient is disclosed.",
+        "criticality": "safety",
+        "method": "Maker's signed formulation statement (KTM-5001)",
+        "source": "KFF",
+        "basis": "D"
+      },
+      {
+        "id": "R4",
+        "characteristic": "Portion weight",
+        "requirement": "At least 90% of pieces within the tolerance, after deglazing.",
+        "criticality": "major",
+        "method": "KTM-2002",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      },
+      {
+        "id": "R5",
+        "characteristic": "Glaze",
+        "requirement": "Not more than the configuration's maximum. Net weight excludes glaze.",
+        "criticality": "major",
+        "method": "KTM-2001",
+        "source": "NIST Handbook 133",
+        "basis": "S",
+        "equivalency": true
+      },
+      {
+        "id": "R6",
+        "characteristic": "Cooking yield",
+        "requirement": "Within the acceptance limits of the qualification dataset for the configuration, cooked under KPS-3101.",
+        "criticality": "major",
+        "method": "KTM-2003",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      },
+      {
+        "id": "R7",
+        "characteristic": "Sodium",
+        "requirement": "Declared sodium per 100 g recorded.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "KFF",
+        "basis": "D",
+        "equivalency": true
+      },
+      {
+        "id": "R8",
+        "characteristic": "Bone and foreign material",
+        "requirement": "No bone, cartilage fragments or foreign material.",
+        "criticality": "safety",
+        "method": "Maker's certificate; inspection in use",
+        "source": "KFF",
+        "basis": "P"
+      },
+      {
+        "id": "R9",
+        "characteristic": "Temperature at receipt",
+        "requirement": "Fresh: 41 °F (5 °C) or below. Frozen: hard frozen with no sign of thawing.",
+        "criticality": "safety",
+        "method": "KTM-3001",
+        "source": "FDA Food Code 2026, 3-202.11",
+        "basis": "S"
+      },
+      {
+        "id": "R10",
+        "characteristic": "Raw",
+        "requirement": "Shall be cooked under KPS-3101 Class P before service.",
+        "criticality": "safety",
+        "method": "Recipe check under KSP-0006",
+        "source": "KFF",
+        "basis": "P"
+      }
+    ],
+    "allergen": {
+      "intrinsic": [],
+      "config_dependent": [
+        "soybeans",
+        "wheat",
+        "milk"
+      ],
+      "notes": [
+        "For a 0% configuration no allergen is intrinsic.",
+        "For a solution configuration, the class for every allergen comes from the solution's disclosed components. Broths, flavourings and hydrolysed proteins commonly carry soy, wheat or milk. A class is never taken from 'chicken breast'.",
+        "A product whose solution contains an allergen-bearing component belongs to a configuration that names it. Configuration 0002 names none."
+      ]
+    },
+    "qualification_dataset": "KQD-3101"
+  }
+}

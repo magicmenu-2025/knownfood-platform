@@ -1,0 +1,30 @@
+{
+  "id": "KTM-7101",
+  "title": "Competitive Immunoassay for Hydrolysed and Fermented Allergens",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines the use of a competitive ELISA where the allergenic protein may be fragmented by hydrolysis or fermentation, as in soy sauce, beer, hydrolysed proteins and sourdough.",
+  "references": [
+    {
+      "ref": "85 FR 49240",
+      "title": "Food labeling: gluten-free labeling of fermented or hydrolyzed foods (final rule, 2020)",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "KTM-7000",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-7101",
+  "data": {
+    "adoption": "kff"
+  }
+}

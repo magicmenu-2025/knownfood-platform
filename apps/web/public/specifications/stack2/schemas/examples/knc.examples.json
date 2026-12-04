@@ -1,0 +1,64 @@
+[
+  {
+    "label": "safety report regraded downward",
+    "valid": true,
+    "record": {
+      "knc_id": "KNC-R0000003",
+      "opened_at": "2027-04-02T18:20:00Z",
+      "opened_by": "Cook A",
+      "object_type": "station",
+      "object_ref": "0042/fryer-2",
+      "spec_id": "KPS-4101",
+      "spec_rev": "A",
+      "requirement": "R3",
+      "criticality": "safety",
+      "observed": "Breaded item fried in dedicated oil",
+      "limit": "Nothing off the allow-list",
+      "containment": "Fries from the last two baskets pulled from the line",
+      "disposition": "REGRADE",
+      "regrade": {
+        "allergen": "gluten",
+        "from": "AX-V",
+        "to": "AX-P-E"
+      },
+      "decided_by": [
+        "Food safety lead",
+        "Executive chef",
+        "Dietitian"
+      ],
+      "decided_at": "2027-04-02T18:40:00Z",
+      "suspensions": [
+        "KQM-R0000001"
+      ]
+    }
+  },
+  {
+    "label": "safety report accepted as is",
+    "valid": false,
+    "record": {
+      "knc_id": "KNC-R0000004",
+      "opened_at": "2027-04-02T18:20:00Z",
+      "opened_by": "Cook A",
+      "object_type": "run_node",
+      "object_ref": "run-1/puree",
+      "criticality": "safety",
+      "observed": "Level 4 fork test failed",
+      "disposition": "USE_AS_IS"
+    }
+  },
+  {
+    "label": "report closed without corrective action",
+    "valid": false,
+    "record": {
+      "knc_id": "KNC-R0000005",
+      "opened_at": "2027-04-02T18:20:00Z",
+      "opened_by": "Receiver",
+      "object_type": "lot",
+      "object_ref": "L1",
+      "criticality": "major",
+      "observed": "Short weight",
+      "disposition": "REJECT",
+      "closed_at": "2027-04-03T10:00:00Z"
+    }
+  }
+]

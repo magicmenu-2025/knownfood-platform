@@ -25,22 +25,22 @@ export default function Specifications() {
       <div className="sp-stacks">
         {[1, 2, 3].map((n) => (
           <Link
-            className={"sp-stack-card " + (n === 1 ? "sp-featured" : "")}
+            className={"sp-stack-card " + (n < 3 ? "sp-featured" : "")}
             href={"/specs/stack" + n}
             key={n}
           >
             <div className="sp-card-top">
               <BookOpen size={23} />
-              <span>{n === 1 ? "Open for comment" : "Forthcoming"}</span>
+              <span>{n < 3 ? "Open for comment" : "Forthcoming"}</span>
             </div>
             <h2>Stack {n}</h2>
             <p>
               {n === 1
                 ? "Foundation specifications for US institutional foodservice. Read the draft and comment on a specific clause or the whole proposal."
-                : "This candidate set will be available here when released for review."}
+                : n === 2 ? "A document-based proposal for food configurations, processes, test methods and qualifications. Review the draft section by section." : "This candidate set will be available here when released for review."}
             </p>
             <strong>
-              {n === 1 ? "Explore the draft" : "View status"}{" "}
+              {n < 3 ? "Explore the draft" : "View status"}{" "}
               <ArrowRight size={17} />
             </strong>
           </Link>

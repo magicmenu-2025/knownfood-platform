@@ -1,0 +1,30 @@
+{
+  "id": "KTM-7201",
+  "title": "Multi-Allergen Confirmation by LC-MS/MS",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines the use of liquid chromatography with tandem mass spectrometry to confirm or resolve immunoassay results and to quantify allergens for which no suitable immunoassay exists.",
+  "references": [
+    {
+      "ref": "AOAC Official Methods for food allergens by LC-MS/MS",
+      "title": "Published multi-allergen methods",
+      "owner": "AOAC International",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KTM-0001",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-7201",
+  "data": {
+    "adoption": "kff"
+  }
+}

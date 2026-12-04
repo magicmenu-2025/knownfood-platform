@@ -3,12 +3,19 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { jsonHeaders } from "@/lib/json-headers";
 type Props = {
+  stack?: 1 | 2;
   record: string | null;
   clause: string | null;
   title: string;
   edition: string;
 };
-export function FeedbackForm({ record, clause, title, edition }: Props) {
+export function FeedbackForm({
+  record,
+  clause,
+  title,
+  edition,
+  stack = 1,
+}: Props) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [receipt, setReceipt] = useState("");
@@ -27,6 +34,7 @@ export function FeedbackForm({ record, clause, title, edition }: Props) {
     try {
       token.current ||= crypto.randomUUID();
       const raw = JSON.stringify({
+        stack,
         edition,
         record,
         clause,
@@ -55,13 +63,13 @@ export function FeedbackForm({ record, clause, title, edition }: Props) {
       <section className="sp-form" role="status">
         <h2>Comment received</h2>
         <p>
-          Your feedback on {clause || record || "Stack 1"} has been saved for
-          Foundation review.
+          Your feedback on {clause || record || "Stack " + stack} has been saved
+          for Foundation review.
         </p>
         <p>
           Reference <code>{receipt}</code>
         </p>
-        <Link href="/specs/stack1">Return to Stack 1 →</Link>
+        <Link href={"/specs/stack" + stack}>Return to Stack {stack} →</Link>
       </section>
     );
   return (

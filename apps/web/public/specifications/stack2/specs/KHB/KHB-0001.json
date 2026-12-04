@@ -1,0 +1,75 @@
+{
+  "id": "KHB-0001",
+  "title": "Handbook, Volume I: Reference Values",
+  "type": "KHB",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "The first volume of the KFF handbook. It holds the values other KFF documents design to: allergen reference doses and action levels, sample sizes, and thermal reference points, each with a basis tag and pedigree. It also states how a value is admitted. Yield and nutrient retention chapters are defined here and hold no values yet.",
+  "references": [
+    {
+      "ref": "CXS 1-1985 (amended 2026), Annex",
+      "title": "Guidelines on the use of precautionary allergen labelling, Tables A1 and A2",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "adopt"
+    },
+    {
+      "ref": "FDA Food Code 2026",
+      "title": "Model Food Code",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "USDA Agriculture Handbook 102",
+      "title": "Food Yields Summarized by Different Stages of Preparation",
+      "owner": "USDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "USDA Food Buying Guide for Child Nutrition Programs",
+      "title": "Yield data",
+      "owner": "USDA FNS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "USDA Table of Nutrient Retention Factors, Release 6",
+      "title": "Nutrient retention factors",
+      "owner": "USDA ARS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "MMPDS",
+      "title": "Metallic Materials Properties Development and Standardization",
+      "owner": "Battelle",
+      "rights": "REFERENCE_ONLY",
+      "use": "model"
+    },
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0003",
+      "internal": true
+    },
+    {
+      "ref": "KAS-0000",
+      "internal": true
+    },
+    {
+      "ref": "KTM-2003",
+      "internal": true
+    }
+  ],
+  "source": "src/KHB/KHB-0001.md",
+  "source_sha256": "20e3a41e5aeb69fc74872f7678f2457f9903b1f6a08839a51132f593eed4e300",
+  "type_name": "Handbook",
+  "uri": "kf:spec:khb-0001",
+  "data": {}
+}

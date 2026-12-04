@@ -1,0 +1,129 @@
+[
+  {
+    "label": "certified listing",
+    "valid": true,
+    "record": {
+      "kqp_id": "KQP-R0000001",
+      "spec_id": "KFS-3101-0001",
+      "spec_rev": "A",
+      "gtin": "00012345678905",
+      "formulation_version": 3,
+      "manufacturer": "Example Poultry Co-op",
+      "level": "IDENTICAL",
+      "allergen_classes": {
+        "peanuts": "AX-N",
+        "tree_nuts": "AX-N",
+        "milk": "AX-N",
+        "eggs": "AX-N",
+        "wheat": "AX-N",
+        "soybeans": "AX-N",
+        "fish": "AX-N",
+        "crustacean_shellfish": "AX-N",
+        "sesame": "AX-N",
+        "gluten": "AX-N",
+        "sulfites": "AX-N",
+        "mustard": "AX-U",
+        "celery": "AX-U",
+        "lupin": "AX-N",
+        "molluscs": "AX-U"
+      },
+      "self_declared": false,
+      "issued_by": "Example Certification Body",
+      "accreditation_ref": "ISO/IEC 17065 #0000",
+      "issued_at": "2027-03-01T15:00:00Z",
+      "status": "active"
+    }
+  },
+  {
+    "label": "self-declared listing claiming IDENTICAL",
+    "valid": false,
+    "record": {
+      "kqp_id": "KQP-R0000002",
+      "spec_id": "KFS-3101-0001",
+      "spec_rev": "A",
+      "gtin": "00012345678912",
+      "formulation_version": 1,
+      "level": "IDENTICAL",
+      "allergen_classes": {
+        "peanuts": "AX-N",
+        "tree_nuts": "AX-N",
+        "milk": "AX-N",
+        "eggs": "AX-N",
+        "wheat": "AX-N",
+        "soybeans": "AX-N",
+        "fish": "AX-N",
+        "crustacean_shellfish": "AX-N",
+        "sesame": "AX-N",
+        "gluten": "AX-N",
+        "sulfites": "AX-N",
+        "mustard": "AX-N",
+        "celery": "AX-N",
+        "lupin": "AX-N",
+        "molluscs": "AX-N"
+      },
+      "self_declared": true,
+      "issued_by": "self_declared",
+      "issued_at": "2027-03-01T15:00:00Z",
+      "status": "active"
+    }
+  },
+  {
+    "label": "self-declared listing claiming AX-V",
+    "valid": false,
+    "record": {
+      "kqp_id": "KQP-R0000003",
+      "spec_id": "KFS-3101-0001",
+      "spec_rev": "A",
+      "gtin": "00012345678912",
+      "formulation_version": 1,
+      "level": "FUNCTIONALLY_EQUIVALENT",
+      "deviations": [
+        {
+          "requirement": "R4",
+          "observed": "88% within tolerance"
+        }
+      ],
+      "allergen_classes": {
+        "peanuts": "AX-V",
+        "tree_nuts": "AX-N",
+        "milk": "AX-N",
+        "eggs": "AX-N",
+        "wheat": "AX-N",
+        "soybeans": "AX-N",
+        "fish": "AX-N",
+        "crustacean_shellfish": "AX-N",
+        "sesame": "AX-N",
+        "gluten": "AX-N",
+        "sulfites": "AX-N",
+        "mustard": "AX-N",
+        "celery": "AX-N",
+        "lupin": "AX-N",
+        "molluscs": "AX-N"
+      },
+      "self_declared": true,
+      "issued_by": "self_declared",
+      "issued_at": "2027-03-01T15:00:00Z",
+      "status": "active"
+    }
+  },
+  {
+    "label": "listing that omits an allergen",
+    "valid": false,
+    "record": {
+      "kqp_id": "KQP-R0000004",
+      "spec_id": "KFS-3101-0001",
+      "spec_rev": "A",
+      "gtin": "00012345678905",
+      "formulation_version": 3,
+      "level": "IDENTICAL",
+      "allergen_classes": {
+        "peanuts": "AX-N"
+      },
+      "self_declared": false,
+      "issued_by": "Example Certification Body",
+      "accreditation_ref": "x",
+      "issued_at": "2027-03-01T15:00:00Z",
+      "status": "active"
+    }
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "id": "KPS-1201",
+  "title": "Thawing",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Controlled thawing of frozen food that needs temperature control.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-501.13",
+      "title": "Thawing",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-1201",
+  "data": {
+    "classes": [
+      {
+        "code": "R",
+        "name": "Under refrigeration",
+        "description": "Thawed in a refrigerator."
+      },
+      {
+        "code": "W",
+        "name": "Under running water",
+        "description": "Submerged under cold running water."
+      },
+      {
+        "code": "C",
+        "name": "As part of cooking",
+        "description": "Cooked from frozen in one continuous process."
+      },
+      {
+        "code": "M",
+        "name": "Microwave, then cooked at once",
+        "description": "Thawed in a microwave and transferred immediately to cooking."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Food temperature, Class R",
+        "limit": "41 °F (5 °C) or below throughout.",
+        "criticality": "safety",
+        "monitor": "KTM-3001 at end of thaw",
+        "source": "FDA Food Code 2026, 3-501.13"
+      },
+      {
+        "id": "R2",
+        "parameter": "Water temperature, Class W",
+        "limit": "70 °F (21 °C) or below.",
+        "criticality": "safety",
+        "monitor": "Start and every 30 minutes",
+        "source": "FDA Food Code 2026, 3-501.13"
+      },
+      {
+        "id": "R3",
+        "parameter": "Time above 41 °F, Class W",
+        "limit": "Ready-to-eat food: no part above 41 °F. Raw animal food to be cooked: no part above 41 °F for more than 4 hours in total, including preparation and the time to cool back to 41 °F.",
+        "criticality": "safety",
+        "monitor": "Timer and KTM-3001",
+        "source": "FDA Food Code 2026, 3-501.13"
+      },
+      {
+        "id": "R4",
+        "parameter": "Drip control",
+        "limit": "No drip contacts another food.",
+        "criticality": "safety",
+        "monitor": "Visual",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "Thawed food at 41 °F or below, or food passed directly to cooking.",
+      "allergen": "Join of input and station under KSP-0006. Thaw water shared between foods is a shared medium.",
+      "texture": "Not applicable.",
+      "nutrition": "Unchanged; drip loss recorded where yield is measured.",
+      "yield": "From KHB, by food.",
+      "lethality": "Unchanged."
+    },
+    "dag": {
+      "operations": [
+        "HOLD"
+      ],
+      "capabilities": [
+        "HOLD_COLD",
+        "MICROWAVE"
+      ],
+      "proposed": [
+        "operation THAW"
+      ]
+    },
+    "paired_kkq": null
+  }
+}

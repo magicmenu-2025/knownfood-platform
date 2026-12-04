@@ -1,0 +1,76 @@
+{
+  "id": "KKQ-7101",
+  "title": "Allergen-Controlled Preparation and Service Line",
+  "type": "KKQ",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Qualifies a station and its staff to prepare and deliver meals for people with allergy orders under KPS-7101.",
+  "references": [
+    {
+      "ref": "KKQ-0001",
+      "internal": true
+    },
+    {
+      "ref": "KPS-7101",
+      "internal": true
+    },
+    {
+      "ref": "KPS-8101",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0006",
+      "internal": true
+    },
+    {
+      "ref": "FDA Food Code 2026, Annex: Major Food Allergen Framework",
+      "title": "Voluntary operational framework for allergen control",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    }
+  ],
+  "source": "KKQ/qualifications.yaml",
+  "source_sha256": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+  "type_name": "Kitchen/Plant Qualification",
+  "uri": "kf:spec:kkq-7101",
+  "data": {
+    "applies_to": [
+      "KPS-7101"
+    ],
+    "audit": [
+      {
+        "item": "Station layout and marked equipment as required",
+        "method": "Observation on arrival",
+        "criticality": "safety"
+      },
+      {
+        "item": "Service policy signed and current",
+        "method": "Document review",
+        "criticality": "safety"
+      },
+      {
+        "item": "Every allergy tray in 14 days has preparer, verifier, component batches and classes recorded",
+        "method": "Sample 30 trays or all if fewer",
+        "criticality": "safety"
+      },
+      {
+        "item": "Component classes at the time of plating met the policy",
+        "method": "Recompute 10 trays from run records under KSP-0006",
+        "criticality": "safety"
+      },
+      {
+        "item": "Observed assembly of 3 trays follows KPS-7101",
+        "method": "Observation",
+        "criticality": "safety"
+      },
+      {
+        "item": "Mock order with a planted conflict is caught",
+        "method": "Auditor submits an order whose usual component is AX-C for the ordered allergen",
+        "criticality": "safety"
+      }
+    ]
+  }
+}

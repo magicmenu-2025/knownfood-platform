@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/kff/knc.v1.json",
+  "title": "KffNonconformanceReportV1",
+  "description": "A nonconformance report (KSP-0005).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "knc_id": {
+      "type": "string",
+      "pattern": "^KNC-R[0-9]{7}$"
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "opened_by": {
+      "type": "string"
+    },
+    "object_type": {
+      "enum": [
+        "lot",
+        "run",
+        "run_node",
+        "station",
+        "kqp_entry",
+        "record"
+      ]
+    },
+    "object_ref": {
+      "type": "string"
+    },
+    "spec_id": {
+      "type": "string",
+      "pattern": "^K[A-Z]{2}-[0-9]{4}(-[0-9]{4})?$"
+    },
+    "spec_rev": {
+      "type": "string",
+      "pattern": "^(NC|[A-HJ-NPRT-WY]{1,2})$"
+    },
+    "requirement": {
+      "type": "string",
+      "pattern": "^R[0-9]+$"
+    },
+    "criticality": {
+      "enum": [
+        "safety",
+        "major",
+        "minor"
+      ]
+    },
+    "observed": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "containment": {
+      "type": "string"
+    },
+    "cause": {
+      "type": "string"
+    },
+    "disposition": {
+      "enum": [
+        "REJECT",
+        "REWORK",
+        "REGRADE",
+        "USE_AS_IS"
+      ]
+    },
+    "regrade": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allergen": {
+          "enum": [
+            "peanuts",
+            "tree_nuts",
+            "milk",
+            "eggs",
+            "wheat",
+            "soybeans",
+            "fish",
+            "crustacean_shellfish",
+            "sesame",
+            "gluten",
+            "sulfites",
+            "mustard",
+            "celery",
+            "lupin",
+            "molluscs"
+          ]
+        },
+        "from": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        },
+        "to": {
+          "enum": [
+            "AX-C",
+            "AX-U",
+            "AX-P-E",
+            "AX-P-F",
+            "AX-N",
+            "AX-D",
+            "AX-V",
+            "AX-T-B",
+            "AX-T-A",
+            "AX-F"
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "decided_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "corrective_action": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "suspensions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^KQ[PM]-R[0-9]{7}$"
+      }
+    },
+    "closed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "knc_id",
+    "opened_at",
+    "opened_by",
+    "object_type",
+    "object_ref",
+    "criticality",
+    "observed"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "criticality": {
+            "const": "safety"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "disposition": {
+            "enum": [
+              "REJECT",
+              "REWORK",
+              "REGRADE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "closed_at"
+        ]
+      },
+      "then": {
+        "required": [
+          "disposition",
+          "decided_by",
+          "decided_at",
+          "corrective_action",
+          "verification"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "REGRADE"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "required": [
+          "regrade"
+        ]
+      }
+    }
+  ]
+}

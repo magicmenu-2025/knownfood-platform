@@ -1,0 +1,76 @@
+{
+  "id": "KAS-0010",
+  "title": "Gluten",
+  "type": "KAS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Applies the allergen framework to gluten: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+  "references": [
+    {
+      "ref": "KAS-0000",
+      "internal": true
+    },
+    {
+      "ref": "KTM-7010",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0001",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0006",
+      "internal": true
+    },
+    {
+      "ref": "Codex CXS 1-1985 (amended 2026), Annex, Table A1 and A2",
+      "title": "Reference doses",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "adopt"
+    },
+    {
+      "ref": "FDA, Questions and Answers Regarding Food Allergens (Edition 5)",
+      "title": "Allergen labelling guidance",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 101.91",
+      "title": "Regulatory limit",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "src/KAS/allergens.yaml",
+  "source_sha256": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+  "type_name": "Allergen Specification",
+  "uri": "kf:spec:kas-0010",
+  "data": {
+    "code": "gluten",
+    "us_major": false,
+    "rfd": {
+      "value": 4.0,
+      "unit": "mg total gluten",
+      "note": "Codex Table A2, for coeliac disease."
+    },
+    "particulate": {
+      "designated": true,
+      "where": "Oats, lentils and other grains and pulses that may hold stray kernels of wheat, rye or barley; and any site with open flour handling.",
+      "exclusion": "Supply under a purity protocol or validated mechanical or optical sorting, with lot testing of a ground composite; a separate room for flour."
+    },
+    "regulatory_limit": {
+      "value": 20,
+      "unit": "mg gluten per kg",
+      "source": "21 CFR 101.91",
+      "text": "A food labelled gluten-free in the US shall contain less than 20 mg/kg gluten."
+    },
+    "method": "KTM-7010",
+    "basis": "codex-2026",
+    "tested_classes_available": true
+  }
+}

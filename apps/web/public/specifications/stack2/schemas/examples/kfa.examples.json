@@ -1,0 +1,65 @@
+[
+  {
+    "label": "passing first article",
+    "valid": true,
+    "record": {
+      "kfa_id": "KFA-R0000001",
+      "site_code": "0042",
+      "station_code": "combi-1",
+      "spec_id": "KPS-3101",
+      "spec_rev": "A",
+      "process_class": "P",
+      "recipe_uri": "lk:dag:roast-chicken-breast",
+      "node_id": "cook-breast",
+      "input_lots": [
+        {
+          "spec_id": "KFS-3101-0001",
+          "lot": "L27061A",
+          "kcc_id": "KCC-R0000123"
+        }
+      ],
+      "parameters": [
+        {
+          "requirement": "R1",
+          "criticality": "safety",
+          "limit": "165 F",
+          "measured": 168.2,
+          "within": true
+        }
+      ],
+      "acceptance": [
+        {
+          "test": "R1 recorded",
+          "result": "pass"
+        }
+      ],
+      "run_by": "Cook A",
+      "verified_by": "Chef B",
+      "disposition": "pass",
+      "performed_at": "2027-03-05T17:10:00Z"
+    }
+  },
+  {
+    "label": "first article passed with a safety parameter out of limits",
+    "valid": false,
+    "record": {
+      "kfa_id": "KFA-R0000002",
+      "site_code": "0042",
+      "spec_id": "KPS-3101",
+      "spec_rev": "A",
+      "parameters": [
+        {
+          "requirement": "R1",
+          "criticality": "safety",
+          "limit": "165 F",
+          "measured": 158.0,
+          "within": false
+        }
+      ],
+      "run_by": "Cook A",
+      "verified_by": "Chef B",
+      "disposition": "pass",
+      "performed_at": "2027-03-05T17:10:00Z"
+    }
+  }
+]

@@ -89,3 +89,34 @@ it("reports a delivery failure and accepts whole-stack feedback", async () => {
     (await submit({ ...payload, record: null, clause: null })).status,
   ).toBe(201);
 });
+
+it("isolates Stack 2 feedback and validates document, configuration and numbered section scopes", async () => {
+  const review = {
+    ...payload,
+    stack: 2,
+    edition: "v0.1 · Rev NC",
+    record: "KFS-3101",
+    clause: "KFS-3101-0001",
+  };
+  const saved = await submit(review);
+  expect(saved.status).toBe(201);
+  const { receipt } = await saved.json();
+  expect(send.mock.calls[0][0].input.Key).toBe(
+    "private/spec-feedback/stack2/" + receipt + ".json",
+  );
+  for (const clause of [null, "section-1"])
+    expect((await submit({ ...review, clause })).status).toBe(201);
+  expect((await submit({ ...review, record: null, clause: null })).status).toBe(
+    201,
+  );
+  for (const change of [
+    { stack: 1 },
+    { stack: 3 },
+    { edition: payload.edition },
+    { record: "KHB" },
+    { clause: "KFS-1101-0001" },
+    { clause: "section-999" },
+  ]) {
+    expect((await submit({ ...review, ...change })).status).toBe(400);
+  }
+});

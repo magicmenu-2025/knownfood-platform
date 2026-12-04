@@ -1,0 +1,63 @@
+{
+  "id": "KAS-0013",
+  "title": "Celery",
+  "type": "KAS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Applies the allergen framework to celery: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+  "references": [
+    {
+      "ref": "KAS-0000",
+      "internal": true
+    },
+    {
+      "ref": "KTM-7013",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0001",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0006",
+      "internal": true
+    },
+    {
+      "ref": "Codex CXS 1-1985 (amended 2026), Annex, Table A1 and A2",
+      "title": "Reference doses",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "adopt"
+    },
+    {
+      "ref": "FDA, Questions and Answers Regarding Food Allergens (Edition 5)",
+      "title": "Allergen labelling guidance",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "src/KAS/allergens.yaml",
+  "source_sha256": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+  "type_name": "Allergen Specification",
+  "uri": "kf:spec:kas-0013",
+  "data": {
+    "code": "celery",
+    "us_major": false,
+    "rfd": {
+      "value": 1.0,
+      "unit": "mg total celery protein"
+    },
+    "particulate": {
+      "designated": true,
+      "where": "Any site that handles celery seed.",
+      "exclusion": "Celery handled only as fresh vegetable or liquid stock."
+    },
+    "regulatory_limit": null,
+    "method": "KTM-7013",
+    "basis": "codex-2026",
+    "tested_classes_available": true
+  }
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "label": "lot certificate",
+    "valid": true,
+    "record": {
+      "kcc_id": "KCC-R0000123",
+      "spec_id": "KFS-3101-0001",
+      "spec_rev": "A",
+      "kqp_id": "KQP-R0000001",
+      "gtin": "00012345678905",
+      "lot": "L27061A",
+      "production_date": "2027-03-02",
+      "quantity": "120 cases",
+      "results": [
+        {
+          "requirement": "R5",
+          "value": 1.4,
+          "unit": "% glaze",
+          "method": "KTM-2001 Rev A",
+          "laboratory": "plant QA"
+        }
+      ],
+      "allergen_statement": {
+        "peanuts": "AX-N",
+        "tree_nuts": "AX-N",
+        "milk": "AX-N",
+        "eggs": "AX-N",
+        "wheat": "AX-N",
+        "soybeans": "AX-N",
+        "fish": "AX-N",
+        "crustacean_shellfish": "AX-N",
+        "sesame": "AX-N",
+        "gluten": "AX-N",
+        "sulfites": "AX-N",
+        "mustard": "AX-U",
+        "celery": "AX-U",
+        "lupin": "AX-N",
+        "molluscs": "AX-U"
+      },
+      "signed_by": "QA Manager",
+      "signed_at": "2027-03-03T12:00:00Z"
+    }
+  },
+  {
+    "label": "certificate naming a SKU instead of a configuration",
+    "valid": false,
+    "record": {
+      "kcc_id": "KCC-R0000124",
+      "spec_id": "SKU-778812",
+      "spec_rev": "A",
+      "kqp_id": "KQP-R0000001",
+      "gtin": "00012345678905",
+      "lot": "L1",
+      "allergen_statement": {
+        "peanuts": "AX-N",
+        "tree_nuts": "AX-N",
+        "milk": "AX-N",
+        "eggs": "AX-N",
+        "wheat": "AX-N",
+        "soybeans": "AX-N",
+        "fish": "AX-N",
+        "crustacean_shellfish": "AX-N",
+        "sesame": "AX-N",
+        "gluten": "AX-N",
+        "sulfites": "AX-N",
+        "mustard": "AX-N",
+        "celery": "AX-N",
+        "lupin": "AX-N",
+        "molluscs": "AX-N"
+      },
+      "signed_by": "x",
+      "signed_at": "2027-03-03T12:00:00Z"
+    }
+  }
+]

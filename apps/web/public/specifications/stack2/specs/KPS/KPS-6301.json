@@ -1,0 +1,96 @@
+{
+  "id": "KPS-6301",
+  "title": "Thicken Liquids to an IDDSI Level",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Preparation of thickened drinks at IDDSI Levels 1 to 4, verified by the IDDSI Flow Test.",
+  "references": [
+    {
+      "ref": "IDDSI Framework and Testing Methods, current version",
+      "title": "Levels 0 to 4, drinks",
+      "owner": "IDDSI",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KTM-4001",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-6301",
+  "data": {
+    "classes": [
+      {
+        "code": "1",
+        "name": "Slightly thick",
+        "description": "IDDSI Level 1."
+      },
+      {
+        "code": "2",
+        "name": "Mildly thick",
+        "description": "IDDSI Level 2."
+      },
+      {
+        "code": "3",
+        "name": "Moderately thick",
+        "description": "IDDSI Level 3."
+      },
+      {
+        "code": "4",
+        "name": "Extremely thick",
+        "description": "IDDSI Level 4."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "IDDSI level",
+        "limit": "The Flow Test result is the level ordered.",
+        "criticality": "safety",
+        "monitor": "KTM-4001; every batch, and each new thickener lot",
+        "source": "IDDSI Framework"
+      },
+      {
+        "id": "R2",
+        "parameter": "Stability",
+        "limit": "The level is unchanged at the end of the service window the site allows.",
+        "criticality": "safety",
+        "monitor": "KTM-4001; first article per thickener and liquid, then monthly",
+        "source": "KFF"
+      },
+      {
+        "id": "R3",
+        "parameter": "Dose",
+        "limit": "Within 5% of the dose table.",
+        "criticality": "major",
+        "monitor": "Every batch",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "Thickened drink at the ordered level, for the batch tested.",
+      "allergen": "Join of liquid, thickener and station under KSP-0006.",
+      "texture": "IDDSI level established by R1 for this batch only.",
+      "nutrition": "Calculated; the thickener's contribution is included.",
+      "yield": "100%.",
+      "lethality": "Unchanged."
+    },
+    "dag": {
+      "operations": [
+        "MIX"
+      ],
+      "capabilities": [
+        "MIX",
+        "MANUAL_PREP"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": "KKQ-6204"
+  }
+}

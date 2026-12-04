@@ -1,0 +1,37 @@
+{
+  "id": "KTM-5001",
+  "title": "Added Solution and Retained Water in Meat and Poultry",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines how the added-solution percentage of a meat or poultry product is established for a KFS configuration. The basis is the label declaration, with screening checks. No validated quantitative KFF method exists yet.",
+  "references": [
+    {
+      "ref": "9 CFR 317.2(e)(2) and 381.117(h)",
+      "title": "Descriptive designation for raw meat and poultry products containing added solutions",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "9 CFR 441.10",
+      "title": "Retained water",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-2003",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-5001",
+  "data": {
+    "adoption": "kff"
+  }
+}

@@ -2,8 +2,21 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
-type Entry = { id: string; title: string; family: string; count: number };
-export function Library({ entries }: { entries: Entry[] }) {
+type Entry = {
+  id: string;
+  title: string;
+  family: string;
+  count: number;
+  keywords?: string;
+  configs?: string[];
+};
+export function Library({
+  entries,
+  stack = 1,
+}: {
+  entries: Entry[];
+  stack?: 1 | 2;
+}) {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState("");
   const terms = query.toLowerCase().trim().split(/\s+/);
@@ -11,7 +24,8 @@ export function Library({ entries }: { entries: Entry[] }) {
     (x) =>
       (!family || family === x.family) &&
       terms.every((term) =>
-        (x.id + " " + x.title + " " + x.family)
+        [x.id, x.title, x.family, x.keywords, ...(x.configs || [])]
+          .join(" ")
           .toLowerCase()
           .includes(term.replace(/\.\d+$/, "")),
       ),
@@ -27,7 +41,11 @@ export function Library({ entries }: { entries: Entry[] }) {
             <Search size={18} />
             <input
               type="search"
-              placeholder="Try chicken, allergen or KFS-3110"
+              placeholder={
+                stack === 1
+                  ? "Try chicken, allergen or KFS-3110"
+                  : "Try chicken, sampling or KFS-3101-0001"
+              }
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -64,13 +82,27 @@ export function Library({ entries }: { entries: Entry[] }) {
             <li key={x.id}>
               <Link
                 prefetch={false}
-                href={"/specs/stack1/" + x.id.toLowerCase()}
+                href={
+                  "/specs/stack" +
+                  stack +
+                  "/" +
+                  x.id.toLowerCase() +
+                  (x.configs?.some(
+                    (id) => id.toLowerCase() === query.trim().toLowerCase(),
+                  )
+                    ? "#" + query.trim().toUpperCase()
+                    : "")
+                }
               >
                 <span className="sp-id">{x.id}</span>
                 <span>
                   <strong>{x.title}</strong>
                   <small>
-                    {x.family} · {x.count} clauses
+                    {x.family} · {x.count}{" "}
+                    {stack === 1 ? "clauses" : "sections"}
+                    {x.configs?.length
+                      ? " · " + x.configs.length + " configurations"
+                      : ""}
                   </small>
                 </span>
                 <ArrowRight size={18} />

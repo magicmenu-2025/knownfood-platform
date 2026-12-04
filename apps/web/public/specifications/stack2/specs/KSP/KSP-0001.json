@@ -1,0 +1,46 @@
+{
+  "id": "KSP-0001",
+  "title": "Specification System and Document Control",
+  "type": "KSP",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines the Knowing Food Foundation (KFF) document types, their identifiers, revision and change control, status lifecycle, required content, requirement language and precedence. Every other KFF document obeys this one.",
+  "references": [
+    {
+      "ref": "MIL-STD-961",
+      "title": "Defense and Program-Unique Specifications Format and Content",
+      "owner": "US DoD",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "model"
+    },
+    {
+      "ref": "ASME Y14.35",
+      "title": "Revision of Engineering Drawings and Associated Documents",
+      "owner": "ASME",
+      "rights": "REFERENCE_ONLY",
+      "use": "model"
+    },
+    {
+      "ref": "ANSI Essential Requirements",
+      "title": "Due process requirements for American National Standards",
+      "owner": "ANSI",
+      "rights": "REFERENCE_ONLY",
+      "use": "model"
+    },
+    {
+      "ref": "KSP-0003",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0004",
+      "internal": true
+    }
+  ],
+  "source": "src/KSP/KSP-0001.md",
+  "source_sha256": "80c58d921fb86720c086580010e0f29b0ebdee26b605a957859a64578cccce36",
+  "type_name": "Standard Practice",
+  "uri": "kf:spec:ksp-0001",
+  "data": {}
+}

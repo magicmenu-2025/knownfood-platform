@@ -1,0 +1,80 @@
+{
+  "id": "KKQ-0001",
+  "title": "General Requirements for Kitchen and Plant Qualification",
+  "type": "KKQ",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "States what every station or site qualification requires: prerequisites, the audit, competency records, frequency, suspension and the records that prove it.",
+  "references": [
+    {
+      "ref": "ISO/IEC 17020",
+      "title": "Requirements for the operation of bodies performing inspection",
+      "owner": "ISO",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "FDA Food Code 2026",
+      "title": "Model Food Code",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR Part 117",
+      "title": "Current good manufacturing practice and preventive controls for human food",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "KSP-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0005",
+      "internal": true
+    }
+  ],
+  "source": "KKQ/qualifications.yaml",
+  "source_sha256": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+  "type_name": "Kitchen/Plant Qualification",
+  "uri": "kf:spec:kkq-0001",
+  "data": {
+    "applies_to": [],
+    "audit": [
+      {
+        "item": "Prerequisites current",
+        "method": "Document review",
+        "criticality": "major"
+      },
+      {
+        "item": "Allergen register complete against 30 days of receiving records",
+        "method": "Sample 20 received lines",
+        "criticality": "safety"
+      },
+      {
+        "item": "Station identifiers match run records",
+        "method": "Trace 3 runs",
+        "criticality": "major"
+      },
+      {
+        "item": "Competency records exist for every operator on the rota for the qualified station",
+        "method": "Compare rota with records for 14 days",
+        "criticality": "safety"
+      },
+      {
+        "item": "KNCs opened, dispositioned and closed within KSP-0005 limits",
+        "method": "Review all KNCs since last audit",
+        "criticality": "safety"
+      },
+      {
+        "item": "Operators can describe the control and what they do when it fails",
+        "method": "Interview 2 operators per station, unprompted",
+        "criticality": "safety"
+      }
+    ]
+  }
+}

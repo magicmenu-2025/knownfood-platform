@@ -1,0 +1,25 @@
+[
+  {
+    "label": "dedicated fryer station",
+    "valid": true,
+    "record": {
+      "kqm_id": "KQM-R0000001",
+      "site_code": "0042",
+      "station_code": "fryer-2",
+      "spec_id": "KKQ-4101",
+      "spec_rev": "A",
+      "process_class": "D",
+      "allergens": [
+        "wheat",
+        "gluten",
+        "peanuts"
+      ],
+      "scope": "Dedicated fryer for fries",
+      "audit_evidence": "7f3b6c1e-2c0a-4a3e-9a5d-0d7f0b1c2d3e",
+      "issued_by": "Example Inspection Body",
+      "accreditation_ref": "ISO/IEC 17020 #0000",
+      "issued_at": "2027-03-01T15:00:00Z",
+      "status": "active"
+    }
+  }
+]

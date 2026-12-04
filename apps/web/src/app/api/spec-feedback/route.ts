@@ -1,3 +1,4 @@
+import { stack2Edition, validStack2Scope } from "@/lib/stack2";
 import { createHash } from "node:crypto";
 import {
   S3Client,
@@ -38,14 +39,19 @@ export async function POST(request: Request) {
   } catch {
     return result(400);
   }
-  if (!input || typeof input !== "object" || input.edition !== edition)
-    return result(400);
+  if (!input || typeof input !== "object") return result(400);
+  const stack = input.stack === undefined ? 1 : input.stack;
+  if (stack !== 1 && stack !== 2) return result(400);
+  const revision = stack === 1 ? edition : stack2Edition;
+  if (input.edition !== revision) return result(400);
   const { record, clause, token, comment } = input;
   const target =
     typeof record === "string" ? bySlug.get(record.toLowerCase()) : undefined;
   if (
-    (record !== null && (!target || target.id !== record)) ||
-    (clause !== null && !target?.clauses.some((c) => c.id === clause)) ||
+    (stack === 2
+      ? !validStack2Scope(record, clause)
+      : (record !== null && (!target || target.id !== record)) ||
+        (clause !== null && !target?.clauses.some((c) => c.id === clause))) ||
     typeof token !== "string" ||
     !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
       token,
@@ -58,8 +64,8 @@ export async function POST(request: Request) {
   const bucket = process.env.SPEC_FEEDBACK_BUCKET;
   if (!bucket) return result(503);
   const feedback = {
-    stack: 1,
-    edition,
+    stack,
+    edition: revision,
     record,
     clause,
     comment: comment.trim(),
@@ -72,7 +78,7 @@ export async function POST(request: Request) {
     await s3.send(
       new PutObjectCommand({
         Bucket: bucket,
-        Key: "private/spec-feedback/stack1/" + receipt + ".json",
+        Key: "private/spec-feedback/stack" + stack + "/" + receipt + ".json",
         Body: JSON.stringify({
           ...feedback,
           receipt,

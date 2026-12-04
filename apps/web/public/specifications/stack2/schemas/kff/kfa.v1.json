@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/kff/kfa.v1.json",
+  "title": "KffFirstArticleReportV1",
+  "description": "A first article report for one process run (KSP-0004 section 9).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kfa_id": {
+      "type": "string",
+      "pattern": "^KFA-R[0-9]{7}$"
+    },
+    "site_code": {
+      "type": "string"
+    },
+    "station_code": {
+      "type": "string"
+    },
+    "spec_id": {
+      "type": "string",
+      "pattern": "^KPS-[0-9]{4}$"
+    },
+    "spec_rev": {
+      "type": "string",
+      "pattern": "^(NC|[A-HJ-NPRT-WY]{1,2})$"
+    },
+    "process_class": {
+      "type": "string"
+    },
+    "recipe_uri": {
+      "type": "string",
+      "pattern": "^lk:dag:[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "node_id": {
+      "type": "string"
+    },
+    "input_lots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "spec_id": {
+            "type": "string",
+            "pattern": "^KFS-[0-9]{4}-[0-9]{4}$"
+          },
+          "lot": {
+            "type": "string"
+          },
+          "kcc_id": {
+            "type": "string",
+            "pattern": "^KCC-R[0-9]{7}$"
+          }
+        },
+        "required": [
+          "spec_id",
+          "lot"
+        ]
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "pattern": "^R[0-9]+$"
+          },
+          "criticality": {
+            "enum": [
+              "safety",
+              "major",
+              "minor"
+            ]
+          },
+          "limit": {
+            "type": "string"
+          },
+          "measured": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "within": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requirement",
+          "criticality",
+          "limit",
+          "measured",
+          "within"
+        ]
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "test": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          }
+        },
+        "required": [
+          "test",
+          "result"
+        ]
+      }
+    },
+    "run_by": {
+      "type": "string"
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "disposition": {
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "performed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "kfa_id",
+    "site_code",
+    "spec_id",
+    "spec_rev",
+    "parameters",
+    "run_by",
+    "verified_by",
+    "disposition",
+    "performed_at"
+  ],
+  "if": {
+    "properties": {
+      "parameters": {
+        "contains": {
+          "properties": {
+            "criticality": {
+              "const": "safety"
+            },
+            "within": {
+              "const": false
+            }
+          },
+          "required": [
+            "criticality",
+            "within"
+          ]
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "disposition": {
+        "const": "fail"
+      }
+    }
+  }
+}
