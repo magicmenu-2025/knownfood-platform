@@ -1,0 +1,102 @@
+{
+  "id": "KPS-102",
+  "rev": "0.1-candidate.1",
+  "title": "Refrigerated thawing of fully cooked frozen diced poultry",
+  "kind": "process",
+  "deps": [
+    "KFS-3110-0001@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Before starting, the person in charge shall match the exact site, room, equipment IDs, process revision, trained operator, input states and lots to current independently authorized capability. Record current jurisdiction, label directions and site plan. Limit the batch to the signed configuration; no scaling by linear extrapolation.",
+      "method": "Check capability status at actual execution time, training and calibration validity, and operating envelope including mass, depth, equipment setting, time, temperatures, monitoring cadence and worst-case locations. An unused limit is marked inapplicable with justification.",
+      "evidence": "Signed process envelope, facility qualification pin, preflight and batch ID.",
+      "owner": "Person in charge",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-FC",
+        "PROC-CO"
+      ],
+      "id": "KPS-102.01"
+    },
+    {
+      "text": "Receive qualified fully cooked ready-to-eat product bearing compatible handling directions. A fully cooked label requiring a further cook for safety is incompatible with this cold-service route. Reject a raw poultry lot for this input and hold uncertain RTE status.",
+      "method": "Match product, approved formulation/site, lot, dates, frozen receipt, package integrity, and manufacturer directions. Segregate from raw products and place in protected drip containment in a mapped refrigerator.",
+      "evidence": "RTE attestation and instructions, receiving and placement log.",
+      "owner": "Receiver",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-102.02"
+    },
+    {
+      "text": "Thaw under refrigeration maintaining food at or below 5 °C (41 °F), under FDA model §3-501.13(A) or the stricter applicable local limit. Record start/end times and warmest product readings at validated intervals. Air temperature alone cannot establish product temperature. Predetermine thaw time by load, pack and location; elapsed time alone cannot establish completion.",
+      "method": "Validate probe placement near warmest surfaces and inspect center of representative packs for remaining frozen clusters. Use sacrificial packs or hygienic probing and record probe sanitation. No ambient thaw or running-water branch here.",
+      "evidence": "Calibrated product readings, fridge logger records, pack dimensions and sample map.",
+      "owner": "Cold-production operator",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-102.03"
+    },
+    {
+      "text": "Transfer released fully thawed poultry in covered labeled containers to cold assembly. Record any purge and usable yield, original date labels, opening/thaw dates and earliest applicable use-by. Prolonged thaw beyond scope or uncertain excursion holds affected lot; a later cold reading cannot clear its history.",
+      "method": "Check completion criteria, seal/opening status, custody, time-temperature history and site date-marking plan including local provisions implementing §§3-501.17/.18.",
+      "evidence": "Transfer label, refrigerator history and supervisor approval.",
+      "owner": "Cold-production supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-102.04"
+    },
+    {
+      "text": "At each hold point record actual time, operator, equipment, sample location, calibrated observations and lot links. Compare unrounded measurements to approved bounds using the validated instrument resolution and decision rule. Never replace an interrupted or missed measurement with a planned setting.",
+      "method": "A quality miss follows the approved quality disposition; a critical miss, missing actual record, unsupported correction or scope mismatch stops transfer/service. Identify all affected portions since last satisfactory check and segregate them. Preserve records and open KNC as indicated.",
+      "evidence": "Batch log, linked hold, independent review and physical segregation record.",
+      "owner": "Shift supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-102.05"
+    },
+    {
+      "text": "Only an authorized site reviewer can release after all critical, quality and traceability conditions pass, including clinical gates if relevant. Rework is limited to a validated allowed branch with new execution and retest records. Where safe recovery is unsupported, discard under site policy and document disposition.",
+      "method": "Match signed release to batch, amount, shelf-life or service window, service mode and unresolved alerts. Record actual yield and destination. Reassess on recipe, supplier, equipment, load, process or patient-service scope change.",
+      "evidence": "Original and successor batch, affected lot list, release decision or disposition.",
+      "owner": "Authorized site reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-102.06"
+    }
+  ],
+  "data": {
+    "scope": "Fully cooked RTE frozen poultry to protected refrigerated thawed poultry.",
+    "required_capability": "KKQ-102@0.1-candidate.1",
+    "critical_controls": [
+      "RTE cook-state evidence",
+      "product at or below 5 °C / 41 °F",
+      "sealed or protected RTE segregation"
+    ],
+    "quality_controls": [
+      "usable drain yield",
+      "separable pieces"
+    ],
+    "status": "candidate; no facility execution authorized",
+    "recipe_interface": {
+      "inputs": [
+        "fully_cooked_frozen_diced"
+      ],
+      "output": "chilled_cooked_diced"
+    }
+  }
+}

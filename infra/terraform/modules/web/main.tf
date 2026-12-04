@@ -59,6 +59,7 @@ locals {
   # live-only mode. Each KnownFood environment can override these independently.
   web_environment = merge({
     KNOWNFOOD_API_URL         = "https://${var.api_domain}"
+    SPEC_FEEDBACK_BUCKET      = aws_s3_bucket.assets.bucket
     SITE_URL                  = "https://${var.domain}"
     PORT                      = "8080"
     AWS_LWA_PORT              = "8080"
@@ -126,6 +127,18 @@ resource "aws_iam_role_policy" "reservation_partners" {
     }
   }
 }
+resource "aws_iam_role_policy" "spec_feedback" {
+  name = "${var.name}-spec-feedback"
+  role = aws_iam_role.server.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "s3:PutObject"
+      Resource = "${aws_s3_bucket.assets.arn}/private/spec-feedback/stack1/*"
+    }]
+  })
+}
 resource "aws_lambda_function" "web" {
   function_name = "${var.name}-web"
   package_type  = "Image"
@@ -136,7 +149,7 @@ resource "aws_lambda_function" "web" {
   environment {
     variables = local.web_environment
   }
-  depends_on = [aws_iam_role_policy.web, aws_iam_role_policy.reservation_partners]
+  depends_on = [aws_iam_role_policy.web, aws_iam_role_policy.spec_feedback, aws_iam_role_policy.reservation_partners]
 }
 resource "aws_lambda_function_url" "web" {
   function_name      = aws_lambda_function.web.function_name

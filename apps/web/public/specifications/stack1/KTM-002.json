@@ -1,0 +1,83 @@
+{
+  "id": "KTM-002",
+  "rev": "0.1-candidate.1",
+  "title": "Usable yield by matched input and output mass",
+  "kind": "test_method",
+  "deps": [
+    "KTM-001@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Define the sale unit, denominator state and edible endpoint before opening. Weigh net as-purchased input; separately weigh unusable trim, drain/purge, other losses and edible output after the declared preparation. Identify all water, oil or other added inputs. Avoid double-charging a loss already excluded by the purchase basis.",
+      "method": "Tare separate vessels and weigh in a common mass unit. Hold drain, trim or cooking conditions constant across competing lots; randomize operator/lot order where practical. Repeat representative trials to capture variability across packs and operators.",
+      "evidence": "Product, lot, method state, weighed masses, time, temperature and operator.",
+      "owner": "Yield technician",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-002.01"
+    },
+    {
+      "text": "Report procurement yield as usable output mass / as-purchased net mass on a like-for-like basis. For an intrinsic trim or drain-only test require 0 < yield ≤ 1 for cost use. Record a physical zero measured as complete loss and report cost undefined. For moisture uptake or added ingredients, separate them and label a mass-gain process yield; never substitute it into a trim-only comparison.",
+      "method": "Reconcile input plus additions against saleable output plus identified losses and signed residual within site-verified uncertainty. Pool as sum(output)/sum(input); report individual yields, range and number of trials.",
+      "evidence": "Balance ledger including evaporative or unmeasured residual, trial values, approved precision and endpoint.",
+      "owner": "Cost and quality reviewers",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-002.02"
+    },
+    {
+      "text": "Disclose usable yield with sample basis where no purchase limit exists. Apply a buyer minimum only when versioned before receipt; missing comparable endpoint or zero usable amount makes price normalization unavailable.",
+      "method": "Compare declared scope and reference trials with the actual cooked/drained/trimmed state. Estimate uncertainty from balance calibration and between-trial variation.",
+      "evidence": "Buyer option, retained photographs or preparation log, signed trial summary.",
+      "owner": "Buyer quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-002.03"
+    },
+    {
+      "text": "Before drawing units, freeze a plan naming lot, sublot strata, sampling frame, random selection or census, increment locations and mass, frequency, replicates, reserve, acceptance statistic and risks of erroneous decisions. Record why this sample size can answer the question. Convenience observations support only the units examined.",
+      "method": "Audit signed plan against lot size, variability, clustering and intended decision. For high-consequence tests obtain independent statistical or laboratory review before sampling.",
+      "evidence": "Plan revision, collection times, seals, custody transfers, temperatures, sample IDs and raw observations linked to each lot.",
+      "owner": "Sampling lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-002.04"
+    },
+    {
+      "text": "Retain original readings, resolution, units, calibration and check results, uncertainty and calculation. Compare at full precision. Display rounded values only after decision. For limits without a rule prescribed by the adopted method, the candidate accepts only when the entire approved uncertainty interval lies within all limits, fails when wholly outside a limit and holds overlap. Document how both measurement and sampling variation are addressed.",
+      "method": "Recompute from the raw file; check whether instrument resolution, bias and repeatability are adequate for the actual tolerance. Document detection/quantitation as inapplicable for non-assay measurands, with instrument resolution instead.",
+      "evidence": "Signed worksheet, uncertainty basis, retained sample policy and discrepancy record.",
+      "owner": "Independent reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-ISO"
+      ],
+      "id": "KTM-002.05"
+    },
+    {
+      "text": "Invalid handling, failed controls, missing custody or an unsuitable matrix invalidates the affected result. Open an investigation, preserve the raw record and quarantine affected units. Repeat only under a preauthorized plan after identifying the cause. A passing repeat cannot erase a valid failure.",
+      "method": "Review the original and each repeat as linked records; identify scope, correction and final authorized disposition.",
+      "evidence": "Deviation, corrected run and reviewer decision.",
+      "owner": "Quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-002.06"
+    }
+  ],
+  "data": {
+    "formula": "usable_mass / as_purchased_net_mass",
+    "basis": "same lot, common mass unit, named point of use",
+    "zero_cost_denominator": "unresolved"
+  }
+}

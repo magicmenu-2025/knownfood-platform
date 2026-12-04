@@ -1,0 +1,115 @@
+{
+  "id": "KPS-620",
+  "rev": "0.1-candidate.1",
+  "title": "Controlled purée to IDDSI Level 4 and point-of-service acceptance",
+  "kind": "process",
+  "deps": [
+    "KPS-621@0.1-candidate.1",
+    "KTM-003@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Before starting, the person in charge shall match the exact site, room, equipment IDs, process revision, trained operator, input states and lots to current independently authorized capability. Record current jurisdiction, label directions and site plan. Limit the batch to the signed configuration; no scaling by linear extrapolation.",
+      "method": "Check capability status at actual execution time, training and calibration validity, and operating envelope including mass, depth, equipment setting, time, temperatures, monitoring cadence and worst-case locations. An unused limit is marked inapplicable with justification.",
+      "evidence": "Signed process envelope, facility qualification pin, preflight and batch ID.",
+      "owner": "Person in charge",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-FC",
+        "PROC-CO"
+      ],
+      "id": "KPS-620.01"
+    },
+    {
+      "text": "Receive the released, softened, seedless, peeled input in the validated time/temperature window. Inspect blade, screen, seals, bowl and protected transfer utensils. Set the approved load, speed, blend duration and any validated pass through an intact screen. No unapproved liquid, thickener or garnish may be added.",
+      "method": "Measure the actual batch mass and operating parameters. Scrape and remix only under the signed profile. Sample multiple portions or zones for hard particles, lumps, peel or free liquid. Hold at any discrepancy.",
+      "evidence": "Transfer record, batch parameters, equipment inspection, service temperature plan.",
+      "owner": "Texture-trained cook",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-620.02"
+    },
+    {
+      "text": "Use the official English IDDSI Detailed Level Definitions v2.2 (Level 4 Pureed Food), Testing Methods v2.0 (Fork Drip and Spoon Tilt) and Level 4 audit tool. The pilot requires appearance, Fork Drip and Spoon Tilt on the service-ready sample at the actual serving temperature. Check smoothness, absence of lumps or liquid separation, whether the sample mounds on a dinner fork without continuous flow, and whether it releases cohesively from a tilted spoon with minimal residue. A short tail under the fork can be compatible with Level 4. Record each observation independently.",
+      "method": "Perform both official tests on sampled portions using clean suitable utensils, without altering the sample. Apply the complete original IDDSI criteria by reference. The optional fork-pressure observation can supplement the tests. A syringe, sieve or nominal blend time alone cannot substitute.",
+      "evidence": "Separate test findings, sample position, batch, server, assessor, temperature, time and result for each critical observation.",
+      "owner": "IDDSI-trained assessor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-IDDSI",
+        "PROC-IDDEF",
+        "PROC-IDAUD",
+        "FP"
+      ],
+      "id": "KPS-620.03"
+    },
+    {
+      "text": "Obtain texture evidence when prepared and again at point of service, including after transport, holding, reheating or any corrective processing. Validate the earliest/latest service points and temperature extremes using the actual equipment and route. Document timing for reassessment as food cools or stands. Protect from unapproved garnishes and liquids during handoff.",
+      "method": "Test representative portions from each batch and each service condition; include worst-case longest hold and observed variability in the preauthorized sampling plan. Any failed sample or incomplete point-of-service result holds its represented batch and pauses service; never average across a failure.",
+      "evidence": "Service-location audit, elapsed hold and temperature, failed-test disposition, discarded or reworked portions.",
+      "owner": "Service assessor and shift supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-IDAUD",
+        "FP"
+      ],
+      "id": "KPS-620.04"
+    },
+    {
+      "text": "Use only a previously validated reprocessing branch with enough remaining safe service time. Document changed texture, time, thermal history and fresh complete retests, or discard. Clinical staff independently match the recipient's active clinician-authorized care plan, texture, fluids, allergies and assistance before serving; an eligible batch has no authority to prescribe a diet.",
+      "method": "Dietary service checks the private order at handoff. Route discrepancy or missing order to the treating team; hold service to that individual. No personal health identifiers belong in public recipe or evidence listings.",
+      "evidence": "Private tray clearance and clinical authorization; public record only states the gate.",
+      "owner": "Responsible clinician and diet service lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-620.05"
+    },
+    {
+      "text": "At each hold point record actual time, operator, equipment, sample location, calibrated observations and lot links. Compare unrounded measurements to approved bounds using the validated instrument resolution and decision rule. Never replace an interrupted or missed measurement with a planned setting.",
+      "method": "A quality miss follows the approved quality disposition; a critical miss, missing actual record, unsupported correction or scope mismatch stops transfer/service. Identify all affected portions since last satisfactory check and segregate them. Preserve records and open KNC as indicated.",
+      "evidence": "Batch log, linked hold, independent review and physical segregation record.",
+      "owner": "Shift supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-620.06"
+    },
+    {
+      "text": "Only an authorized site reviewer can release after all critical, quality and traceability conditions pass, including clinical gates if relevant. Rework is limited to a validated allowed branch with new execution and retest records. Where safe recovery is unsupported, discard under site policy and document disposition.",
+      "method": "Match signed release to batch, amount, shelf-life or service window, service mode and unresolved alerts. Record actual yield and destination. Reassess on recipe, supplier, equipment, load, process or patient-service scope change.",
+      "evidence": "Original and successor batch, affected lot list, release decision or disposition.",
+      "owner": "Authorized site reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-620.07"
+    }
+  ],
+  "data": {
+    "scope": "Prepared softened apple flesh to served adult Level 4 puréed food, subject to individual clinical orders.",
+    "required_capability": "KKQ-620@0.1-candidate.1",
+    "critical_controls": [
+      "validated site/equipment envelope",
+      "verified texture at actual service",
+      "current clinical authorization"
+    ],
+    "quality_controls": [
+      "portion mass",
+      "sensory consistency"
+    ],
+    "status": "candidate; no facility execution authorized",
+    "recipe_interface": {
+      "inputs": [
+        "soft_cooked_apple"
+      ],
+      "output": "level4_candidate"
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "recipe-apple",
+  "rev": "0.1-candidate.1",
+  "title": "Apple purée for IDDSI Level 4 assessment",
+  "kind": "recipe",
+  "deps": [
+    "KFS-5200-0001@0.1-candidate.1",
+    "KPS-621@0.1-candidate.1",
+    "KKQ-620@0.1-candidate.1",
+    "KPS-620@0.1-candidate.1",
+    "KAS-000@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1",
+    "KTM-003@0.1-candidate.1",
+    "KCC@0.1-candidate.1",
+    "KNC@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "recipe-apple.01",
+      "text": "Clinical and texture gates are independent. No resident information is part of the public graph. Use the pinned input states, material lots and process sequence below. Planning masses are illustrative.",
+      "method": "Match each receipt to active site, formula and item, then reconcile lots to each directed input.",
+      "evidence": "Receiver record, lot-specific certificate, formula and status snapshots.",
+      "owner": "Receiving QA",
+      "decision": "Wrong state REJECT; unknown trace or qualification HOLD.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "recipe-apple.02",
+      "text": "For each operation verify scoped equipment, competent operator, load and authorized local time/temperature and sampling plan before start. Record actuals by batch. USDA Appendix B reports 0.78 lb peeled/cored raw apple per purchased pound for its own count bracket. Use that as a planning comparator only; record the separate cooking and screening losses for this graph.",
+      "method": "Apply each process and capability pin in the graph. Compare run logs to approved windows; weigh final output and all other output streams including residual oil where relevant.",
+      "evidence": "Local approved process profile, monitoring log, calibration, batch weights and portion count.",
+      "owner": "Kitchen supervisor",
+      "decision": "Missing validated window or unrecorded actuals HOLD. Planning yield is never a release limit.",
+      "sources": [
+        "FP",
+        "FBG"
+      ]
+    },
+    {
+      "id": "recipe-apple.03",
+      "text": "Propagate intentional ingredients and cross-contact evidence from every lot, lubricant/food-contact oil where applicable and equipment history. Keep conflicting, unknown and verified states explicit.",
+      "method": "Do not infer absence from omissions. Re-evaluate the whole graph after any permitted substitution; require the same pinned item or separately approved tighter equivalence.",
+      "evidence": "Lot-linked assessments, change review, dedicated utensils or validated changeover.",
+      "owner": "Kitchen allergen lead",
+      "decision": "Restricted service requires signed evidence for the named hazard and scope. Unsupported claim HOLD.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "recipe-apple.04",
+      "text": "Obtain the site release decision after all applicable checks. For individual service obtain the current authorized diet/care decision in the private system.",
+      "method": "Use the explicit failure branches below; record hold, disposition and actual service conditions.",
+      "evidence": "Signed service gate and local execution ID; no resident identity in shared graph.",
+      "owner": "Site release lead and clinician for prescribed diets",
+      "decision": "Synthetic and candidate records never authorize operational release.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "basis": "synthetic planning batch; grams of material on as-received/step-output basis",
+    "nodes": [
+      {
+        "node": "apples",
+        "type": "material",
+        "item": "KFS-5200-0001@0.1-candidate.1",
+        "state": "whole_fresh_apple",
+        "mass_g": 1200,
+        "lot_slot": "receipt_apples",
+        "receipt": "Link whole apple lot and inspect for damage; variation in cultivar, maturity or preparation can change texture.",
+        "required_cook_state": "raw"
+      },
+      {
+        "node": "cook",
+        "type": "process",
+        "process": "KPS-621@0.1-candidate.1",
+        "capability": "KKQ-620@0.1-candidate.1",
+        "inputs": [
+          {
+            "from": "apples",
+            "state": "whole_fresh_apple"
+          }
+        ],
+        "state": "soft_cooked_apple",
+        "mass_g": 900,
+        "other_outputs_g": {
+          "core_skin_trim": 240,
+          "evaporation": 60
+        },
+        "controls": "Wash, peel, core and cook covered under approved equipment, batch loading and validated endpoint. No recipe water addition."
+      },
+      {
+        "node": "puree",
+        "type": "process",
+        "process": "KPS-620@0.1-candidate.1",
+        "capability": "KKQ-620@0.1-candidate.1",
+        "inputs": [
+          {
+            "from": "cook",
+            "state": "soft_cooked_apple"
+          }
+        ],
+        "state": "level4_candidate",
+        "mass_g": 840,
+        "other_outputs_g": {
+          "sieve_and_transfer": 60
+        },
+        "controls": "Process with scoped blender and sieve, then test at actual service temperature after the intended holding or reheating interval. Recheck each affected portion group."
+      }
+    ],
+    "terminal": "puree",
+    "portions": 12,
+    "portion_g": 70,
+    "expected_yield_fraction": 0.7,
+    "yield_basis": "finished food / total issued mass including any whole oil charge; use stream-specific accounting for oil and procurement yield",
+    "branches": [
+      {
+        "when": "failed input identity",
+        "then": "REJECT substitution and segregate affected lot"
+      },
+      {
+        "when": "missing release evidence, execution record or execution outside validated window",
+        "then": "HOLD affected batch, open KNC; use approved alternate dish from separately released lots"
+      },
+      {
+        "when": "all release gates pass",
+        "then": "refer batch to authorized site release signer"
+      },
+      {
+        "when": "a required Level 4 acceptance test at service fails",
+        "then": "HOLD the represented batch. An authorized rework requires new execution and complete point-of-service retest."
+      },
+      {
+        "when": "individual diet order, texture prescription or authorization unresolved",
+        "then": "HOLD service to that person pending clinician resolution; retain the separate batch texture result."
+      }
+    ]
+  }
+}

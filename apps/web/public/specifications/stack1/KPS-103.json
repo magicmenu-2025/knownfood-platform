@@ -1,0 +1,109 @@
+{
+  "id": "KPS-103",
+  "rev": "0.1-candidate.1",
+  "title": "Cold assembly of ready-to-eat chicken salad",
+  "kind": "process",
+  "deps": [
+    "KPS-102@0.1-candidate.1",
+    "KFS-1500-0001@0.1-candidate.1",
+    "KFS-5210-0001@0.1-candidate.1",
+    "KAS-000@0.1-candidate.1",
+    "KTM-003@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Before starting, the person in charge shall match the exact site, room, equipment IDs, process revision, trained operator, input states and lots to current independently authorized capability. Record current jurisdiction, label directions and site plan. Limit the batch to the signed configuration; no scaling by linear extrapolation.",
+      "method": "Check capability status at actual execution time, training and calibration validity, and operating envelope including mass, depth, equipment setting, time, temperatures, monitoring cadence and worst-case locations. An unused limit is marked inapplicable with justification.",
+      "evidence": "Signed process envelope, facility qualification pin, preflight and batch ID.",
+      "owner": "Person in charge",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-FC",
+        "PROC-CO"
+      ],
+      "id": "KPS-103.01"
+    },
+    {
+      "text": "Accept only released thawed RTE poultry, qualified mayonnaise and sound celery lots. Inspect prior allergen profile (including potential egg in mayonnaise). Wash whole celery under potable running water before cutting. Trim unacceptable tissue and dice with dedicated, cleaned and sanitized hand utensils on a prepared RTE surface. Match celery piece size to the approved recipe.",
+      "method": "Check all RTE labels, preparation surface and utensils, hand hygiene and barriers to bare-hand contact per applicable code. Place cut celery in protected labeled vessel.",
+      "evidence": "Lot labels, wash/prep record, equipment sanitation and full allergen assessment.",
+      "owner": "RTE prep operator",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "PROC-CODEX",
+        "FP"
+      ],
+      "id": "KPS-103.02"
+    },
+    {
+      "text": "Combine weighed cold ingredients in the sequence and load fixed by the validated site recipe. Use chilled equipment and small documented batches capable of maintaining the signed cold-chain limit. Candidate pilot applies a conservative maximum product temperature of 5 °C / 41 °F throughout chilled assembly and holding. No time-only service route is authorized.",
+      "method": "Probe warmest demonstrable locations for each batch at mixing, transfer and service checks. Track all exposure time and retain the earliest applicable original date when mixed. Cover and mark each service pan.",
+      "evidence": "Weigh sheet, measurements, date labels, portion yield and lot-to-pan crosswalk.",
+      "owner": "Cold-assembly lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-103.03"
+    },
+    {
+      "text": "Keep a ready-to-eat salad cold through service. A new binder, garnish or seasoning is a changed formula requiring ingredient and allergen review. Never route this salad into texture-modified or peanut-exclusion service solely from ingredient selection.",
+      "method": "Match service pan labels to recipe and dietary routing. Verify intentional and unresolved allergens before handoff.",
+      "evidence": "Pan tags, service destination, hold or quality sign-off.",
+      "owner": "Service supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-CODEX",
+        "FP"
+      ],
+      "id": "KPS-103.04"
+    },
+    {
+      "text": "At each hold point record actual time, operator, equipment, sample location, calibrated observations and lot links. Compare unrounded measurements to approved bounds using the validated instrument resolution and decision rule. Never replace an interrupted or missed measurement with a planned setting.",
+      "method": "A quality miss follows the approved quality disposition; a critical miss, missing actual record, unsupported correction or scope mismatch stops transfer/service. Identify all affected portions since last satisfactory check and segregate them. Preserve records and open KNC as indicated.",
+      "evidence": "Batch log, linked hold, independent review and physical segregation record.",
+      "owner": "Shift supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-103.05"
+    },
+    {
+      "text": "Only an authorized site reviewer can release after all critical, quality and traceability conditions pass, including clinical gates if relevant. Rework is limited to a validated allowed branch with new execution and retest records. Where safe recovery is unsupported, discard under site policy and document disposition.",
+      "method": "Match signed release to batch, amount, shelf-life or service window, service mode and unresolved alerts. Record actual yield and destination. Reassess on recipe, supplier, equipment, load, process or patient-service scope change.",
+      "evidence": "Original and successor batch, affected lot list, release decision or disposition.",
+      "owner": "Authorized site reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-103.06"
+    }
+  ],
+  "data": {
+    "scope": "Chilled, thawed ready-to-eat chicken, qualified mayonnaise and whole celery to portioned cold salad; includes washing, trimming and dicing whole celery with dedicated clean hand utensils.",
+    "required_capability": "KKQ-102@0.1-candidate.1",
+    "critical_controls": [
+      "RTE ingredients",
+      "cold chain",
+      "cross-contact controls"
+    ],
+    "quality_controls": [
+      "uniform mix",
+      "serving mass"
+    ],
+    "status": "candidate; no facility execution authorized",
+    "recipe_interface": {
+      "inputs": [
+        "chilled_cooked_diced",
+        "prepared_mayonnaise",
+        "fresh_celery"
+      ],
+      "output": "chilled_ready_to_serve"
+    }
+  }
+}

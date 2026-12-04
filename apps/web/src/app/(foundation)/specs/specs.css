@@ -1,0 +1,462 @@
+.specs {
+  padding-bottom: 5rem;
+  font-family: var(--sans);
+  overflow-wrap: anywhere;
+}
+.specs h1,
+.specs h2,
+.specs h3,
+.specs p,
+.specs ul,
+.specs dl,
+.specs dd {
+  margin: 0;
+}
+.specs h1,
+.specs h2,
+.sp-cover p {
+  font-family: var(--font-serif, "Newsreader Variable", Georgia, serif);
+  font-weight: 450;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.specs h1 {
+  font-size: clamp(3rem, 6.2vw, 6.1rem);
+}
+.specs h2 {
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+}
+.sp-crumb,
+.sp-id,
+.sp-label,
+.sp-count,
+.sp-cover small,
+.sp-clause h3,
+.sp-related span {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+}
+.sp-crumb {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  padding-block: 1.6rem;
+  color: var(--muted);
+}
+.sp-crumb a,
+.sp-comment-link,
+.sp-fields a,
+.sp-form > a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sp-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  margin-bottom: 1.25rem !important;
+}
+.sp-intro,
+.sp-reader-head {
+  padding: clamp(1rem, 3vw, 3rem) 0 2rem;
+}
+.sp-intro > p:last-of-type,
+.sp-lead {
+  max-width: 52ch;
+  margin-top: 1.1rem !important;
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  line-height: 1.5;
+}
+.sp-stacks,
+.sp-guides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.sp-stack-card,
+.sp-guides > a {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.sp-stack-card:hover,
+.sp-guides > a:hover,
+.sp-list a:hover {
+  text-decoration: none;
+  background: var(--wash);
+}
+.sp-stack-card strong,
+.sp-actions,
+.sp-action,
+.sp-download,
+.sp-card-top,
+.sp-actions > a,
+.sp-clause h3 a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.sp-stack-card strong {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.sp-card-top {
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.sp-featured {
+  border-top: 4px solid var(--primary);
+}
+.sp-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap: 4rem;
+  align-items: center;
+  padding: 1.3rem 0 2.4rem;
+}
+.sp-cover {
+  aspect-ratio: 1.36;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f7f4df;
+  padding: clamp(1.4rem, 3vw, 3rem);
+  border-left: 12px solid #183926;
+  background:
+    linear-gradient(90deg, rgba(23, 48, 31, 0.95), rgba(26, 49, 34, 0.72)),
+    url("/herbs.jpg") center/cover;
+  box-shadow: 6px 6px 0 var(--line);
+}
+.sp-cover small {
+  color: inherit;
+}
+.sp-cover > div {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.sp-cover p {
+  font-size: clamp(3rem, 6vw, 6rem);
+}
+.sp-actions {
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.7rem;
+}
+.sp-actions a:not(.sp-action),
+.sp-download a,
+.sp-count button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.specs .sp-action {
+  display: inline-flex;
+  justify-content: center;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 3px;
+  padding: 0.75rem 1.15rem;
+  font-weight: 650;
+}
+.sp-intro > .sp-action {
+  margin-top: 1.5rem;
+}
+.sp-note {
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid var(--primary);
+  background: var(--wash);
+}
+.sp-section {
+  padding-top: 2.5rem;
+  scroll-margin-top: 5rem;
+}
+.sp-section > h2,
+.sp-reader article section > h2 {
+  margin-bottom: 1.25rem;
+}
+.sp-guides > a {
+  gap: 0.6rem;
+  border-top: 2px solid var(--primary);
+}
+.sp-guides svg {
+  width: 21px;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+.sp-guides strong,
+.sp-list strong,
+.sp-form label {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+.sp-guides span,
+.sp-download p,
+.sp-count,
+.sp-list small,
+.sp-form #comment-help,
+.sp-related span,
+.sp-fields small {
+  color: var(--muted);
+}
+.sp-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+.sp-filters label,
+.sp-form label {
+  display: block;
+  font-weight: 600;
+}
+.sp-filters input,
+.sp-filters select,
+.sp-form textarea {
+  display: block;
+  min-height: 45px;
+  width: 100%;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.6rem 0.8rem;
+  font-weight: 400;
+}
+.sp-search,
+.sp-filters select {
+  margin-top: 0.4rem;
+}
+.sp-search {
+  position: relative;
+  display: block;
+}
+.sp-search svg {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+}
+.sp-search input {
+  padding-left: 2.5rem;
+}
+.sp-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.2rem 0 0.5rem;
+  min-height: 1.8rem;
+}
+.sp-count button {
+  color: var(--primary);
+  border: 0;
+  background: transparent;
+}
+.sp-list,
+.sp-related {
+  padding: 0;
+  list-style: none;
+}
+.sp-list a {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 9.5rem 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.05rem 0.6rem;
+}
+.sp-id,
+.sp-clause h3 a {
+  color: var(--primary);
+}
+.sp-list small,
+.sp-fields small,
+.sp-related span {
+  display: block;
+  font-size: 0.83rem;
+  margin-top: 0.15rem;
+}
+.sp-download {
+  border-block: 1px solid var(--line);
+  padding: 1.5rem 0.5rem;
+  margin-top: 2.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.sp-download a {
+  margin-left: auto;
+}
+.sp-reader-head h1 {
+  max-width: 25ch;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+.sp-reader {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, 3.4fr);
+  gap: 2.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2.5rem;
+}
+.sp-reader aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  align-self: start;
+  position: sticky;
+  top: 5.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.sp-reader section,
+.sp-clause {
+  scroll-margin-top: 5rem;
+}
+.sp-clause {
+  border-top: 1px solid var(--line);
+  padding: 1.4rem 0;
+  max-width: 82ch;
+}
+.sp-clause:target {
+  border-top: 3px solid var(--primary);
+}
+.sp-clause h3 {
+  margin-bottom: 0.7rem;
+}
+.sp-clause p {
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+.specs details {
+  margin: 0.85rem 0;
+}
+.specs summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-fields {
+  padding: 0.8rem 1rem;
+  background: var(--wash);
+}
+.sp-fields > div,
+.sp-data dl > div {
+  padding: 0.45rem 0;
+}
+.sp-fields dt,
+.sp-data dt {
+  font-weight: 650;
+}
+.sp-fields ul,
+.sp-data ul {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.sp-fields li + li {
+  margin-top: 0.45rem;
+}
+.sp-comment-link {
+  font-size: 0.85rem;
+}
+.sp-data details {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+.sp-data summary,
+.sp-data dt {
+  text-transform: none;
+}
+.sp-data summary::first-letter,
+.sp-data dt::first-letter {
+  text-transform: uppercase;
+}
+.sp-data details > dl,
+.sp-data details > span,
+.sp-data details > ul {
+  display: block;
+  background: var(--wash);
+  padding: 1rem 1.5rem;
+  margin-top: 0.7rem;
+}
+.sp-data dd dl {
+  border-left: 1px solid var(--line);
+  padding-left: 0.75rem;
+}
+.sp-related a {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+.sp-form {
+  max-width: 48rem;
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+.sp-form textarea {
+  resize: vertical;
+}
+.sp-form button {
+  justify-self: start;
+}
+.sp-form #comment-help {
+  font-size: 0.92rem;
+}
+.sp-form [role="alert"] {
+  color: var(--flag);
+}
+@media (max-width: 48rem) {
+  .sp-stacks,
+  .sp-guides,
+  .sp-reader,
+  .sp-filters {
+    grid-template-columns: 1fr;
+  }
+  .sp-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .sp-cover {
+    aspect-ratio: auto;
+    min-height: 9rem;
+    padding: 1rem 1.5rem;
+    gap: 0.35rem;
+  }
+  .sp-guides {
+    gap: 0.6rem;
+  }
+  .sp-guides > a {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.2rem 0.6rem;
+  }
+  .sp-guides span {
+    grid-column: 2;
+  }
+  .sp-list a {
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 0.7rem;
+  }
+  .sp-list a > span:nth-child(2) {
+    grid-column: 1;
+  }
+  .sp-list a > svg {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .sp-reader aside {
+    position: static;
+    gap: 0.4rem;
+  }
+  .sp-reader {
+    gap: 1.5rem;
+  }
+  .sp-download a {
+    margin-left: 0;
+  }
+}

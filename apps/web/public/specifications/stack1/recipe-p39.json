@@ -1,0 +1,164 @@
+{
+  "id": "recipe-p39",
+  "rev": "0.1-candidate.1",
+  "title": "P39 cold chicken salad",
+  "kind": "recipe",
+  "deps": [
+    "KFS-3110-0001@0.1-candidate.1",
+    "KFS-1500-0001@0.1-candidate.1",
+    "KFS-5210-0001@0.1-candidate.1",
+    "KPS-102@0.1-candidate.1",
+    "KKQ-102@0.1-candidate.1",
+    "KPS-103@0.1-candidate.1",
+    "KAS-000@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1",
+    "KTM-003@0.1-candidate.1",
+    "KCC@0.1-candidate.1",
+    "KNC@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "recipe-p39.01",
+      "text": "Chilled institutional salad; ready-to-eat assembly has no kill step. Record egg and celery exposures and every other assessment from actual lots. Use the pinned input states, material lots and process sequence below. Planning masses are illustrative.",
+      "method": "Match each receipt to active site, formula and item, then reconcile lots to each directed input.",
+      "evidence": "Receiver record, lot-specific certificate, formula and status snapshots.",
+      "owner": "Receiving QA",
+      "decision": "Wrong state REJECT; unknown trace or qualification HOLD.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "recipe-p39.02",
+      "text": "For each operation verify scoped equipment, competent operator, load and authorized local time/temperature and sampling plan before start. Record actuals by batch.",
+      "method": "Apply each process and capability pin in the graph. Compare run logs to approved windows; weigh final output and all other output streams including residual oil where relevant.",
+      "evidence": "Local approved process profile, monitoring log, calibration, batch weights and portion count.",
+      "owner": "Kitchen supervisor",
+      "decision": "Missing validated window or unrecorded actuals HOLD. Planning yield is never a release limit.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "recipe-p39.03",
+      "text": "Propagate intentional ingredients and cross-contact evidence from every lot, lubricant/food-contact oil where applicable and equipment history. Keep conflicting, unknown and verified states explicit.",
+      "method": "Do not infer absence from omissions. Re-evaluate the whole graph after any permitted substitution; require the same pinned item or separately approved tighter equivalence.",
+      "evidence": "Lot-linked assessments, change review, dedicated utensils or validated changeover.",
+      "owner": "Kitchen allergen lead",
+      "decision": "Restricted service requires signed evidence for the named hazard and scope. Unsupported claim HOLD.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "recipe-p39.04",
+      "text": "Obtain the site release decision after all applicable checks. For individual service obtain the current authorized diet/care decision in the private system.",
+      "method": "Use the explicit failure branches below; record hold, disposition and actual service conditions.",
+      "evidence": "Signed service gate and local execution ID; no resident identity in shared graph.",
+      "owner": "Site release lead and clinician for prescribed diets",
+      "decision": "Synthetic and candidate records never authorize operational release.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "basis": "synthetic planning batch; grams of material on as-received/step-output basis",
+    "nodes": [
+      {
+        "node": "chicken",
+        "type": "material",
+        "item": "KFS-3110-0001@0.1-candidate.1",
+        "state": "fully_cooked_frozen_diced",
+        "mass_g": 1000,
+        "lot_slot": "receipt_chicken",
+        "receipt": "Match cooked-state declaration and half-inch item, unopened lot and cold-chain records; raw IQF breast is incompatible.",
+        "required_cook_state": "fully_cooked"
+      },
+      {
+        "node": "mayonnaise",
+        "type": "material",
+        "item": "KFS-1500-0001@0.1-candidate.1",
+        "state": "prepared_mayonnaise",
+        "mass_g": 200,
+        "lot_slot": "receipt_mayonnaise",
+        "receipt": "Record full label, egg status, lot and opened-container history.",
+        "required_cook_state": "prepared"
+      },
+      {
+        "node": "celery",
+        "type": "material",
+        "item": "KFS-5210-0001@0.1-candidate.1",
+        "state": "fresh_celery",
+        "mass_g": 150,
+        "lot_slot": "receipt_celery",
+        "receipt": "Record lot, condition and approved ready-for-preparation state.",
+        "required_cook_state": "raw"
+      },
+      {
+        "node": "thaw",
+        "type": "process",
+        "process": "KPS-102@0.1-candidate.1",
+        "capability": "KKQ-102@0.1-candidate.1",
+        "inputs": [
+          {
+            "from": "chicken",
+            "state": "fully_cooked_frozen_diced"
+          }
+        ],
+        "state": "chilled_cooked_diced",
+        "mass_g": 970,
+        "other_outputs_g": {
+          "purge": 30
+        },
+        "controls": "Log product temperature, elapsed time, containment, lot and approved thaw window."
+      },
+      {
+        "node": "mix",
+        "type": "process",
+        "process": "KPS-103@0.1-candidate.1",
+        "capability": "KKQ-102@0.1-candidate.1",
+        "inputs": [
+          {
+            "from": "thaw",
+            "state": "chilled_cooked_diced"
+          },
+          {
+            "from": "mayonnaise",
+            "state": "prepared_mayonnaise"
+          },
+          {
+            "from": "celery",
+            "state": "fresh_celery"
+          }
+        ],
+        "state": "chilled_ready_to_serve",
+        "mass_g": 1280,
+        "other_outputs_g": {
+          "celery_trim": 25,
+          "transfer_residue": 15
+        },
+        "controls": "Wash, trim and cut celery under the pinned assembly procedure; fold with dedicated clean tools. Monitor the entire cold preparation and service interval."
+      }
+    ],
+    "terminal": "mix",
+    "portions": 16,
+    "portion_g": 80,
+    "expected_yield_fraction": 0.9481481481481482,
+    "yield_basis": "finished food / total issued mass including any whole oil charge; use stream-specific accounting for oil and procurement yield",
+    "branches": [
+      {
+        "when": "failed input identity",
+        "then": "REJECT substitution and segregate affected lot"
+      },
+      {
+        "when": "missing release evidence, execution record or execution outside validated window",
+        "then": "HOLD affected batch, open KNC; use approved alternate dish from separately released lots"
+      },
+      {
+        "when": "all release gates pass",
+        "then": "refer batch to authorized site release signer"
+      }
+    ]
+  }
+}

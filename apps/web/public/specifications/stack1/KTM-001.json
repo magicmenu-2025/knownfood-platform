@@ -1,0 +1,91 @@
+{
+  "id": "KTM-001",
+  "rev": "0.1-candidate.1",
+  "title": "Net contents, drained mass and pack verification",
+  "kind": "test_method",
+  "deps": [],
+  "clauses": [
+    {
+      "text": "Identify the sales unit and inner count. Inspect intact cases and individual units against the ordered pack, net mass or volume declaration, pricing unit, variable-weight flag and lot. Record the container dimensions separately from fill quantity.",
+      "method": "Count inners, photograph labels and match units to declared package hierarchy. Do not infer net mass from a case number, nominal can size, volume or gross weight.",
+      "evidence": "Case label, invoice-free receiving record, scale identity and unit counts.",
+      "owner": "Receiving inspector",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-001.01"
+    },
+    {
+      "text": "For a mass declaration, select the applicable inspection lot and sampling category. Check the balance at the load range, zero with empty pan, record individual gross and specified tare basis, then compute net = gross − tare. Use the correct individual or representative tare procedure. For drained or glazed product select its dedicated procedure and declare whether liquid, glaze or purge is excluded.",
+      "method": "Use HB 133 ch. 2, §2.3 for sampling/evaluation, §2.5 for drained goods, §2.6 for ice/glaze if applicable. Canned tomatoes requiring a drained basis use the 11.2 mm sieve and the timing and orientation in §2.5. Record the as-sold net separately.",
+      "evidence": "Instrument check weights, paired tare/gross, declared and measured net/drained values per unit; method edition and authority.",
+      "owner": "Weights inspector",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-NIST",
+        "FP"
+      ],
+      "id": "KTM-001.02"
+    },
+    {
+      "text": "For count or volume sales verify count directly or select the applicable volume procedure. Mass conversion requires measured density at stated conditions. The buyer must name its contract limits; legal inspection additionally requires the competent authority's applicable edition, lot averages, individual-package allowance and exact sampling rules.",
+      "method": "Calculate net errors, evaluate the item's approved pack conditions; for regulated lot decisions separately apply the adopted legal plan and applicable exceptions, including FSIS tare provisions.",
+      "evidence": "Lot report showing counts, mean, individual exceptions, contract and legal outcome in distinct fields.",
+      "owner": "Receiving quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-NIST",
+        "FP"
+      ],
+      "id": "KTM-001.03"
+    },
+    {
+      "text": "Before drawing units, freeze a plan naming lot, sublot strata, sampling frame, random selection or census, increment locations and mass, frequency, replicates, reserve, acceptance statistic and risks of erroneous decisions. Record why this sample size can answer the question. Convenience observations support only the units examined.",
+      "method": "Audit signed plan against lot size, variability, clustering and intended decision. For high-consequence tests obtain independent statistical or laboratory review before sampling.",
+      "evidence": "Plan revision, collection times, seals, custody transfers, temperatures, sample IDs and raw observations linked to each lot.",
+      "owner": "Sampling lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-001.04"
+    },
+    {
+      "text": "Retain original readings, resolution, units, calibration and check results, uncertainty and calculation. Compare at full precision. Display rounded values only after decision. For limits without a rule prescribed by the adopted method, the candidate accepts only when the entire approved uncertainty interval lies within all limits, fails when wholly outside a limit and holds overlap. Document how both measurement and sampling variation are addressed.",
+      "method": "Recompute from the raw file; check whether instrument resolution, bias and repeatability are adequate for the actual tolerance. Document detection/quantitation as inapplicable for non-assay measurands, with instrument resolution instead.",
+      "evidence": "Signed worksheet, uncertainty basis, retained sample policy and discrepancy record.",
+      "owner": "Independent reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-ISO"
+      ],
+      "id": "KTM-001.05"
+    },
+    {
+      "text": "Invalid handling, failed controls, missing custody or an unsuitable matrix invalidates the affected result. Open an investigation, preserve the raw record and quarantine affected units. Repeat only under a preauthorized plan after identifying the cause. A passing repeat cannot erase a valid failure.",
+      "method": "Review the original and each repeat as linked records; identify scope, correction and final authorized disposition.",
+      "evidence": "Deviation, corrected run and reviewer decision.",
+      "owner": "Quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-001.06"
+    }
+  ],
+  "data": {
+    "measurands": [
+      "net mass",
+      "drained mass",
+      "declared count or volume"
+    ],
+    "output_units": [
+      "g",
+      "lb",
+      "ea",
+      "ml"
+    ]
+  }
+}

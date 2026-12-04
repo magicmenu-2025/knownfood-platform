@@ -1,0 +1,161 @@
+{
+  "id": "KFS-1300",
+  "title": "Canola frying oil",
+  "kind": "food_spec",
+  "rev": "0.1-candidate.1",
+  "deps": [
+    "KTM-001@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1",
+    "KAS-000@0.1-candidate.1",
+    "KFA@0.1-candidate.1",
+    "KCC@0.1-candidate.1",
+    "KNC@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KFS-1300.01",
+      "text": "Mandatory identity. New refined low-erucic-acid rapeseed oil intended for deep frying. Exclude used/recovered oil, blended botanical species, shortening and spray release. Jurisdiction review: FDA food ingredient provisions.",
+      "method": "Compare lot label and scope on signed product description. Record source country, producing facility and applicable US inspection or import pathway.",
+      "evidence": "Product specification, label revision and origin/site record.",
+      "owner": "Supplier regulatory reviewer",
+      "decision": "FAIL for an excluded identity. Hold uncertain jurisdiction, inspection pathway or identity.",
+      "sources": [
+        "MAT-OIL",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-1300.02",
+      "text": "Mandatory composition. Declare botanical source, refining process and any antifoam, antioxidant or carrier. Apply §184.1555(c) to the oil: erucic acid ≤2% of component fatty acids. Lot assay or traceable batch specification supplies this basis.",
+      "method": "Reconcile formula, subingredient disclosures and lot record. Limit proprietary formula access to approved evidence reviewers; retain permitted conclusion and provenance.",
+      "evidence": "Signed formulation version, ordered ingredient declaration and supporting measurements where required.",
+      "owner": "Supplier quality lead",
+      "decision": "FAIL for conflict with identity or agreed composition; INSUFFICIENT_EVIDENCE for unsupported required values.",
+      "sources": [
+        "MAT-OIL",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-1300.03",
+      "text": "Mandatory condition. Inspect sealed container for leakage, water, visible debris or rancid odor. A replacement or topping-up container has its own lot.",
+      "method": "Select packs across lot strata under the approved plan; record sampled units and defect counts separately by category and lot.",
+      "evidence": "Receiving observations and controlled sample examination with date, state and receiver.",
+      "owner": "Receiver",
+      "decision": "FAIL a demonstrated breach. Quarantine credible safety/integrity concerns pending scope determination; absence of observed defects applies only within plan.",
+      "sources": [
+        "MAT-OIL",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-1300.04",
+      "text": "Mandatory pack, storage and shelf life. Sealed bulk liquid jug, tin or bag-in-box. Use documented unopened temperature range and light protection. Record fill mass or volume and density with reference temperature.",
+      "method": "Apply KTM-001. At onboarding obtain maker-supported unopened shelf duration, start event, storage limits in °F and opened-use or cut-use conditions. Buyer signs minimum remaining days needed for intended service. At receipt compute expiry minus receipt date on a common local calendar; for undated produce require signed pack/harvest date and inspection window.",
+      "evidence": "Pack specification, count/tare results, handling label, date-code key, storage record and dated life justification.",
+      "owner": "Receiving quality lead",
+      "decision": "FAIL documented expired life, out-of-limit conditions or unapproved count. Missing date/window or unresolved excursion gives INSUFFICIENT_EVIDENCE and hold.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-1300.05",
+      "text": "Disclosure of use yield. Weigh oil charged, recovered for identical controlled use and discarded. Attribute uptake and discard once per run, separate from saleable fries.",
+      "method": "Use KTM-002 on lot-linked inputs and outputs, recording mass unit, sample count and uncertainty. A yield threshold binds only when signed before sampling.",
+      "evidence": "Trial mass ledger and reference preparation.",
+      "owner": "Kitchen yield reviewer",
+      "decision": "PASS disclosure with measured values or explicit unknown when no minimum is required. A required yet unmeasured yield holds purchase normalization.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-1300.06",
+      "text": "Conditional performance. Use only a fryer run authorized for the particular oil, product and load. Record color, odor, foaming and discard criteria defined by validated local oil program. A new container does not establish equipment history.",
+      "method": "Approve instrument, method revision, measured state, sample size, acceptable range, tolerance and uncertainty decision before bid comparison; retain raw values including rejected units.",
+      "evidence": "First-article protocol, signed comparison bands and trial observations.",
+      "owner": "Buyer quality lead",
+      "decision": "PASS only on the signed test scope; a point or interval crossing the boundary without a prespecified decision rule is INSUFFICIENT_EVIDENCE.",
+      "sources": [
+        "MAT-OIL",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-1300.07",
+      "text": "Disclosure of nutrition and allergens. Keep ingredient presence, advisory wording and cross-contact evidence separately. Give label serving size/unit, nutrients with units/basis and per-100-g values only with documented mass basis. Record unknowns and measured zeros distinctly.",
+      "method": "Match evidence to this formulation and site under KAS-000. Reconcile label and manufacturer statement. A missing assessment stays unknown; claimed absence requires affirmative reviewed evidence.",
+      "evidence": "Current label, formulation, supplier declaration and evidence IDs.",
+      "owner": "Manufacturer and clinical reviewer for a restricted use",
+      "decision": "PASS disclosure if fields are reported or explicitly unknown; unresolved restricted-use claims stay ineligible.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-1300.08",
+      "text": "Mandatory inspection and disposition. Define lot by producer, site, formulation, date/shift and manufacturer lot; preserve lot splits, pack labels and private receiving linkage. Lock signed sampling frame, randomization, sampling unit, count, frequency, decision risk and defect limits before inspection.",
+      "method": "KFA for first conformity, KCC for lot evidence. Use unrounded original observations in declared units; retain scale resolution and report rounding, inclusion of endpoints and uncertainty. Do not replace rejected specimens to obtain passing values.",
+      "evidence": "Approved lot plan with acceptance number or census, evidence register, raw observations and lot decision.",
+      "owner": "Independent reviewer and receiving QA",
+      "decision": "All mandatory and active conditional checks must PASS. FAIL triggers rejection or segregated KNC disposition; missing, invalid or uncertain evidence holds. Record the separate authorized release.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-1300.09",
+      "text": "Mandatory change control. Reassess plant, refining/deodorizing route, oil species, antioxidant or antifoam, transfer packaging. A newly observed identifier or supplier SKU is a mapping, never a new technical approval.",
+      "method": "Compare current signed first article, site, item revision, formulation and evidence dates with offered lot. Suspend affected scope on material change or recall until review.",
+      "evidence": "KNC, change history, successor formulation and requalification decision.",
+      "owner": "Qualification authority",
+      "decision": "Hold changed or expired scope; require independent requalification for material change. A buyer deviation cannot waive identity, law or safety.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "options": {
+      "form": [
+        "refined_liquid"
+      ],
+      "composition": [
+        "canola_without_additives",
+        "canola_with_disclosed_additives"
+      ],
+      "pack_type": [
+        "jug",
+        "tin",
+        "bag_in_box"
+      ]
+    },
+    "jurisdiction": "FDA food ingredient provisions.",
+    "option_rule": "Every selected value must belong to the parent option set or inclusive numeric interval. Additional contract selections must narrow the signed parent and item, and cannot waive identity, safety, or evidence.",
+    "field_classes": {
+      "mandatory": [
+        "technical identity",
+        "immutable formulation and site",
+        "pack, state, lot trace, shelf-life basis",
+        "inspection and receipt status"
+      ],
+      "conditional": [
+        "signed option if invoked",
+        "tolerance for claimed dimensional performance",
+        "claim decision when used",
+        "applicable jurisdiction and label basis"
+      ],
+      "disclosure": [
+        "nutrition with mass/serving basis or explicit unknown",
+        "allergen evidence and unknowns",
+        "actual yield and trial basis or unmeasured",
+        "origin country and grower/packer or processor"
+      ],
+      "optional": [
+        "photograph with usage license",
+        "nonbinding preferred presentation"
+      ]
+    }
+  }
+}

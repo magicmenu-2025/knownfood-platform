@@ -1,0 +1,38 @@
+{
+  "id": "KQM",
+  "rev": "0.1-candidate.1",
+  "title": "Qualified manufacturers and facilities list",
+  "kind": "list",
+  "deps": [
+    "KHB@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KQM.01",
+      "text": "Register each legal manufacturer and physical site separately with scope, contact role and applicable evaluation activities. Separate brand owner, co-packer and distributor.",
+      "method": "Match manufacturer, location ID, activity, inspection evidence, audit competence, status and term.",
+      "evidence": "Site application, inspection report and authorization.",
+      "owner": "Registrar",
+      "decision": "Declare or document at Q0/Q1; listing requires active Q2/Q3 and independent approval.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KQM.02",
+      "text": "Export active and historical status using effective dates and a reasoned status event. A site transfer or subcontract process change opens a new review.",
+      "method": "Compare site and activity at lot manufacture and at decision; flag adverse status immediately.",
+      "evidence": "Scope/event history and renewal record.",
+      "owner": "Site auditor",
+      "decision": "HOLD on lapse, suspension or missing site. A qualified site alone confers no product eligibility.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "list_type": "manufacturer-site",
+    "minimum_tier": "Q2",
+    "production_entries": []
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "KKQ-620",
+  "rev": "0.1-candidate.1",
+  "title": "Qualification of apple preparation and IDDSI Level 4 service",
+  "kind": "capability",
+  "deps": [
+    "KPS-621@0.1-candidate.1",
+    "KPS-620@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "The applicant shall identify the legal operator, physical site, room, equipment serials, linked process and recipe revisions, authorized operators and supervision, utilities, upstream inputs, service path, intended claims and excluded uses. The approved scope is limited to whole apple preparation, covered cooking, identified blender and screen, serving vessel, transfer route and stated adult Level 4 service temperatures/times.",
+      "method": "Initial documentary review and on-site walk-through by an independent competent assessor. Compare serials, configuration, sanitation, calibration scope, zoning and maintenance against as-built records.",
+      "evidence": "Site application, equipment schedule, dated drawings and scope statement.",
+      "owner": "Independent facility assessor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KKQ-620.01"
+    },
+    {
+      "text": "Define critical variables, quality endpoints, allowable operating envelope, worst-case combinations and predeclared acceptance/statistical rules before trials. Critical variables include fruit variability, peel/core removal, load and heat distribution, blender fill/speed/duration, observed texture at service temperature, trained assessor agreement and private order verification. Choose number of independent batches, shifts/operators, locations and repeat trials from variability and consequences; justify detection ability. Qualify calibrated instruments at actual measurement ranges.",
+      "method": "Witness trials under the signed plan: challenge firm and soft fruit and authorized size/cultivar range, smallest/largest loads, minimum blending conditions and longest service delay. Independently score blind duplicate portions and edge cases against the IDDSI critical tests; predefine disagreement adjudication. Simulate failed service sample and resident order mismatch using training records. Retain all observations and failures. Unvalidated scaling, missing operating limits, unapproved methods or untested worst-case combinations remain outside the approved scope.",
+      "evidence": "Signed qualification protocol, representative trial records, instrument checks and independent review.",
+      "owner": "Validation lead and dysphagia-trained clinician and foodservice dietitian",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KKQ-620.02"
+    },
+    {
+      "text": "Issue a scoped capability decision only after all critical tests pass, training is observed, deviations are dispositioned and an independent authorizer signs effective and expiry dates, surveillance interval and withdrawal triggers. Candidate pilot requires Q2 or Q3 for high-consequence use. Q0/Q1 record evidence only. An applicant may not approve its own facility.",
+      "method": "Check evidence integrity, competence, licensing/jurisdiction where required and exact facility/equipment match. Preserve status history. A nonmatching site, equipment or formulation cannot inherit coverage.",
+      "evidence": "Qualification dossier, competency sign-offs, surveillance schedule and authorizer decision.",
+      "owner": "Independent qualification authority",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KKQ-620.03"
+    },
+    {
+      "text": "For each production run confirm input lot and preparation checks, intact screen and calibrated thermometer, batch texture at production and point of service, service-time control and correct private patient authorization. Keep capability certification separate from execution evidence and service release. A current qualification provides no batch result or resident-specific order.",
+      "method": "Review actual records and timestamps, monitor status at receipt/start/release, and audit against independently approved frequency. Hold on suspension, expiry, ambiguous scope, incomplete calibration or missing actual monitoring; confirmed dedicated-scope breach fails the process.",
+      "evidence": "Per-run checks, traceable logs and status at decision time.",
+      "owner": "Facility person in charge",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KKQ-620.04"
+    },
+    {
+      "text": "Suspend affected scope on new equipment, serving or transport route, fruit characteristics outside range, recipe addition, repeated assessor disagreement, clinical scope change or a texture incident, a failed critical control, missed surveillance or an unresolved complaint. Identify affected lots back to last confirmed control. Contain, investigate, assess recall/reporting with appropriate authority and independently requalify changed scope before reinstatement.",
+      "method": "Document hazard reassessment, corrected protocol, rerun selected worst-case tests under independent observation, then issue a new revision with effective date. Record withdrawal/appeal through the handbook; appeal does not release held food.",
+      "evidence": "KNC, impacted lots and service locations, correction evidence, signed reinstatement or withdrawal.",
+      "owner": "Quality manager and independent authority",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KKQ-620.05"
+    }
+  ],
+  "data": {
+    "covers": [
+      "KPS-621@0.1-candidate.1",
+      "KPS-620@0.1-candidate.1"
+    ],
+    "scope": "whole apple preparation, covered cooking, identified blender and screen, serving vessel, transfer route and stated adult Level 4 service temperatures/times",
+    "site_id": null,
+    "equipment_ids": [],
+    "operationally_qualified": false,
+    "qualified_tiers": [
+      "Q2",
+      "Q3"
+    ],
+    "responsible_expert": "dysphagia-trained clinician and foodservice dietitian"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "cost-3110",
+  "rev": "0.1-candidate.1",
+  "title": "P39 fully cooked frozen diced chicken cost benchmark",
+  "kind": "benchmark",
+  "deps": [
+    "KFS-3110@0.1-candidate.1",
+    "KFS-3110-0001@0.1-candidate.1",
+    "KTM-001@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1",
+    "KTM-003@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "cost-3110.01",
+      "text": "Purchase raw boneless breast, trim, cook, dice to nominal ½ inch, freeze, pack and inspect. No separately added slaughter, feed or deboning cost. Record the contracted product and exact item edition before applying this comparison. P39 buyer-confirmed box net lb, exact case pack, delivered price, actual blend/composition, usable thaw yield, current qualification and portion basis.",
+      "method": "Match material, stage, form, state, pack and commercial basis to the public observation. Record any mismatch as a proxy.",
+      "evidence": "Pinned profile, sourced fields, effective period and normalization ledger.",
+      "owner": "Cost analyst",
+      "decision": "PASS for documented stage and pedigree; FAIL on duplicate embedded cost; INSUFFICIENT_EVIDENCE for an unmatched basis.",
+      "sources": [
+        "FP",
+        "PR-WAGE",
+        "PR-POWER",
+        "PR-CHICK"
+      ]
+    },
+    {
+      "id": "cost-3110.02",
+      "text": "On one batch basis, compute net constituent cost from weighed inputs plus inbound freight less net byproduct credit. Divide by saleable lb. Compute conversion separately from loaded labor, power, incremental packaging, QA and other overhead.",
+      "method": "Check batch mass balance and source provenance. Treat culls or recovered value as one credit only. Overhead excludes listed labor, energy, QA, packaging, distribution and margin.",
+      "evidence": "Yield worksheet, cost-driver register and ledger with USD units.",
+      "owner": "Cost model steward",
+      "decision": "PASS for reconciled positive mass and yields; FAIL for double-counting or incompatible units; INSUFFICIENT_EVIDENCE if an empirical driver is missing.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "cost-3110.03",
+      "text": "Sum constituent and conversion costs per saleable lb. Divide by one minus the manufacturer gross margin. Add outbound freight and distributor handling/return per saleable lb. Divide delivered price by kitchen usable fraction, then multiply by portion oz divided by 16.",
+      "method": "Gross margin is a fraction of ex-works revenue; equivalent markup on cost is margin/(1−margin). Use net-food mass, never carton gross weight. Compare like scope and serving mass.",
+      "evidence": "Scenario outputs at full precision; display USD to four decimals per unit. Store quotation currency and all-in exclusions.",
+      "owner": "Benchmark reviewer",
+      "decision": "PASS on independently reproduced math within $0.000001 of unrounded output. FAIL on zero yield, margin ≥1 or incompatible units. Unknown inputs produce an unresolved live model.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "cost-3110.04",
+      "text": "Classify every public input as observed, proxy, assumed or missing. Input mass, throughput, labor burden and every unreferenced numeric driver are assumed solely for this example. The low/high range jointly stresses ingredient prices and kitchen yield and carries no confidence probability.",
+      "method": "Change ingredient rates by ±10% and usable yields oppositely by 5% relative, capping yield at 100%. Compare with unchanged base. Seek matched public observations and validate production assumptions before benchmarking.",
+      "evidence": "US foodservice broadline, hypothetical single-stage manufacturer and institutional inbound lane; nominal USD at mixed vintages without inflation adjustment. Delivery location, load terms and current matched-market inputs unresolved.",
+      "owner": "Benchmark reviewer",
+      "decision": "PASS as an illustration only; INSUFFICIENT_EVIDENCE for a defensible geographic/current price or procurement recommendation.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "cost-3110.05",
+      "text": "Store actual quotes, awards, invoice prices, catalog identifiers and customer volumes only in the buyer’s access-controlled system. Export only the approved public model and synthetic companions. Never ingest private distributor catalogs or invoice data into KnownFood.",
+      "method": "Screen inputs for rights, provenance, effective dates and competitive sensitivity. Route any proposed future separate private-data project through independent antitrust counsel and data-rights review before collection or use.",
+      "evidence": "Documented rights register, legal disposition, independent buyer authority and access boundaries.",
+      "owner": "Data steward and counsel",
+      "decision": "FAIL public import of private commercial observations; HOLD unclassified or unsanctioned input. Mathematical comparability supplies no qualification or award.",
+      "sources": [
+        "FP",
+        "PR-ANTITRUST"
+      ]
+    }
+  ],
+  "data": {
+    "status": "synthetic cost illustration",
+    "operational_eligible": false,
+    "as_of": "2026-12-04",
+    "channel": "foodservice_broadline",
+    "region": "US hypothetical institutional lane; source geographies vary",
+    "currency": "USD",
+    "volume": "100 lb combined raw input per modeled batch; labor/pack costs per batch at this scale; distribution per saleable lb. Actual throughputs and shipment sizes missing.",
+    "confidence": "Low; mixed historical proxy inputs and assumed process economics. No empirical confidence interval.",
+    "input_classification": "Rates with public source references are proxies to this product, date and volume. Underlying reported facts are observed except ERS canola, a forecast. All mass allocations, recipe proportions, labor time, burden, pack, logistics and production/usable yields are assumed. Matched empirical product and buyer observations are missing.",
+    "rate_units": {
+      "plant_yield": "fraction",
+      "labor_hours": "h/batch",
+      "wage": "USD/h",
+      "labor_load": "fraction of base pay",
+      "energy_kwh": "kWh/batch",
+      "energy_rate": "USD/kWh",
+      "pack": "USD/batch",
+      "qa": "USD/batch",
+      "overhead": "USD/batch",
+      "credit": "USD/batch",
+      "inbound": "USD/input lb",
+      "margin": "fraction of ex-works revenue",
+      "freight": "USD/saleable lb",
+      "distribution": "USD/saleable lb",
+      "use_yield": "fraction",
+      "portion": "oz/serving",
+      "price_shock": "fraction",
+      "yield_shock": "fraction relative"
+    },
+    "scenarios": [
+      {
+        "item": "KFS-3110-0001@0.1-candidate.1",
+        "title": "P39 fully cooked frozen diced chicken",
+        "boundary": "Purchase raw boneless breast, trim, cook, dice to nominal ½ inch, freeze, pack and inspect. No separately added slaughter, feed or deboning cost.",
+        "source_gap": "P39 buyer-confirmed box net lb, exact case pack, delivered price, actual blend/composition, usable thaw yield, current qualification and portion basis.",
+        "components": [
+          {
+            "input": "Fresh boneless skinless breast",
+            "mass_lb": 100,
+            "rate_usd_lb": 1.2817,
+            "rate_class": "proxy",
+            "source": "PR-CHICK"
+          }
+        ],
+        "assumptions": {
+          "plant_yield": 0.72,
+          "labor_hours": 0.95,
+          "wage": 19.66,
+          "labor_load": 0.28,
+          "energy_kwh": 18,
+          "energy_rate": 0.0851,
+          "pack": 11,
+          "qa": 6,
+          "overhead": 9,
+          "credit": 0,
+          "inbound": 0.05,
+          "margin": 0.12,
+          "freight": 0.26,
+          "distribution": 0.16,
+          "use_yield": 0.94,
+          "portion": 3,
+          "price_shock": 0.1,
+          "yield_shock": 0.05
+        },
+        "scenario_outputs": {
+          "input_mass_lb": 100,
+          "material_usd_batch": 128.17,
+          "saleable_lb": 72.0,
+          "net_material_usd_lb": 1.84958333,
+          "labor_usd_batch": 23.90656,
+          "energy_usd_batch": 1.5318,
+          "conversion_usd_lb": 0.71442167,
+          "cogs_usd_lb": 2.564005,
+          "exworks_usd_lb": 2.91364205,
+          "delivered_usd_lb": 3.33364205,
+          "usable_usd_lb": 3.54642771,
+          "serving_usd": 0.6649552,
+          "low_usable_usd_lb": 3.1725973,
+          "high_usable_usd_lb": 3.95960868
+        },
+        "planning_basis": "Pilot reports two boxes in a busy week and one off-season. Pounds and extended spend remain unresolved until the buyer confirms a single box basis, price and pack. Private worksheet separates target usable mass from offered case sizes."
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "KPS-301",
+  "rev": "0.1-candidate.1",
+  "title": "First heating of canned tomato ingredients for hot service",
+  "kind": "process",
+  "deps": [
+    "KFS-2100-0001@0.1-candidate.1",
+    "KFS-2110-0001@0.1-candidate.1",
+    "KTM-003@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Before starting, the person in charge shall match the exact site, room, equipment IDs, process revision, trained operator, input states and lots to current independently authorized capability. Record current jurisdiction, label directions and site plan. Limit the batch to the signed configuration; no scaling by linear extrapolation.",
+      "method": "Check capability status at actual execution time, training and calibration validity, and operating envelope including mass, depth, equipment setting, time, temperatures, monitoring cadence and worst-case locations. An unused limit is marked inapplicable with justification.",
+      "evidence": "Signed process envelope, facility qualification pin, preflight and batch ID.",
+      "owner": "Person in charge",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-FC",
+        "PROC-CO"
+      ],
+      "id": "KPS-301.01"
+    },
+    {
+      "text": "Accept intact unopened diced canned tomatoes and prepared tomato sauce in an approved commercially processed sealed pack for this route; verify lot, formulation and service eligibility. Segregate leaking, swollen, seam-damaged or suspect containers and obtain authorized disposition. Clean the opening area and opener; open immediately before assembly.",
+      "method": "Match labels/handling instructions to the approved recipe, record materials and pack counts, transfer to sanitized vessel and record actual drained or whole contents basis specified by the recipe.",
+      "evidence": "Container inspection, opening time, vessel status, labels, weights and lots.",
+      "owner": "Hot-prep operator",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-301.02"
+    },
+    {
+      "text": "Heat the combined first-use ingredients to the stricter of the approved product instructions and jurisdiction-specific endpoint. For plant food cooking for hot holding, FDA model §3-401.13 references 57 °C (135 °F) or §3-401.15 where applicable. The person in charge must classify the preparation before execution. Renewed heating of an on-site cooked-and-cooled leftover has a different hazard pathway and is outside this profile.",
+      "method": "Use mapped maximum kettle depth and minimum agitation; record actual starting condition, time and readings at the slowest heating points. Hold if a commercial product or formula changes the applicable heating category.",
+      "evidence": "Signed classification, kettle heat distribution data, calibrated product temperatures and times.",
+      "owner": "Hot-production supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-301.03"
+    },
+    {
+      "text": "For hot holding, maintain food at or above the applicable site limit (FDA model §3-501.16(A)(1) 57 °C / 135 °F for this route). Verify at transfer and throughout approved holding and service, including exposed shallow pans. Do not add cold leftovers to extend the batch.",
+      "method": "Record hold start, service endpoint and temperatures at the site-approved cadence. Apply the site's corrective action plan to any excursion or missing record. Hold or discard remaining product at the approved end; this graph provides no leftover reuse route.",
+      "evidence": "Service pan IDs and remaining mass/disposition.",
+      "owner": "Service lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-301.04"
+    },
+    {
+      "text": "At each hold point record actual time, operator, equipment, sample location, calibrated observations and lot links. Compare unrounded measurements to approved bounds using the validated instrument resolution and decision rule. Never replace an interrupted or missed measurement with a planned setting.",
+      "method": "A quality miss follows the approved quality disposition; a critical miss, missing actual record, unsupported correction or scope mismatch stops transfer/service. Identify all affected portions since last satisfactory check and segregate them. Preserve records and open KNC as indicated.",
+      "evidence": "Batch log, linked hold, independent review and physical segregation record.",
+      "owner": "Shift supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-301.05"
+    },
+    {
+      "text": "Only an authorized site reviewer can release after all critical, quality and traceability conditions pass, including clinical gates if relevant. Rework is limited to a validated allowed branch with new execution and retest records. Where safe recovery is unsupported, discard under site policy and document disposition.",
+      "method": "Match signed release to batch, amount, shelf-life or service window, service mode and unresolved alerts. Record actual yield and destination. Reassess on recipe, supplier, equipment, load, process or patient-service scope change.",
+      "evidence": "Original and successor batch, affected lot list, release decision or disposition.",
+      "owner": "Authorized site reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-301.06"
+    }
+  ],
+  "data": {
+    "scope": "First-use intact sealed plant-food ingredients to combined hot tomato application. No previously prepared or cooled leftovers.",
+    "required_capability": "KKQ-301@0.1-candidate.1",
+    "critical_controls": [
+      "fit unopened packs at receipt",
+      "correct heating and holding category",
+      "cold spot and service time"
+    ],
+    "quality_controls": [
+      "finished mass",
+      "uniform heating and consistency"
+    ],
+    "status": "candidate; no facility execution authorized",
+    "recipe_interface": {
+      "inputs": [
+        "canned_diced",
+        "prepared_tomato_sauce"
+      ],
+      "output": "hot_ready_to_serve"
+    }
+  }
+}

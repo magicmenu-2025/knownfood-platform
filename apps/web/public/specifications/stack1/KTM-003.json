@@ -1,0 +1,86 @@
+{
+  "id": "KTM-003",
+  "rev": "0.1-candidate.1",
+  "title": "Finished portions and service yield",
+  "kind": "test_method",
+  "deps": [
+    "KTM-002@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Use the pinned recipe's finished endpoint, homogeneous batch and declared target portion mass. Record all input lots, losses, retained samples, serviceable finished mass and rejected or leftover mass. When the recipe uses a volume or count portion, establish measured per-portion mass or report in that unit only.",
+      "method": "Zero portion scale, verify at operating load, weigh containers and service portions. Sample first/middle/last and any new pan under an approved plan to detect portion drift; count all saleable portions.",
+      "evidence": "Batch reconciliation, tare log, individual measured portions, timestamps, recipe and equipment IDs.",
+      "owner": "Production lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-003.01"
+    },
+    {
+      "text": "Calculate predicted whole portions as floor(serviceable grams / target grams). Report remainder grams and the separate actual count of acceptable portions. Portion compliance requires the approved per-portion tolerance; total portions cannot establish individual conformance.",
+      "method": "Compare each weighed portion against the predeclared range and measure leftover mass. Report output mass / ingredient input mass separately from portion count. Do not round fractions up or hide rejects through averaging.",
+      "evidence": "Portion mass, tolerance and observed values; batch cost/accepted portion if count positive.",
+      "owner": "Independent quality reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-003.02"
+    },
+    {
+      "text": "Where a service gate applies, count only portions from eligible released batches within the service window. For a failed texture, allergen or temperature gate the physical count remains recorded and available released portions are zero.",
+      "method": "Trace each portion group to batch status and service period. Hold the batch on missing gate evidence.",
+      "evidence": "Production yield and released yield as separate fields.",
+      "owner": "Service lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-003.03"
+    },
+    {
+      "text": "Before drawing units, freeze a plan naming lot, sublot strata, sampling frame, random selection or census, increment locations and mass, frequency, replicates, reserve, acceptance statistic and risks of erroneous decisions. Record why this sample size can answer the question. Convenience observations support only the units examined.",
+      "method": "Audit signed plan against lot size, variability, clustering and intended decision. For high-consequence tests obtain independent statistical or laboratory review before sampling.",
+      "evidence": "Plan revision, collection times, seals, custody transfers, temperatures, sample IDs and raw observations linked to each lot.",
+      "owner": "Sampling lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-003.04"
+    },
+    {
+      "text": "Retain original readings, resolution, units, calibration and check results, uncertainty and calculation. Compare at full precision. Display rounded values only after decision. For limits without a rule prescribed by the adopted method, the candidate accepts only when the entire approved uncertainty interval lies within all limits, fails when wholly outside a limit and holds overlap. Document how both measurement and sampling variation are addressed.",
+      "method": "Recompute from the raw file; check whether instrument resolution, bias and repeatability are adequate for the actual tolerance. Document detection/quantitation as inapplicable for non-assay measurands, with instrument resolution instead.",
+      "evidence": "Signed worksheet, uncertainty basis, retained sample policy and discrepancy record.",
+      "owner": "Independent reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-ISO"
+      ],
+      "id": "KTM-003.05"
+    },
+    {
+      "text": "Invalid handling, failed controls, missing custody or an unsuitable matrix invalidates the affected result. Open an investigation, preserve the raw record and quarantine affected units. Repeat only under a preauthorized plan after identifying the cause. A passing repeat cannot erase a valid failure.",
+      "method": "Review the original and each repeat as linked records; identify scope, correction and final authorized disposition.",
+      "evidence": "Deviation, corrected run and reviewer decision.",
+      "owner": "Quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-003.06"
+    }
+  ],
+  "data": {
+    "outputs": [
+      "predicted_whole_count",
+      "measured_acceptable_count",
+      "remainder_g",
+      "released_count"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "KAS-000",
+  "rev": "0.1-candidate.1",
+  "title": "Allergen assurance and evidence framework",
+  "kind": "allergen",
+  "deps": [],
+  "clauses": [
+    {
+      "text": "For each product, formulation, site, intended use and allergen, record ingredient declaration, advisory wording, actual transfer routes, sanitation controls and any analytic results as separate assertions. Preserve the raw source, date, terminology, confidence and verification tier. Record missing assessments as UNKNOWN.",
+      "method": "Inspect ingredient subcomponents, processing aids, supplier declarations and change notices; inspect shared equipment, facility, oil, rework, storage, service and utensils. Include jurisdiction, species or nut identity where required.",
+      "evidence": "Signed supplier evidence, label version, facility risk assessment and data provenance.",
+      "owner": "Allergen assurance reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-LABEL",
+        "PROC-CODEX",
+        "FP"
+      ],
+      "id": "KAS-000.01"
+    },
+    {
+      "text": "For a documented C/NII/NK feed map C to CONTAINS and NII to NOT_INTENTIONALLY_INCLUDED. NK, missing, blank or unrecognized maps to UNKNOWN. Preserve an explicit shared-facility or shared-equipment assertion as its respective state; multiple routes remain in the dossier. Apply other vocabularies only with an evidence-backed mapping.",
+      "method": "Compare original code and mapping version. Assess the nine US major allergens and the additional clinical tracking set; distinguish missing values, negative ingredient declarations and affirmative scoped evidence.",
+      "evidence": "Original declaration, mapping pin, exact evidence ID and reviewer.",
+      "owner": "Data steward",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KAS-000.02"
+    },
+    {
+      "text": "A strict exclusion profile demands affirmative evidence, at least independent Q2 scrutiny, signed review by the qualified allergen reviewer and clinical review for clinical use. Check every upstream ingredient, transfer vector and batch control. Q0 self-declaration and Q1 documents can inform triage. Q3 surveillance must cover the current scope and time. A numerical confidence score cannot upgrade the evidence.",
+      "method": "Record separately scope, tier, expiry, conflict review and decision. Use VERIFIED_FREE_FROM only for a specifically authorized affirmative claim in the verified scope. Do not promote absence of a label, a nondetect or an unsigned questionnaire.",
+      "evidence": "Scoped review decision, supporting controls, verification signature and update trigger.",
+      "owner": "Independent assurance authority",
+      "decision": "PASS for the specified assurance claim only when all evidence and signatures are current. Known presence FAILS exclusion. Missing or contradictory evidence yields INSUFFICIENT_EVIDENCE and HOLD.",
+      "sources": [
+        "FP",
+        "PROC-CODEX",
+        "PROC-LABEL"
+      ],
+      "id": "KAS-000.03"
+    },
+    {
+      "text": "Carry each ingredient and process assertion into the recipe and service graph. Declared presence persists without a separately justified, approved transformation. A shared equipment or facility route, including oil transfer, must be assessed specifically. Preserve stronger evidence and unresolved conflicts side by side.",
+      "method": "Trace every input lot and transfer route through each node. A compatible recipe identity and matched pan do not establish execution evidence. Missing a lot or a changed label triggers a hold and scope investigation.",
+      "evidence": "Allergen-by-node matrix, batch record, KNC and signed disposition.",
+      "owner": "Facility quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KAS-000.04"
+    },
+    {
+      "text": "A new allergen profile must identify the target, jurisdiction, health endpoint, matrix, analyte and units, reference methods and limits with applicability, action rule, independent signer and review interval. IgE-mediated wheat allergy and celiac-related gluten control have separate fields and decisions. US FDA gluten-free labeling under 21 CFR 101.91 includes ingredient restrictions and a less-than-20-ppm gluten criterion where applicable. Never apply that number to peanut, milk or wheat-allergy exclusion.",
+      "method": "Evaluate labeling jurisdiction, formulation, processing and claim wording against the applicable rule. Refer broader clinical and regulatory interpretation to authorized experts and keep private resident instructions in the clinical system.",
+      "evidence": "Signed profile and cited regulatory decision or an explicit unresolved gate.",
+      "owner": "Regulatory lead and clinical reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-GF",
+        "PROC-RISK",
+        "FP"
+      ],
+      "id": "KAS-000.05"
+    },
+    {
+      "text": "At each supplier substitution, label change, new manufacturing line, cleaning chemistry or equipment change, new portion/exposure, complaint or recall, freeze affected claims and trace lots forward to the point of service. Provide an approved alternative only after independent clearance.",
+      "method": "Compare current versus qualified scope and hazard analysis; investigate controls and reverify the changed scope. Preserve prior decision and notify authorized recipients under the facility recall procedure.",
+      "evidence": "Old and new evidence pins, impacted lots, corrective actions and sign-off.",
+      "owner": "Quality manager",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-CODEX",
+        "FP"
+      ],
+      "id": "KAS-000.06"
+    }
+  ],
+  "data": {
+    "assessments": [
+      "milk",
+      "eggs",
+      "fish",
+      "crustacean_shellfish",
+      "tree_nuts",
+      "peanuts",
+      "wheat",
+      "soybeans",
+      "sesame",
+      "gluten",
+      "sulfites",
+      "mustard",
+      "celery",
+      "lupin",
+      "molluscs"
+    ],
+    "states": [
+      "CONTAINS",
+      "MAY_CONTAIN_SHARED_EQUIPMENT",
+      "MAY_CONTAIN_SHARED_FACILITY",
+      "NOT_INTENTIONALLY_INCLUDED",
+      "VERIFIED_FREE_FROM",
+      "UNKNOWN"
+    ],
+    "strict_min_tier": "Q2",
+    "claim_requires_affirmative_evidence": true
+  }
+}
