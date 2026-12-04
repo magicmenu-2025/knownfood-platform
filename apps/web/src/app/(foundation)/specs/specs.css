@@ -477,3 +477,6 @@
 .config-feedback {display:block;margin-top:.4em;font-size:.8rem;text-decoration:underline}
 .sp-example a {text-decoration:underline}.sp-example pre,.sp-prose pre {overflow:auto;max-width:100%;background:var(--wash);padding:.8em;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:48rem){.sp-two-reader aside {max-height:none}}
+
+/* Let wide specification tables scroll inside the reader on narrow screens. */
+.sp-two-reader article { min-width: 0; }

@@ -45,6 +45,7 @@ test("Stack 2 configuration search opens the identified table row and preserves 
   await expect(page.getByRole("status")).toContainText("1 of 82");
   await page.locator("#library li a").click();
   await expect(page).toHaveURL(/kfs-3101#KFS-3101-0001$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page
     .getByRole("link", { name: "Comment on KFS-3101-0001", exact: true })
     .click();
