@@ -203,10 +203,10 @@ test("foundation navigation connects all three commons and the organizational st
   ).toBeVisible();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   const destinations = [
-    { name: "Knowing Food", path: "/food", heading: /A clearer picture/ },
-    { name: "Knowing Recipes", path: "/recipes", heading: /The recipe commons/ },
-    { name: "Knowing Kitchens", path: "/kitchens", heading: /Every kitchen has/ },
-    { name: "The Foundation", path: "/about", heading: /A common foundation/ },
+    { name: "Knowing Food", path: "/food", heading: /What is food/ },
+    { name: "Knowing Recipes", path: "/recipes", heading: /How can food be combined/ },
+    { name: "Knowing Kitchens", path: "/kitchens", heading: /How do culinary processes/ },
+    { name: "The Foundation", path: "/about", heading: /An independent home/ },
     { name: "Developers", path: "/developers", heading: /Build on knowledge/ },
   ];
   for (const destination of destinations) {
@@ -236,7 +236,7 @@ test("foundation mobile menu exposes navigation and closes after a destination i
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Knowing Kitchens", exact: true }).click();
   await expect(page).toHaveURL(/\/kitchens$/);
   await expect(page.getByRole("button", { name: "Open navigation", exact: true })).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("heading", { level: 1, name: /Every kitchen has/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /How do culinary processes/ })).toBeVisible();
 });
 
 test("a contribution requires sharing permission and downloads a local, unsubmitted JSON brief", async ({
