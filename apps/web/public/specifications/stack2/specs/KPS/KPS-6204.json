@@ -1,0 +1,113 @@
+{
+  "id": "KPS-6204",
+  "title": "Purée to IDDSI Level 4",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Production of puréed food that meets IDDSI Level 4, verified on every batch by the IDDSI tests.",
+  "references": [
+    {
+      "ref": "IDDSI Framework and Testing Methods, current version",
+      "title": "Level 4 Pureed",
+      "owner": "IDDSI",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KTM-4002",
+      "internal": true
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    },
+    {
+      "ref": "KPS-8101",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-6204",
+  "data": {
+    "classes": [
+      {
+        "code": "P",
+        "name": "Protein",
+        "description": "Meat, poultry, fish, eggs, legumes."
+      },
+      {
+        "code": "S",
+        "name": "Starch",
+        "description": "Potato, rice, pasta, bread-based."
+      },
+      {
+        "code": "V",
+        "name": "Vegetable",
+        "description": "Cooked vegetables."
+      },
+      {
+        "code": "F",
+        "name": "Fruit",
+        "description": "Cooked, canned or soft ripe fruit."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "IDDSI Level 4",
+        "limit": "Passes every IDDSI test required for Level 4.",
+        "criticality": "safety",
+        "monitor": "KTM-4002; every batch, at serving temperature",
+        "source": "IDDSI Framework"
+      },
+      {
+        "id": "R2",
+        "parameter": "Re-test after hold",
+        "limit": "Passes again after the maximum hold the site uses, and after any reheat.",
+        "criticality": "safety",
+        "monitor": "KTM-4002; first article, then weekly per recipe",
+        "source": "KFF"
+      },
+      {
+        "id": "R3",
+        "parameter": "Formula",
+        "limit": "Component, liquid and thickener masses within 2% of the recipe.",
+        "criticality": "major",
+        "monitor": "Scale; every batch",
+        "source": "KFF"
+      },
+      {
+        "id": "R4",
+        "parameter": "Temperature during processing",
+        "limit": "Time between 135 °F and 41 °F counted under KPS-5101 or KPS-5201.",
+        "criticality": "safety",
+        "monitor": "KTM-3001",
+        "source": "FDA Food Code 2026, 3-501.16"
+      }
+    ],
+    "output": {
+      "state": "Puréed food at IDDSI Level 4, for the batch tested.",
+      "allergen": "Join of every input, including liquid and thickener, and the station under KSP-0006.",
+      "texture": "IDDSI Level 4, established by R1 for this batch only.",
+      "nutrition": "Calculated from inputs by mass. Added liquid dilutes; the recipe states energy and protein per serving after dilution.",
+      "yield": "Sum of input masses less recorded loss.",
+      "lethality": "Unchanged from inputs. Processing is not a lethality step and adds handling."
+    },
+    "dag": {
+      "operations": [
+        "BLEND",
+        "MIX"
+      ],
+      "capabilities": [
+        "BLEND",
+        "THERMOMETER"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": "KKQ-6204"
+  }
+}

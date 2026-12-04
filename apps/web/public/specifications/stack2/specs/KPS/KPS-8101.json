@@ -1,0 +1,131 @@
+{
+  "id": "KPS-8101",
+  "title": "Allergen Changeover Cleaning",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Cleaning of equipment and surfaces between a food that contains an allergen and one that does not, validated once and verified at each use.",
+  "references": [
+    {
+      "ref": "CXC 80-2020, 6.2.1, 6.5",
+      "title": "Cleaning; verification",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "cite"
+    },
+    {
+      "ref": "FDA Food Code 2026, 4-602.11, 4-501.114",
+      "title": "Cleaning frequency of food-contact surfaces; sanitizer concentration",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 117.135(c)(2)",
+      "title": "Food allergen controls",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "Remington et al. 2020, Annals of Allergy, Asthma and Immunology",
+      "title": "Peanut residue on shared utensils and cookware",
+      "owner": "Journal article",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "cite"
+    },
+    {
+      "ref": "KTM-1002",
+      "internal": true
+    },
+    {
+      "ref": "KTM-7301",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-8101",
+  "data": {
+    "classes": [
+      {
+        "code": "W",
+        "name": "Wet clean",
+        "description": "Disassemble, pre-clean, wash with detergent, rinse, inspect, sanitize, air-dry."
+      },
+      {
+        "code": "M",
+        "name": "Mechanical warewashing",
+        "description": "A commercial dish machine run to its data plate, after manual pre-clean."
+      },
+      {
+        "code": "X",
+        "name": "Dry clean",
+        "description": "Scraping, brushing or vacuuming where water cannot be used. Verification only. Class X never supports a class above AX-P-E."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Validation",
+        "limit": "Before first reliance on this KPS for an allergen, equipment and soil: three consecutive cleans after the worst-case food, each with no visible residue and no allergen detected at every sampling site under KTM-1002, and no allergen detected in the first food made afterwards.",
+        "criticality": "safety",
+        "monitor": "Once; and after any change of equipment, procedure, detergent or worst-case food",
+        "source": "KFF proposal; CXC 80-2020, 6.2.1"
+      },
+      {
+        "id": "R2",
+        "parameter": "Visibly clean",
+        "limit": "No visible residue on any part.",
+        "criticality": "safety",
+        "monitor": "Every changeover",
+        "source": "CXC 80-2020, 6.5"
+      },
+      {
+        "id": "R3",
+        "parameter": "Routine verification",
+        "limit": "Allergen-specific swab of at least 2 sites, including the hardest to clean: no allergen detected. Frequency: every changeover for the first 10 after validation, then at least weekly per equipment and allergen.",
+        "criticality": "safety",
+        "monitor": "KTM-1002 with KTM-7301",
+        "source": "KFF proposal"
+      },
+      {
+        "id": "R4",
+        "parameter": "Wash solution",
+        "limit": "Fresh for each allergen changeover.",
+        "criticality": "safety",
+        "monitor": "Every changeover",
+        "source": "KFF"
+      },
+      {
+        "id": "R5",
+        "parameter": "A rinse is not a clean",
+        "limit": "Rinsing or wiping alone is never recorded as a changeover.",
+        "criticality": "safety",
+        "monitor": "Every changeover",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "Equipment cleaned of the named allergen.",
+      "allergen": "After a recorded Class W or M changeover at a station with an active KKQ-8101 entry, the station's exposure to the removed allergen is cleared. Without the entry the record is kept and the station class does not improve. Class X never clears exposure. Cleaning acts on equipment; it never changes the class of a food.",
+      "texture": "Not applicable.",
+      "nutrition": "Not applicable.",
+      "yield": "Not applicable.",
+      "lethality": "Not applicable."
+    },
+    "dag": {
+      "operations": [],
+      "capabilities": [
+        "MANUAL_PREP"
+      ],
+      "proposed": [
+        "operation CLEAN"
+      ]
+    },
+    "paired_kkq": "KKQ-8101"
+  }
+}

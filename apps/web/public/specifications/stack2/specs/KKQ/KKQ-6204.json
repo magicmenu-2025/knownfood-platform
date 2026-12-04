@@ -1,0 +1,74 @@
+{
+  "id": "KKQ-6204",
+  "title": "Texture-Modified Food Production Station",
+  "type": "KKQ",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Qualifies a station and its staff to produce texture-modified foods and thickened liquids under KPS-6204, KPS-6205 and KPS-6301.",
+  "references": [
+    {
+      "ref": "KKQ-0001",
+      "internal": true
+    },
+    {
+      "ref": "KTM-4001",
+      "internal": true
+    },
+    {
+      "ref": "KTM-4002",
+      "internal": true
+    },
+    {
+      "ref": "IDDSI Framework and Testing Methods, current version",
+      "title": "Framework, testing methods and audit tools",
+      "owner": "IDDSI",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    }
+  ],
+  "source": "KKQ/qualifications.yaml",
+  "source_sha256": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+  "type_name": "Kitchen/Plant Qualification",
+  "uri": "kf:spec:kkq-6204",
+  "data": {
+    "applies_to": [
+      "KPS-6204",
+      "KPS-6205",
+      "KPS-6301"
+    ],
+    "audit": [
+      {
+        "item": "Current IDDSI documents and test tools at the station",
+        "method": "Observation",
+        "criticality": "major"
+      },
+      {
+        "item": "Batch test records exist for every texture-modified batch",
+        "method": "Compare 14 days of production with test records",
+        "criticality": "safety"
+      },
+      {
+        "item": "Auditor re-tests three foods and two drinks ready for service",
+        "method": "KTM-4001, KTM-4002",
+        "criticality": "safety"
+      },
+      {
+        "item": "Operator demonstrates the tests and the rework decision",
+        "method": "Observation",
+        "criticality": "safety"
+      },
+      {
+        "item": "Dose tables match the thickener lots in use",
+        "method": "Document review",
+        "criticality": "major"
+      },
+      {
+        "item": "Hold and reheat re-tests done at the stated frequency",
+        "method": "Document review",
+        "criticality": "safety"
+      }
+    ]
+  }
+}

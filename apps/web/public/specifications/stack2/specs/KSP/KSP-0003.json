@@ -1,0 +1,35 @@
+{
+  "id": "KSP-0003",
+  "title": "Pedigree, Sources and Data Rights",
+  "type": "KSP",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Requires that every specification, requirement, handbook value and claim carry a pedigree: where it came from, under what rights, how it was derived and who reviewed it. Fixes the rights tiers, the derivation vocabulary and the rule that a model inference never supports a safety-critical value.",
+  "references": [
+    {
+      "ref": "17 U.S.C. 105",
+      "title": "Subject matter of copyright: United States Government works",
+      "owner": "US Congress",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "US Copyright Office Circular 33",
+      "title": "Works Not Protected by Copyright",
+      "owner": "US Copyright Office",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "KSP-0001",
+      "internal": true
+    }
+  ],
+  "source": "src/KSP/KSP-0003.md",
+  "source_sha256": "3f231e23d270c3b4adc608794db6c74897e7798b6914e629a5cbce6a663ce1c3",
+  "type_name": "Standard Practice",
+  "uri": "kf:spec:ksp-0003",
+  "data": {}
+}

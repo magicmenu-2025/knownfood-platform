@@ -1,0 +1,161 @@
+{
+  "id": "KFS-1201",
+  "title": "Rice, Milled, Long Grain",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Long-grain rice, white, parboiled or brown, graded under the US standards for rice.",
+  "references": [
+    {
+      "ref": "US Standards for Rice",
+      "title": "United States Standards for Rice",
+      "owner": "USDA AMS (FGIS)",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 137.350",
+      "title": "Enriched rice",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-1201",
+  "data": {
+    "concepts": [
+      "kf:concept:long-grain-rice"
+    ],
+    "attributes": [
+      {
+        "key": "form",
+        "label": "Form",
+        "values": "white | parboiled | brown"
+      },
+      {
+        "key": "enriched",
+        "label": "Enriched",
+        "values": "yes | no"
+      },
+      {
+        "key": "grade",
+        "label": "US grade",
+        "values": "U.S. No. 1 | U.S. No. 2"
+      },
+      {
+        "key": "pack",
+        "label": "Pack",
+        "values": "bag size"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-1201-0001",
+        "config_no": "0001",
+        "values": {
+          "form": "white",
+          "enriched": "yes",
+          "grade": "U.S. No. 1",
+          "pack": "50 lb bag"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1201-0002",
+        "config_no": "0002",
+        "values": {
+          "form": "parboiled",
+          "enriched": "yes",
+          "grade": "U.S. No. 1",
+          "pack": "25 lb bag"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1201-0003",
+        "config_no": "0003",
+        "values": {
+          "form": "brown",
+          "enriched": "no",
+          "grade": "U.S. No. 1",
+          "pack": "25 lb bag"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1201-0004",
+        "config_no": "0004",
+        "values": {
+          "form": "white",
+          "enriched": "yes",
+          "grade": "U.S. No. 2",
+          "pack": "50 lb bag"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Class and grade",
+        "requirement": "Long grain. Meets the grade in the configuration for broken kernels, other types, damaged kernels, foreign material and colour, as the standards define them.",
+        "criticality": "major",
+        "method": "Grade certificate or maker's certificate of analysis",
+        "source": "US Standards for Rice",
+        "basis": "S",
+        "equivalency": true
+      },
+      {
+        "id": "R2",
+        "characteristic": "Moisture",
+        "requirement": "Within the limit the standards set for the grade.",
+        "criticality": "major",
+        "method": "Maker's certificate of analysis",
+        "source": "US Standards for Rice",
+        "basis": "S",
+        "equivalency": true
+      },
+      {
+        "id": "R3",
+        "characteristic": "Enrichment",
+        "requirement": "Where enriched, conforms to the standard of identity, including its label statement on rinsing.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "21 CFR 137.350",
+        "basis": "S"
+      },
+      {
+        "id": "R4",
+        "characteristic": "Foreign material",
+        "requirement": "No stones, glass, metal or live infestation.",
+        "criticality": "safety",
+        "method": "Inspection at receiving (KPS-1101)",
+        "source": "KFF",
+        "basis": "P"
+      },
+      {
+        "id": "R5",
+        "characteristic": "Cooked yield",
+        "requirement": "Cooked yield under KTM-2003 within the handbook's acceptance limits for the form.",
+        "criticality": "minor",
+        "method": "KTM-2003",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      }
+    ],
+    "allergen": {
+      "intrinsic": [],
+      "config_dependent": [],
+      "notes": [
+        "Rice is single-ingredient. Enrichment premixes are checked for carriers."
+      ]
+    },
+    "qualification_dataset": "KQD-1201"
+  }
+}

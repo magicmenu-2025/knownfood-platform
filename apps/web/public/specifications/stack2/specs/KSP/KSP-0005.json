@@ -1,0 +1,39 @@
+{
+  "id": "KSP-0005",
+  "title": "Nonconformance and Review Board",
+  "type": "KSP",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines the nonconformance report (KNC), the permitted dispositions, the rule that a nonconformance on a safety characteristic can never be accepted as-is, the composition and authority of the Review Board, and the links to recalls and to suspension of qualifications.",
+  "references": [
+    {
+      "ref": "21 CFR Part 117",
+      "title": "Current good manufacturing practice, hazard analysis, and risk-based preventive controls for human food",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "FDA Food Code 2026",
+      "title": "Model Food Code",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "KSP-0001",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0004",
+      "internal": true
+    }
+  ],
+  "source": "src/KSP/KSP-0005.md",
+  "source_sha256": "c3c0af17f1d8a262469b7f9adbae6dc396e6cce64cb4a945e7a8ea54f7e1c79e",
+  "type_name": "Standard Practice",
+  "uri": "kf:spec:ksp-0005",
+  "data": {}
+}

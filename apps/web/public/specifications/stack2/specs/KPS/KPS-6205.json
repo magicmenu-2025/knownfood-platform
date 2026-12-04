@@ -1,0 +1,97 @@
+{
+  "id": "KPS-6205",
+  "title": "Mince and Moisten to IDDSI Level 5",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Production of minced and moist food that meets IDDSI Level 5, verified on every batch.",
+  "references": [
+    {
+      "ref": "IDDSI Framework and Testing Methods, current version",
+      "title": "Level 5 Minced and Moist",
+      "owner": "IDDSI",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KTM-4002",
+      "internal": true
+    },
+    {
+      "ref": "KPS-8101",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-6205",
+  "data": {
+    "classes": [
+      {
+        "code": "P",
+        "name": "Protein",
+        "description": "Meat, poultry, fish."
+      },
+      {
+        "code": "V",
+        "name": "Vegetable and fruit",
+        "description": "Cooked vegetables; soft fruit."
+      },
+      {
+        "code": "S",
+        "name": "Starch",
+        "description": "Rice, pasta, cereal."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "IDDSI Level 5",
+        "limit": "Passes every IDDSI test required for Level 5, including particle size.",
+        "criticality": "safety",
+        "monitor": "KTM-4002; every batch, at serving temperature",
+        "source": "IDDSI Framework"
+      },
+      {
+        "id": "R2",
+        "parameter": "No separating thin liquid",
+        "limit": "As IDDSI states for Level 5.",
+        "criticality": "safety",
+        "monitor": "KTM-4002; every batch",
+        "source": "IDDSI Framework"
+      },
+      {
+        "id": "R3",
+        "parameter": "Re-test after hold",
+        "limit": "Passes again after the maximum hold the site uses.",
+        "criticality": "safety",
+        "monitor": "KTM-4002; first article, then weekly per recipe",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "Minced and moist food at IDDSI Level 5, for the batch tested.",
+      "allergen": "Join of every input, including sauce, and the station under KSP-0006.",
+      "texture": "IDDSI Level 5, established by R1 for this batch only.",
+      "nutrition": "Calculated from inputs by mass.",
+      "yield": "Sum of input masses less recorded loss.",
+      "lethality": "Unchanged from inputs."
+    },
+    "dag": {
+      "operations": [
+        "CUT",
+        "MIX"
+      ],
+      "capabilities": [
+        "MANUAL_PREP",
+        "BLEND",
+        "THERMOMETER"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": "KKQ-6204"
+  }
+}

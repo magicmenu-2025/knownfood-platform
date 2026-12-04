@@ -1,0 +1,215 @@
+{
+  "id": "KFS-1101",
+  "title": "Flour, Wheat",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Milled wheat flour for baking and general kitchen use, as defined by the federal standards of identity.",
+  "references": [
+    {
+      "ref": "21 CFR 137.105",
+      "title": "Flour",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 137.165",
+      "title": "Enriched flour",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 137.200",
+      "title": "Whole wheat flour",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "FDA Food Defect Levels Handbook",
+      "title": "Defect action levels: wheat flour",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-1101",
+  "data": {
+    "concepts": [
+      "kf:concept:wheat-flour"
+    ],
+    "attributes": [
+      {
+        "key": "type",
+        "label": "Type",
+        "values": "all-purpose | bread | whole wheat"
+      },
+      {
+        "key": "enriched",
+        "label": "Enriched",
+        "values": "yes | no"
+      },
+      {
+        "key": "treatment",
+        "label": "Treatment",
+        "values": "bleached | unbleached"
+      },
+      {
+        "key": "malted",
+        "label": "Malted barley flour or enzyme added",
+        "values": "yes | no"
+      },
+      {
+        "key": "protein_pct",
+        "label": "Protein, % (14% moisture basis)",
+        "values": "nominal"
+      },
+      {
+        "key": "pack",
+        "label": "Pack",
+        "values": "bag size"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-1101-0001",
+        "config_no": "0001",
+        "values": {
+          "type": "all-purpose",
+          "enriched": "yes",
+          "treatment": "bleached",
+          "malted": "yes",
+          "protein_pct": 10.5,
+          "pack": "50 lb bag"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1101-0002",
+        "config_no": "0002",
+        "values": {
+          "type": "all-purpose",
+          "enriched": "yes",
+          "treatment": "unbleached",
+          "malted": "yes",
+          "protein_pct": 11.0,
+          "pack": "50 lb bag"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1101-0003",
+        "config_no": "0003",
+        "values": {
+          "type": "bread",
+          "enriched": "yes",
+          "treatment": "unbleached",
+          "malted": "yes",
+          "protein_pct": 13.5,
+          "pack": "50 lb bag"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1101-0004",
+        "config_no": "0004",
+        "values": {
+          "type": "whole wheat",
+          "enriched": "no",
+          "treatment": "unbleached",
+          "malted": "no",
+          "protein_pct": 13.0,
+          "pack": "50 lb bag"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Identity",
+        "requirement": "Conforms to the standard of identity for its type: flour, enriched flour or whole wheat flour.",
+        "criticality": "major",
+        "method": "Label and maker's specification review",
+        "source": "21 CFR 137.105, 137.165, 137.200",
+        "basis": "S"
+      },
+      {
+        "id": "R2",
+        "characteristic": "Moisture",
+        "requirement": "Not more than 15.0%.",
+        "criticality": "major",
+        "method": "Maker's certificate of analysis",
+        "source": "21 CFR 137.105",
+        "basis": "S",
+        "equivalency": true
+      },
+      {
+        "id": "R3",
+        "characteristic": "Protein",
+        "requirement": "Within 0.5 percentage points of the configuration's nominal value, on a 14% moisture basis.",
+        "criticality": "major",
+        "method": "Maker's certificate of analysis",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      },
+      {
+        "id": "R4",
+        "characteristic": "Enrichment",
+        "requirement": "Where enriched, carries the nutrients and levels the standard requires.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "21 CFR 137.165",
+        "basis": "S"
+      },
+      {
+        "id": "R5",
+        "characteristic": "Filth and foreign material",
+        "requirement": "Below the FDA defect action levels for wheat flour. No live infestation. No foreign objects.",
+        "criticality": "safety",
+        "method": "Maker's certificate; inspection at receiving (KPS-1101)",
+        "source": "FDA Food Defect Levels Handbook",
+        "basis": "S"
+      },
+      {
+        "id": "R6",
+        "characteristic": "Not ready to eat",
+        "requirement": "Flour is a raw agricultural product and is not treated to kill pathogens unless the configuration says so. Any food made with it shall reach a lethality step before service.",
+        "criticality": "safety",
+        "method": "Recipe check under KSP-0006",
+        "source": "KFF",
+        "basis": "P"
+      },
+      {
+        "id": "R7",
+        "characteristic": "Package and lot",
+        "requirement": "Bag intact and dry. Lot code and mill identity legible.",
+        "criticality": "major",
+        "method": "Inspection at receiving (KPS-1101)",
+        "source": "KFF",
+        "basis": "P"
+      }
+    ],
+    "allergen": {
+      "intrinsic": [
+        "wheat",
+        "gluten"
+      ],
+      "config_dependent": [],
+      "notes": [
+        "Malted barley flour adds barley. Barley is a gluten source and is not wheat.",
+        "Many mills also handle soy flour. The soy class of each product rests on the mill's own evidence.",
+        "Flour is a particulate and airborne source of wheat and gluten wherever it is handled open (KAS-0005, KAS-0010)."
+      ]
+    },
+    "qualification_dataset": "KQD-1101"
+  }
+}

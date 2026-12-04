@@ -1,0 +1,211 @@
+{
+  "id": "KFS-1301",
+  "title": "Bread, Sliced, Sandwich",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Sliced pan bread for sandwiches and toast, white or whole wheat. Optional ingredients that carry allergens are configuration attributes.",
+  "references": [
+    {
+      "ref": "21 CFR 136.110",
+      "title": "Bread, rolls and buns",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 136.115",
+      "title": "Enriched bread, rolls and buns",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 136.180",
+      "title": "Whole wheat bread, rolls and buns",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-1301",
+  "data": {
+    "concepts": [
+      "kf:concept:sandwich-bread"
+    ],
+    "attributes": [
+      {
+        "key": "type",
+        "label": "Type",
+        "values": "white enriched | whole wheat"
+      },
+      {
+        "key": "loaf_oz",
+        "label": "Loaf net weight, oz",
+        "values": "nominal"
+      },
+      {
+        "key": "slice_in",
+        "label": "Slice thickness, in",
+        "values": "nominal"
+      },
+      {
+        "key": "state",
+        "label": "State",
+        "values": "fresh | frozen"
+      },
+      {
+        "key": "milk",
+        "label": "Milk ingredient",
+        "values": "yes | no"
+      },
+      {
+        "key": "soy",
+        "label": "Soy ingredient",
+        "values": "yes | no"
+      },
+      {
+        "key": "egg",
+        "label": "Egg ingredient",
+        "values": "yes | no"
+      },
+      {
+        "key": "sesame",
+        "label": "Sesame ingredient",
+        "values": "yes | no"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-1301-0001",
+        "config_no": "0001",
+        "values": {
+          "type": "white enriched",
+          "loaf_oz": 24,
+          "slice_in": 0.5,
+          "state": "fresh",
+          "milk": "no",
+          "soy": "yes",
+          "egg": "no",
+          "sesame": "no"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1301-0002",
+        "config_no": "0002",
+        "values": {
+          "type": "white enriched",
+          "loaf_oz": 24,
+          "slice_in": 0.5,
+          "state": "fresh",
+          "milk": "no",
+          "soy": "no",
+          "egg": "no",
+          "sesame": "no"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1301-0003",
+        "config_no": "0003",
+        "values": {
+          "type": "whole wheat",
+          "loaf_oz": 24,
+          "slice_in": 0.5,
+          "state": "fresh",
+          "milk": "no",
+          "soy": "yes",
+          "egg": "no",
+          "sesame": "no"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-1301-0004",
+        "config_no": "0004",
+        "values": {
+          "type": "white enriched",
+          "loaf_oz": 32,
+          "slice_in": 0.5,
+          "state": "frozen",
+          "milk": "yes",
+          "soy": "yes",
+          "egg": "no",
+          "sesame": "no"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Identity",
+        "requirement": "Conforms to the standard of identity for its type. Whole wheat bread is made with whole wheat flour as the standard requires.",
+        "criticality": "major",
+        "method": "Label and formulation review",
+        "source": "21 CFR 136.110, 136.115, 136.180",
+        "basis": "S"
+      },
+      {
+        "id": "R2",
+        "characteristic": "Optional allergen ingredients",
+        "requirement": "Milk, soy, egg and sesame are present as ingredients exactly as the configuration states. A product that adds any of them belongs to a different configuration.",
+        "criticality": "safety",
+        "method": "Maker's signed formulation statement; label review at every receipt (KPS-1101)",
+        "source": "KFF",
+        "basis": "P"
+      },
+      {
+        "id": "R3",
+        "characteristic": "Net weight",
+        "requirement": "Lot average not less than the declared loaf weight.",
+        "criticality": "major",
+        "method": "KTM-2001",
+        "source": "NIST Handbook 133",
+        "basis": "S"
+      },
+      {
+        "id": "R4",
+        "characteristic": "Slice thickness",
+        "requirement": "Mean within 1/16 in of nominal.",
+        "criticality": "minor",
+        "method": "KTM-2002",
+        "source": "KFF",
+        "basis": "P"
+      },
+      {
+        "id": "R5",
+        "characteristic": "Code date",
+        "requirement": "Fresh: at least 5 days of shelf life remaining at receipt. Frozen: received solid, with no sign of thawing.",
+        "criticality": "major",
+        "method": "Inspection at receiving (KPS-1101)",
+        "source": "KFF",
+        "basis": "P"
+      }
+    ],
+    "allergen": {
+      "intrinsic": [
+        "wheat",
+        "gluten"
+      ],
+      "config_dependent": [
+        "milk",
+        "soybeans",
+        "eggs",
+        "sesame"
+      ],
+      "notes": [
+        "Each of milk, soy, egg and sesame is AX-C where the configuration says yes. Where it says no, the class still rests on the bakery's own evidence, and is commonly AX-P-E.",
+        "After sesame became a major allergen in 2023, some bakeries added sesame as an ingredient to products that had not contained it. A past formulation is never evidence about the current one.",
+        "'Dough conditioners', 'enzymes' and 'natural flavor' are collective terms. The maker's statement lists their components."
+      ]
+    },
+    "qualification_dataset": "KQD-1301"
+  }
+}

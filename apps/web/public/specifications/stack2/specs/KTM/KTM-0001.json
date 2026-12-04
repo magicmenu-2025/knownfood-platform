@@ -1,0 +1,41 @@
+{
+  "id": "KTM-0001",
+  "title": "General Requirements for Test Methods and Laboratories",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "States what every KTM contains, who may run it, how a method is validated and adopted, and how results are reported so that they can be used in a KFF claim.",
+  "references": [
+    {
+      "ref": "ISO/IEC 17025",
+      "title": "General requirements for the competence of testing and calibration laboratories",
+      "owner": "ISO",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "AOAC Appendix M",
+      "title": "Validation procedures for quantitative food allergen ELISA methods",
+      "owner": "AOAC International",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0003",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-0001",
+  "data": {
+    "adoption": "kff"
+  }
+}

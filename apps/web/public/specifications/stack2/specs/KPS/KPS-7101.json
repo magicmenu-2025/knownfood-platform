@@ -1,0 +1,115 @@
+{
+  "id": "KPS-7101",
+  "title": "Allergen-Controlled Tray Assembly and Service",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Assembly and delivery of a meal for a named person with an allergy order, so that the served plate is the plate that was planned.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 2-102.11, 2-103.11, 3-602.12",
+      "title": "Person-in-charge knowledge and duties on allergens; allergen notification",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "CXC 80-2020, 6.2.2",
+      "title": "Retail and food service",
+      "owner": "Codex Alimentarius Commission",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "cite"
+    },
+    {
+      "ref": "KSP-0006",
+      "internal": true
+    },
+    {
+      "ref": "KPS-8101",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-7101",
+  "data": {
+    "classes": [
+      {
+        "code": "S",
+        "name": "Segregated station",
+        "description": "A preparation and plating area reserved for allergy orders, with its own utensils and smallwares."
+      },
+      {
+        "code": "T",
+        "name": "Time-separated",
+        "description": "A shared area used for allergy orders first, after a changeover under KPS-8101."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Component classes",
+        "limit": "Each component meets the site's policy for each ordered allergen at the time of plating.",
+        "criticality": "safety",
+        "monitor": "Every tray, from the run record",
+        "source": "KSP-0006"
+      },
+      {
+        "id": "R2",
+        "parameter": "Second-person verification",
+        "limit": "Every tray verified and signed by a second named person before it leaves the station.",
+        "criticality": "safety",
+        "monitor": "Every tray",
+        "source": "KFF"
+      },
+      {
+        "id": "R3",
+        "parameter": "Dedicated utensils and containers",
+        "limit": "Nothing from outside the station touches the plate.",
+        "criticality": "safety",
+        "monitor": "Every tray",
+        "source": "KFF"
+      },
+      {
+        "id": "R4",
+        "parameter": "Cover and label",
+        "limit": "Covered and labelled from the station to the person.",
+        "criticality": "safety",
+        "monitor": "Every tray",
+        "source": "KFF"
+      },
+      {
+        "id": "R5",
+        "parameter": "Identity check at delivery",
+        "limit": "The person is identified by two identifiers before the cover is removed.",
+        "criticality": "safety",
+        "monitor": "Every tray",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "A verified, covered, labelled meal for a named person.",
+      "allergen": "Join of component classes and the station under KSP-0006. At a station with an active KKQ-7101 entry the station is AX-V for the allergens the entry covers.",
+      "texture": "Each component's level as established by its own KPS, re-tested where that KPS requires.",
+      "nutrition": "Sum of components.",
+      "yield": "Not applicable.",
+      "lethality": "Unchanged."
+    },
+    "dag": {
+      "operations": [
+        "PORTION",
+        "MIX"
+      ],
+      "capabilities": [
+        "MANUAL_PREP",
+        "HOLD_HOT",
+        "HOLD_COLD"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": "KKQ-7101"
+  }
+}

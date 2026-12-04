@@ -135,7 +135,7 @@ resource "aws_iam_role_policy" "spec_feedback" {
     Statement = [{
       Effect   = "Allow"
       Action   = "s3:PutObject"
-      Resource = "${aws_s3_bucket.assets.arn}/private/spec-feedback/stack1/*"
+      Resource = [for stack in ["stack1", "stack2"] : "${aws_s3_bucket.assets.arn}/private/spec-feedback/${stack}/*"]
     }]
   })
 }

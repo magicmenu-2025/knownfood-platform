@@ -1,0 +1,37 @@
+{
+  "id": "KTM-7011",
+  "title": "Sulfites: Quantitation at Serving Level",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "The primary method for sulfites claims under KAS-0011: principle, unit basis, reference material, performance requirement and limitations.",
+  "references": [
+    {
+      "ref": "KTM-7000",
+      "internal": true
+    },
+    {
+      "ref": "KTM-1001",
+      "internal": true
+    },
+    {
+      "ref": "KAS-0011",
+      "internal": true
+    },
+    {
+      "ref": "KTM-7201",
+      "internal": true
+    }
+  ],
+  "source": "src/KAS/allergens.yaml",
+  "source_sha256": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-7011",
+  "data": {
+    "analyte": "total sulfite, as sulfur dioxide",
+    "pairs_with": "KAS-0011",
+    "adoption": "referenced"
+  }
+}

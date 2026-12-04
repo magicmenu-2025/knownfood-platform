@@ -1,0 +1,159 @@
+{
+  "id": "KFS-2201",
+  "title": "Green Beans, Cut, Frozen",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Individually quick-frozen green beans for cooking, graded under the US grade standards.",
+  "references": [
+    {
+      "ref": "US Standards for Grades of Frozen Green Beans and Frozen Wax Beans",
+      "title": "Grade standards",
+      "owner": "USDA AMS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR Part 117",
+      "title": "Current good manufacturing practice and preventive controls for human food",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-2201",
+  "data": {
+    "concepts": [
+      "kf:concept:green-beans"
+    ],
+    "attributes": [
+      {
+        "key": "grade",
+        "label": "US grade",
+        "values": "A | B"
+      },
+      {
+        "key": "style",
+        "label": "Style",
+        "values": "cut | French"
+      },
+      {
+        "key": "salt",
+        "label": "Salt",
+        "values": "none"
+      },
+      {
+        "key": "pack",
+        "label": "Pack",
+        "values": "case"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-2201-0001",
+        "config_no": "0001",
+        "values": {
+          "grade": "A",
+          "style": "cut",
+          "salt": "none",
+          "pack": "20 lb bulk"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-2201-0002",
+        "config_no": "0002",
+        "values": {
+          "grade": "A",
+          "style": "cut",
+          "salt": "none",
+          "pack": "12 x 2.5 lb"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-2201-0003",
+        "config_no": "0003",
+        "values": {
+          "grade": "B",
+          "style": "cut",
+          "salt": "none",
+          "pack": "20 lb bulk"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-2201-0004",
+        "config_no": "0004",
+        "values": {
+          "grade": "A",
+          "style": "French",
+          "salt": "none",
+          "pack": "12 x 2 lb"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Grade",
+        "requirement": "Meets the US grade in the configuration, including its limits for extraneous vegetable material and defects.",
+        "criticality": "major",
+        "method": "USDA grade certificate or maker's certificate of analysis",
+        "source": "US Standards for Grades of Frozen Green Beans",
+        "basis": "S",
+        "equivalency": true
+      },
+      {
+        "id": "R2",
+        "characteristic": "Frozen state",
+        "requirement": "Received hard frozen and free-flowing. No clumping, frost build-up or other sign of thawing and refreezing.",
+        "criticality": "major",
+        "method": "Inspection at receiving (KPS-1101)",
+        "source": "KFF",
+        "basis": "P"
+      },
+      {
+        "id": "R3",
+        "characteristic": "Not ready to eat",
+        "requirement": "Frozen vegetables are not ready to eat unless the label says so. They shall be cooked under KPS-3101 before service and shall not be served thawed and uncooked.",
+        "criticality": "safety",
+        "method": "Recipe check under KSP-0006",
+        "source": "KFF",
+        "basis": "P"
+      },
+      {
+        "id": "R4",
+        "characteristic": "Net weight",
+        "requirement": "Lot average not less than declared.",
+        "criticality": "major",
+        "method": "KTM-2001",
+        "source": "NIST Handbook 133",
+        "basis": "S"
+      },
+      {
+        "id": "R5",
+        "characteristic": "Foreign material",
+        "requirement": "No stones, glass, metal, wood or insects.",
+        "criticality": "safety",
+        "method": "Maker's certificate; inspection in use",
+        "source": "KFF",
+        "basis": "P"
+      }
+    ],
+    "allergen": {
+      "intrinsic": [],
+      "config_dependent": [],
+      "notes": [
+        "Single-ingredient. Vegetables with sauce, butter or seasoning are a different KFS."
+      ]
+    },
+    "qualification_dataset": "KQD-2201"
+  }
+}

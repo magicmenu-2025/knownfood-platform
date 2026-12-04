@@ -1,0 +1,131 @@
+{
+  "id": "KPS-4101",
+  "title": "Deep-Fry",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Deep-frying in oil, in two classes: dedicated oil reserved for foods on an allergen allow-list, and shared oil.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-401.11",
+      "title": "Cooking raw animal foods",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "Thompson et al. 2021, Frontiers in Nutrition",
+      "title": "Gluten in fries from shared fryers",
+      "owner": "Journal article",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "cite"
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    },
+    {
+      "ref": "KPS-8101",
+      "internal": true
+    },
+    {
+      "ref": "KFS-5101",
+      "internal": true
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-4101",
+  "data": {
+    "classes": [
+      {
+        "code": "D",
+        "name": "Dedicated oil",
+        "description": "The fryer, its oil, baskets, scoops and landing area are reserved for foods on a written allow-list. The list states, for each of the allergens the station is qualified for, that no listed food is AX-C."
+      },
+      {
+        "code": "S",
+        "name": "Shared oil",
+        "description": "Any other fryer."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Oil temperature",
+        "limit": "Within the recipe's range, normally 325 to 375 °F (163 to 191 °C).",
+        "criticality": "major",
+        "monitor": "Thermostat; verified with a thermometer weekly",
+        "source": "KFF"
+      },
+      {
+        "id": "R2",
+        "parameter": "Internal temperature of raw animal food",
+        "limit": "The KPS-3101 class limit.",
+        "criticality": "safety",
+        "monitor": "KTM-3001; every batch",
+        "source": "FDA Food Code 2026, 3-401.11"
+      },
+      {
+        "id": "R3",
+        "parameter": "Allow-list, Class D",
+        "limit": "Nothing enters the oil that is not on the list. One breach ends Class D for that oil.",
+        "criticality": "safety",
+        "monitor": "Every load",
+        "source": "KFF"
+      },
+      {
+        "id": "R4",
+        "parameter": "Allergen log, Class S",
+        "limit": "Every food fried since the last oil change and vessel clean is logged with its AX-C allergens.",
+        "criticality": "safety",
+        "monitor": "Every load",
+        "source": "KFF"
+      },
+      {
+        "id": "R5",
+        "parameter": "Oil quality",
+        "limit": "Total polar material not more than 24%, or the oil maker's discard indication, whichever comes first.",
+        "criticality": "major",
+        "monitor": "Test strip or meter, daily",
+        "source": "KFF proposal"
+      },
+      {
+        "id": "R6",
+        "parameter": "Utensil and filter segregation, Class D",
+        "limit": "No basket, scoop, skimmer, filter or landing pan from another fryer.",
+        "criticality": "safety",
+        "monitor": "Every shift",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "Fried food.",
+      "allergen": "Class S: the station is AX-P-E for every allergen in the log. Class D at a station with an active KKQ-4101 entry: the station is AX-V for the allergens the entry covers. Class D without the entry adds no assurance: the station class is read from the site's records under KSP-0006 section 4.2, and is AX-P-F wherever the allergen is on site. Frying is never credited with removing an allergen.",
+      "texture": "Not established.",
+      "nutrition": "Calculated, with oil uptake from KHB.",
+      "yield": "From KHB by food.",
+      "lethality": "Met for raw animal food when R2 is recorded within limits."
+    },
+    "dag": {
+      "operations": [
+        "COOK"
+      ],
+      "capabilities": [
+        "THERMOMETER"
+      ],
+      "proposed": [
+        "operation FRY",
+        "capability FRYER"
+      ]
+    },
+    "paired_kkq": "KKQ-4101"
+  }
+}

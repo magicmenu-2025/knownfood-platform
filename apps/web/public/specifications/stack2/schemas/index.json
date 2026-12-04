@@ -1,0 +1,35 @@
+{
+  "namespace": "kff",
+  "schemas": [
+    {
+      "path": "kff/spec.v1.json",
+      "title": "KffSpecificationDocumentV1",
+      "sha256": "e748301e1d81c5ff58578c7babcaea77fcde2a1cc9d77bd96fdf839efdf5c117"
+    },
+    {
+      "path": "kff/kqp.v1.json",
+      "title": "KffQualifiedProductEntryV1",
+      "sha256": "20f0aed0b2cb7a2e9032aef88e30510a2eecf2fa1885bb980c921af27b9f1409"
+    },
+    {
+      "path": "kff/kqm.v1.json",
+      "title": "KffQualifiedSiteEntryV1",
+      "sha256": "be413cc83e3b618197b89b1fbc44607c1e9ec216e7bcdf09e578b932c77526b1"
+    },
+    {
+      "path": "kff/kcc.v1.json",
+      "title": "KffCertificateOfConformanceV1",
+      "sha256": "a9d98ffd40e45d32bf302b1a32301e5b2977fed44b4f57852eabe81a3bb99e8b"
+    },
+    {
+      "path": "kff/kfa.v1.json",
+      "title": "KffFirstArticleReportV1",
+      "sha256": "426a737b233290b61d8bd18273ebe300da213fd1874d117e9f33f2d98732610f"
+    },
+    {
+      "path": "kff/knc.v1.json",
+      "title": "KffNonconformanceReportV1",
+      "sha256": "f16fccccf3c03ccb12b4ccb06d68d421a9d488b35b95fd24017d0af9127e1475"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "KTM-1001",
+  "title": "Serving-Level Sampling and Whole-Serving Homogenization",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines how one serving is taken, sealed, transported and reduced to a homogeneous test material so that a result describes the whole serving.",
+  "references": [
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    },
+    {
+      "ref": "KAS-0000",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-1001",
+  "data": {
+    "adoption": "kff"
+  }
+}

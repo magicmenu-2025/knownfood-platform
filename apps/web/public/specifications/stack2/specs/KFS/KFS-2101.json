@@ -1,0 +1,220 @@
+{
+  "id": "KFS-2101",
+  "title": "Tomatoes, Canned, Diced",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Diced tomatoes packed in juice or puree in hermetically sealed containers for foodservice.",
+  "references": [
+    {
+      "ref": "21 CFR 155.190",
+      "title": "Canned tomatoes",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "US Standards for Grades of Canned Tomatoes",
+      "title": "Grade standards",
+      "owner": "USDA AMS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR Parts 113 and 114",
+      "title": "Thermally processed low-acid foods; acidified foods",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR 101.61",
+      "title": "Nutrient content claims for sodium",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-2001",
+      "internal": true
+    },
+    {
+      "ref": "KTM-2002",
+      "internal": true
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-2101",
+  "data": {
+    "concepts": [
+      "kf:concept:diced-tomatoes"
+    ],
+    "attributes": [
+      {
+        "key": "grade",
+        "label": "US grade",
+        "values": "A | B | C"
+      },
+      {
+        "key": "dice_in",
+        "label": "Dice, nominal, in",
+        "values": "0.5 | 0.375"
+      },
+      {
+        "key": "medium",
+        "label": "Packing medium",
+        "values": "juice | puree"
+      },
+      {
+        "key": "salt",
+        "label": "Salt",
+        "values": "salted | no salt added"
+      },
+      {
+        "key": "firming",
+        "label": "Calcium chloride",
+        "values": "yes | no"
+      },
+      {
+        "key": "pack",
+        "label": "Pack",
+        "values": "container and count"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-2101-0001",
+        "config_no": "0001",
+        "values": {
+          "grade": "A",
+          "dice_in": 0.5,
+          "medium": "juice",
+          "salt": "salted",
+          "firming": "yes",
+          "pack": "6 x No. 10 can"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-2101-0002",
+        "config_no": "0002",
+        "values": {
+          "grade": "A",
+          "dice_in": 0.5,
+          "medium": "juice",
+          "salt": "no salt added",
+          "firming": "yes",
+          "pack": "6 x No. 10 can"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-2101-0003",
+        "config_no": "0003",
+        "values": {
+          "grade": "B",
+          "dice_in": 0.5,
+          "medium": "juice",
+          "salt": "salted",
+          "firming": "yes",
+          "pack": "6 x No. 10 can"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-2101-0004",
+        "config_no": "0004",
+        "values": {
+          "grade": "A",
+          "dice_in": 0.375,
+          "medium": "juice",
+          "salt": "salted",
+          "firming": "yes",
+          "pack": "6 x No. 10 can"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Identity",
+        "requirement": "Conforms to the standard of identity for canned tomatoes, with only the optional ingredients it permits.",
+        "criticality": "major",
+        "method": "Label and maker's specification review",
+        "source": "21 CFR 155.190",
+        "basis": "S"
+      },
+      {
+        "id": "R2",
+        "characteristic": "Grade",
+        "requirement": "Meets the US grade in the configuration.",
+        "criticality": "major",
+        "method": "USDA grade certificate or maker's certificate of analysis",
+        "source": "US Standards for Grades of Canned Tomatoes",
+        "basis": "S",
+        "equivalency": true
+      },
+      {
+        "id": "R3",
+        "characteristic": "Drained weight",
+        "requirement": "Meets the fill-of-container requirement of the standard of identity.",
+        "criticality": "major",
+        "method": "KTM-2001",
+        "source": "21 CFR 155.190",
+        "basis": "S",
+        "equivalency": true
+      },
+      {
+        "id": "R4",
+        "characteristic": "Dice size",
+        "requirement": "At least 80% of pieces by count within 1/8 in of nominal on the longest edge.",
+        "criticality": "minor",
+        "method": "KTM-2002",
+        "source": "KFF",
+        "basis": "P",
+        "equivalency": true
+      },
+      {
+        "id": "R5",
+        "characteristic": "Sodium",
+        "requirement": "Declared sodium per 100 g recorded. 'No salt added' configurations meet the conditions for that claim.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "21 CFR 101.61",
+        "basis": "S"
+      },
+      {
+        "id": "R6",
+        "characteristic": "Commercial sterility",
+        "requirement": "Made under a scheduled process filed as the regulations require. Equilibrium pH 4.6 or below where acidified.",
+        "criticality": "safety",
+        "method": "Maker's statement of process filing",
+        "source": "21 CFR Parts 113 and 114",
+        "basis": "S"
+      },
+      {
+        "id": "R7",
+        "characteristic": "Container integrity",
+        "requirement": "No swollen, leaking or rusted cans. No dents on a seam.",
+        "criticality": "safety",
+        "method": "Inspection at receiving (KPS-1101)",
+        "source": "KFF",
+        "basis": "P"
+      }
+    ],
+    "allergen": {
+      "intrinsic": [],
+      "config_dependent": [],
+      "notes": [
+        "Single-ingredient with permitted processing aids. No allergen is intrinsic.",
+        "Seasoned or flavoured diced tomatoes are a different KFS."
+      ]
+    },
+    "qualification_dataset": "KQD-2101"
+  }
+}

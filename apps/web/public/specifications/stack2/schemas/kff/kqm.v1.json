@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/kff/kqm.v1.json",
+  "title": "KffQualifiedSiteEntryV1",
+  "description": "A qualified sites and lines list entry (KSP-0004 section 5).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kqm_id": {
+      "type": "string",
+      "pattern": "^KQM-R[0-9]{7}$"
+    },
+    "site_code": {
+      "type": "string"
+    },
+    "station_code": {
+      "type": "string"
+    },
+    "spec_id": {
+      "type": "string",
+      "pattern": "^K(PS|KQ)-[0-9]{4}$"
+    },
+    "spec_rev": {
+      "type": "string",
+      "pattern": "^(NC|[A-HJ-NPRT-WY]{1,2})$"
+    },
+    "process_class": {
+      "type": "string"
+    },
+    "allergens": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "peanuts",
+          "tree_nuts",
+          "milk",
+          "eggs",
+          "wheat",
+          "soybeans",
+          "fish",
+          "crustacean_shellfish",
+          "sesame",
+          "gluten",
+          "sulfites",
+          "mustard",
+          "celery",
+          "lupin",
+          "molluscs"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "dedicated": {
+      "type": "boolean"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "audit_evidence": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "issued_by": {
+      "type": "string"
+    },
+    "accreditation_ref": {
+      "type": "string"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "suspended",
+        "withdrawn"
+      ]
+    }
+  },
+  "required": [
+    "kqm_id",
+    "site_code",
+    "spec_id",
+    "spec_rev",
+    "allergens",
+    "scope",
+    "audit_evidence",
+    "issued_by",
+    "accreditation_ref",
+    "issued_at",
+    "status"
+  ]
+}

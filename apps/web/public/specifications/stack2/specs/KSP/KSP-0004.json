@@ -1,0 +1,71 @@
+{
+  "id": "KSP-0004",
+  "title": "Conformance, Qualification and Equivalency",
+  "type": "KSP",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines how a product is shown to conform to a KFS configuration and how a site is shown to be qualified for a KPS; the four conformance levels; the shared qualification dataset and the equivalency program for a new supplier; the content of KQP, KQM, KQD, KCC and KFA records; and the triggers that suspend a qualification.",
+  "references": [
+    {
+      "ref": "DOT/FAA/AR-03/19",
+      "title": "Material Qualification and Equivalency for Polymer Matrix Composite Material Systems",
+      "owner": "FAA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "model"
+    },
+    {
+      "ref": "SAE AS9102",
+      "title": "Aerospace First Article Inspection Requirement",
+      "owner": "SAE International",
+      "rights": "REFERENCE_ONLY",
+      "use": "model"
+    },
+    {
+      "ref": "ISO/IEC 17065",
+      "title": "Requirements for bodies certifying products, processes and services",
+      "owner": "ISO",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "ISO/IEC 17025",
+      "title": "General requirements for the competence of testing and calibration laboratories",
+      "owner": "ISO",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "ISO/IEC 17020",
+      "title": "Requirements for the operation of bodies performing inspection",
+      "owner": "ISO",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "21 CFR Part 1 Subpart S",
+      "title": "Additional traceability records for certain foods",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0005",
+      "internal": true
+    },
+    {
+      "ref": "KAS-0000",
+      "internal": true
+    }
+  ],
+  "source": "src/KSP/KSP-0004.md",
+  "source_sha256": "7d20346c37e8f495a979a8164a40bcf0c168829e1ebbb23ce4efd0d0c499d705",
+  "type_name": "Standard Practice",
+  "uri": "kf:spec:ksp-0004",
+  "data": {}
+}

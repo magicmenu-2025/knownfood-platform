@@ -1,0 +1,68 @@
+{
+  "id": "KSP-0006",
+  "title": "Recipe Graph Binding and State Propagation",
+  "type": "KSP",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines how a recipe graph binds to KFF specifications and what an implementation must report at each node for allergen class, texture, nutrition, yield and lethality. It states required outcomes and test vectors. It does not prescribe an evaluation method.",
+  "references": [
+    {
+      "ref": "ANSI/ISA-88 (IEC 61512)",
+      "title": "Batch Control",
+      "owner": "ISA",
+      "rights": "REFERENCE_ONLY",
+      "use": "model"
+    },
+    {
+      "ref": "librekitchen/dag.v1",
+      "title": "Recipe graph revision contract",
+      "owner": "Knowing Food Foundation",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "adopt"
+    },
+    {
+      "ref": "librekitchen/ops.v1",
+      "title": "Kitchen operations contract",
+      "owner": "Knowing Food Foundation",
+      "rights": "PUBLIC_FACTUAL_CLEAN",
+      "use": "adopt"
+    },
+    {
+      "ref": "USDA Table of Nutrient Retention Factors, Release 6",
+      "title": "Nutrient retention factors",
+      "owner": "USDA ARS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "21 CFR Part 1 Subpart S",
+      "title": "Additional traceability records for certain foods",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "cite"
+    },
+    {
+      "ref": "KSP-0001",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0003",
+      "internal": true
+    },
+    {
+      "ref": "KAS-0000",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0001",
+      "internal": true
+    }
+  ],
+  "source": "src/KSP/KSP-0006.md",
+  "source_sha256": "486dc4bfa9da3383f5863b18d58a5f686357db3ac1e43312d334da65610ed2a5",
+  "type_name": "Standard Practice",
+  "uri": "kf:spec:ksp-0006",
+  "data": {}
+}

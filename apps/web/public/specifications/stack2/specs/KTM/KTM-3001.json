@@ -1,0 +1,26 @@
+{
+  "id": "KTM-3001",
+  "title": "Product Temperature Measurement and Thermometer Verification",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines how internal food temperature is measured for cooking, cooling, holding and receiving, and how the thermometer is verified.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 4-203.11, 4-302.12, 4-502.11",
+      "title": "Temperature measuring devices: accuracy, provision and calibration",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-3001",
+  "data": {
+    "adoption": "kff"
+  }
+}

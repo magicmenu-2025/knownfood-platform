@@ -1,0 +1,136 @@
+{
+  "id": "KPS-3101",
+  "title": "Cook to Lethality",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Cooking of raw animal foods and of plant foods for hot holding to the internal temperature and time that the Food Code requires for the food's class.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-401.11 to 3-401.14, 3-801.11",
+      "title": "Cooking raw animal foods; microwave cooking; plant food cooking for hot holding; highly susceptible populations",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "FSIS Cooking Guideline for Meat and Poultry Products (Revised Appendix A)",
+      "title": "Time and temperature tables for lethality",
+      "owner": "USDA FSIS",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    },
+    {
+      "ref": "KTM-2003",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-3101",
+  "data": {
+    "classes": [
+      {
+        "code": "P",
+        "name": "Poultry, stuffed foods, stuffing with fish, meat or poultry",
+        "description": "165 °F (74 °C), held for less than one second."
+      },
+      {
+        "code": "G",
+        "name": "Ground and comminuted meat and fish; mechanically tenderized or injected meat; eggs not for immediate service",
+        "description": "155 °F (68 °C) for 17 seconds."
+      },
+      {
+        "code": "W",
+        "name": "Whole-muscle intact meat; fish",
+        "description": "145 °F (63 °C) for 15 seconds."
+      },
+      {
+        "code": "E",
+        "name": "Eggs broken and cooked to order for immediate service",
+        "description": "145 °F (63 °C) for 15 seconds."
+      },
+      {
+        "code": "R",
+        "name": "Whole roasts of beef, corned beef, lamb, pork and cured pork",
+        "description": "One of the time and temperature pairs in the Food Code roast table, from 130 °F (54 °C) for 112 minutes to 145 °F (63 °C) for 4 minutes."
+      },
+      {
+        "code": "V",
+        "name": "Plant foods cooked for hot holding",
+        "description": "135 °F (57 °C)."
+      },
+      {
+        "code": "M",
+        "name": "Raw animal food cooked in a microwave",
+        "description": "165 °F (74 °C) in all parts; rotated or stirred, covered, and allowed to stand covered for 2 minutes."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Internal temperature and time",
+        "limit": "The class limit, at the coldest point measured.",
+        "criticality": "safety",
+        "monitor": "KTM-3001; every batch",
+        "source": "FDA Food Code 2026, 3-401.11"
+      },
+      {
+        "id": "R2",
+        "parameter": "No undercooked option",
+        "limit": "At a site serving a highly susceptible population, no raw or partially cooked animal food is served, with or without a consumer advisory.",
+        "criticality": "safety",
+        "monitor": "Recipe check",
+        "source": "FDA Food Code 2026, 3-801.11"
+      },
+      {
+        "id": "R3",
+        "parameter": "Partial cooking",
+        "limit": "Not permitted under this KPS. Non-continuous cooking needs its own approved procedure.",
+        "criticality": "safety",
+        "monitor": "Recipe check",
+        "source": "FDA Food Code 2026, 3-401.14"
+      },
+      {
+        "id": "R4",
+        "parameter": "Alternative lethality basis",
+        "limit": "A time and temperature pair from FSIS Revised Appendix A may be used in place of R1 for meat and poultry where the site holds a documented, validated procedure and continuous temperature records.",
+        "criticality": "safety",
+        "monitor": "Continuous logger meeting KTM-3001",
+        "source": "FSIS Revised Appendix A"
+      }
+    ],
+    "output": {
+      "state": "Cooked food at or above the class limit.",
+      "allergen": "Join of inputs and station under KSP-0006. Cooking is never credited with removing or reducing an allergen.",
+      "texture": "Not established by cooking. See KPS-6204 and KPS-6205.",
+      "nutrition": "Calculated with USDA retention factors for the cooking method.",
+      "yield": "From KHB by configuration and method; measured under KTM-2003 for a first article.",
+      "lethality": "Met when R1 is recorded within limits. Downstream nodes may then be marked ready to eat."
+    },
+    "dag": {
+      "operations": [
+        "COOK",
+        "HEAT"
+      ],
+      "capabilities": [
+        "DRY_HEAT",
+        "STEAM",
+        "COMBI_HEAT",
+        "INDUCTION",
+        "MICROWAVE",
+        "PRESSURE_COOK",
+        "THERMOMETER"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": null
+  }
+}

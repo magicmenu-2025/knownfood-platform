@@ -1,0 +1,34 @@
+{
+  "id": "KTM-4002",
+  "title": "IDDSI Food Texture Tests (Adopted by Reference)",
+  "type": "KTM",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Adopts the IDDSI fork drip, spoon tilt, fork pressure and particle-size tests for foods at IDDSI Levels 3 to 7. The IDDSI procedures and criteria are referenced and not restated.",
+  "references": [
+    {
+      "ref": "IDDSI Framework and Testing Methods, current version",
+      "title": "International Dysphagia Diet Standardisation Initiative: food tests",
+      "owner": "IDDSI",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KPS-6204",
+      "internal": true
+    },
+    {
+      "ref": "KPS-6205",
+      "internal": true
+    }
+  ],
+  "source": "KTM/methods.yaml",
+  "source_sha256": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+  "type_name": "Test Method",
+  "uri": "kf:spec:ktm-4002",
+  "data": {
+    "adoption": "referenced"
+  }
+}

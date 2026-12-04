@@ -1,0 +1,86 @@
+{
+  "id": "KPS-5201",
+  "title": "Hot Holding",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Holding of cooked food hot for service.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-501.16, 3-501.19",
+      "title": "Hot and cold holding; time as a public health control",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-5201",
+  "data": {
+    "classes": [
+      {
+        "code": "T",
+        "name": "Temperature control",
+        "description": "Held at or above the limit."
+      },
+      {
+        "code": "H",
+        "name": "Time as the control",
+        "description": "Held without temperature control for a marked, limited time under a written procedure."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Temperature, Class T",
+        "limit": "135 °F (57 °C) or above. Roasts cooked under KPS-3101 Class R may be held at 130 °F (54 °C) or above.",
+        "criticality": "safety",
+        "monitor": "KTM-3001 at start and every 2 hours",
+        "source": "FDA Food Code 2026, 3-501.16"
+      },
+      {
+        "id": "R2",
+        "parameter": "Time, Class H",
+        "limit": "Served or discarded within 4 hours of leaving temperature control. Marked with the discard time.",
+        "criticality": "safety",
+        "monitor": "Label and clock",
+        "source": "FDA Food Code 2026, 3-501.19"
+      },
+      {
+        "id": "R3",
+        "parameter": "Utensil per item",
+        "limit": "A utensil serves one item only.",
+        "criticality": "safety",
+        "monitor": "Every service",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "Food held hot for service.",
+      "allergen": "Join of input and station under KSP-0006. A shared utensil or a spill between wells makes the receiving item AX-P-E for the donor's AX-C allergens.",
+      "texture": "Changes with holding. Texture-modified food is re-tested at the point of service where the KPS for the texture says so.",
+      "nutrition": "Unchanged for calculation.",
+      "yield": "Evaporation loss from KHB where recorded.",
+      "lethality": "Unchanged."
+    },
+    "dag": {
+      "operations": [
+        "HOLD"
+      ],
+      "capabilities": [
+        "HOLD_HOT",
+        "THERMOMETER"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": null
+  }
+}

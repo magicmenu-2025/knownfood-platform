@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/kff/spec.v1.json",
+  "title": "KffSpecificationDocumentV1",
+  "description": "One KFF document as built from its source: header, references and type-specific data.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^K(SP|FS|PS|TM|AS|KQ|HB|QD)-[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "KSP",
+        "KFS",
+        "KPS",
+        "KTM",
+        "KAS",
+        "KKQ",
+        "KHB"
+      ]
+    },
+    "type_name": {
+      "type": "string"
+    },
+    "rev": {
+      "type": "string",
+      "pattern": "^(NC|[A-HJ-NPRT-WY]{1,2})$"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "BALLOT",
+        "ACTIVE",
+        "INACTIVE_FOR_NEW_DESIGN",
+        "SUPERSEDED",
+        "CANCELLED"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "derivation": {
+      "enum": [
+        "drafted_llm",
+        "curated_human",
+        "adopted"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "internal": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "rights": {
+            "enum": [
+              "PUBLIC_DOMAIN_US_GOV",
+              "PUBLIC_FACTUAL_CLEAN",
+              "BRAND_CONTRIBUTED_COMMERCIAL",
+              "ODBL_SHARE_ALIKE_ISOLATED",
+              "REFERENCE_ONLY"
+            ]
+          },
+          "use": {
+            "enum": [
+              "adopt",
+              "cite",
+              "model"
+            ]
+          }
+        },
+        "required": [
+          "ref"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "internal": {
+              "const": true
+            }
+          },
+          "required": [
+            "internal"
+          ]
+        },
+        "else": {
+          "required": [
+            "rights",
+            "use"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "string"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "uri": {
+      "type": "string",
+      "pattern": "^kf:spec:k[a-z]{2}-[0-9]{4}$"
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "type",
+    "rev",
+    "status",
+    "date",
+    "derivation",
+    "summary",
+    "references",
+    "uri",
+    "data"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "derivation": {
+            "const": "drafted_llm"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "DRAFT"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "KFS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "attributes",
+              "configurations",
+              "requirements",
+              "allergen"
+            ],
+            "properties": {
+              "configurations": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^KFS-[0-9]{4}-[0-9]{4}$"
+                    },
+                    "config_no": {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}$",
+                      "not": {
+                        "const": "0000"
+                      }
+                    },
+                    "values": {
+                      "type": "object",
+                      "minProperties": 1
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "config_no",
+                    "values"
+                  ]
+                }
+              },
+              "requirements": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "characteristic",
+                    "requirement",
+                    "criticality",
+                    "method",
+                    "source",
+                    "basis"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^R[0-9]+$"
+                    },
+                    "criticality": {
+                      "enum": [
+                        "safety",
+                        "major",
+                        "minor"
+                      ]
+                    },
+                    "basis": {
+                      "enum": [
+                        "A",
+                        "B",
+                        "S",
+                        "T",
+                        "D",
+                        "C",
+                        "U",
+                        "P"
+                      ]
+                    }
+                  }
+                }
+              },
+              "allergen": {
+                "type": "object",
+                "required": [
+                  "intrinsic",
+                  "config_dependent"
+                ],
+                "properties": {
+                  "intrinsic": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "peanuts",
+                        "tree_nuts",
+                        "milk",
+                        "eggs",
+                        "wheat",
+                        "soybeans",
+                        "fish",
+                        "crustacean_shellfish",
+                        "sesame",
+                        "gluten",
+                        "sulfites",
+                        "mustard",
+                        "celery",
+                        "lupin",
+                        "molluscs"
+                      ]
+                    }
+                  },
+                  "config_dependent": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "peanuts",
+                        "tree_nuts",
+                        "milk",
+                        "eggs",
+                        "wheat",
+                        "soybeans",
+                        "fish",
+                        "crustacean_shellfish",
+                        "sesame",
+                        "gluten",
+                        "sulfites",
+                        "mustard",
+                        "celery",
+                        "lupin",
+                        "molluscs"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "KPS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "classes",
+              "parameters",
+              "output",
+              "dag"
+            ],
+            "properties": {
+              "parameters": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "parameter",
+                    "limit",
+                    "criticality",
+                    "monitor",
+                    "source"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^R[0-9]+$"
+                    },
+                    "criticality": {
+                      "enum": [
+                        "safety",
+                        "major",
+                        "minor"
+                      ]
+                    }
+                  }
+                }
+              },
+              "output": {
+                "type": "object",
+                "required": [
+                  "state",
+                  "allergen",
+                  "texture",
+                  "nutrition",
+                  "yield",
+                  "lethality"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

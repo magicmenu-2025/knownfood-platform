@@ -1,0 +1,82 @@
+{
+  "id": "KPS-5202",
+  "title": "Cold Holding and Date Marking",
+  "type": "KPS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Refrigerated holding of food that needs temperature control, with date marking of ready-to-eat food.",
+  "references": [
+    {
+      "ref": "FDA Food Code 2026, 3-501.16, 3-501.17, 3-501.18",
+      "title": "Cold holding; date marking; disposition",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    }
+  ],
+  "source": "KPS/processes.yaml",
+  "source_sha256": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+  "type_name": "Process Specification",
+  "uri": "kf:spec:kps-5202",
+  "data": {
+    "classes": [
+      {
+        "code": "T",
+        "name": "Temperature control",
+        "description": "Held at or below the limit."
+      }
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Food temperature",
+        "limit": "41 °F (5 °C) or below.",
+        "criticality": "safety",
+        "monitor": "Unit thermometer twice daily; KTM-3001 on product weekly",
+        "source": "FDA Food Code 2026, 3-501.16"
+      },
+      {
+        "id": "R2",
+        "parameter": "Date mark",
+        "limit": "Ready-to-eat food that needs temperature control, held more than 24 hours, is marked and is served or discarded within 7 days at 41 °F or below, counting the day of preparation as day 1.",
+        "criticality": "safety",
+        "monitor": "Daily check",
+        "source": "FDA Food Code 2026, 3-501.17"
+      },
+      {
+        "id": "R3",
+        "parameter": "Allergen segregation in storage",
+        "limit": "Closed containers, labelled with contents and AX-C allergens. No allergen-containing food stored open above another food.",
+        "criticality": "safety",
+        "monitor": "Daily check",
+        "source": "KFF"
+      }
+    ],
+    "output": {
+      "state": "Food held cold.",
+      "allergen": "Join of input and station under KSP-0006. A breach of R3 makes exposed food AX-P-E.",
+      "texture": "Not established.",
+      "nutrition": "Unchanged.",
+      "yield": "Unchanged.",
+      "lethality": "Unchanged."
+    },
+    "dag": {
+      "operations": [
+        "HOLD",
+        "CHILL"
+      ],
+      "capabilities": [
+        "HOLD_COLD",
+        "THERMOMETER"
+      ],
+      "proposed": []
+    },
+    "paired_kkq": null
+  }
+}

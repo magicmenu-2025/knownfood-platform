@@ -1,0 +1,158 @@
+{
+  "id": "KFS-4101",
+  "title": "Milk, Fluid, Pasteurized",
+  "type": "KFS",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Grade A pasteurized fluid cow's milk by fat level and container.",
+  "references": [
+    {
+      "ref": "21 CFR 131.110",
+      "title": "Milk",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "Grade 'A' Pasteurized Milk Ordinance",
+      "title": "PMO, current revision",
+      "owner": "FDA / US Public Health Service",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "FDA Food Code 2026, 3-202.11, 3-202.14",
+      "title": "Receiving temperature; pasteurized milk",
+      "owner": "FDA",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    }
+  ],
+  "source": "KFS/foods.yaml",
+  "source_sha256": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+  "type_name": "Food Specification",
+  "uri": "kf:spec:kfs-4101",
+  "data": {
+    "concepts": [
+      "kf:concept:milk"
+    ],
+    "attributes": [
+      {
+        "key": "fat",
+        "label": "Fat level",
+        "values": "whole | reduced fat 2% | fat free"
+      },
+      {
+        "key": "lactose_free",
+        "label": "Lactose free",
+        "values": "yes | no"
+      },
+      {
+        "key": "heat",
+        "label": "Heat treatment",
+        "values": "pasteurized | ultra-pasteurized"
+      },
+      {
+        "key": "pack",
+        "label": "Container",
+        "values": "size"
+      }
+    ],
+    "configurations": [
+      {
+        "id": "KFS-4101-0001",
+        "config_no": "0001",
+        "values": {
+          "fat": "whole",
+          "lactose_free": "no",
+          "heat": "pasteurized",
+          "pack": "1 gal"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-4101-0002",
+        "config_no": "0002",
+        "values": {
+          "fat": "reduced fat 2%",
+          "lactose_free": "no",
+          "heat": "pasteurized",
+          "pack": "1 gal"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-4101-0003",
+        "config_no": "0003",
+        "values": {
+          "fat": "fat free",
+          "lactose_free": "no",
+          "heat": "pasteurized",
+          "pack": "8 fl oz carton"
+        },
+        "status": "DRAFT"
+      },
+      {
+        "id": "KFS-4101-0004",
+        "config_no": "0004",
+        "values": {
+          "fat": "reduced fat 2%",
+          "lactose_free": "yes",
+          "heat": "ultra-pasteurized",
+          "pack": "0.5 gal"
+        },
+        "status": "DRAFT"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "characteristic": "Identity",
+        "requirement": "Conforms to the standard of identity for milk and to the nutrient-content rules for its fat level.",
+        "criticality": "major",
+        "method": "Label review",
+        "source": "21 CFR 131.110",
+        "basis": "S"
+      },
+      {
+        "id": "R2",
+        "characteristic": "Grade A and pasteurization",
+        "requirement": "Grade A, pasteurized as the PMO requires, from a plant on the interstate milk shippers list.",
+        "criticality": "safety",
+        "method": "Label and plant code check",
+        "source": "Grade 'A' Pasteurized Milk Ordinance",
+        "basis": "S"
+      },
+      {
+        "id": "R3",
+        "characteristic": "Temperature at receipt",
+        "requirement": "45 °F (7 °C) or below, and cooled to 41 °F (5 °C) or below within 4 hours.",
+        "criticality": "safety",
+        "method": "KTM-3001",
+        "source": "FDA Food Code 2026, 3-202.11",
+        "basis": "S"
+      },
+      {
+        "id": "R4",
+        "characteristic": "Code date",
+        "requirement": "At least 7 days remaining at receipt.",
+        "criticality": "major",
+        "method": "Inspection at receiving (KPS-1101)",
+        "source": "KFF",
+        "basis": "P"
+      }
+    ],
+    "allergen": {
+      "intrinsic": [
+        "milk"
+      ],
+      "config_dependent": [],
+      "notes": [
+        "Lactose-free milk is milk. Its milk class is AX-C."
+      ]
+    },
+    "qualification_dataset": "KQD-4101"
+  }
+}

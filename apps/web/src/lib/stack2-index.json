@@ -1,0 +1,4694 @@
+[
+  {
+    "id": "KSP-0001",
+    "title": "Specification System and Document Control",
+    "family": "Standard Practice",
+    "summary": "Defines the Knowing Food Foundation (KFF) document types, their identifiers, revision and change control, status lifecycle, required content, requirement language and precedence. Every other KFF document obeys this one.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Document types"
+      },
+      {
+        "id": "section-3",
+        "title": "Identifiers"
+      },
+      {
+        "id": "section-4",
+        "title": "Revision and change control"
+      },
+      {
+        "id": "section-5",
+        "title": "Binding"
+      },
+      {
+        "id": "section-6",
+        "title": "Content rules"
+      },
+      {
+        "id": "section-7",
+        "title": "Precedence"
+      },
+      {
+        "id": "section-8",
+        "title": "Publication and licence"
+      },
+      {
+        "id": "section-9",
+        "title": "Patent policy"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance criteria for implementers"
+      },
+      {
+        "id": "section-11",
+        "title": "Notes"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0003",
+      "KSP-0004"
+    ],
+    "uri": "kf:spec:ksp-0001",
+    "source": "src/KSP/KSP-0001.md",
+    "sourceHash": "80c58d921fb86720c086580010e0f29b0ebdee26b605a957859a64578cccce36",
+    "textHash": "a1acff8a4146bc37b9fa9aa4ac0ce9ac5b2d9499b2dce9b438f3edb0339962b8"
+  },
+  {
+    "id": "KSP-0002",
+    "title": "Statistical Basis, Sampling and Acceptance",
+    "family": "Standard Practice",
+    "summary": "Defines the basis tags attached to every KFF value and claim, the populations they refer to, the minimum data behind each basis, zero-failure sampling plans, the treatment of results below the quantitation limit, and the rules for qualification, surveillance and loss of basis.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Basis tags"
+      },
+      {
+        "id": "section-3",
+        "title": "Populations and units"
+      },
+      {
+        "id": "section-4",
+        "title": "Minimum data"
+      },
+      {
+        "id": "section-5",
+        "title": "Zero-failure plans"
+      },
+      {
+        "id": "section-6",
+        "title": "Results below the quantitation limit"
+      },
+      {
+        "id": "section-7",
+        "title": "Parametric methods"
+      },
+      {
+        "id": "section-8",
+        "title": "Characteristics that sampling cannot verify"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification, surveillance and loss of basis"
+      },
+      {
+        "id": "section-10",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-11",
+        "title": "Acceptance criteria for implementers"
+      },
+      {
+        "id": "section-12",
+        "title": "Notes"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KHB-0001"
+    ],
+    "uri": "kf:spec:ksp-0002",
+    "source": "src/KSP/KSP-0002.md",
+    "sourceHash": "1102380a36ddb10f1f1e085b087af9b679f46131ec31524cf7c9944402113397",
+    "textHash": "b969b525fb3f785076b6e39020d01a69fe7acc7d843d8d966cbfb17b000a3640"
+  },
+  {
+    "id": "KSP-0003",
+    "title": "Pedigree, Sources and Data Rights",
+    "family": "Standard Practice",
+    "summary": "Requires that every specification, requirement, handbook value and claim carry a pedigree: where it came from, under what rights, how it was derived and who reviewed it. Fixes the rights tiers, the derivation vocabulary and the rule that a model inference never supports a safety-critical value.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Rights tiers"
+      },
+      {
+        "id": "section-3",
+        "title": "Pedigree record"
+      },
+      {
+        "id": "section-4",
+        "title": "Derivation"
+      },
+      {
+        "id": "section-5",
+        "title": "Verification state of a cited fact"
+      },
+      {
+        "id": "section-6",
+        "title": "No silent upgrades"
+      },
+      {
+        "id": "section-7",
+        "title": "Citation form"
+      },
+      {
+        "id": "section-8",
+        "title": "Acceptance criteria for implementers"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0001"
+    ],
+    "uri": "kf:spec:ksp-0003",
+    "source": "src/KSP/KSP-0003.md",
+    "sourceHash": "3f231e23d270c3b4adc608794db6c74897e7798b6914e629a5cbce6a663ce1c3",
+    "textHash": "1925b8c189d89fc15252b28f24c1fafa2ac66c12266be36ca569c98d64008077"
+  },
+  {
+    "id": "KSP-0004",
+    "title": "Conformance, Qualification and Equivalency",
+    "family": "Standard Practice",
+    "summary": "Defines how a product is shown to conform to a KFS configuration and how a site is shown to be qualified for a KPS; the four conformance levels; the shared qualification dataset and the equivalency program for a new supplier; the content of KQP, KQM, KQD, KCC and KFA records; and the triggers that suspend a qualification.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Separation of roles"
+      },
+      {
+        "id": "section-3",
+        "title": "Conformance levels"
+      },
+      {
+        "id": "section-4",
+        "title": "KQP, the qualified products list"
+      },
+      {
+        "id": "section-5",
+        "title": "KQM, qualified sites and lines"
+      },
+      {
+        "id": "section-6",
+        "title": "KQD, the shared qualification dataset"
+      },
+      {
+        "id": "section-7",
+        "title": "KCC, certificate of conformance"
+      },
+      {
+        "id": "section-8",
+        "title": "Re-qualification triggers"
+      },
+      {
+        "id": "section-9",
+        "title": "KFA, first article report"
+      },
+      {
+        "id": "section-10",
+        "title": "Claim language"
+      },
+      {
+        "id": "section-11",
+        "title": "Acceptance criteria for implementers"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0002",
+      "KSP-0005",
+      "KAS-0000"
+    ],
+    "uri": "kf:spec:ksp-0004",
+    "source": "src/KSP/KSP-0004.md",
+    "sourceHash": "7d20346c37e8f495a979a8164a40bcf0c168829e1ebbb23ce4efd0d0c499d705",
+    "textHash": "987fdca591f456d5f3a0bf15edb41bdc3ebf997e05a401457c11fc703ee4d7fb"
+  },
+  {
+    "id": "KSP-0005",
+    "title": "Nonconformance and Review Board",
+    "family": "Standard Practice",
+    "summary": "Defines the nonconformance report (KNC), the permitted dispositions, the rule that a nonconformance on a safety characteristic can never be accepted as-is, the composition and authority of the Review Board, and the links to recalls and to suspension of qualifications.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "When a KNC is opened"
+      },
+      {
+        "id": "section-3",
+        "title": "Content of a KNC"
+      },
+      {
+        "id": "section-4",
+        "title": "Dispositions"
+      },
+      {
+        "id": "section-5",
+        "title": "Review Board"
+      },
+      {
+        "id": "section-6",
+        "title": "Time limits"
+      },
+      {
+        "id": "section-7",
+        "title": "Links"
+      },
+      {
+        "id": "section-8",
+        "title": "Acceptance criteria for implementers"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0001",
+      "KSP-0004"
+    ],
+    "uri": "kf:spec:ksp-0005",
+    "source": "src/KSP/KSP-0005.md",
+    "sourceHash": "c3c0af17f1d8a262469b7f9adbae6dc396e6cce64cb4a945e7a8ea54f7e1c79e",
+    "textHash": "6d20bca999988de5ea74a2b507907f1d3ccd50991dab57398730f041206a5be5"
+  },
+  {
+    "id": "KSP-0006",
+    "title": "Recipe Graph Binding and State Propagation",
+    "family": "Standard Practice",
+    "summary": "Defines how a recipe graph binds to KFF specifications and what an implementation must report at each node for allergen class, texture, nutrition, yield and lethality. It states required outcomes and test vectors. It does not prescribe an evaluation method.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "The recipe model"
+      },
+      {
+        "id": "section-3",
+        "title": "Binding fields"
+      },
+      {
+        "id": "section-4",
+        "title": "Allergen class at a node"
+      },
+      {
+        "id": "section-5",
+        "title": "Other states"
+      },
+      {
+        "id": "section-6",
+        "title": "Mapping to four-state engines"
+      },
+      {
+        "id": "section-7",
+        "title": "Records from a run"
+      },
+      {
+        "id": "section-8",
+        "title": "Test vectors"
+      },
+      {
+        "id": "section-9",
+        "title": "Acceptance criteria for implementers"
+      },
+      {
+        "id": "section-10",
+        "title": "Notes"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0001",
+      "KSP-0003",
+      "KAS-0000",
+      "KHB-0001"
+    ],
+    "uri": "kf:spec:ksp-0006",
+    "source": "src/KSP/KSP-0006.md",
+    "sourceHash": "486dc4bfa9da3383f5863b18d58a5f686357db3ac1e43312d334da65610ed2a5",
+    "textHash": "c66e2ee43677d0204ba6ea424766936905e7d59866e949809e707b656a8ef8fe"
+  },
+  {
+    "id": "KAS-0000",
+    "title": "Allergen Specification Framework",
+    "family": "Allergen Specification",
+    "summary": "Defines the allergen classes KFF uses for products, process outputs and servings; the evidence each class requires; the reference-dose basis and action-level computation; the test, sampling and qualification requirements for the tested classes; what testing cannot establish; and the limits on claim language. KAS-0001 to KAS-0015 apply it to each allergen.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definitions"
+      },
+      {
+        "id": "section-3",
+        "title": "Classes"
+      },
+      {
+        "id": "section-4",
+        "title": "Evidence required"
+      },
+      {
+        "id": "section-5",
+        "title": "Basis"
+      },
+      {
+        "id": "section-6",
+        "title": "Methods"
+      },
+      {
+        "id": "section-7",
+        "title": "Sampling for the tested classes"
+      },
+      {
+        "id": "section-8",
+        "title": "What testing cannot establish"
+      },
+      {
+        "id": "section-9",
+        "title": "Re-qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Claim language"
+      },
+      {
+        "id": "section-11",
+        "title": "How this specification exceeds current US requirements"
+      },
+      {
+        "id": "section-12",
+        "title": "Open items for expert review"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0002",
+      "KSP-0003",
+      "KSP-0004",
+      "KSP-0006",
+      "KHB-0001"
+    ],
+    "uri": "kf:spec:kas-0000",
+    "source": "src/KAS/KAS-0000.md",
+    "sourceHash": "f352cd8dde9cd5fee289e55b13684123cae3f21f4a3e12ff2e1ff39a2752fcb5",
+    "textHash": "0494514c8891076a1842dd70ee84a0d7162547b2cc6885d799a512fd20ff8867"
+  },
+  {
+    "id": "KAS-0001",
+    "title": "Peanut",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to peanut: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7001",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0001",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "afe82c9f30daa03483959f91eaf8bc0fadee39856fddbcb21df529c4faa5bd83"
+  },
+  {
+    "id": "KAS-0002",
+    "title": "Tree nuts",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to tree nuts: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7002",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0002",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "885795be3e1b12f50d6355a217c5f4da07faa23a37783a377d3700d7f682a0f1"
+  },
+  {
+    "id": "KAS-0003",
+    "title": "Milk",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to milk: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7003",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0003",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "5cac897da728db413475582d97c1de34dc7c10df604a14cb248fed8d6fc6d01b"
+  },
+  {
+    "id": "KAS-0004",
+    "title": "Egg",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to egg: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7004",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0004",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "0c38a2c07cdeb3f4f7ccc888f9eec0f2f1806430d0bc9231ea4b50c2ef25379d"
+  },
+  {
+    "id": "KAS-0005",
+    "title": "Wheat",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to wheat: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7005",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0005",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "ab7cd4ac741fa715f1d7adfc164d037ec6e918d37dc86cd36a7ebc4d7abb9f11"
+  },
+  {
+    "id": "KAS-0006",
+    "title": "Soy",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to soy: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7006",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0006",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "a8294ff0ca1ec60d1014536299cb1ec76da267915d66d471319dd778b56937d8"
+  },
+  {
+    "id": "KAS-0007",
+    "title": "Fish",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to fish: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7007",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0007",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "0ab0fcd9999e65c0c38aabcd7109f1d640d19445a17795b6666f9861694ceb54"
+  },
+  {
+    "id": "KAS-0008",
+    "title": "Crustacean shellfish",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to crustacean shellfish: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7008",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0008",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "db5c874a50647b146885864739e735ea82c6cbe32af30fa844ed7186d4f05811"
+  },
+  {
+    "id": "KAS-0009",
+    "title": "Sesame",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to sesame: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7009",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0009",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "340f9c8212cb5504c3a074d55fca77f6a6790602821fe6e328694092251c79aa"
+  },
+  {
+    "id": "KAS-0010",
+    "title": "Gluten",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to gluten: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7010",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0010",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "e6431e10956c843d069aef989223958c9ce9e08d68bdeb39996a5a1d84c7b303"
+  },
+  {
+    "id": "KAS-0011",
+    "title": "Sulfites",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to sulfites: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7011",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0011",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "2496f5f8a465ea4a06be49fde3625103f05eb4d020014cafac7f283c22c77d0f"
+  },
+  {
+    "id": "KAS-0012",
+    "title": "Mustard",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to mustard: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7012",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0012",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "ad878427b3e80635efb9bb865e94021324b1a324107f41d9f929cdc90406ea8e"
+  },
+  {
+    "id": "KAS-0013",
+    "title": "Celery",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to celery: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7013",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0013",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "1741a437ae5a98d74ee986aa0d3856bea1cab91b53590b7074de099700885e45"
+  },
+  {
+    "id": "KAS-0014",
+    "title": "Lupin",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to lupin: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7014",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0014",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "222d8b5c892ce87279a5c7ddff5a134dfc56d33ff38901013ce895680596012b"
+  },
+  {
+    "id": "KAS-0015",
+    "title": "Molluscs",
+    "family": "Allergen Specification",
+    "summary": "Applies the allergen framework to molluscs: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Definition"
+      },
+      {
+        "id": "section-3",
+        "title": "Sources"
+      },
+      {
+        "id": "section-4",
+        "title": "Basis and action level"
+      },
+      {
+        "id": "section-5",
+        "title": "Class rules"
+      },
+      {
+        "id": "section-6",
+        "title": "Method"
+      },
+      {
+        "id": "section-7",
+        "title": "Particulate designation"
+      },
+      {
+        "id": "section-8",
+        "title": "Matrix and method notes"
+      },
+      {
+        "id": "section-9",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KAS-0000",
+      "KTM-7015",
+      "KHB-0001",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kas-0015",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "ff41586a72f9a1963f9c7e6af7154d42ab31f49dddbd1ab6f8c6b83e4910bc0f"
+  },
+  {
+    "id": "KFS-1101",
+    "title": "Flour, Wheat",
+    "family": "Food Specification",
+    "summary": "Milled wheat flour for baking and general kitchen use, as defined by the federal standards of identity.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-1101-0001",
+      "KFS-1101-0002",
+      "KFS-1101-0003",
+      "KFS-1101-0004"
+    ],
+    "refs": [],
+    "uri": "kf:spec:kfs-1101",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "435e53482f66fc0fee7602abecd2756df73c78ded60fae37284838ab1b9f5603"
+  },
+  {
+    "id": "KFS-1201",
+    "title": "Rice, Milled, Long Grain",
+    "family": "Food Specification",
+    "summary": "Long-grain rice, white, parboiled or brown, graded under the US standards for rice.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-1201-0001",
+      "KFS-1201-0002",
+      "KFS-1201-0003",
+      "KFS-1201-0004"
+    ],
+    "refs": [],
+    "uri": "kf:spec:kfs-1201",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "d5879d6eb39afff141a3f7ae9cbdcfee31849f5b2e576dad2ae217c9e2ccdc19"
+  },
+  {
+    "id": "KFS-1301",
+    "title": "Bread, Sliced, Sandwich",
+    "family": "Food Specification",
+    "summary": "Sliced pan bread for sandwiches and toast, white or whole wheat. Optional ingredients that carry allergens are configuration attributes.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-1301-0001",
+      "KFS-1301-0002",
+      "KFS-1301-0003",
+      "KFS-1301-0004"
+    ],
+    "refs": [],
+    "uri": "kf:spec:kfs-1301",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "6982c3d2cf137d9a14785ddff894db0278ab71c8f56f17f56f776723986b835a"
+  },
+  {
+    "id": "KFS-2101",
+    "title": "Tomatoes, Canned, Diced",
+    "family": "Food Specification",
+    "summary": "Diced tomatoes packed in juice or puree in hermetically sealed containers for foodservice.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-2101-0001",
+      "KFS-2101-0002",
+      "KFS-2101-0003",
+      "KFS-2101-0004"
+    ],
+    "refs": [
+      "KTM-2001",
+      "KTM-2002"
+    ],
+    "uri": "kf:spec:kfs-2101",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "e668999f57e5fab5c584c809a6784f6211bbbc4ffb66a2a0bf855cb6aca0a2d4"
+  },
+  {
+    "id": "KFS-2201",
+    "title": "Green Beans, Cut, Frozen",
+    "family": "Food Specification",
+    "summary": "Individually quick-frozen green beans for cooking, graded under the US grade standards.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-2201-0001",
+      "KFS-2201-0002",
+      "KFS-2201-0003",
+      "KFS-2201-0004"
+    ],
+    "refs": [],
+    "uri": "kf:spec:kfs-2201",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "ce3f5db9d041215d59eb02e039178e696404a65a22de6a0f8a779dfc06cb5b0b"
+  },
+  {
+    "id": "KFS-3101",
+    "title": "Chicken Breast, Boneless, Skinless",
+    "family": "Food Specification",
+    "summary": "Raw boneless, skinless chicken breast portions. Added solution is a configuration attribute, because it changes yield, sodium and allergen content.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-3101-0001",
+      "KFS-3101-0002",
+      "KFS-3101-0003",
+      "KFS-3101-0004"
+    ],
+    "refs": [
+      "KTM-2001",
+      "KTM-2002",
+      "KTM-5001"
+    ],
+    "uri": "kf:spec:kfs-3101",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "e651dcb6d096fef1f3155998694641e4730c9562cdeacba62291f4428a4cdd2e"
+  },
+  {
+    "id": "KFS-3201",
+    "title": "Beef, Ground",
+    "family": "Food Specification",
+    "summary": "Ground beef as defined by the federal standard, by lean point, in bulk or patties.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-3201-0001",
+      "KFS-3201-0002",
+      "KFS-3201-0003",
+      "KFS-3201-0004"
+    ],
+    "refs": [
+      "KTM-5002",
+      "KTM-2002"
+    ],
+    "uri": "kf:spec:kfs-3201",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "8a3ca0b80d394ba9766d53fdc68b74ef027814bd132099c1a5ed8f6addafc008"
+  },
+  {
+    "id": "KFS-4101",
+    "title": "Milk, Fluid, Pasteurized",
+    "family": "Food Specification",
+    "summary": "Grade A pasteurized fluid cow's milk by fat level and container.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-4101-0001",
+      "KFS-4101-0002",
+      "KFS-4101-0003",
+      "KFS-4101-0004"
+    ],
+    "refs": [],
+    "uri": "kf:spec:kfs-4101",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "6922c5d61967dd06be86736809ba025ebf41a7b672c3851b15924a7729bded3c"
+  },
+  {
+    "id": "KFS-4201",
+    "title": "Eggs, Shell",
+    "family": "Food Specification",
+    "summary": "Chicken shell eggs by grade, weight class and in-shell pasteurization.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-4201-0001",
+      "KFS-4201-0002",
+      "KFS-4201-0003",
+      "KFS-4201-0004"
+    ],
+    "refs": [],
+    "uri": "kf:spec:kfs-4201",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "61846bc05ae267fde9ce3d95b7717c39ce85a89b7c3e00bb7e8b1e20b3aa128d"
+  },
+  {
+    "id": "KFS-5101",
+    "title": "Oil, Vegetable, Frying",
+    "family": "Food Specification",
+    "summary": "Refined, bleached and deodorized vegetable oil for deep-frying, by botanical source and additives.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Classification and attributes"
+      },
+      {
+        "id": "section-4",
+        "title": "Configuration table"
+      },
+      {
+        "id": "section-5",
+        "title": "Requirements"
+      },
+      {
+        "id": "section-6",
+        "title": "Allergen requirement"
+      },
+      {
+        "id": "section-7",
+        "title": "Quality assurance and acceptance"
+      },
+      {
+        "id": "section-8",
+        "title": "Conformance and equivalence"
+      },
+      {
+        "id": "section-9",
+        "title": "Notes"
+      }
+    ],
+    "configs": [
+      "KFS-5101-0001",
+      "KFS-5101-0002",
+      "KFS-5101-0003",
+      "KFS-5101-0004"
+    ],
+    "refs": [
+      "KAS-0006"
+    ],
+    "uri": "kf:spec:kfs-5101",
+    "source": "KFS/foods.yaml",
+    "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
+    "textHash": "d5df76558eb096e8187cd3c080c2c4a6e9d5d0d088348daf835dfb5708acbb28"
+  },
+  {
+    "id": "KPS-1101",
+    "title": "Receiving and Lot Capture",
+    "family": "Process Specification",
+    "summary": "Receiving of food against a KFS configuration: identity, label, lot, temperature and condition are checked and recorded before the food enters storage.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0004",
+      "KTM-3001"
+    ],
+    "uri": "kf:spec:kps-1101",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "942d7bc746052845432317cfd1046bba88ce42f2bd30f7046e2438645bd9a93f"
+  },
+  {
+    "id": "KPS-1201",
+    "title": "Thawing",
+    "family": "Process Specification",
+    "summary": "Controlled thawing of frozen food that needs temperature control.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-3001"
+    ],
+    "uri": "kf:spec:kps-1201",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "af89bb2984db8fd75b36a8bfebf94272c131bea9427e334132382f31a8e6fa5a"
+  },
+  {
+    "id": "KPS-2101",
+    "title": "Produce Washing",
+    "family": "Process Specification",
+    "summary": "Washing of whole raw fruits and vegetables before cutting, combining, cooking or serving.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [],
+    "uri": "kf:spec:kps-2101",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "a434074763f83cc3c119096344e02eafe4c81c3648b3b0296eea02f128fdfac2"
+  },
+  {
+    "id": "KPS-3101",
+    "title": "Cook to Lethality",
+    "family": "Process Specification",
+    "summary": "Cooking of raw animal foods and of plant foods for hot holding to the internal temperature and time that the Food Code requires for the food's class.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-3001",
+      "KTM-2003"
+    ],
+    "uri": "kf:spec:kps-3101",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "15471cb6f60e21e1efffd2f868a5f783eccbce769659df6f6ed910de4e6cc4ec"
+  },
+  {
+    "id": "KPS-4101",
+    "title": "Deep-Fry",
+    "family": "Process Specification",
+    "summary": "Deep-frying in oil, in two classes: dedicated oil reserved for foods on an allergen allow-list, and shared oil.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KPS-3101",
+      "KPS-8101",
+      "KFS-5101",
+      "KTM-3001"
+    ],
+    "uri": "kf:spec:kps-4101",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "cde27a03872600a29f5b7f56db57eeac6a7bb1084775004510d2071b8b2fd972"
+  },
+  {
+    "id": "KPS-5101",
+    "title": "Cooling of Cooked Food",
+    "family": "Process Specification",
+    "summary": "Two-stage cooling of cooked food that needs temperature control, and cooling of food prepared from ambient ingredients.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-3001"
+    ],
+    "uri": "kf:spec:kps-5101",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "f6596ab3257078ea56c21a2b0c6dba754a324bc06ec0f4fed90408c8a5fe7dd4"
+  },
+  {
+    "id": "KPS-5201",
+    "title": "Hot Holding",
+    "family": "Process Specification",
+    "summary": "Holding of cooked food hot for service.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-3001"
+    ],
+    "uri": "kf:spec:kps-5201",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "828c38cc7e64faf9abb1c8193ba02b88cd0cce7d5b62335df6d3d7184bfe7ec3"
+  },
+  {
+    "id": "KPS-5202",
+    "title": "Cold Holding and Date Marking",
+    "family": "Process Specification",
+    "summary": "Refrigerated holding of food that needs temperature control, with date marking of ready-to-eat food.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-3001"
+    ],
+    "uri": "kf:spec:kps-5202",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "27bbc0fc38dec7822e040910cbd83c63e205300b688c027185cc718babd7d362"
+  },
+  {
+    "id": "KPS-5301",
+    "title": "Reheating for Hot Holding",
+    "family": "Process Specification",
+    "summary": "Reheating of cooked and cooled food, and of commercially processed ready-to-eat food, for hot holding.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-3001"
+    ],
+    "uri": "kf:spec:kps-5301",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "1feabc16329e143a650906273e32d5fc72d0e0b107ffccb0d7342a4325219073"
+  },
+  {
+    "id": "KPS-6204",
+    "title": "Purée to IDDSI Level 4",
+    "family": "Process Specification",
+    "summary": "Production of puréed food that meets IDDSI Level 4, verified on every batch by the IDDSI tests.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-4002",
+      "KTM-3001",
+      "KPS-8101"
+    ],
+    "uri": "kf:spec:kps-6204",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "a573cbc314e9d019728071a18b2098ffc8c627659602682f5aaa7d9fad2b0bc0"
+  },
+  {
+    "id": "KPS-6205",
+    "title": "Mince and Moisten to IDDSI Level 5",
+    "family": "Process Specification",
+    "summary": "Production of minced and moist food that meets IDDSI Level 5, verified on every batch.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-4002",
+      "KPS-8101"
+    ],
+    "uri": "kf:spec:kps-6205",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "ccab46cb0d1a2d02957a053ede9128642c6f08c8028c20d5aac130953752b390"
+  },
+  {
+    "id": "KPS-6301",
+    "title": "Thicken Liquids to an IDDSI Level",
+    "family": "Process Specification",
+    "summary": "Preparation of thickened drinks at IDDSI Levels 1 to 4, verified by the IDDSI Flow Test.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-4001"
+    ],
+    "uri": "kf:spec:kps-6301",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "b5f4a25f29d236061e7f370a0edf764a45e8e4b0db241f7bf666364b02029848"
+  },
+  {
+    "id": "KPS-7101",
+    "title": "Allergen-Controlled Tray Assembly and Service",
+    "family": "Process Specification",
+    "summary": "Assembly and delivery of a meal for a named person with an allergy order, so that the served plate is the plate that was planned.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0006",
+      "KPS-8101"
+    ],
+    "uri": "kf:spec:kps-7101",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "1698eb1e9a488f19492c292d2968c25b95f64504c56b80e595f0480387a3841d"
+  },
+  {
+    "id": "KPS-8101",
+    "title": "Allergen Changeover Cleaning",
+    "family": "Process Specification",
+    "summary": "Cleaning of equipment and surfaces between a food that contains an allergen and one that does not, validated once and verified at each use.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-1002",
+      "KTM-7301"
+    ],
+    "uri": "kf:spec:kps-8101",
+    "source": "KPS/processes.yaml",
+    "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
+    "textHash": "0be5b7f70c7032ddd5757c4568f57cf3e9407e05836daff3888b4a146864bbb7"
+  },
+  {
+    "id": "KTM-0001",
+    "title": "General Requirements for Test Methods and Laboratories",
+    "family": "Test Method",
+    "summary": "States what every KTM contains, who may run it, how a method is validated and adopted, and how results are reported so that they can be used in a KFF claim.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0002",
+      "KSP-0003"
+    ],
+    "uri": "kf:spec:ktm-0001",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "e531c445603a044fd27e7ae26dc6077ad75879a07125c90b82d719e29bdcdc3d"
+  },
+  {
+    "id": "KTM-1001",
+    "title": "Serving-Level Sampling and Whole-Serving Homogenization",
+    "family": "Test Method",
+    "summary": "Defines how one serving is taken, sealed, transported and reduced to a homogeneous test material so that a result describes the whole serving.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0002",
+      "KAS-0000"
+    ],
+    "uri": "kf:spec:ktm-1001",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "f0c7c877e8f740cefe07a2a563f3b6db6fd52564673ea18f9f21dc31e6b5d259"
+  },
+  {
+    "id": "KTM-1002",
+    "title": "Surface Sampling for Allergen Residue",
+    "family": "Test Method",
+    "summary": "Defines swab sampling of food-contact surfaces for validation and verification of allergen changeover cleaning.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KPS-8101",
+      "KTM-7301"
+    ],
+    "uri": "kf:spec:ktm-1002",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "b7d3b1244343446258c085ae8ff534403d980a0d4b649ff537ddd3ee0803b44e"
+  },
+  {
+    "id": "KTM-2001",
+    "title": "Net Weight, Drained Weight and Glaze",
+    "family": "Test Method",
+    "summary": "Adopts public procedures for checking the net contents of packaged food, the drained weight of food packed in liquid, and the net weight of glazed frozen food.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [],
+    "uri": "kf:spec:ktm-2001",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "3812dd2f1cf332a35ea15976fe9d759145f3ea77cfaf88f1704f1d50461b4ac0"
+  },
+  {
+    "id": "KTM-2002",
+    "title": "Portion Weight and Piece Size",
+    "family": "Test Method",
+    "summary": "Defines how portion weight, count per unit of weight and cut dimensions are checked against a KFS configuration.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [],
+    "uri": "kf:spec:ktm-2002",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "5a1fe6a00bbfa2c46d887f3bdf2a6add5cb8aa74469696557dce74df9f9259ee"
+  },
+  {
+    "id": "KTM-2003",
+    "title": "Cooking Yield",
+    "family": "Test Method",
+    "summary": "Defines how as-purchased, edible-portion and cooked yields are measured at a site so that they can enter the handbook with a stated basis.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0001"
+    ],
+    "uri": "kf:spec:ktm-2003",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "5297942fa780509a271030b05277c59df7b42eeffe02b568e5687fef04254667"
+  },
+  {
+    "id": "KTM-3001",
+    "title": "Product Temperature Measurement and Thermometer Verification",
+    "family": "Test Method",
+    "summary": "Defines how internal food temperature is measured for cooking, cooling, holding and receiving, and how the thermometer is verified.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [],
+    "uri": "kf:spec:ktm-3001",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "0d2dab52efe6e2ecf28cc94ceb4a9ca257ff6450dc7e98e7c50e30f2497acc97"
+  },
+  {
+    "id": "KTM-4001",
+    "title": "IDDSI Flow Test for Liquids (Adopted by Reference)",
+    "family": "Test Method",
+    "summary": "Adopts the IDDSI Flow Test for classifying drinks and liquidised foods at IDDSI Levels 0 to 4. The IDDSI procedure and criteria are referenced and not restated.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KPS-6301"
+    ],
+    "uri": "kf:spec:ktm-4001",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "61e5b133cceecfe8b3fa7d7119597fcf7c8bbed12b04423bfd7a7aee9836f108"
+  },
+  {
+    "id": "KTM-4002",
+    "title": "IDDSI Food Texture Tests (Adopted by Reference)",
+    "family": "Test Method",
+    "summary": "Adopts the IDDSI fork drip, spoon tilt, fork pressure and particle-size tests for foods at IDDSI Levels 3 to 7. The IDDSI procedures and criteria are referenced and not restated.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KPS-6204",
+      "KPS-6205"
+    ],
+    "uri": "kf:spec:ktm-4002",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "daedd0e124eed73cb30d70e4224e41c125d1c018ceac22a19c60a5a693788f29"
+  },
+  {
+    "id": "KTM-5001",
+    "title": "Added Solution and Retained Water in Meat and Poultry",
+    "family": "Test Method",
+    "summary": "Defines how the added-solution percentage of a meat or poultry product is established for a KFS configuration. The basis is the label declaration, with screening checks. No validated quantitative KFF method exists yet.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-2003"
+    ],
+    "uri": "kf:spec:ktm-5001",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "150eb8fe4106bbb068bfd9631166e4a17f2b8aad5806805793f42394fb7df5c9"
+  },
+  {
+    "id": "KTM-5002",
+    "title": "Fat Content of Ground Meat",
+    "family": "Test Method",
+    "summary": "Adopts a public laboratory method for total fat in ground meat and defines how a lean-point configuration is verified.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [],
+    "uri": "kf:spec:ktm-5002",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "4b0e2bba34f71db986be91f993b0211c636159c02343461e43cee6af1ed6897a"
+  },
+  {
+    "id": "KTM-7000",
+    "title": "General Requirements for Quantitative Allergen Immunoassays",
+    "family": "Test Method",
+    "summary": "States the rules common to the per-allergen ELISA methods KTM-7001 to KTM-7015: kit selection, validation in the matrix, unit basis, controls and reporting.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-0001",
+      "KTM-1001",
+      "KAS-0000"
+    ],
+    "uri": "kf:spec:ktm-7000",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "6b543b9ee28339a641c58a0c8b5f0fe47353d7cdebe736565c584e74ef725aa9"
+  },
+  {
+    "id": "KTM-7001",
+    "title": "Peanut: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for peanut claims under KAS-0001: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0001",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7001",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "1b1310988fc1f378f5388273a9cb63a4b9fed8e1d8baef95541e5738fdfd215b"
+  },
+  {
+    "id": "KTM-7002",
+    "title": "Tree nuts: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for tree nuts claims under KAS-0002: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0002",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7002",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "38ba1d0f522bee4a926a0b82bd69d844da219928aa345478a4ec6f30757769d2"
+  },
+  {
+    "id": "KTM-7003",
+    "title": "Milk: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for milk claims under KAS-0003: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0003",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7003",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "c1c9d93dd97634235b2e58b2f70df14a7ab59fa5243e924a731c072be61d553c"
+  },
+  {
+    "id": "KTM-7004",
+    "title": "Egg: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for egg claims under KAS-0004: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0004",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7004",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "e791a95794803149f9006c030b59e386fc95ad3ec2535cc54d22a29055b6c8bd"
+  },
+  {
+    "id": "KTM-7005",
+    "title": "Wheat: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for wheat claims under KAS-0005: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0005",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7005",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "6fa6427d603eadf0b8a1850ce3fc2122d32227d1a68fa153e7fbb2e91a6f11fe"
+  },
+  {
+    "id": "KTM-7006",
+    "title": "Soy: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for soy claims under KAS-0006: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0006",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7006",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "b3b6d875cf68609d503ccde738ddf3078d146ada10177d2b67d747134be00cf6"
+  },
+  {
+    "id": "KTM-7007",
+    "title": "Fish: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for fish claims under KAS-0007: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0007",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7007",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "19f15fbf3d52f9dfebd4c242556a5c83c0863bdc2afbe3f5e23d2a7af84bdc1c"
+  },
+  {
+    "id": "KTM-7008",
+    "title": "Crustacean shellfish: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for crustacean shellfish claims under KAS-0008: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0008",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7008",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "31a1f808c1de30d2f19c37e193ef52a39adc09e05b112abbe6359dee0922cb48"
+  },
+  {
+    "id": "KTM-7009",
+    "title": "Sesame: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for sesame claims under KAS-0009: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0009",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7009",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "981dcaebd79facb81579742e02911d3d0e962fc69bc3a0d80ecf3c8a517878ef"
+  },
+  {
+    "id": "KTM-7010",
+    "title": "Gluten: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for gluten claims under KAS-0010: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0010",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7010",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "566b78da3bc932fb98e2d5109a6498363585fd6382cdf81c161a83a38e9c6ffd"
+  },
+  {
+    "id": "KTM-7011",
+    "title": "Sulfites: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for sulfites claims under KAS-0011: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0011",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7011",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "5a19c51de93b948facb3a6fdda4998fb88bead7e94d5e0013a95addd1fb282df"
+  },
+  {
+    "id": "KTM-7012",
+    "title": "Mustard: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for mustard claims under KAS-0012: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0012",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7012",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "f79538e2db1c91b4f702a303820a20c5933ada9ea7b8b3706aa2b28e5db3c6f4"
+  },
+  {
+    "id": "KTM-7013",
+    "title": "Celery: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for celery claims under KAS-0013: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0013",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7013",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "5eda8d9dbbe7aab69c0b6a356ab658defaaa331face7eaf123e09442880f0503"
+  },
+  {
+    "id": "KTM-7014",
+    "title": "Lupin: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for lupin claims under KAS-0014: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0014",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7014",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "602d9b10b5f6c2dce3286c7445e6b0055a86c9eaef5a85bd8eb39a5b1fe7857f"
+  },
+  {
+    "id": "KTM-7015",
+    "title": "Molluscs: Quantitation at Serving Level",
+    "family": "Test Method",
+    "summary": "The primary method for molluscs claims under KAS-0015: principle, unit basis, reference material, performance requirement and limitations.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-8",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000",
+      "KTM-1001",
+      "KAS-0015",
+      "KTM-7201"
+    ],
+    "uri": "kf:spec:ktm-7015",
+    "source": "src/KAS/allergens.yaml",
+    "sourceHash": "b02908cf920f319bd75f9dad3cb2c70e9f50427037bd522479855698da21cfd1",
+    "textHash": "d8aceb0ea3d654e10d2d794b10d04f005f8ddbbf9ed35f91bb97c0a2ffdb3b48"
+  },
+  {
+    "id": "KTM-7101",
+    "title": "Competitive Immunoassay for Hydrolysed and Fermented Allergens",
+    "family": "Test Method",
+    "summary": "Defines the use of a competitive ELISA where the allergenic protein may be fragmented by hydrolysis or fermentation, as in soy sauce, beer, hydrolysed proteins and sourdough.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-7000"
+    ],
+    "uri": "kf:spec:ktm-7101",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "56c352fc468a29a60097e7ba62552dc285e78ed6c9776f46fd4f24d5cdea3711"
+  },
+  {
+    "id": "KTM-7201",
+    "title": "Multi-Allergen Confirmation by LC-MS/MS",
+    "family": "Test Method",
+    "summary": "Defines the use of liquid chromatography with tandem mass spectrometry to confirm or resolve immunoassay results and to quantify allergens for which no suitable immunoassay exists.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-0001"
+    ],
+    "uri": "kf:spec:ktm-7201",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "54f2ed7ecee88204fd208d66917118ee4e9d33188b97d559d1ab529fc5b7d6e6"
+  },
+  {
+    "id": "KTM-7301",
+    "title": "Lateral-Flow Device Screening",
+    "family": "Test Method",
+    "summary": "Defines the use of qualitative allergen-specific lateral-flow devices for on-site verification of cleaning and screening of rinse water and first product.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Principle"
+      },
+      {
+        "id": "section-3",
+        "title": "Analyte and unit basis"
+      },
+      {
+        "id": "section-4",
+        "title": "Apparatus and materials"
+      },
+      {
+        "id": "section-5",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-6",
+        "title": "Calculation"
+      },
+      {
+        "id": "section-7",
+        "title": "Reporting"
+      },
+      {
+        "id": "section-8",
+        "title": "Performance requirements"
+      },
+      {
+        "id": "section-9",
+        "title": "Limitations"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-1002",
+      "KPS-8101"
+    ],
+    "uri": "kf:spec:ktm-7301",
+    "source": "KTM/methods.yaml",
+    "sourceHash": "b0cfee60d4ed3b880ff5fab7969c7a9292f2ba55d61fd967cff8b4b97fafb6d1",
+    "textHash": "0f5601f92019f39effbdcb0e3ccc213d8b855d351279fcb6c2b283a40ec72927"
+  },
+  {
+    "id": "KKQ-0001",
+    "title": "General Requirements for Kitchen and Plant Qualification",
+    "family": "Kitchen/Plant Qualification",
+    "summary": "States what every station or site qualification requires: prerequisites, the audit, competency records, frequency, suspension and the records that prove it.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Prerequisites"
+      },
+      {
+        "id": "section-4",
+        "title": "Facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Equipment"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedures"
+      },
+      {
+        "id": "section-7",
+        "title": "Training and competency"
+      },
+      {
+        "id": "section-8",
+        "title": "Audit checklist"
+      },
+      {
+        "id": "section-9",
+        "title": "Verification testing"
+      },
+      {
+        "id": "section-10",
+        "title": "Frequency"
+      },
+      {
+        "id": "section-11",
+        "title": "Suspension"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0004",
+      "KSP-0005"
+    ],
+    "uri": "kf:spec:kkq-0001",
+    "source": "KKQ/qualifications.yaml",
+    "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+    "textHash": "7a3333a1592a0a1a2f87227faa02163c0f1f31789ec1029614ed7d20da6b1d71"
+  },
+  {
+    "id": "KKQ-4101",
+    "title": "Dedicated Fryer Station",
+    "family": "Kitchen/Plant Qualification",
+    "summary": "Qualifies a fryer, its oil and its utensils as reserved for an allow-list of foods, so that KPS-4101 Class D may be relied on for the allergens named.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Prerequisites"
+      },
+      {
+        "id": "section-4",
+        "title": "Facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Equipment"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedures"
+      },
+      {
+        "id": "section-7",
+        "title": "Training and competency"
+      },
+      {
+        "id": "section-8",
+        "title": "Audit checklist"
+      },
+      {
+        "id": "section-9",
+        "title": "Verification testing"
+      },
+      {
+        "id": "section-10",
+        "title": "Frequency"
+      },
+      {
+        "id": "section-11",
+        "title": "Suspension"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KKQ-0001",
+      "KPS-4101",
+      "KPS-8101",
+      "KFS-5101",
+      "KAS-0000",
+      "KTM-1001"
+    ],
+    "uri": "kf:spec:kkq-4101",
+    "source": "KKQ/qualifications.yaml",
+    "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+    "textHash": "eebddf7f21122d23f9edebe982b727b51d601c7b9a4dc6928b4c6b4155e5179e"
+  },
+  {
+    "id": "KKQ-6204",
+    "title": "Texture-Modified Food Production Station",
+    "family": "Kitchen/Plant Qualification",
+    "summary": "Qualifies a station and its staff to produce texture-modified foods and thickened liquids under KPS-6204, KPS-6205 and KPS-6301.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Prerequisites"
+      },
+      {
+        "id": "section-4",
+        "title": "Facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Equipment"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedures"
+      },
+      {
+        "id": "section-7",
+        "title": "Training and competency"
+      },
+      {
+        "id": "section-8",
+        "title": "Audit checklist"
+      },
+      {
+        "id": "section-9",
+        "title": "Verification testing"
+      },
+      {
+        "id": "section-10",
+        "title": "Frequency"
+      },
+      {
+        "id": "section-11",
+        "title": "Suspension"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KKQ-0001",
+      "KTM-4001",
+      "KTM-4002"
+    ],
+    "uri": "kf:spec:kkq-6204",
+    "source": "KKQ/qualifications.yaml",
+    "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+    "textHash": "fde3e492b8946cbd19702ffff1d409364d089862f69e87e823ab247a1f19416c"
+  },
+  {
+    "id": "KKQ-7101",
+    "title": "Allergen-Controlled Preparation and Service Line",
+    "family": "Kitchen/Plant Qualification",
+    "summary": "Qualifies a station and its staff to prepare and deliver meals for people with allergy orders under KPS-7101.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Prerequisites"
+      },
+      {
+        "id": "section-4",
+        "title": "Facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Equipment"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedures"
+      },
+      {
+        "id": "section-7",
+        "title": "Training and competency"
+      },
+      {
+        "id": "section-8",
+        "title": "Audit checklist"
+      },
+      {
+        "id": "section-9",
+        "title": "Verification testing"
+      },
+      {
+        "id": "section-10",
+        "title": "Frequency"
+      },
+      {
+        "id": "section-11",
+        "title": "Suspension"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KKQ-0001",
+      "KPS-7101",
+      "KPS-8101",
+      "KSP-0006"
+    ],
+    "uri": "kf:spec:kkq-7101",
+    "source": "KKQ/qualifications.yaml",
+    "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+    "textHash": "275df7436fcae3e1ca74a50a91ec1930bb7aee8fcf1c346388e3c8aa611391aa"
+  },
+  {
+    "id": "KKQ-8101",
+    "title": "Allergen Changeover Cleaning Programme",
+    "family": "Kitchen/Plant Qualification",
+    "summary": "Qualifies a site's changeover cleaning under KPS-8101 for named equipment and allergens, so that a recorded changeover may clear a station's allergen exposure.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Prerequisites"
+      },
+      {
+        "id": "section-4",
+        "title": "Facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Equipment"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedures"
+      },
+      {
+        "id": "section-7",
+        "title": "Training and competency"
+      },
+      {
+        "id": "section-8",
+        "title": "Audit checklist"
+      },
+      {
+        "id": "section-9",
+        "title": "Verification testing"
+      },
+      {
+        "id": "section-10",
+        "title": "Frequency"
+      },
+      {
+        "id": "section-11",
+        "title": "Suspension"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KKQ-0001",
+      "KPS-8101",
+      "KTM-1002",
+      "KTM-7301"
+    ],
+    "uri": "kf:spec:kkq-8101",
+    "source": "KKQ/qualifications.yaml",
+    "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
+    "textHash": "fb7e71cd18b87c83600e3e05c2a629155bb63b85e1e036a8fd9f8b1333219f7e"
+  },
+  {
+    "id": "KHB-0001",
+    "title": "Handbook, Volume I: Reference Values",
+    "family": "Handbook",
+    "summary": "The first volume of the KFF handbook. It holds the values other KFF documents design to: allergen reference doses and action levels, sample sizes, and thermal reference points, each with a basis tag and pedigree. It also states how a value is admitted. Yield and nutrient retention chapters are defined here and hold no values yet.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "General"
+      },
+      {
+        "id": "section-2",
+        "title": "Allergen reference doses and action levels"
+      },
+      {
+        "id": "section-3",
+        "title": "Zero-failure sample sizes"
+      },
+      {
+        "id": "section-4",
+        "title": "Thermal reference points"
+      },
+      {
+        "id": "section-5",
+        "title": "Yields"
+      },
+      {
+        "id": "section-6",
+        "title": "Nutrient retention"
+      },
+      {
+        "id": "section-7",
+        "title": "Cross-contact observations from the literature"
+      },
+      {
+        "id": "section-8",
+        "title": "Open items"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0002",
+      "KSP-0003",
+      "KAS-0000",
+      "KTM-2003"
+    ],
+    "uri": "kf:spec:khb-0001",
+    "source": "src/KHB/KHB-0001.md",
+    "sourceHash": "20e3a41e5aeb69fc74872f7678f2457f9903b1f6a08839a51132f593eed4e300",
+    "textHash": "ed221e539cb5100707d95ba4f0cc531e9fc23fc5388b6a5f97e4e25c73327e89"
+  }
+]

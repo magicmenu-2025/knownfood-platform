@@ -1,0 +1,53 @@
+{
+  "id": "KSP-0002",
+  "title": "Statistical Basis, Sampling and Acceptance",
+  "type": "KSP",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-04",
+  "derivation": "drafted_llm",
+  "summary": "Defines the basis tags attached to every KFF value and claim, the populations they refer to, the minimum data behind each basis, zero-failure sampling plans, the treatment of results below the quantitation limit, and the rules for qualification, surveillance and loss of basis.",
+  "references": [
+    {
+      "ref": "NIST/SEMATECH e-Handbook of Statistical Methods",
+      "title": "Tolerance intervals; attribute sampling",
+      "owner": "NIST",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "adopt"
+    },
+    {
+      "ref": "MIL-STD-1916",
+      "title": "DoD Preferred Methods for Acceptance of Product",
+      "owner": "US DoD",
+      "rights": "PUBLIC_DOMAIN_US_GOV",
+      "use": "model"
+    },
+    {
+      "ref": "MMPDS",
+      "title": "Metallic Materials Properties Development and Standardization",
+      "owner": "Battelle",
+      "rights": "REFERENCE_ONLY",
+      "use": "model"
+    },
+    {
+      "ref": "ANSI/ASQ Z1.4",
+      "title": "Sampling Procedures and Tables for Inspection by Attributes",
+      "owner": "ASQ",
+      "rights": "REFERENCE_ONLY",
+      "use": "cite"
+    },
+    {
+      "ref": "KAS-0000",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0001",
+      "internal": true
+    }
+  ],
+  "source": "src/KSP/KSP-0002.md",
+  "source_sha256": "1102380a36ddb10f1f1e085b087af9b679f46131ec31524cf7c9944402113397",
+  "type_name": "Standard Practice",
+  "uri": "kf:spec:ksp-0002",
+  "data": {}
+}
