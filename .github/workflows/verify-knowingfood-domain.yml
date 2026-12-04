@@ -1,0 +1,17 @@
+name: Verify KnowingFood TLS before DNS cutover
+on:
+  push:
+    branches: [codex/verify-knowingfood-domain]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check both hostnames directly against the production distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          for host in knowingfood.org www.knowingfood.org; do
+            curl --noproxy '*' --silent --show-error --fail --retry 18 --retry-all-errors --retry-delay 10 --max-time 12 --connect-to "$host:443:d3i93juwj7c6ih.cloudfront.net:443" "https://$host/api/health" | jq -e '.status == "ok"'
+          done
