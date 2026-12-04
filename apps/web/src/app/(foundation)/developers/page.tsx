@@ -14,22 +14,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/developers" },
 };
 
-const foodPlans = [
-  ["Public Web", "$0", "Browse product data sheets"],
-  ["Community Free API", "$0", "5,000 calls / month"],
-  ["Developer", "$49 / mo", "50,000 calls / month"],
-  ["Enterprise / Food Operations", "Custom", "High-volume batch SKU resolution"],
-] as const;
+import { foodPlans } from "@/lib/food-plans";
 
 export default function DevelopersPage() {
   return (
-    <div className="foundation-page">
-      <p className="page-kicker">FOR DEVELOPERS & DATA PARTNERS</p>
-      <h1 className="editorial-title">
+    <div className="editorial editorial-wrap foundation-page py-12 md:py-16">
+      <p className="page-kicker eyebrow">FOR DEVELOPERS & DATA PARTNERS</p>
+      <h1 className="editorial-title t-h1">
         Build on knowledge.<br />
         <em>Keep its source in sight.</em>
       </h1>
-      <p className="editorial-lead">
+      <p className="editorial-lead t-lede">
         Connect food and recipe information to the tools people use. Explore the
         current APIs, understand their contracts, and check the rights attached
         to the material you plan to use.
@@ -45,10 +40,10 @@ export default function DevelopersPage() {
           </p>
           <code>api.knownfood.org</code>
           <div className="page-actions">
-            <a className="text-link" href="#food-access">
+            <a className="prose-link" href="#food-access">
               API keys & plans <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a className="text-link" href="https://api.knownfood.org/docs">
+            <a className="prose-link" href="https://api.knownfood.org/docs">
               Food API documentation <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
@@ -62,7 +57,7 @@ export default function DevelopersPage() {
           </p>
           <code>api.librekitchen.org</code>
           <div className="page-actions">
-            <a className="text-link" href="https://api.librekitchen.org/docs">
+            <a className="prose-link" href="https://api.librekitchen.org/docs">
               LibreKitchen documentation <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
@@ -70,8 +65,8 @@ export default function DevelopersPage() {
       </div>
 
       <section className="editorial-section" aria-labelledby="public-api-title">
-        <p className="section-eyebrow">A SMALL REQUEST. A USEFUL CONNECTION.</p>
-        <h2 id="public-api-title">Explore the public APIs.</h2>
+        <p className="section-eyebrow eyebrow">A SMALL REQUEST. A USEFUL CONNECTION.</p>
+        <h2 className="t-h2" id="public-api-title">Explore the public APIs.</h2>
         <p>
           This explorer makes read-only requests to the current services. Results
           retain their reported evidence and verification status.
@@ -80,15 +75,15 @@ export default function DevelopersPage() {
       </section>
 
       <section className="editorial-section" id="food-access" aria-labelledby="food-access-title">
-        <p className="section-eyebrow">KNOWNFOOD DEVELOPER ACCESS</p>
-        <h2 id="food-access-title">
+        <p className="section-eyebrow eyebrow">KNOWNFOOD DEVELOPER ACCESS</p>
+        <h2 className="t-h2" id="food-access-title">
           From a first request<br />
           <em>to food operations at scale.</em>
         </h2>
         <p>
           Choose from the KnownFood service’s published access tiers. Create a
           Community key below to start using the food API. For higher-volume
-          access or a data partnership, <Link className="text-link" href="/contribute">prepare a partnership brief</Link>.
+          access or a data partnership, <Link className="prose-link" href="/contribute">prepare a partnership brief</Link>.
         </p>
         <div className="knownfood-surface">
           <div className="tiers" aria-label="Published KnownFood API plans">
@@ -112,8 +107,8 @@ export default function DevelopersPage() {
       </section>
 
       <section className="editorial-section" aria-labelledby="contracts-title">
-        <p className="section-eyebrow">INTEROPERABILITY WITH CONTEXT</p>
-        <h2 id="contracts-title">
+        <p className="section-eyebrow eyebrow">INTEROPERABILITY WITH CONTEXT</p>
+        <h2 className="t-h2" id="contracts-title">
           A common language.<br />
           <em>Many ways to put it to work.</em>
         </h2>
@@ -133,7 +128,7 @@ export default function DevelopersPage() {
               and traceability contracts. Check the specific schema version and
               the terms governing your use.
             </p>
-            <a className="text-link" href="https://spec.librekitchen.org">
+            <a className="prose-link" href="https://spec.librekitchen.org">
               Read the specifications <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </article>
@@ -145,7 +140,7 @@ export default function DevelopersPage() {
               each review. Structural validation is different from a kitchen
               trial or specialist review.
             </p>
-            <Link className="text-link" href="/transparency">
+            <Link className="prose-link" href="/transparency">
               Understand our approach <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </article>
@@ -157,7 +152,7 @@ export default function DevelopersPage() {
               operational events and customer records are not automatically
               contributions to the public commons.
             </p>
-            <Link className="text-link" href="/kitchens">
+            <Link className="prose-link" href="/kitchens">
               Explore kitchen knowledge <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </article>
@@ -165,8 +160,8 @@ export default function DevelopersPage() {
       </section>
 
       <section className="editorial-section" aria-labelledby="sustainability-title">
-        <p className="section-eyebrow">SUSTAINING THE COMMONS</p>
-        <h2 id="sustainability-title">
+        <p className="section-eyebrow eyebrow">SUSTAINING THE COMMONS</p>
+        <h2 className="t-h2" id="sustainability-title">
           Public access.<br />
           <em>Services that support it.</em>
         </h2>
@@ -177,10 +172,10 @@ export default function DevelopersPage() {
           underlying rights attached to a dataset.
         </p>
         <div className="page-actions">
-          <Link className="button-primary" href="/contribute">
+          <Link className="btn" href="/contribute">
             Prepare a partnership brief <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-          <Link className="text-link" href="/transparency">
+          <Link className="prose-link" href="/transparency">
             Read our commitments <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>

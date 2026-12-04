@@ -1,34 +1,4 @@
 @tailwind base;
-@tailwind components;
-@tailwind utilities;
-:root {
-  color-scheme: light;
-  --paper: #f8f8f2;
-  --card: #fffefa;
-  --ink: #202e26;
-  --muted: #56665a;
-  --line: #cdd3c6;
-  --green: #25573c;
-  --mint: #e2ecde;
-  --amber: #70460e;
-  --sand: #f5e9ce;
-  --red: #9a3931;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "DM Sans Variable", Arial, sans-serif;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #19231c;
-  --card: #202e25;
-  --ink: #edf2e8;
-  --muted: #becabd;
-  --line: #495a4c;
-  --green: #a7d6a7;
-  --mint: #293f30;
-  --amber: #f3d191;
-  --sand: #473c2b;
-  --red: #ffaa98;
-}
 * {
   box-sizing: border-box;
 }
@@ -70,7 +40,7 @@ select,
 input,
 textarea {
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 0;
   background: var(--card);
   color: var(--ink);
 }
@@ -152,7 +122,7 @@ button[aria-pressed="true"],
 .mark {
   color: #fff;
   background: #2f593c;
-  border-radius: 9px;
+  border-radius: 0;
   padding: 6px;
   display: grid;
   place-items: center;
@@ -196,7 +166,7 @@ footer a,
   gap: 6px;
 }
 .status-pill {
-  border-radius: 99px;
+  border-radius: 0;
   background: var(--mint);
   color: var(--green);
   font-size: 12px;
@@ -213,7 +183,7 @@ footer a,
 .hero {
   display: grid;
   grid-template-columns: 1.08fr 1fr;
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
   background: #213d30;
   color: #f6f5e8;
@@ -289,7 +259,7 @@ footer a,
   color: #23382c;
   background: #fffef2f0;
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: 0;
   z-index: 1;
 }
 .hero-note strong,
@@ -376,7 +346,7 @@ h4 {
   margin: 6px 0 0;
 }
 .search {
-  border-radius: 7px;
+  border-radius: 0;
   border: 1px solid var(--line);
   background: var(--card);
   padding: 0 12px;
@@ -401,7 +371,7 @@ h4 {
 .empty {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 0;
 }
 .filters {
   padding: 17px;
@@ -457,7 +427,7 @@ label textarea {
   align-items: center;
   gap: 5px;
   padding: 3px 7px;
-  border-radius: 5px;
+  border-radius: 0;
   font-size: 10px;
   font-weight: 620;
   line-height: 1.5;
@@ -490,7 +460,7 @@ label textarea {
   left: 12px;
   color: #172b1e;
   background: #fffef0ed;
-  border-radius: 4px;
+  border-radius: 0;
   padding: 2px 7px;
   font-size: 10px;
   font-weight: 700;
@@ -626,7 +596,7 @@ footer a {
 .notice {
   padding: 11px 14px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--mint);
   margin: 12px 0;
 }
@@ -648,7 +618,7 @@ footer a {
 .graph {
   height: 450px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--paper);
   margin: 12px 0;
@@ -656,12 +626,12 @@ footer a {
 .flow-card {
   border: 1px solid var(--line);
   border-left: 4px solid var(--green);
-  border-radius: 6px;
+  border-radius: 0;
   padding: 10px 12px;
   background: var(--card);
   color: var(--ink);
   width: 178px;
-  box-shadow: 0 2px 5px #0001;
+  box-shadow: none;
 }
 .flow-card small,
 .flow-card strong,
@@ -728,7 +698,7 @@ dialog {
   background: var(--card);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 0;
   max-width: min(690px, 94vw);
   width: 600px;
   max-height: 86dvh;
@@ -750,7 +720,7 @@ pre {
   overflow-wrap: anywhere;
   background: var(--paper);
   padding: 12px;
-  border-radius: 7px;
+  border-radius: 0;
   font-size: 12px;
 }
 code {
@@ -1020,8 +990,8 @@ code {
   color: var(--ink);
   padding: 22px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: 0 8px 26px #172b2330;
+  border-radius: 0;
+  box-shadow: none;
 }
 @media (max-width: 490px) {
   .wide-label {

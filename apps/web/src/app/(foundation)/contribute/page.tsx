@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 // Render editorial metadata with the deployment runtime SITE_URL.
 export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
@@ -6,7 +7,7 @@ import { BookOpen, FlaskConical, Sprout, PencilLine } from "lucide-react";
 import { ContributionForm } from "@/components/contribution-form";
 
 export const metadata: Metadata = {
-  title: "Contribute to KnownFood.org",
+  title: `Contribute to ${SITE_NAME}`,
   description:
     "Prepare a contribution brief for food information, recipes, kitchen research or corrections. Keep sources and sharing rights clear.",
   alternates: { canonical: "/contribute" },
@@ -14,23 +15,23 @@ export const metadata: Metadata = {
 
 export default function ContributePage() {
   return (
-    <div className="foundation-page">
+    <div className="editorial editorial-wrap foundation-page py-12 md:py-16">
       <header className="editorial-section">
-        <p className="page-kicker">CONTRIBUTE TO THE COMMONS</p>
-        <h1 className="editorial-title">
+        <p className="page-kicker eyebrow">CONTRIBUTE TO THE COMMONS</p>
+        <h1 className="editorial-title t-h1">
           Bring what you know
           <br />
           <em>to the table.</em>
         </h1>
-        <p className="editorial-lead">
+        <p className="editorial-lead t-lede">
           A useful commons grows through the people who know their food, care about
           their recipes, and learn from their kitchens.
         </p>
       </header>
 
       <section className="editorial-section" aria-labelledby="ways-heading">
-        <p className="section-eyebrow">MANY WAYS TO HELP</p>
-        <h2 id="ways-heading" className="section-title">Start with the knowledge you can share.</h2>
+        <p className="section-eyebrow eyebrow">MANY WAYS TO HELP</p>
+        <h2 id="ways-heading" className="section-title t-h2">Start with the knowledge you can share.</h2>
         <div className="editorial-grid">
           <article className="editorial-panel">
             <Sprout size={24} aria-hidden="true" />
@@ -68,8 +69,8 @@ export default function ContributePage() {
       </section>
 
       <section className="editorial-section" aria-labelledby="brief-heading">
-        <p className="section-eyebrow">YOUR CONTRIBUTION BRIEF</p>
-        <h2 id="brief-heading" className="section-title">Give your knowledge some context.</h2>
+        <p className="section-eyebrow eyebrow">YOUR CONTRIBUTION BRIEF</p>
+        <h2 id="brief-heading" className="section-title t-h2">Give your knowledge some context.</h2>
         <p>
           Use this form to prepare a contribution or research partnership brief
           you can review and share.
@@ -80,7 +81,7 @@ export default function ContributePage() {
           Include material you are authorized to share. Leave out health
           information, credentials, private employee records and confidential
           commercial terms. Read our{" "}
-          <Link className="text-link" href="/transparency">sources and privacy principles</Link>.
+          <Link className="prose-link" href="/transparency">sources and privacy principles</Link>.
         </p>
         <ContributionForm />
       </section>

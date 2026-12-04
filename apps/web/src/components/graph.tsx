@@ -41,7 +41,7 @@ function Card({ id }: NodeProps<Node<CardData>>) {
   const data = useNode<Node<CardData>>(id)?.data;
   if (!data) return null;
   return (
-    <div className={"flow-card " + (data.mark ?? "")}>
+    <div data-kind={data.kind} className={"flow-card " + (data.mark ?? "")}>
       <Handle type="target" position={Position.Left} />
       <small>{data.kind}</small>
       <strong>{data.label}</strong>
@@ -162,12 +162,12 @@ export function GraphCanvas({
     style: {
       stroke:
         e.mark === "removed"
-          ? "#b6473c"
+          ? "var(--flag)"
           : e.mark === "added"
-            ? "#288052"
+            ? "var(--leaf)"
             : e.type === "SUBSTITUTE"
-              ? "#ae792c"
-              : "#769180",
+              ? "var(--gold)"
+              : "var(--muted)",
       strokeDasharray:
         e.type === "SUBSTITUTE" || e.mark === "removed" ? "6 4" : undefined,
     },

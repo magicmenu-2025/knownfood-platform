@@ -192,7 +192,7 @@ export function ContributionForm() {
       </label>
 
       <div className="page-actions">
-        <button className="button-primary" type="submit">
+        <button className="btn" type="submit">
           <Download size={17} aria-hidden="true" /> Download contribution brief
         </button>
         <span className="subtle-note">JSON file · prepared on your device</span>

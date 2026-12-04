@@ -1,10 +1,5 @@
 /* Original KnownFood product and API styles, scoped to the food surface. */
 .knownfood-surface {
-  --ink: #172f27;
-  --green: #245742;
-  --line: #d5d8cd;
-  --muted: #56685c;
-  --paper: #faf9f3;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
@@ -63,17 +58,17 @@
 .knownfood-surface .wordmark {
   display: inline-flex;
   align-items: center;
-  font-family: "Instrument Serif", serif;
+  font-family: var(--serif);
   font-size: 33px;
   letter-spacing: -1px;
   font-weight: 400;
 }
 .knownfood-surface .wordmark svg {
   margin-right: 8px;
-  color: #477048;
+  color: var(--primary);
 }
 .knownfood-surface .wordmark span {
-  color: #708575;
+  color: var(--muted);
 }
 .knownfood-surface .navlinks,
 .knownfood-surface .pills,
@@ -95,9 +90,9 @@
   font-size: 14px;
 }
 .knownfood-surface .devlink {
-  border: 1px solid #abbbaa;
+  border: 1px solid var(--line);
   padding: 8px 14px;
-  border-radius: 5px;
+  border-radius: 0;
 }
 .knownfood-surface .hero {
   display: grid;
@@ -118,10 +113,10 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #44634f;
+  color: var(--muted);
 }
 .knownfood-surface .dot {
-  background: #56875c;
+  background: var(--primary);
   width: 8px;
   height: 8px;
   border-radius: 100%;
@@ -129,7 +124,7 @@
 .knownfood-surface h1,
 .knownfood-surface h2,
 .knownfood-surface h3 {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--serif);
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -140,7 +135,7 @@
   margin: 18px 0;
 }
 .knownfood-surface .hero em {
-  color: #4a734e;
+  color: var(--primary);
 }
 .knownfood-surface .lede {
   font-size: 19px;
@@ -152,9 +147,9 @@
 .knownfood-surface .hero figure {
   margin: 0;
   position: relative;
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
-  background: #e0e3d5;
+  background: var(--wash);
 }
 .knownfood-surface .hero figure img {
   width: 100%;
@@ -162,8 +157,8 @@
   object-fit: cover;
 }
 .knownfood-surface .hero figcaption {
-  background: #263f31;
-  color: #fff9eb;
+  background: var(--band);
+  color: var(--band-ink);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -182,9 +177,9 @@
   align-items: center;
   gap: 10px;
   padding: 6px 6px 6px 15px;
-  border: 1px solid #94a591;
-  border-radius: 7px;
-  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
 }
 .knownfood-surface .searchline input {
   flex: 1;
@@ -196,8 +191,8 @@
 .knownfood-surface button {
   border: 0;
   background: var(--green);
-  color: white;
-  border-radius: 4px;
+  color: var(--on-primary);
+  border-radius: 0;
   padding: 10px 14px;
   font-size: 14px;
   font-weight: 600;
@@ -216,10 +211,9 @@
 .knownfood-surface .suggest {
   position: absolute;
   z-index: 3;
-  background: white;
-  border: 1px solid var(--line);
+  background: var(--surface);
   width: 100%;
-  box-shadow: 0 8px 25px #14271822;
+  border: 1px solid var(--ink);
 }
 .knownfood-surface .suggest a {
   display: flex;
@@ -233,16 +227,16 @@
 .knownfood-surface .pills a,
 .knownfood-surface .pills button {
   font-size: 13px;
-  border-radius: 20px;
+  border-radius: 0;
   padding: 7px 13px;
-  border: 1px solid #c0cabb;
-  background: #f1f3e9;
+  border: 1px solid var(--line);
+  background: var(--wash);
   color: var(--ink);
 }
 .knownfood-surface .pills a:hover,
 .knownfood-surface .pills button[aria-pressed="true"] {
   background: var(--green);
-  color: white;
+  color: var(--on-primary);
 }
 .knownfood-surface .stats {
   display: grid;
@@ -263,8 +257,7 @@
 }
 .knownfood-surface .stats strong {
   font:
-    38px "Instrument Serif",
-    serif;
+    38px var(--serif);
 }
 .knownfood-surface .stats span {
   grid-column: 2;
@@ -293,8 +286,8 @@
 .knownfood-surface .panel,
 .knownfood-surface aside {
   border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #fffef9;
+  border-radius: 0;
+  background: var(--surface);
   padding: 22px;
 }
 .knownfood-surface .card {
@@ -303,15 +296,15 @@
   gap: 10px;
 }
 .knownfood-surface .card:hover {
-  border-color: #859d84;
+  border-color: var(--primary);
   text-decoration: none;
 }
 .knownfood-surface .iconbox {
   display: grid;
   place-items: center;
-  background: #e7eedf;
-  color: #4d744e;
-  border-radius: 5px;
+  background: var(--wash);
+  color: var(--primary);
+  border-radius: 0;
   width: 42px;
   height: 42px;
 }
@@ -322,13 +315,13 @@
   gap: 4px;
   width: fit-content;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: 0;
   font-size: 12px;
   font-weight: 600;
 }
 .knownfood-surface .tag {
-  color: #526342;
-  background: #eef0e3;
+  color: var(--muted);
+  background: var(--wash);
 }
 .knownfood-surface .card p,
 .knownfood-surface .panel p,
@@ -378,8 +371,8 @@
   display: flex;
   gap: 20px;
   padding: 32px;
-  background: #e5ebdf;
-  border-radius: 6px;
+  background: var(--wash);
+  border-radius: 0;
   margin: 35px 0;
 }
 .knownfood-surface .mission h2 {
@@ -435,9 +428,9 @@
 .knownfood-surface textarea,
 .knownfood-surface .panel input {
   padding: 8px;
-  border: 1px solid #a7b2a6;
-  border-radius: 4px;
-  background: white;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
   max-width: 100%;
 }
 .knownfood-surface .group select,
@@ -492,7 +485,7 @@
 }
 .knownfood-surface .matrix > div,
 .knownfood-surface .clinical > div {
-  background: #fffef9;
+  background: var(--surface);
   padding: 12px;
   display: grid;
   gap: 6px;
@@ -525,7 +518,7 @@
 }
 .knownfood-surface .notice {
   padding: 13px;
-  border-radius: 4px;
+  border-radius: 0;
   margin-block: 14px;
 }
 .knownfood-surface .tree,
@@ -545,17 +538,16 @@
 .knownfood-surface .tiers strong {
   display: block;
   font:
-    32px "Instrument Serif",
-    serif;
+    32px var(--serif);
   margin-top: 14px;
 }
 .knownfood-surface .key,
 .knownfood-surface pre {
   display: block;
-  background: #1e352a;
-  color: #eaf4df;
+  background: var(--band);
+  color: var(--band-ink);
   padding: 14px;
-  border-radius: 5px;
+  border-radius: 0;
   overflow: auto;
   max-height: 450px;
   margin: 14px 0;
@@ -673,7 +665,6 @@
 /* The shared LibreKitchen stylesheet has form and layout defaults. Keep those
    defaults from changing the original product-sheet and catalog controls. */
 .knownfood-surface {
-  color-scheme: light;
   font-family: var(--sans);
   min-width: 0;
   overflow-wrap: anywhere;

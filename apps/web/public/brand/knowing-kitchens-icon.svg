@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" color="#12201a" role="img" aria-label="Knowing Kitchens">
+  <!-- Three rising thermal waves -->
+  <path d="M25.5 18.5 C24 15.8 27 13.8 25.5 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M32 17.5 C30.5 14.5 33.5 12.2 32 9.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M38.5 18.5 C37 15.8 40 13.8 38.5 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/>
+  <!-- Steel blue steam-jacket inner crescent (strictly inside vessel walls) -->
+  <path d="M40.2 29 C40.2 38.4 36.4 44.2 30.8 44.2 C27.2 44.2 24.4 42.3 22.8 39.6 C24.6 44.5 28 47.4 32 47.4 C38.5 47.4 42.9 40.6 42.9 29 Z" fill="var(--steel, #2f6690)"/>
+  <!-- Steel blue lower trunnion stand accents -->
+  <path d="M13.5 43.2 H18.2 V52.5 H11 V47 Z" fill="var(--steel, #2f6690)"/>
+  <path d="M45.8 43.2 H50.5 L53 47 V52.5 H45.8 Z" fill="var(--steel, #2f6690)"/>
+  <rect x="32" y="48.5" width="4.8" height="4" fill="var(--steel, #2f6690)"/>
+  <!-- Domed kettle lid & handle knob -->
+  <path d="M29.2 21.8 H34.8 M32 21.8 V24.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+  <path d="M21.5 28.2 C22.4 24.6 26.2 24 32 24 C37.8 24 41.6 24.6 42.5 28.2" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/>
+  <line x1="18.5" y1="28.2" x2="45.5" y2="28.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+  <!-- Hemispherical kettle vessel -->
+  <path d="M20.5 28.2 C20.5 41.2 25.2 48.2 32 48.2 C38.8 48.2 43.5 41.2 43.5 28.2" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Center base pedestal -->
+  <path d="M27.2 48.2 V52.5 M36.8 48.2 V52.5 M25.5 52.5 H38.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+  <!-- Left trunnion stand & pivot bracket -->
+  <path d="M14.2 31.8 H18.2 V52.5 H11 V47 L14.2 43.2 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/>
+  <line x1="18.2" y1="35.2" x2="21.2" y2="35.2" stroke="currentColor" stroke-width="2.5"/>
+  <line x1="11.2" y1="34.5" x2="14.2" y2="34.5" stroke="currentColor" stroke-width="2.5"/>
+  <!-- Right trunnion stand, pivot bracket & tilting crank -->
+  <path d="M45.8 31.8 H49.8 V43.2 L53 47 V52.5 H45.8 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter"/>
+  <line x1="42.8" y1="35.2" x2="45.8" y2="35.2" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M49.8 34.5 H54.2 V41.2 H57" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

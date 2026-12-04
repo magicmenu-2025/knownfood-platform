@@ -68,20 +68,6 @@ export function Catalog() {
   }
   return (
     <div className="wrap home">
-      <section className="hero">
-        <div className="hero-copy">
-          <div className="kicker">
-            <span className="hairline" /> KNOWING RECIPES · LIBREKITCHEN
-          </div>
-          <h1>
-            The recipe
-            <br />
-            <em>commons.</em>
-          </h1>
-          <p>
-            Good recipes deserve a shared future. Explore ingredients, methods
-            and connected preparation steps—with clear versions and respect for their sources.
-          </p>
           <div className="links">
             <a href="https://spec.librekitchen.org">
               Read the standards <ArrowUpRight />
@@ -91,24 +77,6 @@ export function Catalog() {
             </a>
             <Link href="/food">Food knowledge <ArrowUpRight /></Link>
           </div>
-        </div>
-        <div className="hero-visual">
-          <Image
-            priority
-            src="/harvest.jpg"
-            alt="A bowl of vegetables, greens and seeds"
-            fill
-            sizes="(max-width: 700px) 100vw, 48vw"
-          />
-          <div className="hero-note">
-            <Network size={19} />
-            <div>
-              <strong>Universal Recipe DAG</strong>
-              <small>Ingredients → processes → service</small>
-            </div>
-          </div>
-        </div>
-      </section>
       <div className="standard-strip">
         <span>
           <Network />

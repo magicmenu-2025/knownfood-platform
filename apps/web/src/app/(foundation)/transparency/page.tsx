@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 // Render editorial metadata with the deployment runtime SITE_URL.
 export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
@@ -7,29 +8,29 @@ import { ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Transparency and principles",
   description:
-    "KnownFood’s principles for sources, licenses, evidence, privacy and public-interest stewardship.",
+    `${SITE_NAME}’s principles for sources, licenses, evidence, privacy and public-interest stewardship.`,
   alternates: { canonical: "/transparency" },
 };
 
 export default function TransparencyPage() {
   return (
-    <div className="foundation-page">
+    <div className="editorial editorial-wrap foundation-page py-12 md:py-16">
       <header className="editorial-section">
-        <p className="page-kicker">TRANSPARENCY & PRINCIPLES</p>
-        <h1 className="editorial-title">
+        <p className="page-kicker eyebrow">TRANSPARENCY & PRINCIPLES</p>
+        <h1 className="editorial-title t-h1">
           Trust starts with
           <br />
           <em>being clear.</em>
         </h1>
-        <p className="editorial-lead">
+        <p className="editorial-lead t-lede">
           Useful knowledge carries its context: where it came from, what supports
           it, what remains uncertain, and how it may be used.
         </p>
       </header>
 
       <section className="editorial-section" aria-labelledby="sources-heading">
-        <p className="section-eyebrow">01 / SOURCES & RIGHTS</p>
-        <h2 id="sources-heading" className="section-title">Accessible is not a license.</h2>
+        <p className="section-eyebrow eyebrow">01 / SOURCES & RIGHTS</p>
+        <h2 id="sources-heading" className="section-title t-h2">Accessible is not a license.</h2>
         <p>
           We distinguish public-domain material, open licenses, direct
           contributions and commercial licenses. Source conditions still matter
@@ -47,8 +48,8 @@ export default function TransparencyPage() {
       </section>
 
       <section className="editorial-section" aria-labelledby="evidence-heading">
-        <p className="section-eyebrow">02 / EVIDENCE & UNCERTAINTY</p>
-        <h2 id="evidence-heading" className="section-title">Say what a check actually establishes.</h2>
+        <p className="section-eyebrow eyebrow">02 / EVIDENCE & UNCERTAINTY</p>
+        <h2 id="evidence-heading" className="section-title t-h2">Say what a check actually establishes.</h2>
         <p>
           A published source, structural check, recorded kitchen run and specialist
           review answer different questions. Verification should identify its
@@ -60,8 +61,8 @@ export default function TransparencyPage() {
       </section>
 
       <section className="editorial-section" aria-labelledby="privacy-heading">
-        <p className="section-eyebrow">03 / PRIVATE RECORDS & SHARED LEARNING</p>
-        <h2 id="privacy-heading" className="section-title">Share knowledge with permission.</h2>
+        <p className="section-eyebrow eyebrow">03 / PRIVATE RECORDS & SHARED LEARNING</p>
+        <h2 id="privacy-heading" className="section-title t-h2">Share knowledge with permission.</h2>
         <p>
           A shared knowledge mission does not make private operational records
           public. Customer information, negotiated prices, individual health
@@ -72,10 +73,10 @@ export default function TransparencyPage() {
       </section>
 
       <section id="organizational-status" className="editorial-section" aria-labelledby="governance-heading">
-        <p className="section-eyebrow">04 / PUBLIC-INTEREST STEWARDSHIP</p>
-        <h2 id="governance-heading" className="section-title">A mission that stands on its own.</h2>
+        <p className="section-eyebrow eyebrow">04 / PUBLIC-INTEREST STEWARDSHIP</p>
+        <h2 id="governance-heading" className="section-title t-h2">A mission that stands on its own.</h2>
         <p>
-          KnownFood is being developed with an intended nonprofit structure.
+          {SITE_NAME} is being developed with an intended nonprofit structure.
           Formal governance and tax-exemption information will be published when
           finalized. This site does not establish tax-exempt status, promise
           tax-deductibility, assign intellectual property or replace a licensing
@@ -85,29 +86,29 @@ export default function TransparencyPage() {
       </section>
 
       <section className="editorial-section" aria-labelledby="references-heading">
-        <p className="section-eyebrow">FURTHER READING</p>
-        <h2 id="references-heading" className="section-title">Go to the original source.</h2>
+        <p className="section-eyebrow eyebrow">FURTHER READING</p>
+        <h2 id="references-heading" className="section-title t-h2">Go to the original source.</h2>
         <ul className="content-list">
           <li>
-            <a className="text-link" href="https://www.copyright.gov/circs/circ33.pdf">
+            <a className="prose-link" href="https://www.copyright.gov/circs/circ33.pdf">
               U.S. Copyright Office · Works not protected by copyright
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </li>
           <li>
-            <a className="text-link" href="https://fdc.nal.usda.gov/api-guide/">
+            <a className="prose-link" href="https://fdc.nal.usda.gov/api-guide/">
               USDA FoodData Central · API guide and data licensing
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </li>
           <li>
-            <a className="text-link" href="https://creativecommons.org/licenses/by/4.0/deed.en">
+            <a className="prose-link" href="https://creativecommons.org/licenses/by/4.0/deed.en">
               Creative Commons · Attribution 4.0 International
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </li>
           <li>
-            <a className="text-link" href="https://www.irs.gov/charities-non-profits/charitable-organizations/inurement-private-benefit-charitable-organizations">
+            <a className="prose-link" href="https://www.irs.gov/charities-non-profits/charitable-organizations/inurement-private-benefit-charitable-organizations">
               IRS · Private benefit and charitable organizations
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
@@ -121,13 +122,13 @@ export default function TransparencyPage() {
       </section>
 
       <section className="editorial-section" aria-labelledby="corrections-heading">
-        <h2 id="corrections-heading" className="section-title">Help make the record better.</h2>
+        <h2 id="corrections-heading" className="section-title t-h2">Help make the record better.</h2>
         <p>
           Found an error or a missing source? Prepare a contribution brief with the
           record URL, the information in question and supporting evidence. The
           brief stays on your device until you choose to share it.
         </p>
-        <Link className="button-primary" href="/contribute">
+        <Link className="btn" href="/contribute">
           Prepare a correction <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       </section>

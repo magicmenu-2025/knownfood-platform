@@ -199,14 +199,14 @@ test("foundation navigation connects all three commons and the organizational st
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { level: 1, name: /Food knowledge,.*for the common good/ }),
+    page.getByRole("heading", { level: 1, name: /Food knowledge should be public infra\u00ad?structure/ }),
   ).toBeVisible();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   const destinations = [
-    { name: "Food", path: "/food", heading: /A clearer picture/ },
-    { name: "Recipes", path: "/recipes", heading: /The recipe commons/ },
-    { name: "Kitchens", path: "/kitchens", heading: /Every kitchen has/ },
-    { name: "Our purpose", path: "/about", heading: /A common foundation/ },
+    { name: "Knowing Food", path: "/food", heading: /What is food/ },
+    { name: "Knowing Recipes", path: "/recipes", heading: /How can food be combined/ },
+    { name: "Knowing Kitchens", path: "/kitchens", heading: /How do culinary processes/ },
+    { name: "The Foundation", path: "/about", heading: /An independent home/ },
     { name: "Developers", path: "/developers", heading: /Build on knowledge/ },
   ];
   for (const destination of destinations) {
@@ -233,10 +233,10 @@ test("foundation mobile menu exposes navigation and closes after a destination i
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   await menuButton.click();
   await expect(page.getByRole("button", { name: "Close navigation", exact: true })).toHaveAttribute("aria-expanded", "true");
-  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Kitchens", exact: true }).click();
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Knowing Kitchens", exact: true }).click();
   await expect(page).toHaveURL(/\/kitchens$/);
   await expect(page.getByRole("button", { name: "Open navigation", exact: true })).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("heading", { level: 1, name: /Every kitchen has/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /How do culinary processes/ })).toBeVisible();
 });
 
 test("a contribution requires sharing permission and downloads a local, unsubmitted JSON brief", async ({
@@ -299,4 +299,16 @@ test("a contribution requires sharing permission and downloads a local, unsubmit
     "nothing has been submitted or uploaded",
   );
   expect(writes).toEqual([]);
+});
+
+test("theme follows the system until the reader chooses an override", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(root).toHaveCSS("color-scheme", "dark");
+  await page.getByRole("button", { name: "Toggle dark mode" }).click();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(root).toHaveCSS("color-scheme", "light");
+  await expect(root).toHaveAttribute("data-theme", "light");
 });
