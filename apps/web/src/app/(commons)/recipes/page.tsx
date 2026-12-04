@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
+import { editorialMetadata } from "@/lib/site";
 import { Catalog } from "@/components/catalog";
 import { PublicPage } from "@/lib/public-pages";
-export const metadata: Metadata = {
-  title: "Knowing Recipes — The LibreKitchen commons",
-  description: "Explore versioned recipes, ingredients and preparation graphs in the LibreKitchen recipe commons, in the shared culinary knowledge platform.",
-  alternates: { canonical: "/recipes" },
-};
+export const metadata = editorialMetadata(
+  "/recipes", "Knowing Recipes — Recipes and flow diagrams",
+  "Browse recipes as step-by-step flow diagrams. Follow ingredients through preparation, check yields and compare recipe versions.",
+);
 import { LibraryHero, OtherLibraries, PageNav, Anchor, ToolLink } from "@/components/library-landing";
 import { SectionHead } from "@/components/editorial";
 import { ApiBlock, type Endpoint } from "@/components/api-summary";
@@ -42,7 +41,7 @@ export default function RecipesPage() {
         index="2"
         name="Knowing Recipes"
         question="How can food be combined into meals?"
-        lede="Knowing Recipes is an open commons of recipes as graphs: every ingredient traced to the food index, every step tied to the equipment it needs, and every recipe adaptable to the person who will eat it."
+        lede="Each recipe has a flow diagram that shows how ingredients come together, which steps happen in order, and what equipment each step uses. The technical term for this diagram is a graph."
         facts={[
           ["Recipe standard", "dag/v1"],
           ["Trust tiers", "0 to 3"],
@@ -53,7 +52,7 @@ export default function RecipesPage() {
         <PublicPage catalog paths={["diets"]}><Catalog /></PublicPage>
       </section>
       <div id="protocols" className="editorial-wrap pb-12">
-        <ToolLink href="/diets" title="Explore diet protocols">Compare protocol bounds and check constraints. Open any recipe in the catalog for its graph, adaptations and revision history.</ToolLink>
+        <ToolLink href="/diets" title="Explore diet protocols">Compare protocol bounds and check constraints. Open any recipe in the catalog for its flow diagram, adaptations and revision history.</ToolLink>
       </div>
       <section className="band">
         <div className="editorial-wrap py-16 md:py-24">
@@ -96,7 +95,7 @@ export default function RecipesPage() {
 
       <section className="bg-wash">
         <div className="editorial-wrap py-16 md:py-24">
-          <SectionHead id="sources" eyebrow="Sources and rights" title="We collect the method. We leave the prose.">
+          <SectionHead id="sources" eyebrow="Sources and rights" title="Recipe sources and rights">
             The library starts with recipes written for feeding many people at once. Every source is reviewed for rights
             before anything is ingested.
           </SectionHead>
@@ -133,7 +132,7 @@ export default function RecipesPage() {
       </section>
 
       <section className="editorial-wrap py-16 md:py-24">
-        <SectionHead id="api" eyebrow="Recipe API" title="Build on the commons.">
+        <SectionHead id="api" eyebrow="For developers" title="Recipe API endpoints">
           Reading is public and metered by address. Writes, forks and persona evaluation need a key.
         </SectionHead>
         <div className="mt-10">

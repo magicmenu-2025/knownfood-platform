@@ -1,6 +1,9 @@
-import type { Metadata } from "next";
+import { editorialMetadata } from "@/lib/site";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Knowing Food — Ingredients, products and sources", description: "Explore food product identities, ingredients, nutrition, allergen evidence and sourcing across retail and commercial foodservice.", alternates: { canonical: "/food" } };
+export const metadata = editorialMetadata(
+  "/food", "Knowing Food — Ingredients, products and sources",
+  "Explore food product identities, ingredients, nutrition, allergen evidence and sourcing across retail and commercial foodservice.",
+);
 
 import { LibraryHero, OtherLibraries, PageNav } from "@/components/library-landing";
 import { SectionHead } from "@/components/editorial";
@@ -66,7 +69,7 @@ export default async function Food() {
       <LibraryHero
         index="1"
         name="Knowing Food"
-        question="What is food, and where can we obtain it?"
+        question="Food products and ingredients"
         lede="Knowing Food is the public index of what is sold through stores and foodservice distributors: what each product is, what it contains, how it is packed, and where every fact came from."
         facts={facts}
       />
@@ -99,7 +102,7 @@ export default async function Food() {
       <section className="editorial-wrap py-16 md:py-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
-            <SectionHead id="states" eyebrow="Allergen evidence" title="Six states. Unknown is one of them.">
+            <SectionHead id="states" eyebrow="Allergen evidence" title="Allergen states on food products">
               A missing statement is recorded as unknown and never displayed as absent.
             </SectionHead>
           </div>
@@ -164,7 +167,7 @@ export default async function Food() {
       <section className="editorial-wrap py-16 md:py-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <SectionHead id="sheet" eyebrow="Product data sheet" title="Everything a kitchen needs to know about one item." />
+            <SectionHead id="sheet" eyebrow="Product data sheet" title="About the product" />
             <ul className="mt-8">
               {SHEET.map(([t, d], i) => (
                 <li key={t} className="grid grid-cols-[2.2rem_1fr] gap-x-3 border-t border-ink py-4 sm:grid-cols-[2.2rem_9rem_1fr]">

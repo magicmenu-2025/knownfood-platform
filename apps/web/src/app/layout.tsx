@@ -11,9 +11,10 @@ import "./knownfood.css";
 import "./knowing.css";
 import { SITE_NAME, SITE_ORIGIN, SITE_DESCRIPTION } from "@/lib/site";
 export const metadata: Metadata = {
+  robots: new URL(SITE_ORIGIN).hostname.startsWith("staging.") ? { index: false, follow: false } : undefined,
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: `${SITE_NAME} — Food knowledge as public infrastructure`,
+    default: `${SITE_NAME} — Food, recipes and kitchen practices`,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

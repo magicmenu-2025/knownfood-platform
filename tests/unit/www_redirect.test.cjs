@@ -39,3 +39,21 @@ for (const host of ["knownfood.org", "staging.knownfood.org", "example.cloudfron
     assert.strictEqual(await invoke(request), request);
   });
 }
+
+test("migration bundle redirects the old apex and both www hosts directly", async () => {
+  const next = path.join(bundle, "migration");
+  fs.mkdirSync(next);
+  fs.copyFileSync(path.join(bundle, "index.js"), path.join(next, "index.js"));
+  fs.writeFileSync(path.join(next, "domain.json"), JSON.stringify("knowingfood.org"));
+  const migrated = require(path.join(next, "index.js")).handler;
+  for (const host of ["knownfood.org", "www.knownfood.org", "www.knowingfood.org", "knowingfood.org", "api.knownfood.org"]) {
+    const request = { headers: { host: [{ value: host }] }, uri: "/product/a%2Fb", querystring: "q=x&q=y&flag" };
+    const result = await migrated({ Records: [{ cf: { request } }] });
+    if (host === "knowingfood.org" || host === "api.knownfood.org") {
+      assert.strictEqual(result, request);
+    } else {
+      assert.equal(result.status, "308");
+      assert.equal(result.headers.location[0].value, "https://knowingfood.org/product/a%2Fb?q=x&q=y&flag");
+    }
+  }
+});

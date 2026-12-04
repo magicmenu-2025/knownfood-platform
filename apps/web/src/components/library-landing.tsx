@@ -20,7 +20,7 @@ export function LibraryHero({
   note?: string
 }) {
   const id = index === "1" ? "food" : index === "2" ? "recipes" : "kitchens"
-  const caption = { food: "Pear, cross-section", recipes: "Balance scale", kitchens: "Steam-jacketed kettle" }[id]
+  const caption = { food: "Pear", recipes: "Balance scale", kitchens: "Cooking pot" }[id]
   return (
     <section className="editorial-wrap pt-10 pb-12 md:pt-16 md:pb-16">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">

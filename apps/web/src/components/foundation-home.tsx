@@ -36,8 +36,8 @@ export function FoundationHome() {
           culinary knowledge
         </p>
         <h1 className="t-hero mt-5 rise rise-2">
-          Food knowledge should <br className="hidden md:block" />
-          be <span className="grad">public infra&shy;structure.</span>
+          Food knowledge <br className="hidden md:block" />
+          <span className="grad">belongs to everyone.</span>
         </h1>
         <p className="t-lede mt-8 rise rise-3 lg:mt-10">
           We are rethinking how the world understands food. The {SITE_NAME} gathers what is known about
