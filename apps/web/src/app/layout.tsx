@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/dm-sans/wght.css";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource-variable/archivo/standard.css";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/ibm-plex-mono/latin-600.css";
 import "@xyflow/react/dist/style.css";
 import "@xyflow/react/xy-theme.css";
 import "./globals.css";
 import "./foundation.css";
 import "./knownfood.css";
+import "./knowing.css";
 import { SITE_NAME, SITE_ORIGIN, SITE_DESCRIPTION } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: `${SITE_NAME} — Food knowledge, for the common good`,
+    default: `${SITE_NAME} — Food knowledge as public infrastructure`,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

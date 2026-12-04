@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" color="#12201a" role="img" aria-label="Knowing Food Foundation">
+  <polygon points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/>
+  <path d="M32 32 L10.35 19.5 M32 32 L53.65 19.5 M32 32 L32 57" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polygon points="32,13.75 41.96,19.5 32,25.25 22.04,19.5" stroke="var(--leaf, #2c7a4b)" stroke-width="3.2" stroke-linejoin="miter"/>
+  <polygon points="16.2,29.62 26.15,35.38 26.15,46.88 16.2,41.12" stroke="var(--saffron, #f0ac18)" stroke-width="3.2" stroke-linejoin="miter"/>
+  <polygon points="47.8,29.62 37.85,35.38 37.85,46.88 47.8,41.12" stroke="var(--steel, #2f6690)" stroke-width="3.2" stroke-linejoin="miter"/>
+</svg>

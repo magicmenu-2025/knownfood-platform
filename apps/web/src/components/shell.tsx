@@ -19,7 +19,6 @@ import {
   BookOpen,
   Check,
   FlaskConical,
-  Sprout,
   KeyRound,
   Menu,
   Moon,
@@ -30,6 +29,10 @@ import {
   X,
 } from "lucide-react";
 import { request, type Session } from "@/lib/api-client";
+import { FoundationEmblem, DivisionIcon } from "./brand-icons";
+import { LIBRARIES } from "./libraries";
+import { SITE_NAME } from "@/lib/site";
+
 const Context = createContext<Session>({ demo: false, apiKey: "" });
 export const useSession = () => useContext(Context);
 export function useResource<T>(path: string, enabled = true) {
@@ -101,13 +104,8 @@ export function Shell({
     const dark = localStorage.getItem("lk-theme");
     if (dark) document.documentElement.dataset.theme = dark;
   }, []);
-  const nav = [
-    ["/food", "Food"],
-    ["/recipes", "Recipes"],
-    ["/kitchens", "Kitchens"],
-    ["/about", "Our purpose"],
-    ["/developers", "Developers"],
-  ];
+  const shortName = SITE_NAME.split(" ").slice(0, -1).join(" ");
+  const qualifier = SITE_NAME.split(" ").at(-1);
   const isActive = (url: string) => pathname.startsWith(url) ||
     (url === "/food" && /^\/(?:search|product)(?:\/|$)/.test(pathname)) ||
     (url === "/recipes" && pathname.startsWith("/dags")) ||
@@ -115,32 +113,25 @@ export function Shell({
   return (
     <QueryClientProvider client={client}>
       <Context.Provider value={{ demo, apiKey: key }}>
-        <header className="mast foundation-mast">
-          <div className="mast-inner">
-            <Link className="brand foundation-brand" href="/" aria-label="KnownFood.org home">
-              <span className="mark">
-                <Sprout size={27} strokeWidth={1.5} />
-              </span>
-              KnownFood<span className="foundation-brand-org">.org</span>
+        <header className="site-header">
+          <div className="editorial-wrap header-row">
+            <Link className="brand-lockup" href="/" aria-label={`${SITE_NAME} home`}>
+              <FoundationEmblem /><span><strong>{shortName}</strong><small>{qualifier}</small></span>
             </Link>
-            <nav
-              className={menu ? "expanded" : ""}
-              aria-label="Main navigation"
-              id="foundation-navigation"
-            >
-              {nav.map(([url, label]) => (
-                <Link
-                  key={url}
-                  onClick={() => setMenu(false)}
-                  className={isActive(url) ? "current" : ""}
-                  aria-current={pathname === url ? "page" : isActive(url) ? "location" : undefined}
-                  href={url}
-                >
-                  {label}
+            <nav className={menu ? "site-nav expanded" : "site-nav"} aria-label="Main navigation" id="foundation-navigation">
+              {LIBRARIES.map(({ id, name, question, cls }) => (
+                <Link key={id} href={`/${id}`} className={cls} aria-label={name}
+                  aria-current={pathname === `/${id}` ? "page" : isActive(`/${id}`) ? "location" : undefined}
+                  onClick={() => setMenu(false)}>
+                  <DivisionIcon id={id} size={22} /><span>{name}<small>{question}</small></span>
                 </Link>
               ))}
+              {[["/about", "The Foundation"], ["/developers", "Developers"]].map(([url, label]) => (
+                <Link key={url} href={url} aria-current={isActive(url) ? "page" : undefined} onClick={() => setMenu(false)}>{label}</Link>
+              ))}
+              <Link className="btn mobile-join" href="/contribute" onClick={() => setMenu(false)}>Get involved</Link>
             </nav>
-            <div className="mast-tools">
+            <div className="header-tools">
               {isWorkspace && <button className="status-pill" onClick={() => setAuth(true)}>
                 {demo ? <FlaskConical size={14} /> : <Radio size={14} />}{" "}
                 <span>
@@ -157,7 +148,6 @@ export function Shell({
                   )}
                 </span>
               </button>}
-              <Link className="foundation-nav-contribute" href="/contribute">Contribute <ArrowUpRight size={15} /></Link>
               <button
                 className="icon"
                 aria-label="Toggle dark mode"
@@ -173,8 +163,9 @@ export function Shell({
               >
                 <Moon size={17} />
               </button>
+              <Link className="btn join" href="/contribute">Get involved</Link>
               <button
-                className="icon mobile-toggle"
+                className="menu-control"
                 aria-label={menu ? "Close navigation" : "Open navigation"}
                 aria-expanded={menu}
                 aria-controls="foundation-navigation"
@@ -186,12 +177,31 @@ export function Shell({
           </div>
         </header>
         <main id="content">{children}</main>
-        <footer className="foundation-footer">
-          <div className="foundation-container footer-main"><div className="footer-mission"><Link href="/" className="foundation-brand"><Sprout size={27} strokeWidth={1.5} />KnownFood.org</Link><p>Food knowledge,<br />for the common good.</p><span>One shared foundation.<br />Food. Recipes. Kitchens.</span></div>
-            <div><h2>The commons</h2><Link href="/food">KnownFood.org</Link><Link href="/recipes">Knowing Recipes</Link><Link href="/kitchens">Knowing Kitchens</Link><Link href="/search">Food index</Link></div>
-            <div><h2>The foundation</h2><Link href="/about">Our purpose</Link><Link href="/transparency">Trust & transparency</Link><Link href="/contribute">Contribute knowledge</Link><Link href="/developers">For developers</Link></div>
-            <div><h2>LibreKitchen</h2><Link href="/diets">Diet protocols</Link><Link href="/ops/twins/kitchen">Kitchen operations</Link><Link href="/reserve/kitchen">Reservations</Link><a href="https://spec.librekitchen.org">Interchange contracts <ArrowUpRight size={12} /></a></div>
-          </div><div className="foundation-container footer-bottom"><span>© {new Date().getFullYear()} KnownFood initiative</span><span>Data and software retain their respective licenses.</span><Link href="/transparency#organizational-status">Organizational status <ArrowUpRight size={12} /></Link></div>
+        <footer className="band site-footer">
+          <div className="editorial-wrap">
+            <p className="t-quote max-w-[22ch]">{shortName} exists to help humanity better understand food and cooking.</p>
+            <div className="mt-12 grid gap-10 border-t border-bandline pt-8 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="flex flex-col gap-3"><p className="eyebrow">Libraries</p>
+                {LIBRARIES.map(l => <Link key={l.id} href={`/${l.id}`} className={`${l.cls} flex items-center gap-2`}><DivisionIcon id={l.id} size={20} />{l.name}</Link>)}
+              </div>
+              <div className="flex flex-col gap-3"><p className="eyebrow">The Foundation</p>
+                <Link href="/about">Our purpose</Link><Link href="/transparency">Trust and transparency</Link>
+                <Link href="/contribute">Contribute</Link><Link href="/developers">Developers</Link>
+              </div>
+              <div className="flex flex-col gap-3"><p className="eyebrow">Kitchen tools</p>
+                <Link href="/diets">Diet protocols</Link><Link href="/ops/twins/kitchen">Kitchen operations</Link>
+                <Link href="/reserve/kitchen">Reservations</Link><a href="https://spec.librekitchen.org">Interchange contracts <ArrowUpRight size={12} className="inline" /></a>
+              </div>
+              <div className="flex flex-col gap-3"><p className="eyebrow">Status</p>
+                <p className="t-small text-bandmute">{SITE_NAME} is being developed with an intended nonprofit structure. Formal governance and tax-exemption information will be published when finalized.</p>
+                <Link href="/transparency#organizational-status">Organizational status</Link>
+              </div>
+            </div>
+            <div className="t-mono mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-bandline pt-6 text-bandmute">
+              <span className="flex items-center gap-3"><FoundationEmblem size={28} />© {new Date().getFullYear()} {SITE_NAME}</span>
+              <span>Data and software retain their respective licenses.</span>
+            </div>
+          </div>
         </footer>
         {auth && (
           <Modal
