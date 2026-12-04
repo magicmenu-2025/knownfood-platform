@@ -199,7 +199,7 @@ test("foundation navigation connects all three commons and the organizational st
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { level: 1, name: /Food knowledge,.*for the common good/ }),
+    page.getByRole("heading", { level: 1, name: /Food knowledge should be public infra\u00ad?structure/ }),
   ).toBeVisible();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   const destinations = [
