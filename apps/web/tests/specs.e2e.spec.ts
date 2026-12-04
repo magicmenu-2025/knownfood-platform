@@ -143,3 +143,14 @@ for (const [id, title, prior] of [
     },
   );
 }
+
+test("wide equations stay within the Stack 3 reader on phones", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/specs/stack3/review-23f51229/wp-2");
+  await expect(page.locator("math").first()).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});

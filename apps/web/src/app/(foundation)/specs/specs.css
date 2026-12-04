@@ -488,3 +488,5 @@
 .sp-inline-link {text-decoration: underline; text-underline-offset: .15em}
 .sp-sourcehash {overflow-wrap: anywhere}
 .sp-three-prose math[display="block"], .sp-three-prose pre {max-width: 100%; overflow-x: auto; display: block}
+.sp-three-prose { max-width: 100%; overflow-wrap: anywhere; }
+.sp-three-prose .katex { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }

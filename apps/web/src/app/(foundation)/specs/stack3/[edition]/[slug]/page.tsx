@@ -95,6 +95,12 @@ export default async function Reader({ params }: Props) {
                       ? "Dependency matrix"
                       : s.id + " " + s.title}
                   </h2>
+                  <div className="sp-note">
+                    <small>
+                      Stack 3 · {edition} · source lines {s.start}–{s.end}.{" "}
+                      {pkg.notice}
+                    </small>
+                  </div>
                   <div className="sp-prose sp-three-prose">
                     <Markdown
                       skipHtml
@@ -139,12 +145,7 @@ export default async function Reader({ params }: Props) {
                       {s.markdown}
                     </Markdown>
                   </div>
-                  <div className="sp-note">
-                    <small>
-                      Stack 3 · {edition} · source lines {s.start}–{s.end}.{" "}
-                      {pkg.notice}
-                    </small>
-                  </div>
+
                   <div className="sp-actions">
                     <Link href={commentUrl(id, s.id)}>
                       Comment on {s.id === "matrix" ? "the matrix" : "§" + s.id}{" "}
