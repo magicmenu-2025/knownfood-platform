@@ -191,7 +191,7 @@
 .knownfood-surface button {
   border: 0;
   background: var(--green);
-  color: white;
+  color: var(--on-primary);
   border-radius: 0;
   padding: 10px 14px;
   font-size: 14px;
@@ -211,8 +211,7 @@
 .knownfood-surface .suggest {
   position: absolute;
   z-index: 3;
-  background: white;
-  border: 1px solid var(--line);
+  background: var(--surface);
   width: 100%;
   border: 1px solid var(--ink);
 }
@@ -237,7 +236,7 @@
 .knownfood-surface .pills a:hover,
 .knownfood-surface .pills button[aria-pressed="true"] {
   background: var(--green);
-  color: white;
+  color: var(--on-primary);
 }
 .knownfood-surface .stats {
   display: grid;
@@ -431,7 +430,7 @@
   padding: 8px;
   border: 1px solid var(--line);
   border-radius: 0;
-  background: white;
+  background: var(--surface);
   max-width: 100%;
 }
 .knownfood-surface .group select,

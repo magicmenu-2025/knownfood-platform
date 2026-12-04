@@ -51,7 +51,7 @@ const ENDPOINTS: Endpoint[] = [
 export default async function Food() {
   const [stats, response] = await Promise.all([
     api<Stats>("/v1/stats", 60).catch(() => null),
-    api<{ results: Recall[] }>("/v1/recalls?limit=4&offset=0", 60).catch(() => null),
+    api<{ results: (Recall & { undeclared_allergens?: string[] })[] }>("/v1/recalls?limit=4&offset=0", 60).catch(() => null),
   ]);
   const facts: [string, string][] = [];
   if (stats) {
@@ -154,6 +154,9 @@ export default async function Food() {
             <p className="t-mono text-bandmute">{[r.report_date, r.classification].filter(Boolean).join(" · ")}</p>
             <h3 className="t-h3 mt-2">{recallSource(r) ? <a className="underline" href={recallSource(r)}>{recallLabel(r)}</a> : recallLabel(r)}</h3>
             <p className="mt-2">{r.reason_for_recall}</p>
+            {r.undeclared_allergens?.length ? <ul aria-label="Undeclared allergens" className="mt-3 flex flex-wrap gap-2">
+              {r.undeclared_allergens.map(allergen => <li className="chip border-bandmute text-bandink" key={allergen}>{allergen.replaceAll("_", " ")}</li>)}
+            </ul> : null}
           </li>)}</ul><Link className="link mt-6" href="/search?view=recalls">View recall information →</Link>
         </div>
       </section>}

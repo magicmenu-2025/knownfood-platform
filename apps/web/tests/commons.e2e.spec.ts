@@ -300,3 +300,15 @@ test("a contribution requires sharing permission and downloads a local, unsubmit
   );
   expect(writes).toEqual([]);
 });
+
+test("theme follows the system until the reader chooses an override", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.goto("/");
+  const root = page.locator("html");
+  await expect(root).toHaveCSS("color-scheme", "dark");
+  await page.getByRole("button", { name: "Toggle dark mode" }).click();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(root).toHaveCSS("color-scheme", "light");
+  await expect(root).toHaveAttribute("data-theme", "light");
+});

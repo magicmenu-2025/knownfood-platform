@@ -163,3 +163,22 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 360, height: 780
     await testInfo.attach(`Foundation homepage — ${viewport.width}px`, { path, contentType: "image/png" });
   });
 }
+
+test("food landing reports live index counts and links recall evidence", async ({ page, request }) => {
+  const stats = await (await request.get("http://127.0.0.1:4020/v1/stats")).json();
+  await page.goto("/food");
+  const facts = page.locator("main dl");
+  await expect(facts.locator("div").filter({ hasText: "Indexed products" }).locator("dd"))
+    .toHaveText(stats.indexed_skus.toLocaleString("en-US"));
+  await expect(facts.locator("div").filter({ hasText: "Active allergen recalls" }).locator("dd"))
+    .toHaveText(stats.active_recalls.toLocaleString("en-US"));
+  await expect(page.locator("#recalls").getByRole("link", { name: /FDA event 900000/ }))
+    .toHaveAttribute("href", /event_id/);
+  const searchTab = page.getByRole("tab", { name: "Search", exact: true });
+  await searchTab.focus();
+  await searchTab.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Stats" })).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText("/v1/stats");
+  await page.getByLabel("Pack string decoder").fill("4/5 LB");
+  await expect(page.locator("li").filter({ hasText: "Total in case" })).toContainText("20 lb");
+});

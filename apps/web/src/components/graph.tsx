@@ -162,12 +162,12 @@ export function GraphCanvas({
     style: {
       stroke:
         e.mark === "removed"
-          ? "#b6473c"
+          ? "var(--flag)"
           : e.mark === "added"
-            ? "#288052"
+            ? "var(--leaf)"
             : e.type === "SUBSTITUTE"
-              ? "#ae792c"
-              : "#769180",
+              ? "var(--gold)"
+              : "var(--muted)",
       strokeDasharray:
         e.type === "SUBSTITUTE" || e.mark === "removed" ? "6 4" : undefined,
     },
