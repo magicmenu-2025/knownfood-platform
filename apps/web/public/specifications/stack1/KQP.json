@@ -1,0 +1,40 @@
+{
+  "id": "KQP",
+  "rev": "0.1-candidate.1",
+  "title": "Qualified products list",
+  "kind": "list",
+  "deps": [
+    "KHB@0.1-candidate.1",
+    "KQM@0.1-candidate.1",
+    "KFA@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KQP.01",
+      "text": "Apply for one product, immutable formulation, manufacturer, physical site, exact parent and item revisions, intended scope, applicable KAS and KKQ pins, evidence tier and effective interval. Record GTIN or other permitted identifier separately.",
+      "method": "Check registered site, product/label match, edition pins, active interval, KFA, signed technical review and all conditional gates.",
+      "evidence": "Product dossier, signed site KQM, item reconciliation, scoped evidence, approval and expiry.",
+      "owner": "Qualification panel",
+      "decision": "Only active Q2/Q3 meeting every gate can be ELIGIBLE. Silent label and unstated clauses confer no claim.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KQP.02",
+      "text": "Publish a minimal consented listing and status events, including withdrawals and recalls. Record scope restrictions and a resolvable contact for corrections.",
+      "method": "Check evidence access grants; retain public status tombstone after withdrawal. Evaluate shipment lot via KCC separately.",
+      "evidence": "Authorized listing export with exact time and change reason.",
+      "owner": "Registrar",
+      "decision": "SUSPEND on material change. HOLD mismatched or expired scope. REJECT known incompatible item.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "list_type": "product-formulation-site",
+    "minimum_tier": "Q2",
+    "production_entries": []
+  }
+}

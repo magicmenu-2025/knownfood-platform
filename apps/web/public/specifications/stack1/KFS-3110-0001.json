@@ -1,0 +1,69 @@
+{
+  "id": "KFS-3110-0001",
+  "title": "P39 candidate · fully cooked frozen chicken, nominal ½-inch dice",
+  "kind": "standard_item",
+  "rev": "0.1-candidate.1",
+  "deps": [
+    "KFS-3110@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KFS-3110-0001.01",
+      "text": "Mandatory configuration. Require ready-to-eat fully cooked frozen status, declared white/dark source and ingredients. A confirmed 8 × 5 lb or 4 × 10 lb presentation is admissible, as is another sealed-bag count and unit net weight approved in writing before award and verified against the first article. Buyer selects one exact pack per offer. Verify count × unit mass against printed case net mass. No default P39 case size.",
+      "method": "Resolve exact parent revision and compare signed formulation, label, first article and lot data to every selected option.",
+      "evidence": "Signed specification and pack drawing/label, current site and lot evidence.",
+      "owner": "Buyer technical reviewer",
+      "decision": "FAIL an incompatible identity or configuration. INSUFFICIENT_EVIDENCE for an unproven selection.",
+      "sources": [
+        "MAT-DICE",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3110-0001.02",
+      "text": "Nominal dice 0.50 in (12.7 mm). For each selected 2 lb thawed sample, no more than 5% of sample mass may be retained on the 0.75-in sieve and no more than 5% may pass the 0.25-in sieve. Test fractions separately.",
+      "method": "Under KTM-042 use 12-in sieve for the whole sample or 8-in sieve for two half-samples; record each mass and aggregate by weight within the original sample. Apply approved lot sampling scope, sieve SOP and uncertainty rule.",
+      "evidence": "Thaw and sieve log, aperture verification, lot-linked sample masses, fraction results and sign-off.",
+      "owner": "Test operator and independent QA reviewer",
+      "decision": "Both fractions must pass. Preserve failed results; authorized investigation and documented disposition are required. Missing plan or inadequate method evidence holds.",
+      "sources": [
+        "MAT-DICE",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3110-0001.03",
+      "text": "Record production/freezing date, validated frozen unopened life and its evidence, lot use-by date, frozen transit temperature history, and thawed unopened/opened life under the maker’s instructions. Buyer records minimum usable remaining days and planned service date on the private P39 worksheet.",
+      "method": "Reconcile lot and ship/receipt dates to the site-specific shelf-life study and instructions. Confirm actual pack, measured usable yield and RTE declaration when comparing offers.",
+      "evidence": "P39 verification worksheet, manufacturer substantiation, lot release and receipt records.",
+      "owner": "Buyer and food safety reviewer",
+      "decision": "Hold when any life, pack or cook-state evidence needed for the order is missing. No accepted shelf-life duration or buyer price is supplied here.",
+      "sources": [
+        "MAT-DICE",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3110-0001.04",
+      "text": "Lot acceptance and substitution. Apply every mandatory and activated conditional parent requirement to the same product, site, formulation and lot. A vendor SKU, box-count offer or copied GTIN cannot establish equivalence.",
+      "method": "Use the signed KFA scope and KCC for this lot; compare unit, selected options, dimensions, shelf life, ingredient/allergen constraints and applicable yield/receipt method. Escalate material change under KNC.",
+      "evidence": "Exact parent and item revisions, private order options, lot proof and receiving signature.",
+      "owner": "Buyer receiving authority",
+      "decision": "Eligible for scoped acceptance only if all gates pass. Reject demonstrated incompatible substitution. Hold unresolved scope, changed label or any mandatory unknown.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "parent": "KFS-3110@0.1-candidate.1",
+    "cook_state": "fully_cooked",
+    "options": {
+      "cook_state": "fully_cooked",
+      "dice_nominal_in": 0.5,
+      "composition": "declared_white_dark_or_white_only",
+      "pack_schedule": "declared_from_approved_pack_schedule"
+    },
+    "inheritance": "Every applicable parent clause continues to apply. Verify every selected option and signed buyer schedule in addition."
+  }
+}

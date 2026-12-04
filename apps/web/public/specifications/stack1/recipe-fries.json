@@ -1,0 +1,134 @@
+{
+  "id": "recipe-fries",
+  "rev": "0.1-candidate.1",
+  "title": "Dedicated-oil straight-cut fries",
+  "kind": "recipe",
+  "deps": [
+    "KFS-4200-0001@0.1-candidate.1",
+    "KFS-1300-0001@0.1-candidate.1",
+    "KPS-410@0.1-candidate.1",
+    "KKQ-410@0.1-candidate.1",
+    "KAS-000@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1",
+    "KTM-003@0.1-candidate.1",
+    "KCC@0.1-candidate.1",
+    "KNC@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "recipe-fries.01",
+      "text": "The 2 kg charge is an illustrative planning input. The line qualification defines permissible operating fill. Residual oil remains a traceable co-output. Use the pinned input states, material lots and process sequence below. Planning masses are illustrative.",
+      "method": "Match each receipt to active site, formula and item, then reconcile lots to each directed input.",
+      "evidence": "Receiver record, lot-specific certificate, formula and status snapshots.",
+      "owner": "Receiving QA",
+      "decision": "Wrong state REJECT; unknown trace or qualification HOLD.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "recipe-fries.02",
+      "text": "For each operation verify scoped equipment, competent operator, load and authorized local time/temperature and sampling plan before start. Record actuals by batch.",
+      "method": "Apply each process and capability pin in the graph. Compare run logs to approved windows; weigh final output and all other output streams including residual oil where relevant.",
+      "evidence": "Local approved process profile, monitoring log, calibration, batch weights and portion count.",
+      "owner": "Kitchen supervisor",
+      "decision": "Missing validated window or unrecorded actuals HOLD. Planning yield is never a release limit.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "recipe-fries.03",
+      "text": "Propagate intentional ingredients and cross-contact evidence from every lot, lubricant/food-contact oil where applicable and equipment history. Keep conflicting, unknown and verified states explicit.",
+      "method": "Do not infer absence from omissions. Re-evaluate the whole graph after any permitted substitution; require the same pinned item or separately approved tighter equivalence.",
+      "evidence": "Lot-linked assessments, change review, dedicated utensils or validated changeover.",
+      "owner": "Kitchen allergen lead",
+      "decision": "Restricted service requires signed evidence for the named hazard and scope. Unsupported claim HOLD.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "recipe-fries.04",
+      "text": "Obtain the site release decision after all applicable checks. For individual service obtain the current authorized diet/care decision in the private system.",
+      "method": "Use the explicit failure branches below; record hold, disposition and actual service conditions.",
+      "evidence": "Signed service gate and local execution ID; no resident identity in shared graph.",
+      "owner": "Site release lead and clinician for prescribed diets",
+      "decision": "Synthetic and candidate records never authorize operational release.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "basis": "synthetic planning batch; grams of material on as-received/step-output basis",
+    "nodes": [
+      {
+        "node": "fries",
+        "type": "material",
+        "item": "KFS-4200-0001@0.1-candidate.1",
+        "state": "frozen_straight_cut",
+        "mass_g": 1000,
+        "lot_slot": "receipt_fries",
+        "receipt": "Verify cut profile and complete ingredients/coating and allergen status; a different coating requires review.",
+        "required_cook_state": "par_fried"
+      },
+      {
+        "node": "oil",
+        "type": "material",
+        "item": "KFS-1300-0001@0.1-candidate.1",
+        "state": "frying_oil",
+        "mass_g": 2000,
+        "lot_slot": "receipt_oil",
+        "receipt": "Record original oil lot, fryer fill, top-ups, transfer vessel, filter and all previous loads. Unknown history blocks the dedicated-oil route.",
+        "required_cook_state": "refined"
+      },
+      {
+        "node": "fry",
+        "type": "process",
+        "process": "KPS-410@0.1-candidate.1",
+        "capability": "KKQ-410@0.1-candidate.1",
+        "inputs": [
+          {
+            "from": "fries",
+            "state": "frozen_straight_cut"
+          },
+          {
+            "from": "oil",
+            "state": "frying_oil"
+          }
+        ],
+        "state": "fried_drained",
+        "mass_g": 800,
+        "other_outputs_g": {
+          "remaining_oil": 1940,
+          "evaporated_water_crumbs_and_loss": 260
+        },
+        "controls": "Tare oil at loading and recovery; compute net oil use only over this run. Monitor actual load, temperature recovery, time, drain and service window."
+      }
+    ],
+    "terminal": "fry",
+    "portions": 8,
+    "portion_g": 100,
+    "expected_yield_fraction": 0.26666666666666666,
+    "yield_basis": "finished food / total issued mass including any whole oil charge; use stream-specific accounting for oil and procurement yield",
+    "branches": [
+      {
+        "when": "failed input identity",
+        "then": "REJECT substitution and segregate affected lot"
+      },
+      {
+        "when": "missing release evidence, execution record or execution outside validated window",
+        "then": "HOLD affected batch, open KNC; use approved alternate dish from separately released lots"
+      },
+      {
+        "when": "all release gates pass",
+        "then": "refer batch to authorized site release signer"
+      },
+      {
+        "when": "oil history ambiguous or shared filtration discovered",
+        "then": "HOLD ambiguity; FAIL dedicated scope on confirmed sharing. Isolate oil and all linked batches."
+      }
+    ]
+  }
+}

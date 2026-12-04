@@ -1,0 +1,109 @@
+{
+  "id": "KPS-210",
+  "rev": "0.1-candidate.1",
+  "title": "Milk-allergen changeover of a shared mixer",
+  "kind": "process",
+  "deps": [
+    "KAS-000@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Before starting, the person in charge shall match the exact site, room, equipment IDs, process revision, trained operator, input states and lots to current independently authorized capability. Record current jurisdiction, label directions and site plan. Limit the batch to the signed configuration; no scaling by linear extrapolation.",
+      "method": "Check capability status at actual execution time, training and calibration validity, and operating envelope including mass, depth, equipment setting, time, temperatures, monitoring cadence and worst-case locations. An unused limit is marked inapplicable with justification.",
+      "evidence": "Signed process envelope, facility qualification pin, preflight and batch ID.",
+      "owner": "Person in charge",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-FC",
+        "PROC-CO"
+      ],
+      "id": "KPS-210.01"
+    },
+    {
+      "text": "Before qualification map every product-contact and transfer surface, including shaft/seal, hub, guard underside, bowl seam, attachments, adjacent tools and cleaning implements. Identify the milk soil with most difficult removal, maximum run length/dry time, shortest permitted cycle and actual next-food matrix. Define inaccessible parts and required teardown.",
+      "method": "Use an approved equipment-safe isolation/disassembly procedure, exposure map, physical inspection and observed challenge runs over worst-case scope. Soil or geometry beyond scope stops use.",
+      "evidence": "Equipment drawing, marked swab sites, challenge protocol and validation report.",
+      "owner": "Sanitation validation lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-CODEX",
+        "PROC-CLEAN",
+        "FP"
+      ],
+      "id": "KPS-210.02"
+    },
+    {
+      "text": "Remove and segregate open foods, utensils and rework. Isolate safely; disassemble per manufacturer; remove gross soil, wash exposed parts with designated clean tools and approved detergent, rinse, inspect, sanitize as required for microbial control, and air dry. Reassemble while protected. Follow validated chemical concentration, temperature, contact time and mechanical action for each surface.",
+      "method": "Record pre/post status and measured wash parameters against signed limits. Verify sanitizer label, timing of test sampling and its possible assay interference. Visual cleanliness and sanitizer alone cannot demonstrate removal of milk protein.",
+      "evidence": "Cycle log, chemical labels, part count and operator initials.",
+      "owner": "Trained sanitation operator",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-CLEAN",
+        "PROC-CODEX",
+        "FP"
+      ],
+      "id": "KPS-210.03"
+    },
+    {
+      "text": "Adopt a milk-specific method only after the lab identifies manufacturer, catalogue, exact IFU revision, objective (casein, whey or total milk), matrix/surface and recovery after heat/cleaning. Challenge relevant milk proteins and surfactant/sanitizer inhibition; paste labels and residue form may change the measurand. General ATP results and peanut ELISA cannot satisfy the milk gate.",
+      "method": "Obtain signed verification of detection at the intended decision bound, swab area and extraction recovery, calibrated controls, interoperator repeatability, surface-specific sensitivity and uncertainty. Pair surface swabs with validated first-following-food carryover assays where risk warrants. Units per swab/area and mg/kg food require separate decision limits.",
+      "evidence": "Exact milk-method IFU, validation data, worst-case first-product results, risk basis and signed limits. All are still outstanding.",
+      "owner": "Laboratory manager and allergen risk assessor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-CODEX",
+        "FP"
+      ],
+      "id": "KPS-210.04"
+    },
+    {
+      "text": "For each changeover apply the qualified routine plan: check every critical disassembly point, parameter record and required milk-specific swabs with blanks and positive controls. Sample at validated timing before food contact. Hold equipment and any next product until qualifying results are reviewed. A failed swab requires re-clean, investigation, fresh verification and trace of product exposed after last effective cycle.",
+      "method": "Compare individual sites and following-food results with preauthorized limits; do not average away a failure. Uncertainty, failed controls or a missing mandatory result holds equipment and affected food.",
+      "evidence": "Swab map, custody and run controls, status tags, first product lot and signed release.",
+      "owner": "Independent sanitation verifier",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-CODEX",
+        "FP"
+      ],
+      "id": "KPS-210.05"
+    },
+    {
+      "text": "At each hold point record actual time, operator, equipment, sample location, calibrated observations and lot links. Compare unrounded measurements to approved bounds using the validated instrument resolution and decision rule. Never replace an interrupted or missed measurement with a planned setting.",
+      "method": "A quality miss follows the approved quality disposition; a critical miss, missing actual record, unsupported correction or scope mismatch stops transfer/service. Identify all affected portions since last satisfactory check and segregate them. Preserve records and open KNC as indicated.",
+      "evidence": "Batch log, linked hold, independent review and physical segregation record.",
+      "owner": "Shift supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-210.06"
+    },
+    {
+      "text": "Only an authorized site reviewer can release after all critical, quality and traceability conditions pass, including clinical gates if relevant. Rework is limited to a validated allowed branch with new execution and retest records. Where safe recovery is unsupported, discard under site policy and document disposition.",
+      "method": "Match signed release to batch, amount, shelf-life or service window, service mode and unresolved alerts. Record actual yield and destination. Reassess on recipe, supplier, equipment, load, process or patient-service scope change.",
+      "evidence": "Original and successor batch, affected lot list, release decision or disposition.",
+      "owner": "Authorized site reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-210.07"
+    }
+  ],
+  "data": {
+    "scope": "Milk-exposed mixer to verified, time-limited equipment release for a specified subsequent food.",
+    "required_capability": "KKQ-210@0.1-candidate.1",
+    "critical_controls": [
+      "validated milk removal and carryover",
+      "segregated reassembly"
+    ],
+    "quality_controls": [
+      "visible cleanliness",
+      "chemical and equipment condition"
+    ],
+    "status": "candidate; no facility execution authorized"
+  }
+}

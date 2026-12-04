@@ -1,0 +1,47 @@
+{
+  "id": "KCC",
+  "rev": "0.1-candidate.1",
+  "title": "Certificate of conformance and lot analysis",
+  "kind": "form-definition",
+  "deps": [
+    "KHB@0.1-candidate.1",
+    "KFA@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KCC.01",
+      "text": "Issue one immutable certificate per scoped lot and shipment linkage. Identify supplier, site, product, formula, parent/item, first article, volume, manufacture and expiry, custody and authorized signer.",
+      "method": "Reconcile lot code on unit, carton, sample and dispatch record; map split lots and aggregation with quantities.",
+      "evidence": "Original signed certificate, receiving record and first article link.",
+      "owner": "Manufacturer QA and receiver",
+      "decision": "Missing lot linkage HOLD and open KNC; known wrong identity REJECT.",
+      "sources": [
+        "FP",
+        "TRACE"
+      ]
+    },
+    {
+      "id": "KCC.02",
+      "text": "Report actual results, units, basis, test and plan revisions, decision limits, uncertainty and deviations alongside the declaration. Record issuer declaration and receiving disposition independently.",
+      "method": "Check every applicable requirement or trace its valid inherited evidence; inspect transport and seals and record point-in-time status.",
+      "evidence": "Lot analyses, label, inspection grid and disposition authority.",
+      "owner": "Receiving QA",
+      "decision": "RELEASE requires active matching eligibility and passing receipt, with no open block. Quarantine disputed or indeterminate lots.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "fields": [
+      "Supplier/site, product and immutable formulation",
+      "Parent, item, KFA and applicable KAS/KKQ pins",
+      "Lot, run, manufacture/expiry and shipment",
+      "Certificate issuer and authority",
+      "Sampling plan, actuals, units, limits, method and evidence IDs",
+      "Conformity declaration with exception schedule",
+      "Receiver inspection and final independent lot disposition"
+    ],
+    "form": "forms/KCC-blank.md"
+  }
+}

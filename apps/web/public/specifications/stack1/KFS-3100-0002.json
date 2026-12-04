@@ -1,0 +1,70 @@
+{
+  "id": "KFS-3100-0002",
+  "title": "Raw IQF chicken breast, nominal 6 oz, up to 15% added solution",
+  "kind": "standard_item",
+  "rev": "0.1-candidate.1",
+  "deps": [
+    "KFS-3100@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KFS-3100-0002.01",
+      "text": "Mandatory configuration. Inspect one-person separability under the signed frozen-piece protocol. Verify nominal 6 oz per portion, on as-packed raw product mass excluding separable external glaze, with signed portion distribution and net mass schedule.",
+      "method": "Resolve exact parent revision and compare signed formulation, label, first article and lot data to every selected option.",
+      "evidence": "Signed specification and pack drawing/label, current site and lot evidence.",
+      "owner": "Buyer technical reviewer",
+      "decision": "FAIL an incompatible identity or configuration. INSUFFICIENT_EVIDENCE for an unproven selection.",
+      "sources": [
+        "MAT-POULTRY",
+        "MAT-WATER",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100-0002.02",
+      "text": "Acceptance ceiling 15% added solution on the pre-addition raw poultry basis. The zero option requires affirmative evidence that no solution was intentionally added. For positive inclusion, retain original batch masses and calculation before rounding; compare the unrounded value to the inclusive ceiling.",
+      "method": "Cross-check label, controlled formulation, batch records/scale verification, additions and retained-water disclosure. Compare six-ounce portions on as-packed, pre-addition-equivalent and post-cook usable bases.",
+      "evidence": "Signed formulation revision, batch reconciliation, label, portion distribution and trial yield.",
+      "owner": "Supplier QA and buyer reviewer",
+      "decision": "FAIL an evidenced excess. A label maximum, nondetect, low sodium or estimated water content cannot prove a tighter claim.",
+      "sources": [
+        "MAT-POULTRY",
+        "MAT-WATER",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100-0002.03",
+      "text": "For a zero-solution order, the ≤15% identity may enter an exception route only with explicit substitution permission and qualifying evidence for the exact site, formulation and lot demonstrating zero addition. The wider specification alone fails the order. Raw portions cannot fill a cooked/RTE input.",
+      "method": "Resolve exact identity, cap, order exception rule, qualifying evidence scope and lot. Recompute placement under the tighter order without editing the standard item.",
+      "evidence": "Dated order policy, signed exception scope, lot evidence and independent conformity decision.",
+      "owner": "Buyer qualification reviewer",
+      "decision": "Reject incompatible cook state or disallowed substitution. Hold pending required evidence on an explicitly open exception route. An admitted exception still needs complete receiving controls.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100-0002.04",
+      "text": "Lot acceptance and substitution. Apply every mandatory and activated conditional parent requirement to the same product, site, formulation and lot. A vendor SKU, box-count offer or copied GTIN cannot establish equivalence.",
+      "method": "Use the signed KFA scope and KCC for this lot; compare unit, selected options, dimensions, shelf life, ingredient/allergen constraints and applicable yield/receipt method. Escalate material change under KNC.",
+      "evidence": "Exact parent and item revisions, private order options, lot proof and receiving signature.",
+      "owner": "Buyer receiving authority",
+      "decision": "Eligible for scoped acceptance only if all gates pass. Reject demonstrated incompatible substitution. Hold unresolved scope, changed label or any mandatory unknown.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "parent": "KFS-3100@0.1-candidate.1",
+    "cook_state": "raw",
+    "options": {
+      "form": "IQF_breast_portion",
+      "portion_nominal_oz": 6,
+      "added_solution_max_pct": 15,
+      "state": "raw"
+    },
+    "inheritance": "Every applicable parent clause continues to apply. Verify every selected option and signed buyer schedule in addition."
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "id": "KHB",
+  "rev": "0.1-candidate.1",
+  "title": "Handbook for specification, conformity and public governance",
+  "kind": "handbook",
+  "deps": [],
+  "clauses": [
+    {
+      "id": "KHB.01",
+      "text": "Assign a stable material identity to an interchangeable family. Assign a child only after checking each selected option against the signed parent revision. Reject a conflict or open a new parent revision or identity.",
+      "method": "Compare requirement-by-requirement with inheritance table.",
+      "evidence": "Parent pin, child selections, redline and decision.",
+      "owner": "Registrar",
+      "decision": "Contradiction FAIL; absent bounds INSUFFICIENT_EVIDENCE.",
+      "sources": [
+        "BRIEF",
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.02",
+      "text": "Register a candidate or approved edition with its text, dependency pins, date and digest. Freeze released bytes, tombstone withdrawn IDs and issue a successor to correct even editorial errors.",
+      "method": "Reject a second digest for the same edition or request to recycle a tombstone.",
+      "evidence": "Append-only ID register and replacement links.",
+      "owner": "Registrar",
+      "decision": "PASS only for unique immutable editions.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.03",
+      "text": "Use three clause outcomes. Test only applicable clauses; separately record the signed predicate for every inapplicable conditional. An applicable disclosure can pass when explicitly marked unknown only if the clause allows it.",
+      "method": "Evaluate applicable clauses against the pinned profile. Store actual value, unit, basis, method, criterion, evidence reference and reason.",
+      "evidence": "Dated inspection grid; unresolved fields and approved buyer options.",
+      "owner": "Inspector",
+      "decision": "Known contradiction FAIL; missing or invalid proof INSUFFICIENT_EVIDENCE; complete conformity PASS.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.04",
+      "text": "Apply jurisdictional requirements, then adopted parent and child requirements, then stricter accepted buyer options. A lot report demonstrates compliance. It cannot amend the governing rule.",
+      "method": "Resolve hierarchy before scoring; reject attempted waiver of identity, law, allergen or clinical constraints.",
+      "evidence": "Jurisdiction and authority; item/option version; exception request.",
+      "owner": "Technical authority",
+      "decision": "Conflicting options REJECT; unsettled applicability HOLD.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.05",
+      "text": "Keep product eligibility, lot release and serving authorization as separate decisions. Eligibility needs a current KQM site, matching KQP scope, acceptable tier and KFA; receiving also needs lot identity, KCC and inspection.",
+      "method": "Match all immutable keys and inclusive start/exclusive end dates at decision time in UTC. Apply active recall, KNC and suspension blocks first.",
+      "evidence": "Effective status history, dated lot disposition, reviewer signature.",
+      "owner": "Qualification authority and receiving QA",
+      "decision": "Wrong identity or proved material failure REJECT; missing, suspended, expired or ambiguous scope HOLD. Material change suspends affected eligibility pending a new review.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.06",
+      "text": "Assign Q0 to a declaration; Q1 to documents checked by QA; Q2 to a competent independent review with corroborated scoped tests/inspection; Q3 adds ongoing surveillance and verified trend review.",
+      "method": "Verify personnel competence, independence, method/matrix and coverage. Define a risk-based surveillance interval and expiry before approval.",
+      "evidence": "Signed evidence ledger with review and next due dates.",
+      "owner": "Independent reviewer",
+      "decision": "Q0/Q1 record evidence only. Ordinary listing requires Q2 or Q3. No tier alone supports allergen, texture or batch release.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.07",
+      "text": "Accept applications from manufacturers or authorized representatives with manufacturer authorization; kitchens apply for their own defined equipment/process scope. Apply the same published requirements to every applicant.",
+      "method": "Separate applicant, witness, test provider, reviewer and decision signer; disclose interests and recuse conflicted reviewers.",
+      "evidence": "Application, competency records, conflicts and signed decision with reason.",
+      "owner": "Independent panel chair",
+      "decision": "HOLD a decision without independent review; suspension where independence is compromised.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.08",
+      "text": "Record scope, change summary, rationale, affected dependencies, evidence, backwards compatibility and effective date for every public proposal. Publish drafts and comment dispositions under equal access.",
+      "method": "Invite suppliers, implementers, kitchen operators, clinical specialists and public-interest representatives. Provide open access to proposals, notice and feedback before vote. Record quorum and dissent.",
+      "evidence": "Membership, public notice, comments, response ledger, signed ballot.",
+      "owner": "Secretariat",
+      "decision": "Proposal: quorum is a majority of unconflicted seated members; approval requires two-thirds of votes cast, with affirmative independent technical concurrence for safety clauses. Without quorum or concurrence retain candidate.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.09",
+      "text": "Permit appeal to an unconflicted panel that did not decide the original case. Log evidence, timeliness against the notice and written reasons, preserving the earlier decision.",
+      "method": "Assign independent reassessment; notify parties through authorized operational systems. Emergency suspension remains effective while reviewed.",
+      "evidence": "Appeal ID, grounds, reviewer conflicts, response and linked superseding decision.",
+      "owner": "Appeals chair",
+      "decision": "Uphold, revise prospectively with authority, or remit. A pending appeal never releases held stock.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KHB.10",
+      "text": "Trigger review on reformulation, facility transfer, line or equipment change, supplier or label change, method or limit changes, significant complaint, missed surveillance or recall.",
+      "method": "Freeze affected listing, map dependent Lots → batches → destinations, quarantine remaining stock and reconcile quantities; assign regulatory notification to site lead.",
+      "evidence": "Recall/KNC event, affected ranges, distribution ledger and closure evidence.",
+      "owner": "Site recall lead and program registrar",
+      "decision": "SUSPEND affected entry; independent effectiveness check and new scope decision required for reinstatement. Preserve withdrawals.",
+      "sources": [
+        "FP",
+        "TRACE"
+      ]
+    },
+    {
+      "id": "KHB.11",
+      "text": "Keep shared definitions open to competing software implementations. KnownFood publishes neutral material definitions; Knowing Recipes owns pinned intent; Knowing Kitchens defines capability. Buyer and facility systems own offers, awards, resident decisions and executions.",
+      "method": "Use identical exports and criteria for competing clients. Include provenance, rights, version and checksums. Prohibit preferential access to qualification based on vendor selection.",
+      "evidence": "Open interface description and access logs.",
+      "owner": "Governance board",
+      "decision": "HOLD publication with missing permission, conflicted scoring or preferential access.",
+      "sources": [
+        "FP",
+        "DLA",
+        "MMP"
+      ]
+    },
+    {
+      "id": "KHB.12",
+      "text": "Accumulate evidence by scoped immutable identifier. Keep retained raw facts separate from normalized assessments. Preserve missing nutrients as null and measured zeros as zero. Treat clinical claims as gated assessments. For a USDA nutrient comparison, record FDC ID, data type, collection or release date, sample basis and portion weight. An unmatched Foundation Foods sample cannot validate the branded product.",
+      "method": "Map identifiers as strings preserving leading zeroes. Require manufacturer namespace for item numbers. Use an immutable product and formulation revision even if the GTIN remains constant.",
+      "evidence": "Qualified linkage, label history, observation date and provenance.",
+      "owner": "Data steward",
+      "decision": "FAIL if an identifier alone joins a new formula, site or product to an old approval.",
+      "sources": [
+        "FP",
+        "GS1",
+        "FDC"
+      ]
+    },
+    {
+      "id": "KHB.13",
+      "text": "Before adopting a limit, define population/lot, sample frame, selection, sample size and rationale, decision error and uncertainty rule. Predetermine reject/hold and retest conditions.",
+      "method": "Independent statistician checks representativeness, false acceptance risk and precision at the decision boundary; define limits per method and matrix.",
+      "evidence": "Signed plan with risk owner, revision, scope and interval.",
+      "owner": "Method authority",
+      "decision": "Absent plan or unapproved tolerance gives INSUFFICIENT_EVIDENCE. Never select passing replicates after seeing results.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "status": "candidate",
+    "jurisdiction": "US institutional pilot; competent authority determines local applicability",
+    "tier_order": [
+      "Q0",
+      "Q1",
+      "Q2",
+      "Q3"
+    ],
+    "clause_outcomes": [
+      "PASS",
+      "FAIL",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "decisions": [
+      "ELIGIBLE",
+      "HOLD",
+      "REJECT",
+      "SUSPEND",
+      "RELEASE",
+      "WITHDRAW"
+    ],
+    "effective_interval": "[from,until) UTC",
+    "supersedes": null
+  }
+}

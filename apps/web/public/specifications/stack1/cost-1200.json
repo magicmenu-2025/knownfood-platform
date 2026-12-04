@@ -1,0 +1,158 @@
+{
+  "id": "cost-1200",
+  "rev": "0.1-candidate.1",
+  "title": "Pasteurized liquid whole egg cost benchmark",
+  "kind": "benchmark",
+  "deps": [
+    "KFS-1200@0.1-candidate.1",
+    "KFS-1200-0001@0.1-candidate.1",
+    "KTM-001@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1",
+    "KTM-003@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "cost-1200.01",
+      "text": "Pack purchased pasteurized bulk whole egg into institutional packs. Upstream breaking and pasteurization are embodied. Record the contracted product and exact item edition before applying this comparison. Delivered equivalent pasteurized whole egg, refrigeration, grade and signed kill-step scope at same plant and date.",
+      "method": "Match material, stage, form, state, pack and commercial basis to the public observation. Record any mismatch as a proxy.",
+      "evidence": "Pinned profile, sourced fields, effective period and normalization ledger.",
+      "owner": "Cost analyst",
+      "decision": "PASS for documented stage and pedigree; FAIL on duplicate embedded cost; INSUFFICIENT_EVIDENCE for an unmatched basis.",
+      "sources": [
+        "FP",
+        "PR-WAGE",
+        "PR-POWER",
+        "PR-EGG"
+      ]
+    },
+    {
+      "id": "cost-1200.02",
+      "text": "On one batch basis, compute net constituent cost from weighed inputs plus inbound freight less net byproduct credit. Divide by saleable lb. Compute conversion separately from loaded labor, power, incremental packaging, QA and other overhead.",
+      "method": "Check batch mass balance and source provenance. Treat culls or recovered value as one credit only. Overhead excludes listed labor, energy, QA, packaging, distribution and margin.",
+      "evidence": "Yield worksheet, cost-driver register and ledger with USD units.",
+      "owner": "Cost model steward",
+      "decision": "PASS for reconciled positive mass and yields; FAIL for double-counting or incompatible units; INSUFFICIENT_EVIDENCE if an empirical driver is missing.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "cost-1200.03",
+      "text": "Sum constituent and conversion costs per saleable lb. Divide by one minus the manufacturer gross margin. Add outbound freight and distributor handling/return per saleable lb. Divide delivered price by kitchen usable fraction, then multiply by portion oz divided by 16.",
+      "method": "Gross margin is a fraction of ex-works revenue; equivalent markup on cost is margin/(1−margin). Use net-food mass, never carton gross weight. Compare like scope and serving mass.",
+      "evidence": "Scenario outputs at full precision; display USD to four decimals per unit. Store quotation currency and all-in exclusions.",
+      "owner": "Benchmark reviewer",
+      "decision": "PASS on independently reproduced math within $0.000001 of unrounded output. FAIL on zero yield, margin ≥1 or incompatible units. Unknown inputs produce an unresolved live model.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "cost-1200.04",
+      "text": "Classify every public input as observed, proxy, assumed or missing. Input mass, throughput, labor burden and every unreferenced numeric driver are assumed solely for this example. The low/high range jointly stresses ingredient prices and kitchen yield and carries no confidence probability.",
+      "method": "Change ingredient rates by ±10% and usable yields oppositely by 5% relative, capping yield at 100%. Compare with unchanged base. Seek matched public observations and validate production assumptions before benchmarking.",
+      "evidence": "US foodservice broadline, hypothetical single-stage manufacturer and institutional inbound lane; nominal USD at mixed vintages without inflation adjustment. Delivery location, load terms and current matched-market inputs unresolved.",
+      "owner": "Benchmark reviewer",
+      "decision": "PASS as an illustration only; INSUFFICIENT_EVIDENCE for a defensible geographic/current price or procurement recommendation.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "cost-1200.05",
+      "text": "Store actual quotes, awards, invoice prices, catalog identifiers and customer volumes only in the buyer’s access-controlled system. Export only the approved public model and synthetic companions. Never ingest private distributor catalogs or invoice data into KnownFood.",
+      "method": "Screen inputs for rights, provenance, effective dates and competitive sensitivity. Route any proposed future separate private-data project through independent antitrust counsel and data-rights review before collection or use.",
+      "evidence": "Documented rights register, legal disposition, independent buyer authority and access boundaries.",
+      "owner": "Data steward and counsel",
+      "decision": "FAIL public import of private commercial observations; HOLD unclassified or unsanctioned input. Mathematical comparability supplies no qualification or award.",
+      "sources": [
+        "FP",
+        "PR-ANTITRUST"
+      ]
+    }
+  ],
+  "data": {
+    "status": "synthetic cost illustration",
+    "operational_eligible": false,
+    "as_of": "2026-12-04",
+    "channel": "foodservice_broadline",
+    "region": "US hypothetical institutional lane; source geographies vary",
+    "currency": "USD",
+    "volume": "100 lb combined raw input per modeled batch; labor/pack costs per batch at this scale; distribution per saleable lb. Actual throughputs and shipment sizes missing.",
+    "confidence": "Low; mixed historical proxy inputs and assumed process economics. No empirical confidence interval.",
+    "input_classification": "Rates with public source references are proxies to this product, date and volume. Underlying reported facts are observed except ERS canola, a forecast. All mass allocations, recipe proportions, labor time, burden, pack, logistics and production/usable yields are assumed. Matched empirical product and buyer observations are missing.",
+    "rate_units": {
+      "plant_yield": "fraction",
+      "labor_hours": "h/batch",
+      "wage": "USD/h",
+      "labor_load": "fraction of base pay",
+      "energy_kwh": "kWh/batch",
+      "energy_rate": "USD/kWh",
+      "pack": "USD/batch",
+      "qa": "USD/batch",
+      "overhead": "USD/batch",
+      "credit": "USD/batch",
+      "inbound": "USD/input lb",
+      "margin": "fraction of ex-works revenue",
+      "freight": "USD/saleable lb",
+      "distribution": "USD/saleable lb",
+      "use_yield": "fraction",
+      "portion": "oz/serving",
+      "price_shock": "fraction",
+      "yield_shock": "fraction relative"
+    },
+    "scenarios": [
+      {
+        "item": "KFS-1200-0001@0.1-candidate.1",
+        "title": "Pasteurized liquid whole egg",
+        "boundary": "Pack purchased pasteurized bulk whole egg into institutional packs. Upstream breaking and pasteurization are embodied.",
+        "source_gap": "Delivered equivalent pasteurized whole egg, refrigeration, grade and signed kill-step scope at same plant and date.",
+        "components": [
+          {
+            "input": "Bulk liquid whole egg",
+            "mass_lb": 100,
+            "rate_usd_lb": 0.1297,
+            "rate_class": "proxy",
+            "source": "PR-EGG"
+          }
+        ],
+        "assumptions": {
+          "plant_yield": 0.99,
+          "labor_hours": 0.26,
+          "wage": 19.66,
+          "labor_load": 0.28,
+          "energy_kwh": 2.8,
+          "energy_rate": 0.0851,
+          "pack": 10,
+          "qa": 2.4,
+          "overhead": 4,
+          "credit": 0,
+          "inbound": 0.05,
+          "margin": 0.12,
+          "freight": 0.15,
+          "distribution": 0.16,
+          "use_yield": 0.92,
+          "portion": 3,
+          "price_shock": 0.1,
+          "yield_shock": 0.05
+        },
+        "scenario_outputs": {
+          "input_mass_lb": 100,
+          "material_usd_batch": 12.97,
+          "saleable_lb": 99.0,
+          "net_material_usd_lb": 0.18151515,
+          "labor_usd_batch": 6.542848,
+          "energy_usd_batch": 0.23828,
+          "conversion_usd_lb": 0.23415281,
+          "cogs_usd_lb": 0.41566796,
+          "exworks_usd_lb": 0.47234995,
+          "delivered_usd_lb": 0.78234995,
+          "usable_usd_lb": 0.85038038,
+          "serving_usd": 0.15944632,
+          "low_usable_usd_lb": 0.79447458,
+          "high_usable_usd_lb": 0.91217101
+        }
+      }
+    ]
+  }
+}

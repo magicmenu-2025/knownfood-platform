@@ -1,0 +1,394 @@
+[
+  {
+    "id": "FP",
+    "title": "Foundation technical proposal",
+    "locator": "This edition, requirement ID and method field",
+    "url": "",
+    "status": "Candidate design choice; subject to consultation"
+  },
+  {
+    "id": "BRIEF",
+    "title": "Founder launch mandate",
+    "locator": "Sections 1–8, received 2026-12-04; two/one boxes per week in §4",
+    "url": "",
+    "status": "User supplied; internal planning basis"
+  },
+  {
+    "id": "DLA",
+    "title": "DoD SD-6, Provisions Governing Qualification",
+    "locator": "2026-02-01 edition; scope and qualification authority",
+    "url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=108148",
+    "status": "Informative US defense analogy only"
+  },
+  {
+    "id": "BOE",
+    "title": "Boeing first article inspection",
+    "locator": "Supplier quality • First Article Inspection; online page checked 2026-12-04",
+    "url": "https://www.boeingsuppliers.com/become/quality/fai",
+    "status": "Informative flowdown analogy; no AS9102 adoption"
+  },
+  {
+    "id": "MMP",
+    "title": "MMPDS program",
+    "locator": "Program overview, checked 2026-12-04; metal and fastener property allowables",
+    "url": "https://www.mmpds.org/",
+    "status": "Analogy only; licensed handbook not acquired"
+  },
+  {
+    "id": "GS1",
+    "title": "GS1 GTIN Management Standard",
+    "locator": "Release 1.1; rule 2, declared formulation or functionality",
+    "url": "https://ref.gs1.org/standards/gtin-management/",
+    "status": "Informative global identity mapping; third-party rights"
+  },
+  {
+    "id": "TRACE",
+    "title": "FDA Traceability Lot Code",
+    "locator": "TLC source and linkage to critical tracking events, checked 2026-12-04",
+    "url": "https://www.fda.gov/food/food-safety-modernization-act-fsma/traceability-lot-code",
+    "status": "US regulatory context; applicability depends on food, activity and exemptions"
+  },
+  {
+    "id": "DOJ",
+    "title": "DOJ and FTC business collaboration inquiry",
+    "locator": "2026 inquiry following withdrawal of earlier guidelines",
+    "url": "https://www.justice.gov/opa/pr/justice-department-and-federal-trade-commission-seek-public-comment-guidance-business",
+    "status": "Informative US competition context; no safe harbor inferred"
+  },
+  {
+    "id": "FBG",
+    "title": "USDA Food Buying Guide, Appendix B",
+    "locator": "Appendix B, revised 2025-08-04, Example 2: 125–138 count whole apples to peeled/cored raw apple. 0.78 lb per purchased lb.",
+    "url": "https://foodbuyingguide.fns.usda.gov/AltText/AppendixB_Example2_Apples",
+    "status": "US child nutrition planning example; a different preparation endpoint from cooked purée."
+  },
+  {
+    "id": "FDC",
+    "title": "USDA FoodData Central, Foundation Foods Documentation",
+    "locator": "Sample records, analytical methods and portion weights; online documentation accessed 2026-12-04.",
+    "url": "https://fdc.nal.usda.gov/Foundation_Foods_Documentation/",
+    "status": "US public reference; no specific branded or lot nutrition value adopted."
+  },
+  {
+    "id": "MAT-POULTRY",
+    "title": "FSIS · product designation for raw poultry with added solution",
+    "locator": "9 CFR §381.117(h)(1)–(2), January 1, 2026 annual edition; raw poultry containing solution outside a standard of identity.",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title9-vol2/xhtml/CFR-2026-title9-vol2-part381.html",
+    "status": "U.S. regulation. Annual text inspected; regulatory affairs must check amendments and applicability for the transaction date."
+  },
+  {
+    "id": "MAT-EGG",
+    "title": "FDA · liquid eggs identity",
+    "locator": "21 CFR §160.115; 2025 annual edition (April 1)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/pdf/CFR-2025-title21-vol2-sec160-115.pdf",
+    "status": "U.S. regulation. Annual text inspected; regulatory affairs must check amendments and applicability for the transaction date."
+  },
+  {
+    "id": "MAT-EGGSAFE",
+    "title": "FSIS · control of pathogens in pasteurized egg products",
+    "locator": "9 CFR §590.570; 2025 annual edition (January 1)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title9-vol2/pdf/CFR-2025-title9-vol2-sec590-570.pdf",
+    "status": "U.S. regulation. Annual text inspected; regulatory affairs must check amendments and applicability for the transaction date."
+  },
+  {
+    "id": "MAT-OIL",
+    "title": "FDA · rapeseed oil",
+    "locator": "21 CFR §184.1555; 2025 annual edition (April 1)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol3/pdf/CFR-2025-title21-vol3-sec184-1555.pdf",
+    "status": "U.S. regulation. Annual text inspected; regulatory affairs must check amendments and applicability for the transaction date."
+  },
+  {
+    "id": "MAT-CHEESE",
+    "title": "FDA · low-moisture mozzarella cheese",
+    "locator": "21 CFR §133.156; 2025 annual edition (April 1)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/pdf/CFR-2025-title21-vol2-sec133-156.pdf",
+    "status": "U.S. regulation. Annual text inspected; regulatory affairs must check amendments and applicability for the transaction date."
+  },
+  {
+    "id": "MAT-MAYO",
+    "title": "FDA · mayonnaise identity",
+    "locator": "21 CFR §169.140; 2025 annual edition (April 1)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/pdf/CFR-2025-title21-vol2-sec169-140.pdf",
+    "status": "U.S. regulation. Annual text inspected; regulatory affairs must check amendments and applicability for the transaction date."
+  },
+  {
+    "id": "MAT-BEEF",
+    "title": "FSIS · ground beef identity",
+    "locator": "9 CFR §319.15; 2025 annual edition (January 1)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title9-vol2/pdf/CFR-2025-title9-vol2-sec319-15.pdf",
+    "status": "U.S. regulation. Annual text inspected; regulatory affairs must check amendments and applicability for the transaction date."
+  },
+  {
+    "id": "MAT-SALT",
+    "title": "FDA · sodium and salt claims",
+    "locator": "21 CFR §101.61; 2025 annual edition (April 1)",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title21-vol2/pdf/CFR-2025-title21-vol2-sec101-61.pdf",
+    "status": "U.S. regulation. Annual text inspected; regulatory affairs must check amendments and applicability for the transaction date."
+  },
+  {
+    "id": "MAT-TOM",
+    "title": "USDA AMS · United States Standards for Grades of Canned Tomatoes",
+    "locator": "Effective June 12, 2026 (91 FR 26985), §§52.5161–52.5171, Tables I–VI; No. 10 and diced rows. Supersedes April 13, 1990.",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/Canned_Tomatoes_Standard%5B1%5D.pdf",
+    "status": "Adopted voluntary grade where selected. Dimensional nomenclature in Table I."
+  },
+  {
+    "id": "MAT-DICE",
+    "title": "USDA AMS · Federal Purchase Program Specification for Diced Chicken, Fully Cooked, Frozen",
+    "locator": "Revised August 18, 2022, pp. 1–11, §§101–832. See review/diced-adoption.md.",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/FPPSDicedChicken081822.pdf",
+    "status": "Selectively adopted federal purchase specification for USDA commodity 100101. The Foundation item carries no federal certification."
+  },
+  {
+    "id": "MAT-WATER",
+    "title": "USDA FSIS · retained water in poultry",
+    "locator": "FSIS public answer, retained processing water; see also 9 CFR §441.10.",
+    "url": "https://ask.fsis.usda.gov/article/What-is-retained-water-in-poultry",
+    "status": "Informative distinction from formulation solution."
+  },
+  {
+    "id": "MAT-FRY",
+    "title": "USDA AMS · United States Standards for Grades of Frozen French Fried Potatoes",
+    "locator": "Effective February 8, 1967; §§52.2391–2394, 52.2398–2401.",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/Frozen_French_Fried_Potatoes_Standard%5B1%5D.pdf",
+    "status": "Informative style, size, color and texture vocabulary. No grade is an item requirement."
+  },
+  {
+    "id": "MAT-APPLE",
+    "title": "USDA AMS · United States Standards for Grades of Apples",
+    "locator": "Effective October 31, 2019; §§51.302, 51.306–311 (tolerances, size, sampling, marking).",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/Apple_Standards.pdf",
+    "status": "Voluntary fresh-market grade adopted where selected."
+  },
+  {
+    "id": "MAT-CEL",
+    "title": "USDA AMS · Celery Grades and Standards",
+    "locator": "Wholesale fresh celery, sections on stalk condition and trimming; live overview inspected 2026-12-04.",
+    "url": "https://www.ams.usda.gov/grades-standards/celery-grades-and-standards",
+    "status": "Informative defect terminology only. No official grade is assigned."
+  },
+  {
+    "id": "MAT-SAUCE",
+    "title": "USDA AMS · United States Standards for Grades of Tomato Sauce",
+    "locator": "Effective June 12, 2026, §§52.2371–2372, .2374.",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/Tomato_Sauce_Standard%5B1%5D.pdf",
+    "status": "Informative product, finish and consistency vocabulary. No grade adopted."
+  },
+  {
+    "id": "MAT-FUTURE-SALT",
+    "title": "FDA · Use of Salt Substitutes To Reduce the Sodium Content in Standardized Foods",
+    "locator": "91 FR 65040 (October 13, 2026), DATES and §VI, and amendments to §§133.156, 155.190, 169.140. Stated effective date December 14, 2026, subject to the objection process.",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-13/html/2026-20848.htm",
+    "status": "Prospective revision watch. Not yet effective on the December 4, 2026 candidate date. Verify operative provisions, objections and label/formula impacts at implementation."
+  },
+  {
+    "id": "PR-CHICK",
+    "title": "USDA AMS Monthly National Chicken Report",
+    "locator": "2 Feb 2026, p. 2, parts table, Breast – B/S, national fresh conventional FOB, Jan 5–30. 128.17 cents/lb, range 109–193, 7,076 thousand lb. Divide cents by 100.",
+    "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3649/2026-01-05/1301585/ams_3649_00041.pdf",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-EGG",
+    "title": "USDA AMS Weekly National Egg Products",
+    "locator": "4 Sep 2026, p. 1, national caged liquid whole, weighted average 12.97 cents/lb FOB, 1,728,000 lb; p. 2 trucklot delivery within 14 days. Divide cents by 100.",
+    "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2842/2026-08-30/1349431/ams_2842_00342.pdf",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-CANOLA",
+    "title": "USDA ERS Oil Crops Outlook, OCS-26e",
+    "locator": "14 May 2026, p. 4, US canola, MY 2026/27 forecast, 78 cents/lb. Forecast proxy only. Refined food grade, packaging, trade volume and transaction unverified.",
+    "url": "https://www.ers.usda.gov/media/20879/ocs-26e.pdf",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-CHEESE",
+    "title": "USDA AMS National Dairy Products Sales Report",
+    "locator": "18 Nov 2026, p. 2, US 40-lb block cheddar, week ending 14 Nov, weighted price $1.7137/lb on 11,940,434 lb. Different cheese, packaging stage and moisture; weak magnitude proxy only.",
+    "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2993/2026-11-18/1366461/ams_2993_00352.pdf",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-BEEF",
+    "title": "USDA AMS National Weekly Cow and Boneless Beef Summary",
+    "locator": "20 Nov 2026, p. 1 LM XB 460, national fresh 90% lean, $357.89/cwt (41 loads); fresh 50%, $89.76/cwt (49.1 loads). Divide USD/cwt by 100.",
+    "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2875/2026-11-20/1367222/ams_2875_00352.pdf",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-WA",
+    "title": "USDA NASS 2025 State Agriculture Overview, Washington",
+    "locator": "2025 crop year, Vegetables / POTATOES, PROCESSING $8.60/cwt; Fruit / APPLES, FRESH MARKET $0.31/lb, 5,655,000,000 lb utilized. Aggregate farm prices. Exact processor intake and local grade mix unresolved.",
+    "url": "https://www.nass.usda.gov/Quick_Stats/Ag_Overview/stateOverview.php?state=Washington&year=2025",
+    "status": "primary-source indexed rows checked; direct page intermittent"
+  },
+  {
+    "id": "PR-CA",
+    "title": "USDA NASS 2024 State Agriculture Overview, California",
+    "locator": "2024 crop year, Vegetables / TOMATOES, PROCESSING, price per unit $116/short ton. Divide by 2,000 lb/short ton. Farm average across processing styles.",
+    "url": "https://www.nass.usda.gov/Quick_Stats/Ag_Overview/stateOverview.php?state=California&year=2024",
+    "status": "primary-source indexed row checked; direct page intermittent"
+  },
+  {
+    "id": "PR-CEL",
+    "title": "USDA AMS National FOB Review FVDFOB",
+    "locator": "16 Nov 2026, p. 21 Oxnard District, California, celery, two-dozen carton, range $28.75–32.00/carton. Net pounds unknown. Packaging and extra services included. Excluded from per-lb inputs.",
+    "url": "https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/3130/2026-11-16/1365981/ams_3130_01679.pdf",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-WAGE",
+    "title": "BLS Occupational Employment and Wages, May 2023",
+    "locator": "US 51-3092 Food Batchmakers, national mean hourly wage $19.66. Survey vintage May 2023, last modified 3 Apr 2024. Historic base wage proxy; load factor separately assumed.",
+    "url": "https://www.bls.gov/oes/2023/may/oes513092.htm",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-POWER",
+    "title": "EIA Electric Power Annual, Table 1.1",
+    "locator": "Final 2025 annual, Sales, Revenue, and Average Price, US Industrial column 8.51 cents/kWh. Divide by 100 for $0.0851/kWh. Sector mean rather than plant tariff.",
+    "url": "https://www.eia.gov/electricity/annual/table.php?t=epa_01_01.html",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-ANTITRUST",
+    "title": "DOJ Statement of Interest, In re Pork Antitrust Litigation",
+    "locator": "D. Minn. No. 0:18-cv-01776, Doc. 2616, filed 1 Oct 2024, pp. 1–2, 12–13. Agency litigation position concerning competitive effects of information exchange; no aggregation safe harbor asserted.",
+    "url": "https://www.justice.gov/atr/media/1371806/dl",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PR-SOLUTION",
+    "title": "USDA regulations, 9 CFR 381.117(h)(1)",
+    "locator": "1 Jan 2026 edition, §381.117(h)(1). Where applicable to raw poultry, added-solution mass over unenhanced raw poultry mass. Binding product-name requirement for covered products; pack-to-meat algebra is a model derivation.",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title9-vol2/pdf/CFR-2026-title9-vol2-part381.pdf",
+    "status": "verified historical primary source"
+  },
+  {
+    "id": "PROC-FC",
+    "title": "U.S. FDA · Food Code 2026",
+    "locator": "2026 edition, released September 17, 2026. Ch. 2 and §§3-202.11, 3-301.11, 3-302.11, 3-302.15, 3-401.13/.15, 3-403.11, 3-501.13–.18; Ch. 4 cleaning and sanitization.",
+    "url": "https://www.fda.gov/media/194741/download",
+    "status": "model code; selectively adopted candidate controls"
+  },
+  {
+    "id": "PROC-CO",
+    "title": "Colorado Board of Health · Colorado Retail Food Establishment Regulations",
+    "locator": "6 CCR 1010-2, §§2.2–2.6. Rule version 11372 references FDA Food Code 2022 as published Jan 18 2023.",
+    "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?fileName=6+CCR+1010-2&ruleVersionId=11372",
+    "status": "state rule, version-specific"
+  },
+  {
+    "id": "PROC-CODEX",
+    "title": "Codex Alimentarius Commission · Code of Practice on Food Allergen Management for Food Business Operators",
+    "locator": "CXC 80-2020, §§2, 5–6 (including retail/foodservice cleaning, 6.1.2 and 6.2.2).",
+    "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%3A%2F%2Fworkspace.fao.org%2Fsites%2Fcodex%2FStandards%2FCXC+80-2020%2FCXC_080e.pdf",
+    "status": "international guidance"
+  },
+  {
+    "id": "PROC-IDDSI",
+    "title": "International Dysphagia Diet Standardisation Initiative · IDDSI Testing Methods",
+    "locator": "English 2.0, July 2019, pp. 6–7, Fork Drip and Spoon Tilt.",
+    "url": "https://www.iddsi.org/images/Publications-Resources/DetailedDefnTestMethods/English/V2TestingMethodsEnglish31july2019.pdf",
+    "status": "adoption by reference"
+  },
+  {
+    "id": "PROC-IDDEF",
+    "title": "IDDSI · Framework and Detailed Level Definitions",
+    "locator": "English v2.2, Level 4 Pureed Food; resource index identifies definitions 2.2 and testing methods 2.0.",
+    "url": "https://www.iddsi.org/resources/framework-documents",
+    "status": "adoption by reference"
+  },
+  {
+    "id": "PROC-IDAUD",
+    "title": "IDDSI · Level 4 Pureed audit tool",
+    "locator": "AuditToolL4Pureed26Sep2020, critical appearance, Fork Drip, Spoon Tilt, service time and temperature observations.",
+    "url": "https://www.iddsi.org/images/Publications-Resources/AuditTools/English/audittooll4pureed26sep2020.pdf",
+    "status": "adoption by reference"
+  },
+  {
+    "id": "PROC-PEAN",
+    "title": "R-Biopharm · RIDASCREEN Peanut R6811 instructions for use",
+    "locator": "R6811 IFU 2021-12-16, English instructions §§1, 8–14, particularly results and limitations on pp. 24–27.",
+    "url": "https://food.r-biopharm.com/wp-content/uploads/r6811-peanut-2021-12-16.pdf",
+    "status": "proprietary method adopted by reference conditionally"
+  },
+  {
+    "id": "PROC-PTM",
+    "title": "Lacorn et al. · Validation of RIDASCREEN Peanut, AOAC PTM 112102",
+    "locator": "Journal of AOAC International 105(3), 784 ff. (2022), scope, independent laboratory study and matrix methods.",
+    "url": "https://academic.oup.com/jaoac/article/105/3/784/6463635",
+    "status": "primary validation study; informative"
+  },
+  {
+    "id": "PROC-SMPR",
+    "title": "AOAC International · Quantitation of Peanut by ELISA-Based Methods",
+    "locator": "SMPR 2018.012, applicability and performance characteristics.",
+    "url": "https://www.aoac.org/resources/smpr-2018-012/",
+    "status": "performance reference"
+  },
+  {
+    "id": "PROC-ISO",
+    "title": "ISO/IEC · General requirements for competence of testing and calibration laboratories",
+    "locator": "ISO/IEC 17025:2017, laboratory scope and §7.8.6 statements of conformity.",
+    "url": "https://www.iso.org/standard/17025",
+    "status": "informative; licensed text"
+  },
+  {
+    "id": "PROC-RISK",
+    "title": "FAO/WHO · Risk assessment of food allergens, Part 2",
+    "locator": "Meeting report, 24 January 2023, ISBN 978-92-4-006542-0; reference doses by priority allergen.",
+    "url": "https://www.who.int/publications-detail-redirect/9789240065420",
+    "status": "international scientific advice"
+  },
+  {
+    "id": "PROC-PAL",
+    "title": "FAO/WHO · Risk assessment of food allergens, Part 3",
+    "locator": "Meeting report, 2023, chapter 3, application of precautionary allergen labelling.",
+    "url": "https://www.who.int/publications/i/item/9789240072510",
+    "status": "international scientific advice"
+  },
+  {
+    "id": "PROC-GF",
+    "title": "U.S. FDA · Questions and Answers on the Gluten-Free Food Labeling Final Rule",
+    "locator": "21 CFR 101.91(a)–(c); FDA guidance explains ingredient and <20 ppm criteria.",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/questions-and-answers-gluten-free-food-labeling-final-rule",
+    "status": "regulatory interpretation"
+  },
+  {
+    "id": "PROC-LABEL",
+    "title": "U.S. FDA · Food Allergies",
+    "locator": "U.S. major food allergens, labeling and allergen cross-contact sections; FASTER Act sesame effective 2023.",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+    "status": "federal labeling context"
+  },
+  {
+    "id": "PROC-CLEAN",
+    "title": "U.S. FDA · Allergen Removal and Transfer Using Wiping and Cleaning Methods",
+    "locator": "Retail surface cleaning study summary; wash/rinse/sanitize/air dry sequence, tested surfaces and foods.",
+    "url": "https://www.fda.gov/food/retail-food-protection/allergen-removal-and-transfer-using-wiping-and-cleaning-methods-retail-food-establishments",
+    "status": "informative primary agency study"
+  },
+  {
+    "id": "PROC-NIST",
+    "title": "NIST · Checking the Net Contents of Packaged Goods",
+    "locator": "Handbook 133, 2026 ed., ch. 1, §§2.2–2.3, 2.5–2.6, App. A and C; DOI 10.6028/NIST.HB.133-2026.",
+    "url": "https://nvlpubs.nist.gov/nistpubs/hb/2025/NIST.HB.133-2026.pdf",
+    "status": "method reference; jurisdiction dependent"
+  },
+  {
+    "id": "PROC-DICE",
+    "title": "USDA AMS · FPPS for Diced Chicken, Fully Cooked, Frozen",
+    "locator": "Revision August 18, 2022, §§561.2, 562–562.3.",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/FPPSDicedChicken081822.pdf",
+    "status": "selective contractual adoption"
+  },
+  {
+    "id": "PROC-QAD",
+    "title": "USDA AMS · QAD 621H grading procedure",
+    "locator": "April 27, 2023, B.2(c), pp. 3–4, screen arrangement and shake procedure.",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/QAD%20621H%20FPPS%20-%20Diced%20Chicken%20Fully%20Cooked%20Frozen.pdf",
+    "status": "selective procedural adoption"
+  }
+]

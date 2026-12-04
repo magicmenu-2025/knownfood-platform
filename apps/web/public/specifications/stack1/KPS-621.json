@@ -1,0 +1,102 @@
+{
+  "id": "KPS-621",
+  "rev": "0.1-candidate.1",
+  "title": "Whole apple preparation and covered cooking for purée",
+  "kind": "process",
+  "deps": [
+    "KFS-5200-0001@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Before starting, the person in charge shall match the exact site, room, equipment IDs, process revision, trained operator, input states and lots to current independently authorized capability. Record current jurisdiction, label directions and site plan. Limit the batch to the signed configuration; no scaling by linear extrapolation.",
+      "method": "Check capability status at actual execution time, training and calibration validity, and operating envelope including mass, depth, equipment setting, time, temperatures, monitoring cadence and worst-case locations. An unused limit is marked inapplicable with justification.",
+      "evidence": "Signed process envelope, facility qualification pin, preflight and batch ID.",
+      "owner": "Person in charge",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-FC",
+        "PROC-CO"
+      ],
+      "id": "KPS-621.01"
+    },
+    {
+      "text": "Inspect whole apples against the item and accepted lot. Cull unacceptable fruit; wash under potable running water and prevent transfer from soiled fruit to clean flesh. Peel, remove stem, core, seeds and tough material with designated clean tools; retain traceability when cutting. Weigh fruit, trim and edible flesh.",
+      "method": "Inspect every prepared piece for remaining core, hard seeds and peel. Control cut size against the validated covered-cook profile.",
+      "evidence": "Culling/trim masses, visual inspection and clean equipment records.",
+      "owner": "Produce operator",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-621.02"
+    },
+    {
+      "text": "Cook only cleaned apple pieces in the named covered pan and appliance at validated load, cut size, fill depth, heat setting and time. No direct water, sugar, oil or thickener addition is included. Steam from an external jacket is a utility. Monitor worst-heated product temperature and softness at completion.",
+      "method": "Validate the signed product-specific heat path for service temperature and applicable food safety controls. When plant foods are cooked for hot holding, FDA model §3-401.13 specifies 57 °C (135 °F) or the applicable §3-401.15 instruction; comply with the controlling local rule and label. For immediate downstream processing use the signed local handling plan.",
+      "evidence": "Time/temperature chart, retained lid state, load and patient-service-independent process endpoint.",
+      "owner": "Cook and quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-FC",
+        "FP"
+      ],
+      "id": "KPS-621.03"
+    },
+    {
+      "text": "Release only soft, fully prepared flesh without hard particles for KPS-620. Record evaporative or retained mass and immediate handoff time. Cooking alone provides no Level 4 designation. Any interruption or alternate cooling/service route needs a validated time-temperature branch.",
+      "method": "Use a clean utensil to assess ease of crushing at multiple locations and inspect for hard or fibrous material. Segregate out-of-profile or thermally mishandled product.",
+      "evidence": "Hot-batch label, yield ledger, observations and signed transfer.",
+      "owner": "Preparation supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-621.04"
+    },
+    {
+      "text": "At each hold point record actual time, operator, equipment, sample location, calibrated observations and lot links. Compare unrounded measurements to approved bounds using the validated instrument resolution and decision rule. Never replace an interrupted or missed measurement with a planned setting.",
+      "method": "A quality miss follows the approved quality disposition; a critical miss, missing actual record, unsupported correction or scope mismatch stops transfer/service. Identify all affected portions since last satisfactory check and segregate them. Preserve records and open KNC as indicated.",
+      "evidence": "Batch log, linked hold, independent review and physical segregation record.",
+      "owner": "Shift supervisor",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-621.05"
+    },
+    {
+      "text": "Only an authorized site reviewer can release after all critical, quality and traceability conditions pass, including clinical gates if relevant. Rework is limited to a validated allowed branch with new execution and retest records. Where safe recovery is unsupported, discard under site policy and document disposition.",
+      "method": "Match signed release to batch, amount, shelf-life or service window, service mode and unresolved alerts. Record actual yield and destination. Reassess on recipe, supplier, equipment, load, process or patient-service scope change.",
+      "evidence": "Original and successor batch, affected lot list, release decision or disposition.",
+      "owner": "Authorized site reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KPS-621.06"
+    }
+  ],
+  "data": {
+    "scope": "Whole apples to peeled, cored, softened cooked flesh. Potable wash water is a utility; no direct addition.",
+    "required_capability": "KKQ-620@0.1-candidate.1",
+    "critical_controls": [
+      "potable wash",
+      "foreign material removal",
+      "validated time/temperature and flow to next operation"
+    ],
+    "quality_controls": [
+      "softened flesh",
+      "trim and evaporation yield"
+    ],
+    "status": "candidate; no facility execution authorized",
+    "recipe_interface": {
+      "inputs": [
+        "whole_fresh_apple"
+      ],
+      "output": "soft_cooked_apple"
+    }
+  }
+}

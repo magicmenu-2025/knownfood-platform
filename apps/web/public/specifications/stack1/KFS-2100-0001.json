@@ -1,0 +1,58 @@
+{
+  "id": "KFS-2100-0001",
+  "title": "Grade A no-salt-added canned tomatoes, ½-inch nominal dice, No. 10",
+  "kind": "standard_item",
+  "rev": "0.1-candidate.1",
+  "deps": [
+    "KFS-2100@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KFS-2100-0001.01",
+      "text": "Mandatory configuration. Verify cut setting 0.50 in (12.7 mm), commercial No. 10 metal can designation 603 × 700, nominal outside diameter 6 3/16 in × height 7 in. Use signed can drawing for manufacturing tolerance. Record exact label net oz/can and cans/case. Require evidence of no salt addition and compliant claim; sodium mg/serving is a separate disclosure.",
+      "method": "Resolve exact parent revision and compare signed formulation, label, first article and lot data to every selected option.",
+      "evidence": "Signed specification and pack drawing/label, current site and lot evidence.",
+      "owner": "Buyer technical reviewer",
+      "decision": "FAIL an incompatible identity or configuration. INSUFFICIENT_EVIDENCE for an unproven selection.",
+      "sources": [
+        "MAT-TOM",
+        "MAT-SALT",
+        "MAT-FUTURE-SALT",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2100-0001.02",
+      "text": "Adopt USDA Grade A for diced style in the June 12, 2026 edition. Require a traceable lot grade certificate or complete competent grade report applying §§52.5166–5171. Table I’s minimum mean drained mass for this can/grade is 63.5 oz. Table II gives 61.5 oz for low individual mass; apply the edition’s lot acceptance rules, including 7 CFR §52.38 Table I.",
+      "method": "Separate net contents from drained mass. Use prescribed equilibration ≥15 days after canning and No. 8 circular sieve for diced style under §52.5166(a–b). Record sample units, weights, applicable quality factors, limits and score (Grade A ≥90 with applicable tables met).",
+      "evidence": "Lot grade evidence including style/size or independently traceable competent report and original sample weights.",
+      "owner": "Qualified grade reviewer",
+      "decision": "Hold absent grade evidence. Reject a demonstrated lot grade failure; verify the full acceptance rule before disposition.",
+      "sources": [
+        "MAT-TOM"
+      ]
+    },
+    {
+      "id": "KFS-2100-0001.03",
+      "text": "Lot acceptance and substitution. Apply every mandatory and activated conditional parent requirement to the same product, site, formulation and lot. A vendor SKU, box-count offer or copied GTIN cannot establish equivalence.",
+      "method": "Use the signed KFA scope and KCC for this lot; compare unit, selected options, dimensions, shelf life, ingredient/allergen constraints and applicable yield/receipt method. Escalate material change under KNC.",
+      "evidence": "Exact parent and item revisions, private order options, lot proof and receiving signature.",
+      "owner": "Buyer receiving authority",
+      "decision": "Eligible for scoped acceptance only if all gates pass. Reject demonstrated incompatible substitution. Hold unresolved scope, changed label or any mandatory unknown.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "parent": "KFS-2100@0.1-candidate.1",
+    "cook_state": "commercially_canned",
+    "options": {
+      "grade": "US_Grade_A",
+      "dice_nominal_in": 0.5,
+      "salt": "no_salt_added",
+      "container": "number_10"
+    },
+    "inheritance": "Every applicable parent clause continues to apply. Verify every selected option and signed buyer schedule in addition."
+  }
+}

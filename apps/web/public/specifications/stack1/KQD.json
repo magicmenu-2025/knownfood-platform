@@ -1,0 +1,75 @@
+{
+  "id": "KQD",
+  "rev": "0.1-candidate.1",
+  "title": "Shared qualification dataset and interchange",
+  "kind": "dataset",
+  "deps": [
+    "KHB@0.1-candidate.1",
+    "KQM@0.1-candidate.1",
+    "KQP@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KQD.01",
+      "text": "Import a versioned envelope with namespace, schema edition, immutable subject and edition, origin, retrieval time, rights class, digest, access grant and redaction decision. Quarantine before publication.",
+      "method": "Validate schema and pins; verify source bytes and consent, de-duplicate by digest and scope. Replay same content idempotently; quarantine conflicting digest.",
+      "evidence": "Import ledger, source URL and raw key where applicable, checksum, license, excerpt and review.",
+      "owner": "Data steward",
+      "decision": "Any unknown rights or edition gives HOLD. Withdrawals are versioned status events.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KQD.02",
+      "text": "Whitelist approved standards metadata, scoped list fields and permitted public factual benchmark observations. Share restricted test evidence only with named authorized recipients under an explicit license, purpose and expiry.",
+      "method": "Strip private identities, signatures, recipe executions, clinical records and commercial terms. Recheck exports and cached permissions on every access.",
+      "evidence": "Per-field access manifest and redaction test.",
+      "owner": "Rights officer",
+      "decision": "Reject prohibited content; revoke access on grant expiry. Do not derive public product facts from ODbL-isolated records.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KQD.03",
+      "text": "Classify intake as PUBLIC_DOMAIN_US_GOV, PUBLIC_FACTUAL_CLEAN, BRAND_CONTRIBUTED_COMMERCIAL or ODBL_SHARE_ALIKE_ISOLATED. Keep private offers, invoices and catalog data outside KnownFood, including raw archives. Reference copyrighted standards by citation.",
+      "method": "Require rights decision per dataset and artifact. Keep OFF material in odbl_isolated only; canonical credentials have no access. Never use a union, copied field, embedding or shared evidence across the boundary.",
+      "evidence": "Dataset lineage, access tests, license and consent register.",
+      "owner": "Rights officer",
+      "decision": "Unclassified sources remain outside ingestion. ODbL output, if separately implemented, requires caller opt-in and attribution on every response.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KQD.04",
+      "text": "Pin retention to the contract, applicable law, audit need and privacy schedule before collection. Preserve immutable decisions; separately control evidence retention, legal holds and access revocation.",
+      "method": "Check scope and expiry on import/export. On withdrawal, disable future access, notify authorized recipients, preserve audit tombstone and honor legal holds.",
+      "evidence": "Retention basis, deletion or restriction ledger and recipient log.",
+      "owner": "Records officer",
+      "decision": "No documented retention basis or unauthorized downstream use gives HOLD.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KQD.05",
+      "text": "Keep synthetic and production exports in distinct schemas and namespaces. Routine exports are allowlisted. Treat public cost models separately from private competitive data.",
+      "method": "Reject any synthetic origin or ancestor at production admission. Require competition counsel and rights officer approval of any future private-data program, purpose and disclosure controls before collection.",
+      "evidence": "Namespace tests, lineage attestations and review.",
+      "owner": "Registrar and competition counsel",
+      "decision": "No price sharing, supplier identification or current quote aggregation through this candidate.",
+      "sources": [
+        "FP",
+        "DOJ"
+      ]
+    }
+  ],
+  "data": {
+    "list_type": "qualification-data",
+    "production_entries": [],
+    "media_type": "application/json",
+    "encoding": "UTF-8"
+  }
+}

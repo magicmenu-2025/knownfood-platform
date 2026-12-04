@@ -1,0 +1,91 @@
+{
+  "id": "KTM-042",
+  "rev": "0.1-candidate.1",
+  "title": "Particle-size distribution by mass on sieves",
+  "kind": "test_method",
+  "deps": [],
+  "clauses": [
+    {
+      "text": "Specify product state, sieve material, certified openings and diameters, load, handling and duration. For nominal half-inch cooked chicken, apply FPPS §§561.2 and 562: use the 2 lb thawed sample, 12-inch diameter screens for the whole sample or 8-inch screens with 1 lb increments; use a larger opening above the smaller opening and collect fines in a pan.",
+      "method": "Select the sample under the predeclared plan. Mix to distribute fines. Follow QAD 621H B.2(c) for gentle screening, approximately 30 seconds, without forcing or crushing pieces. For pack sizes different from QAD's ten-pound primary unit, document representative selection and validate equivalence.",
+      "evidence": "Lot, sampling interval or receipt plan, sample mass, temperature, sieve IDs, diameters, openings, agitation and timer.",
+      "owner": "Receiving laboratory",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-DICE",
+        "PROC-QAD",
+        "FP"
+      ],
+      "id": "KTM-042.01"
+    },
+    {
+      "text": "For this chicken item, over-size = 100 × mass retained on the 0.75-inch sieve / original sample mass; fines = 100 × mass passing the 0.25-inch sieve / original sample mass. Combine fraction masses across split loads before division. Each is limited to 5% maximum independently. Midsize mass and any residue or unidentified loss must be reported. Nominal half-inch describes a distribution, not every particle's edge length.",
+      "method": "Tare and weigh each fraction. Check mass recovery against a preapproved experimentally supported recovery interval before computing any decision. Compare unrounded fractions; sampling/measurement uncertainty follows the agreed inspection rule.",
+      "evidence": "Three fraction weights, original mass, recovery, balance checks and lot decision.",
+      "owner": "Inspector",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-DICE",
+        "PROC-QAD",
+        "FP"
+      ],
+      "id": "KTM-042.02"
+    },
+    {
+      "text": "Validate other matrices independently for deformation, sticking, thaw state, sieve blockage and repeatability; predeclare separate apertures and limits. No universal sieve result establishes texture-modified food suitability. A routine procurement failure holds the lot; the FPPS stationary-lot re-examination in §562.3 is available only when expressly adopted and controlled by the applicable agreement.",
+      "method": "Compare duplicate handling runs under the approved plan and reject runs with damaged screen, overloaded mesh, loss or changed preparation. Log result, specimen disposition and any inspection change.",
+      "evidence": "Matrix profile, duplicate checks and inspection authorization.",
+      "owner": "Method owner",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-DICE",
+        "FP"
+      ],
+      "id": "KTM-042.03"
+    },
+    {
+      "text": "Before drawing units, freeze a plan naming lot, sublot strata, sampling frame, random selection or census, increment locations and mass, frequency, replicates, reserve, acceptance statistic and risks of erroneous decisions. Record why this sample size can answer the question. Convenience observations support only the units examined.",
+      "method": "Audit signed plan against lot size, variability, clustering and intended decision. For high-consequence tests obtain independent statistical or laboratory review before sampling.",
+      "evidence": "Plan revision, collection times, seals, custody transfers, temperatures, sample IDs and raw observations linked to each lot.",
+      "owner": "Sampling lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-042.04"
+    },
+    {
+      "text": "Retain original readings, resolution, units, calibration and check results, uncertainty and calculation. Compare at full precision. Display rounded values only after decision. For limits without a rule prescribed by the adopted method, the candidate accepts only when the entire approved uncertainty interval lies within all limits, fails when wholly outside a limit and holds overlap. Document how both measurement and sampling variation are addressed.",
+      "method": "Recompute from the raw file; check whether instrument resolution, bias and repeatability are adequate for the actual tolerance. Document detection/quantitation as inapplicable for non-assay measurands, with instrument resolution instead.",
+      "evidence": "Signed worksheet, uncertainty basis, retained sample policy and discrepancy record.",
+      "owner": "Independent reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-ISO"
+      ],
+      "id": "KTM-042.05"
+    },
+    {
+      "text": "Invalid handling, failed controls, missing custody or an unsuitable matrix invalidates the affected result. Open an investigation, preserve the raw record and quarantine affected units. Repeat only under a preauthorized plan after identifying the cause. A passing repeat cannot erase a valid failure.",
+      "method": "Review the original and each repeat as linked records; identify scope, correction and final authorized disposition.",
+      "evidence": "Deviation, corrected run and reviewer decision.",
+      "owner": "Quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-042.06"
+    }
+  ],
+  "data": {
+    "chicken_profile": {
+      "basis": "fraction mass / initial sample mass",
+      "upper_opening_in": 0.75,
+      "lower_opening_in": 0.25,
+      "max_retained_upper_pct": 5,
+      "max_passing_lower_pct": 5,
+      "sample_lb": 2
+    }
+  }
+}

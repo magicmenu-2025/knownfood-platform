@@ -1,18 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Copy, Play } from "lucide-react";
-async function headers(body: string, key = "") {
-  const bytes = new Uint8Array(
-    await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)),
-  );
-  return {
-    "Content-Type": "application/json",
-    "x-amz-content-sha256": Array.from(bytes, (b) =>
-      b.toString(16).padStart(2, "0"),
-    ).join(""),
-    ...(key ? { "X-API-Key": key } : {}),
-  };
-}
+import { jsonHeaders } from "@/lib/json-headers";
 export function Console({
   slug,
   apiOrigin,
@@ -43,7 +32,7 @@ export function Console({
       const r = await fetch("/api/catalog/keys", {
         method: "POST",
         body: "{}",
-        headers: await headers("{}"),
+        headers: await jsonHeaders("{}"),
       });
       if (!r.ok) throw Error();
       const data = await r.json();
@@ -67,7 +56,7 @@ export function Console({
       const r = await fetch("/api/catalog/" + path, {
         method: batch ? "POST" : "GET",
         body: batch ? body : undefined,
-        headers: batch ? await headers(body, key) : {},
+        headers: batch ? await jsonHeaders(body, key) : {},
       });
       setOutput(
         r.status +

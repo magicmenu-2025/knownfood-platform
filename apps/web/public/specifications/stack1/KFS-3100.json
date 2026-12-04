@@ -1,0 +1,167 @@
+{
+  "id": "KFS-3100",
+  "title": "Raw boneless skinless chicken breast",
+  "kind": "food_spec",
+  "rev": "0.1-candidate.1",
+  "deps": [
+    "KTM-001@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1",
+    "KAS-000@0.1-candidate.1",
+    "KFA@0.1-candidate.1",
+    "KCC@0.1-candidate.1",
+    "KNC@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KFS-3100.01",
+      "text": "Mandatory identity. Raw whole-muscle boneless skinless chicken breast portions. Exclude cooked poultry, ground/reformed portions, skin-on/bone-in pieces and breaded/coated fillets. Jurisdiction review: USDA FSIS raw poultry.",
+      "method": "Compare lot label and scope on signed product description. Record source country, producing facility and applicable US inspection or import pathway.",
+      "evidence": "Product specification, label revision and origin/site record.",
+      "owner": "Supplier regulatory reviewer",
+      "decision": "FAIL for an excluded identity. Hold uncertain jurisdiction, inspection pathway or identity.",
+      "sources": [
+        "MAT-POULTRY",
+        "MAT-WATER",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100.02",
+      "text": "Mandatory composition. Disclose base meat mass, every solution component, amount and addition point. For applicable raw poultry under §381.117(h)(1), percent solution = 100 × mass of solution ingredients ÷ mass of raw poultry before solution or any added ingredients. Retained processing water is separately identified. A sodium, moisture or drip result alone cannot establish deliberate addition.",
+      "method": "Reconcile formula, subingredient disclosures and lot record. Limit proprietary formula access to approved evidence reviewers; retain permitted conclusion and provenance.",
+      "evidence": "Signed formulation version, ordered ingredient declaration and supporting measurements where required.",
+      "owner": "Supplier quality lead",
+      "decision": "FAIL for conflict with identity or agreed composition; INSUFFICIENT_EVIDENCE for unsupported required values.",
+      "sources": [
+        "MAT-POULTRY",
+        "MAT-WATER",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100.03",
+      "text": "Mandatory condition. Check frozen condition, piece separability for IQF, absence of coating, exposed bone, damaged seals and thaw/refreeze evidence. Keep separate from ready-to-eat foods.",
+      "method": "Select packs across lot strata under the approved plan; record sampled units and defect counts separately by category and lot.",
+      "evidence": "Receiving observations and controlled sample examination with date, state and receiver.",
+      "owner": "Receiver",
+      "decision": "FAIL a demonstrated breach. Quarantine credible safety/integrity concerns pending scope determination; absence of observed defects applies only within plan.",
+      "sources": [
+        "MAT-POULTRY",
+        "MAT-WATER",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100.04",
+      "text": "Mandatory pack, storage and shelf life. Sealed frozen food-contact bag in case. Record label net mass, count where fixed, piece-weight basis excluding packaging and separable external glaze, glaze declaration, shelf life and frozen handling.",
+      "method": "Apply KTM-001. At onboarding obtain maker-supported unopened shelf duration, start event, storage limits in °F and opened-use or cut-use conditions. Buyer signs minimum remaining days needed for intended service. At receipt compute expiry minus receipt date on a common local calendar; for undated produce require signed pack/harvest date and inspection window.",
+      "evidence": "Pack specification, count/tare results, handling label, date-code key, storage record and dated life justification.",
+      "owner": "Receiving quality lead",
+      "decision": "FAIL documented expired life, out-of-limit conditions or unapproved count. Missing date/window or unresolved excursion gives INSUFFICIENT_EVIDENCE and hold.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100.05",
+      "text": "Disclosure of use yield. Record as-purchased net product, pre-addition poultry when documented, thawed drained raw mass and cooked usable output. Compare equal finished servings with identical cooking endpoint and loss treatment; distinguish AP yield from meat-only yield.",
+      "method": "Use KTM-002 on lot-linked inputs and outputs, recording mass unit, sample count and uncertainty. A yield threshold binds only when signed before sampling.",
+      "evidence": "Trial mass ledger and reference preparation.",
+      "owner": "Kitchen yield reviewer",
+      "decision": "PASS disclosure with measured values or explicit unknown when no minimum is required. A required yet unmeasured yield holds purchase normalization.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100.06",
+      "text": "Conditional performance. For a portion claim, tare scale, weigh individual pieces in the signed state, report mean, range and fraction outside order band. Hold until tolerance, sampling and rounding policy are signed. A 6 oz nominal value alone does not set the distribution.",
+      "method": "Approve instrument, method revision, measured state, sample size, acceptable range, tolerance and uncertainty decision before bid comparison; retain raw values including rejected units.",
+      "evidence": "First-article protocol, signed comparison bands and trial observations.",
+      "owner": "Buyer quality lead",
+      "decision": "PASS only on the signed test scope; a point or interval crossing the boundary without a prespecified decision rule is INSUFFICIENT_EVIDENCE.",
+      "sources": [
+        "MAT-POULTRY",
+        "MAT-WATER",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100.07",
+      "text": "Disclosure of nutrition and allergens. Keep ingredient presence, advisory wording and cross-contact evidence separately. Give label serving size/unit, nutrients with units/basis and per-100-g values only with documented mass basis. Record unknowns and measured zeros distinctly.",
+      "method": "Match evidence to this formulation and site under KAS-000. Reconcile label and manufacturer statement. A missing assessment stays unknown; claimed absence requires affirmative reviewed evidence.",
+      "evidence": "Current label, formulation, supplier declaration and evidence IDs.",
+      "owner": "Manufacturer and clinical reviewer for a restricted use",
+      "decision": "PASS disclosure if fields are reported or explicitly unknown; unresolved restricted-use claims stay ineligible.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100.08",
+      "text": "Mandatory inspection and disposition. Define lot by producer, site, formulation, date/shift and manufacturer lot; preserve lot splits, pack labels and private receiving linkage. Lock signed sampling frame, randomization, sampling unit, count, frequency, decision risk and defect limits before inspection.",
+      "method": "KFA for first conformity, KCC for lot evidence. Use unrounded original observations in declared units; retain scale resolution and report rounding, inclusion of endpoints and uncertainty. Do not replace rejected specimens to obtain passing values.",
+      "evidence": "Approved lot plan with acceptance number or census, evidence register, raw observations and lot decision.",
+      "owner": "Independent reviewer and receiving QA",
+      "decision": "All mandatory and active conditional checks must PASS. FAIL triggers rejection or segregated KNC disposition; missing, invalid or uncertain evidence holds. Record the separate authorized release.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-3100.09",
+      "text": "Mandatory change control. Reassess plant, cutting or forming, formulation solution denominator, injection/tumbling, retained-water protocol, freezing or portion tolerance. A newly observed identifier or supplier SKU is a mapping, never a new technical approval.",
+      "method": "Compare current signed first article, site, item revision, formulation and evidence dates with offered lot. Suspend affected scope on material change or recall until review.",
+      "evidence": "KNC, change history, successor formulation and requalification decision.",
+      "owner": "Qualification authority",
+      "decision": "Hold changed or expired scope; require independent requalification for material change. A buyer deviation cannot waive identity, law or safety.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "options": {
+      "form": [
+        "IQF_breast_portion",
+        "block_frozen_breast_portion"
+      ],
+      "portion_nominal_oz": [
+        6
+      ],
+      "added_solution_max_pct": {
+        "minimum": 0,
+        "maximum": 15
+      },
+      "state": [
+        "raw"
+      ]
+    },
+    "jurisdiction": "USDA FSIS raw poultry.",
+    "option_rule": "Every selected value must belong to the parent option set or inclusive numeric interval. Additional contract selections must narrow the signed parent and item, and cannot waive identity, safety, or evidence.",
+    "field_classes": {
+      "mandatory": [
+        "technical identity",
+        "immutable formulation and site",
+        "pack, state, lot trace, shelf-life basis",
+        "inspection and receipt status"
+      ],
+      "conditional": [
+        "signed option if invoked",
+        "tolerance for claimed dimensional performance",
+        "claim decision when used",
+        "applicable jurisdiction and label basis"
+      ],
+      "disclosure": [
+        "nutrition with mass/serving basis or explicit unknown",
+        "allergen evidence and unknowns",
+        "actual yield and trial basis or unmeasured",
+        "origin country and grower/packer or processor"
+      ],
+      "optional": [
+        "photograph with usage license",
+        "nonbinding preferred presentation"
+      ]
+    }
+  }
+}

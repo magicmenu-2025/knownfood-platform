@@ -1,0 +1,161 @@
+{
+  "id": "KFS-2110",
+  "title": "Prepared tomato sauce",
+  "kind": "food_spec",
+  "rev": "0.1-candidate.1",
+  "deps": [
+    "KTM-001@0.1-candidate.1",
+    "KTM-002@0.1-candidate.1",
+    "KAS-000@0.1-candidate.1",
+    "KFA@0.1-candidate.1",
+    "KCC@0.1-candidate.1",
+    "KNC@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KFS-2110.01",
+      "text": "Mandatory identity. Cooked pourable tomato sauce sold ready for use or heating, with declared seasoning. Exclude concentrates requiring reconstitution, diced canned tomatoes, ketchup and sauces containing meat. Jurisdiction review: FDA processed foods; AMS sauce vocabulary is informative.",
+      "method": "Compare lot label and scope on signed product description. Record source country, producing facility and applicable US inspection or import pathway.",
+      "evidence": "Product specification, label revision and origin/site record.",
+      "owner": "Supplier regulatory reviewer",
+      "decision": "FAIL for an excluded identity. Hold uncertain jurisdiction, inspection pathway or identity.",
+      "sources": [
+        "MAT-SAUCE",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2110.02",
+      "text": "Mandatory composition. Disclose tomato base, soluble solids if available, salt, all seasonings and their subingredients. Oil, cheese or other allergenic additions change formulation. The plain item excludes meat, cheese and added oil.",
+      "method": "Reconcile formula, subingredient disclosures and lot record. Limit proprietary formula access to approved evidence reviewers; retain permitted conclusion and provenance.",
+      "evidence": "Signed formulation version, ordered ingredient declaration and supporting measurements where required.",
+      "owner": "Supplier quality lead",
+      "decision": "FAIL for conflict with identity or agreed composition; INSUFFICIENT_EVIDENCE for unsupported required values.",
+      "sources": [
+        "MAT-SAUCE",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2110.03",
+      "text": "Mandatory condition. Inspect package seams and leakage; reject swollen packages. Inspect approved sample for normal tomato aroma, uniform finish and consistency without foreign matter.",
+      "method": "Select packs across lot strata under the approved plan; record sampled units and defect counts separately by category and lot.",
+      "evidence": "Receiving observations and controlled sample examination with date, state and receiver.",
+      "owner": "Receiver",
+      "decision": "FAIL a demonstrated breach. Quarantine credible safety/integrity concerns pending scope determination; absence of observed defects applies only within plan.",
+      "sources": [
+        "MAT-SAUCE",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2110.04",
+      "text": "Mandatory pack, storage and shelf life. Sealed shelf-stable can or retort pouch. Report net mass, unit count and storage after opening. Each pouch or can has an identifiable production lot.",
+      "method": "Apply KTM-001. At onboarding obtain maker-supported unopened shelf duration, start event, storage limits in °F and opened-use or cut-use conditions. Buyer signs minimum remaining days needed for intended service. At receipt compute expiry minus receipt date on a common local calendar; for undated produce require signed pack/harvest date and inspection window.",
+      "evidence": "Pack specification, count/tare results, handling label, date-code key, storage record and dated life justification.",
+      "owner": "Receiving quality lead",
+      "decision": "FAIL documented expired life, out-of-limit conditions or unapproved count. Missing date/window or unresolved excursion gives INSUFFICIENT_EVIDENCE and hold.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2110.05",
+      "text": "Disclosure of use yield. Weigh all sauce emptied and the heel. For heating, weigh pre- and post-heat mass under the controlled recipe to distinguish evaporation.",
+      "method": "Use KTM-002 on lot-linked inputs and outputs, recording mass unit, sample count and uncertainty. A yield threshold binds only when signed before sampling.",
+      "evidence": "Trial mass ledger and reference preparation.",
+      "owner": "Kitchen yield reviewer",
+      "decision": "PASS disclosure with measured values or explicit unknown when no minimum is required. A required yet unmeasured yield holds purchase normalization.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2110.06",
+      "text": "Conditional performance. Evaluate consistency with signed flow protocol identifying instrument, sample temperature, leveling, time interval and travel distance in cm. Approve functional band at first article for the intended recipe.",
+      "method": "Approve instrument, method revision, measured state, sample size, acceptable range, tolerance and uncertainty decision before bid comparison; retain raw values including rejected units.",
+      "evidence": "First-article protocol, signed comparison bands and trial observations.",
+      "owner": "Buyer quality lead",
+      "decision": "PASS only on the signed test scope; a point or interval crossing the boundary without a prespecified decision rule is INSUFFICIENT_EVIDENCE.",
+      "sources": [
+        "MAT-SAUCE",
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2110.07",
+      "text": "Disclosure of nutrition and allergens. Keep ingredient presence, advisory wording and cross-contact evidence separately. Give label serving size/unit, nutrients with units/basis and per-100-g values only with documented mass basis. Record unknowns and measured zeros distinctly.",
+      "method": "Match evidence to this formulation and site under KAS-000. Reconcile label and manufacturer statement. A missing assessment stays unknown; claimed absence requires affirmative reviewed evidence.",
+      "evidence": "Current label, formulation, supplier declaration and evidence IDs.",
+      "owner": "Manufacturer and clinical reviewer for a restricted use",
+      "decision": "PASS disclosure if fields are reported or explicitly unknown; unresolved restricted-use claims stay ineligible.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2110.08",
+      "text": "Mandatory inspection and disposition. Define lot by producer, site, formulation, date/shift and manufacturer lot; preserve lot splits, pack labels and private receiving linkage. Lock signed sampling frame, randomization, sampling unit, count, frequency, decision risk and defect limits before inspection.",
+      "method": "KFA for first conformity, KCC for lot evidence. Use unrounded original observations in declared units; retain scale resolution and report rounding, inclusion of endpoints and uncertainty. Do not replace rejected specimens to obtain passing values.",
+      "evidence": "Approved lot plan with acceptance number or census, evidence register, raw observations and lot decision.",
+      "owner": "Independent reviewer and receiving QA",
+      "decision": "All mandatory and active conditional checks must PASS. FAIL triggers rejection or segregated KNC disposition; missing, invalid or uncertain evidence holds. Record the separate authorized release.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KFS-2110.09",
+      "text": "Mandatory change control. Reassess concentrate source or solids, seasonings, pack type, plant, formulation or heat treatment. A newly observed identifier or supplier SKU is a mapping, never a new technical approval.",
+      "method": "Compare current signed first article, site, item revision, formulation and evidence dates with offered lot. Suspend affected scope on material change or recall until review.",
+      "evidence": "KNC, change history, successor formulation and requalification decision.",
+      "owner": "Qualification authority",
+      "decision": "Hold changed or expired scope; require independent requalification for material change. A buyer deviation cannot waive identity, law or safety.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "options": {
+      "form": [
+        "smooth_ready_to_heat",
+        "chunky_ready_to_heat"
+      ],
+      "pack_type": [
+        "can",
+        "retort_pouch"
+      ],
+      "composition": [
+        "plain_no_meat_cheese_or_oil",
+        "declared_vegetable_seasonings"
+      ]
+    },
+    "jurisdiction": "FDA processed foods; AMS sauce vocabulary is informative.",
+    "option_rule": "Every selected value must belong to the parent option set or inclusive numeric interval. Additional contract selections must narrow the signed parent and item, and cannot waive identity, safety, or evidence.",
+    "field_classes": {
+      "mandatory": [
+        "technical identity",
+        "immutable formulation and site",
+        "pack, state, lot trace, shelf-life basis",
+        "inspection and receipt status"
+      ],
+      "conditional": [
+        "signed option if invoked",
+        "tolerance for claimed dimensional performance",
+        "claim decision when used",
+        "applicable jurisdiction and label basis"
+      ],
+      "disclosure": [
+        "nutrition with mass/serving basis or explicit unknown",
+        "allergen evidence and unknowns",
+        "actual yield and trial basis or unmeasured",
+        "origin country and grower/packer or processor"
+      ],
+      "optional": [
+        "photograph with usage license",
+        "nonbinding preferred presentation"
+      ]
+    }
+  }
+}

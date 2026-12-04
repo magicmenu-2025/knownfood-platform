@@ -1,0 +1,46 @@
+{
+  "id": "KFA",
+  "rev": "0.1-candidate.1",
+  "title": "First article report",
+  "kind": "form-definition",
+  "deps": [
+    "KHB@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KFA.01",
+      "text": "Inspect a representative first run from the proposed site and immutable formulation against the complete parent/item and approved option baseline. Include label, route, pack, yield and independent applicable test results.",
+      "method": "Balloon each applicable requirement in the inspection grid; document why any conditional is inapplicable. Crosscheck equipment, lot, sample custody and competence.",
+      "evidence": "First-run lot, scope pins, actuals, tests, signatures and open deviations.",
+      "owner": "First article inspector",
+      "decision": "PASS requires every applicable criterion supported. Missing proof HOLD; proved mismatch REJECT.",
+      "sources": [
+        "FP",
+        "BOE"
+      ]
+    },
+    {
+      "id": "KFA.02",
+      "text": "Decide first conformity independently and define the reinspection extent for material changes. Retain the original baseline.",
+      "method": "Compare changes to controls and affected clauses; full first article at a new plant or unbounded scope.",
+      "evidence": "Authorized decision, scope, effective date and change review.",
+      "owner": "Independent qualification reviewer",
+      "decision": "First article can support a listing. Each lot still requires its own evidence.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "fields": [
+      "Scope and exact specification pins",
+      "First production run and sample lot",
+      "Configuration and production route",
+      "Criterion-by-criterion results, units and uncertainty",
+      "Equipment, method revisions and calibration",
+      "Inspector, independent reviewer and decision signer",
+      "Open deviations, disposition and renewal triggers"
+    ],
+    "form": "forms/KFA-blank.md"
+  }
+}

@@ -126,7 +126,7 @@ export function Shell({
                   <DivisionIcon id={id} size={22} /><span>{name}<small>{question}</small></span>
                 </Link>
               ))}
-              {[["/about", "The Foundation"], ["/developers", "Developers"]].map(([url, label]) => (
+              {[["/specs", "Specifications"], ["/about", "The Foundation"], ["/developers", "Developers"]].map(([url, label]) => (
                 <Link key={url} href={url} aria-current={isActive(url) ? "page" : undefined} onClick={() => setMenu(false)}>{label}</Link>
               ))}
               <Link className="btn mobile-join" href="/contribute" onClick={() => setMenu(false)}>Get involved</Link>
@@ -185,7 +185,7 @@ export function Shell({
                 {LIBRARIES.map(l => <Link key={l.id} href={`/${l.id}`} className={`${l.cls} flex items-center gap-2`}><DivisionIcon id={l.id} size={20} />{l.name}</Link>)}
               </div>
               <div className="flex flex-col gap-3"><p className="eyebrow">The Foundation</p>
-                <Link href="/about">Our purpose</Link><Link href="/transparency">Trust and transparency</Link>
+                <Link href="/specs">Specifications</Link><Link href="/about">Our purpose</Link><Link href="/transparency">Trust and transparency</Link>
                 <Link href="/contribute">Contribute</Link><Link href="/developers">Developers</Link>
               </div>
               <div className="flex flex-col gap-3"><p className="eyebrow">Kitchen tools</p>

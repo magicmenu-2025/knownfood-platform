@@ -1,0 +1,45 @@
+{
+  "id": "KNC",
+  "rev": "0.1-candidate.1",
+  "title": "Nonconformance, containment and corrective action",
+  "kind": "form-definition",
+  "deps": [
+    "KHB@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "id": "KNC.01",
+      "text": "Record event time, reporter, clause, expected vs observed facts, scope, lots, quantities and destination. Segregate and block affected and potentially affected units immediately.",
+      "method": "Trace both upstream and downstream; reconcile received, served, returned, destroyed and held amounts on one basis. Escalate recall/safety concerns to site authority.",
+      "evidence": "Quarantine log, impacted batches, distribution list and incident owner.",
+      "owner": "Site incident lead",
+      "decision": "Unknown extent HOLD affected family; confirmed unsafe or incompatible lot REJECT.",
+      "sources": [
+        "FP"
+      ]
+    },
+    {
+      "id": "KNC.02",
+      "text": "Document root cause, corrective action, owner and target date. Require authority for return, destruction or validated rework. Rework requires new traceable lot and reinspection.",
+      "method": "Independent reviewer verifies execution, evidence of effectiveness and absence of remaining exposed stock. Record disposition and listing effects independently.",
+      "evidence": "Dated investigation, disposition proof, effectiveness review and signed closure.",
+      "owner": "Independent QA closer",
+      "decision": "Close only with evidence and reconciliation. Closure never changes a rejected lot into released stock.",
+      "sources": [
+        "FP"
+      ]
+    }
+  ],
+  "data": {
+    "fields": [
+      "Reporter, time and affected scope",
+      "Parent/item/lot/batches/destinations and quantity",
+      "Requirement ID, expected and observed condition",
+      "Containment and distribution reconciliation",
+      "Cause investigation and authorized disposition",
+      "Corrective action owner, due date and evidence",
+      "Independent effectiveness review, closure and residual blocks"
+    ],
+    "form": "forms/KNC-blank.md"
+  }
+}

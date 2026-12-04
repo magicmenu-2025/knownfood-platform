@@ -1,0 +1,69 @@
+{
+  "id": "KAS-001",
+  "rev": "0.1-candidate.1",
+  "title": "Peanut evidence and pilot decision profile",
+  "kind": "allergen",
+  "deps": [
+    "KAS-000@0.1-candidate.1",
+    "KTM-700@0.1-candidate.1"
+  ],
+  "clauses": [
+    {
+      "text": "Match the exact manufacturer, site, formula and evidence revision. Inspect all ingredients, oil derivation, flavor carriers, rework, advisory label and equipment/facility controls for peanut. Deliberate peanut as an ingredient fails the strict pilot exclusion even if the assay reads low. Flag any claimed labeling exemption for jurisdiction-specific review; it does not automatically clear the pilot.",
+      "method": "Trace ingredients to source. Inspect segregation, dedicated utensils and oil history and check lot scope. An absent advisory statement or silent vendor response is UNKNOWN; hold any peanut-specific claim.",
+      "evidence": "Signed allergen questionnaire and full composition attestation, current label and risk review.",
+      "owner": "Allergen reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-CODEX",
+        "PROC-LABEL",
+        "FP"
+      ],
+      "id": "KAS-001.01"
+    },
+    {
+      "text": "Set a risk-based quantitative rule only when a competent assessor signs a target population, serving exposure, analyte basis, incidence objective, uncertainty and sampling rationale. For a chosen reference dose D in mg peanut protein and consumed portion M in kg, the candidate concentration corresponding to that exposure is D/M mg protein/kg. Account for multiple components in a meal and variation in portion size. A population risk reference cannot authorize an individual diet.",
+      "method": "Recalculate exposure = sum(concentration in mg protein/kg × mass consumed in kg). Identify conservative treatment of censored values, heterogeneity and uncertainty. There is no approved pilot reference dose or concentration limit in this edition.",
+      "evidence": "Risk assessment, portion distribution, applicability, approved internal action level and authority.",
+      "owner": "Allergen risk assessor and clinical authority",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-RISK",
+        "PROC-PAL",
+        "FP"
+      ],
+      "id": "KAS-001.02"
+    },
+    {
+      "text": "Use KTM-700 where a verified food matrix and sensitivity match the risk decision. For a mismatched matrix mark UNSUITABLE_MATRIX and hold; failed controls yield INVALID_CONTROLS and investigation. A valid result below the detection limit is NONDETECT and supplies only censored sample evidence. A detected signal below LOQ cannot be entered as a numerical zero.",
+      "method": "Check controls, known scope and matrix-specific limits; reject analytical inference from an unvalidated oil or swab. Qualitative or quantified unexpected presence triggers hold and investigation. A confirmed conflict with the specification fails the applicable clause.",
+      "evidence": "Laboratory report and signed integrated interpretation of lot identity, custody and ingredient/control evidence.",
+      "owner": "Laboratory signatory and independent reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-PEAN",
+        "PROC-PTM",
+        "FP"
+      ],
+      "id": "KAS-001.03"
+    },
+    {
+      "text": "Authorize a scoped pilot exclusion only with eligible affirmative statements for all inputs, validated transfer prevention, current independently reviewed qualification, complete actual execution, fit-for-purpose analytical evidence where the risk plan requires it, and authorized sign-off. Recheck at receipt and before service. An unresolved claim blocks that intended use.",
+      "method": "Evaluate in order: known incompatible ingredient → reject strict use; missing/invalid/contradictory evidence → hold; complete non-synthetic scoped dossier → eligible for a separate release decision. The analytical profile itself grants no release.",
+      "evidence": "Scoped dossier, versioned claim wording, expiry, reviewer and individual clinical order where applicable.",
+      "owner": "Independent assurance authority",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KAS-001.04"
+    }
+  ],
+  "data": {
+    "action_limit_mg_protein_per_kg": null,
+    "silent_label": "UNKNOWN",
+    "unsuitable_matrix": "UNSUITABLE_MATRIX",
+    "valid_below_lod": "NONDETECT",
+    "nondetect_alone_authorizes_claim": false
+  }
+}

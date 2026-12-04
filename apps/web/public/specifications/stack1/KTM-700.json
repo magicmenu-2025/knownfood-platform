@@ -1,0 +1,121 @@
+{
+  "id": "KTM-700",
+  "rev": "0.1-candidate.1",
+  "title": "Quantitative peanut protein by sandwich ELISA",
+  "kind": "test_method",
+  "deps": [],
+  "clauses": [
+    {
+      "text": "Adopt RIDASCREEN Peanut R6811 under IFU 2021-12-16 only for a matched food matrix and decision. The lab shall verify lot certificate, kit expiry, controlled IFU, operator competence and matrix scope. Surface swabs, milk residues, fryer oil and new dishes require separate verification or a different approved method.",
+      "method": "Check matrix and processing history against the cited validation study and laboratory scope. Do not transfer a published cookie or chocolate validation to fries, oil, chicken salad or another prepared dish.",
+      "evidence": "Versioned IFU and certificate, method authorization and matrix comparison.",
+      "owner": "Laboratory technical manager",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-PEAN",
+        "PROC-PTM",
+        "PROC-SMPR"
+      ],
+      "id": "KTM-700.01"
+    },
+    {
+      "text": "Before lot sampling specify heterogeneous hot spots, primary units, independent increments, portion mass, lab sample and retained split. Predefine whether pooling is permitted and how pooling affects detectability. Seal, identify and maintain validated transport/storage conditions. Quarantine broken custody or compromised material.",
+      "method": "Laboratory and risk assessor sign a lot-specific sampling protocol and sensitivity analysis. Prefer separately identified samples when dilution could mask a localized contamination.",
+      "evidence": "Sampling map, custody, transport temperatures, homogenization record and reserve.",
+      "owner": "Sampling officer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-700.02"
+    },
+    {
+      "text": "Follow the exact IFU sections for comminution/homogenization, extraction, calibrators, dilution, instrument reading and run evaluation. Qualify weighing, pipetting and plate reader; segregate preparation areas. Include procedural and matrix blanks, independent positive material, replicate determinations, process-incurred material when available, spike recovery and curve checks. Require prospectively signed acceptance bands for each control.",
+      "method": "Verify recovery at relevant concentrations, repeatability and intermediate precision across days/operators, interference and cross-reactivity for the actual processing, extraction and matrix. Establish matrix-specific LOD/LOQ and report uncertainty including preparation and dilution. Check extreme response by approved dilution and repeat.",
+      "evidence": "Raw reader file, calibration curve, controls, replicates, matrix study and SOP pin.",
+      "owner": "Laboratory analyst",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-PEAN",
+        "PROC-PTM",
+        "PROC-SMPR",
+        "FP"
+      ],
+      "id": "KTM-700.03"
+    },
+    {
+      "text": "Store calibration basis and applied factors. Report final mg total peanut protein/kg food as tested. The cited IFU expresses initial results as mg peanut/kg and applies 0.222 to that value for protein; do not apply the factor a second time to protein-reported results. Include dilution corrections only once. Distinguish non-detect (<matrix LOD), detected below LOQ (qualitative), quantified, out of range, invalid control, and matrix outside scope.",
+      "method": "Compare raw basis, factor, dilution and processed units to IFU §12. Censored results have a null numeric estimate plus actual censoring bound and units. Preserve above-range status until applicable dilution retest.",
+      "evidence": "Signed analytical report, batch ID, uncertainty/coverage, LOD, LOQ, result qualifier and conversion history.",
+      "owner": "Laboratory signatory",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-PEAN",
+        "FP"
+      ],
+      "id": "KTM-700.04"
+    },
+    {
+      "text": "The laboratory signs the analytic result. A separate risk owner evaluates a prior, signed decision threshold, portion exposure basis, sampling ability and all ingredient/process evidence. A valid nondetect is analytical evidence only; isolate suspected positives, confirm unexpected findings under a signed orthogonal or repeat policy, and preserve the initial detection.",
+      "method": "Quantified values with uncertainty crossing the approved action boundary are indeterminate. No threshold, failed controls or unmatched matrix blocks a claim. Escalate confirmed contradictions to the quality lead for hold, scope investigation and KNC.",
+      "evidence": "Result, risk decision, KNC and release authority identities.",
+      "owner": "Risk and quality leads",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "PROC-ISO",
+        "PROC-RISK",
+        "FP"
+      ],
+      "id": "KTM-700.05"
+    },
+    {
+      "text": "Before drawing units, freeze a plan naming lot, sublot strata, sampling frame, random selection or census, increment locations and mass, frequency, replicates, reserve, acceptance statistic and risks of erroneous decisions. Record why this sample size can answer the question. Convenience observations support only the units examined.",
+      "method": "Audit signed plan against lot size, variability, clustering and intended decision. For high-consequence tests obtain independent statistical or laboratory review before sampling.",
+      "evidence": "Plan revision, collection times, seals, custody transfers, temperatures, sample IDs and raw observations linked to each lot.",
+      "owner": "Sampling lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-700.06"
+    },
+    {
+      "text": "Retain original readings, resolution, units, calibration and check results, uncertainty and calculation. Compare at full precision. Display rounded values only after decision. For limits without a rule prescribed by the adopted method, the candidate accepts only when the entire approved uncertainty interval lies within all limits, fails when wholly outside a limit and holds overlap. Document how both measurement and sampling variation are addressed.",
+      "method": "Recompute from the raw file; check whether instrument resolution, bias and repeatability are adequate for the actual tolerance. Document detection/quantitation as inapplicable for non-assay measurands, with instrument resolution instead.",
+      "evidence": "Signed worksheet, uncertainty basis, retained sample policy and discrepancy record.",
+      "owner": "Independent reviewer",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP",
+        "PROC-ISO"
+      ],
+      "id": "KTM-700.07"
+    },
+    {
+      "text": "Invalid handling, failed controls, missing custody or an unsuitable matrix invalidates the affected result. Open an investigation, preserve the raw record and quarantine affected units. Repeat only under a preauthorized plan after identifying the cause. A passing repeat cannot erase a valid failure.",
+      "method": "Review the original and each repeat as linked records; identify scope, correction and final authorized disposition.",
+      "evidence": "Deviation, corrected run and reviewer decision.",
+      "owner": "Quality lead",
+      "decision": "PASS when evidence meets the stated criterion; FAIL for a demonstrated breach; INSUFFICIENT_EVIDENCE when missing, invalid or ambiguous.",
+      "sources": [
+        "FP"
+      ],
+      "id": "KTM-700.08"
+    }
+  ],
+  "data": {
+    "analyte": "total peanut protein",
+    "matrix": "food as tested, specific validated matrix required",
+    "output_unit": "mg/kg",
+    "ifu": "R6811 2021-12-16",
+    "result_qualifiers": [
+      "NONDETECT",
+      "DETECTED_BELOW_LOQ",
+      "QUANTIFIED",
+      "OUT_OF_RANGE",
+      "INVALID_CONTROLS",
+      "UNSUITABLE_MATRIX"
+    ],
+    "approved_action_limit_mg_per_kg": null
+  }
+}
