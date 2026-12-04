@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { jsonHeaders } from "@/lib/json-headers";
 type Props = {
-  stack?: 1 | 2;
+  stack?: 1 | 2 | 3;
   record: string | null;
   clause: string | null;
   title: string;
@@ -58,14 +58,15 @@ export function FeedbackForm({
       setBusy(false);
     }
   }
+  const scope = ["Stack " + stack, edition, record, clause].filter(Boolean).join(" · ");
   if (receipt)
     return (
       <section className="sp-form" role="status">
         <h2>Comment received</h2>
         <p>
-          Your feedback on {clause || record || "Stack " + stack} has been saved
-          for Foundation review.
+          Your feedback has been saved for Foundation review.
         </p>
+        <p>{scope}</p>
         <p>
           Reference <code>{receipt}</code>
         </p>
@@ -76,7 +77,7 @@ export function FeedbackForm({
     <form className="sp-form" onSubmit={submit}>
       <div className="sp-note">
         <strong>{title}</strong>
-        <p>{[edition, record, clause].filter(Boolean).join(" · ")}</p>
+        <p>{scope}</p>
       </div>
       <label htmlFor="comment">Your comment</label>
       <textarea

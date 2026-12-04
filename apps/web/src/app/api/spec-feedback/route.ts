@@ -7,6 +7,19 @@ import {
 } from "@aws-sdk/client-s3";
 import { bySlug, edition } from "@/lib/specs";
 
+import { stack3Edition, validStack3Scope } from "@/lib/stack3";
+
+function validScope(stack: 1 | 2 | 3, record: unknown, clause: unknown) {
+  if (stack === 3) return validStack3Scope(record, clause);
+  if (stack === 2) return validStack2Scope(record, clause);
+  const target =
+    typeof record === "string" ? bySlug.get(record.toLowerCase()) : undefined;
+  return (
+    (record === null || (target?.id === record && !!target)) &&
+    (clause === null || target?.clauses.some((c) => c.id === clause))
+  );
+}
+
 const s3 = new S3Client({});
 const limit = 24576;
 function result(status: number, data: object = {}) {
@@ -41,17 +54,14 @@ export async function POST(request: Request) {
   }
   if (!input || typeof input !== "object") return result(400);
   const stack = input.stack === undefined ? 1 : input.stack;
-  if (stack !== 1 && stack !== 2) return result(400);
-  const revision = stack === 1 ? edition : stack2Edition;
+  if (stack !== 1 && stack !== 2 && stack !== 3) return result(400);
+  const revision = { 1: edition, 2: stack2Edition, 3: stack3Edition }[
+    stack as 1 | 2 | 3
+  ];
   if (input.edition !== revision) return result(400);
   const { record, clause, token, comment } = input;
-  const target =
-    typeof record === "string" ? bySlug.get(record.toLowerCase()) : undefined;
   if (
-    (stack === 2
-      ? !validStack2Scope(record, clause)
-      : (record !== null && (!target || target.id !== record)) ||
-        (clause !== null && !target?.clauses.some((c) => c.id === clause))) ||
+    !validScope(stack, record, clause) ||
     typeof token !== "string" ||
     !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
       token,
