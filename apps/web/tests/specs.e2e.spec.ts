@@ -91,7 +91,7 @@ for (const [id, title, prior] of [
       await page.goto("/specs/stack3/");
       await page.getByLabel("Search Stack 3").fill(id);
       await page
-        .getByLabel("Show", { exact: true })
+        .getByRole("combobox", { name: "Show", exact: true })
         .selectOption("Numbering example");
       await page
         .locator('#library a[href="' + root + "/" + id.toLowerCase() + '"]')
