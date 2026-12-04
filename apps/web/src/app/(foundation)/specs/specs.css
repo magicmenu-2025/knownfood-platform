@@ -132,6 +132,9 @@
     url("/herbs.jpg") center/cover;
   box-shadow: 6px 6px 0 var(--line);
 }
+.sp-cover small {
+  color: inherit;
+}
 .sp-cover > div {
   display: flex;
   gap: 0.65rem;
