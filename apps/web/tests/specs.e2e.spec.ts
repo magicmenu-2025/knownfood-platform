@@ -16,7 +16,7 @@ test("a reviewer finds a specification and comments on the chosen clause", async
     page.getByText("Buyer technical reviewer", { exact: true }),
   ).toBeVisible();
   await page
-    .getByRole("link", { name: "Comment on KFS-3110-0001.01", exact: true })
+    .getByRole("link", { name: "Comment on KFS-3110-0001.01 →", exact: true })
     .click();
   await page
     .getByLabel("Your comment")
