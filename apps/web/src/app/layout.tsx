@@ -7,7 +7,6 @@ import "@fontsource/ibm-plex-mono/latin-600.css";
 import "@xyflow/react/dist/style.css";
 import "@xyflow/react/xy-theme.css";
 import "./globals.css";
-import "./foundation.css";
 import "./knownfood.css";
 import "./knowing.css";
 import { SITE_NAME, SITE_ORIGIN, SITE_DESCRIPTION } from "@/lib/site";

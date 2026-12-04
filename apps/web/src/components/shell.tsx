@@ -293,6 +293,7 @@ export function Allergen({ name, state }: { name: string; state: string }) {
         : TriangleAlert;
   return (
     <span
+      data-state={state}
       className={
         "badge " +
         (state === "FREE_FROM"
