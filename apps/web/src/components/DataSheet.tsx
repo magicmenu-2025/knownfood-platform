@@ -109,9 +109,30 @@ function Nutrition({ form }: { form: Form }) {
       : String(Number(n[key]!.toFixed(3))) +
         " " +
         (key === "calories" ? "kcal" : key.split("_").at(-1));
+  const source = form.fdc_nutrition_source;
+  const serving = form.packaging_hierarchy_jsonb.case?.inner_pack?.consumer_unit?.serving;
+  function citation(key: string) {
+    const match = source?.fields[basis + "." + key];
+    if (!source || !match) return null;
+    return (
+      <details>
+        <summary>Source</summary>
+        <a href={source.record_url}>USDA FoodData Central · {source.fdc_id}</a>
+        <p>{basis === "per_serving" ? "USDA serving field" : "USDA standardized field"} · <code>{match.field}</code></p>
+        {match.derivation && <p>{match.derivation}</p>}
+      </details>
+    );
+  }
   return (
     <section className="panel">
       <h2>Nutrition Facts</h2>
+      {source && <p>
+        <a href={source.record_url}>USDA FoodData Central · {source.fdc_id}</a>
+        {source.modified && <> · Source modified {source.modified}</>}
+        {source.published && <> · USDA published {source.published}</>}
+        {" · Retrieved "}{source.retrieved_at.slice(0, 10)}
+        {basis === "per_serving" && serving && <> · Serving {serving.quantity} {serving.unit}</>}
+      </p>}
       <div className="pills">
         {(["per_serving", "per_100g"] as const).map((b) => (
           <button
@@ -131,14 +152,14 @@ function Nutrition({ form }: { form: Form }) {
       ))}
       <div className="fact">
         <b>Calories</b>
-        <strong>{value("calories")}</strong>
+        <strong>{value("calories")}</strong>{citation("calories")}
       </div>
       <h4>Clinical nutrients</h4>
       <div className="clinical">
         {clinicalKeys.map((k) => (
           <div key={k}>
             <small>{label(k).split(" ").slice(0, -1).join(" ")}</small>
-            <strong>{value(k)}</strong>
+            <strong>{value(k)}</strong>{citation(k)}
           </div>
         ))}
       </div>
@@ -157,7 +178,7 @@ function Nutrition({ form }: { form: Form }) {
       ).map((k) => (
         <div className="row" key={k}>
           <span>{label(k).split(" ").slice(0, -1).join(" ")}</span>
-          <b>{value(k)}</b>
+          <b>{value(k)}</b>{citation(k)}
         </div>
       ))}
     </section>
@@ -353,7 +374,9 @@ export function DataSheet({
             <p key={e.id}>
               <a
                 href={
-                  /^https?:\/\//i.test(e.source_url) ? e.source_url : undefined
+                  f?.fdc_nutrition_source?.evidence_id === e.id
+                    ? f.fdc_nutrition_source.record_url
+                    : /^https?:\/\//i.test(e.source_url) ? e.source_url : undefined
                 }
               >
                 {label(e.source_system)} ↗

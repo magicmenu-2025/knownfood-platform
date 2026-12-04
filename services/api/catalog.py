@@ -18,14 +18,17 @@ from packages.core.models import (
     RecallEvent,
     RecallProduct,
 )
+from packages.core.parsers.fdc_nutrition import source_nutrients
 from packages.core.schemas import FormulationSchema, ProductDataSheet
 from packages.core.schemas.catalog import (
     AllergenAssessmentDTO,
     BrandDTO,
     EvidenceReference,
+    FdcNutritionSource,
     IdentifiedProductCode,
     IngredientEdge,
     IngredientGraphNode,
+    NutrientLocator,
     PriceEstimateDTO,
     RecallDTO,
 )
@@ -84,6 +87,33 @@ def graph_edges(db: Session, formulation_id: UUID) -> list[FormulationIngredient
     )
 
 
+def fdc_nutrition_source(db: Session, form: ProductFormulation) -> FdcNutritionSource | None:
+    artifact = (
+        db.get(EvidenceArtifact, form.source_evidence_id) if form.source_evidence_id else None
+    )
+    if artifact is None or artifact.source_system != "usda_fdc":
+        return None
+    row = artifact.raw_excerpt_jsonb
+    fdc_id = row.get("fdcId")
+    if not isinstance(fdc_id, int) or fdc_id <= 0:
+        return None
+    fields = {
+        f"{basis}.{key}": NutrientLocator(field=field, derivation=derivation)
+        for basis, key, value, field, derivation in source_nutrients(row)
+        if form.nutrition_jsonb.get(basis, {}).get(key) == value
+    }
+    return FdcNutritionSource(
+        fdc_id=fdc_id,
+        record_url=f"https://fdc.nal.usda.gov/food-details/{fdc_id}/nutrients",
+        published=row.get("publicationDate"),
+        modified=row.get("modifiedDate"),
+        evidence_id=artifact.id,
+        retrieved_at=artifact.retrieved_at,
+        checksum=artifact.checksum,
+        fields=fields,
+    )
+
+
 def formulation_dto(db: Session, row: ProductFormulation) -> FormulationSchema:
     edges = graph_edges(db, row.id)
     nodes = list(
@@ -112,6 +142,7 @@ def formulation_dto(db: Session, row: ProductFormulation) -> FormulationSchema:
         license_tier=row.license_tier,
         content_hash=row.content_hash,
         source_evidence_id=row.source_evidence_id,
+        fdc_nutrition_source=fdc_nutrition_source(db, row),
         anomaly_flags=row.anomaly_flags,
         ingredient_edges=[IngredientEdge.model_validate(e) for e in edges],
         ingredient_nodes=[IngredientGraphNode.model_validate(n) for n in nodes],
