@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
+import { editorialMetadata } from "@/lib/site";
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
 import { Arrow, SectionHead, Plate } from "@/components/editorial";
 import { DivisionIcon, FoundationEmblem } from "@/components/brand-icons";
 import { LIBRARIES } from "@/components/libraries";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {title: "The Foundation", description: "Mission, independence, funding and roadmap for the three culinary knowledge libraries.", alternates: {canonical: "/about"}};
+export const metadata = editorialMetadata(
+  "/about", "The Foundation",
+  "Mission, independence, funding and roadmap for the three culinary knowledge libraries.",
+);
 type LibId = "food" | "recipes" | "kitchens"
 
 const PRINCIPLES = [

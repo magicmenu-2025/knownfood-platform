@@ -3,7 +3,7 @@ export const LIBRARIES = [
     id: "food" as const,
     cls: "d-food",
     name: "Knowing Food",
-    question: "What is food, and where can we obtain it?",
+    question: "Food products and ingredients",
     holds: "Ingredients, products, suppliers, nutrition and allergens",
     short: "What exists",
   },

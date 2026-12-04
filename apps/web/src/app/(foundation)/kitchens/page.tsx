@@ -1,11 +1,9 @@
-import type { Metadata } from "next";
+import { editorialMetadata } from "@/lib/site";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Knowing Kitchens",
-  description:
-    "Connect culinary processes, equipment and documented observations. Explore the developing kitchen knowledge commons and existing LibreKitchen tools.",
-  alternates: { canonical: "/kitchens" },
-};
+export const metadata = editorialMetadata(
+  "/kitchens", "Knowing Kitchens",
+  "Connect culinary processes, equipment and documented observations. Explore the developing kitchen knowledge commons and existing LibreKitchen tools.",
+);
 
 import { LibraryHero, OtherLibraries, PageNav, Anchor, ToolLink } from "@/components/library-landing";
 import { SectionHead } from "@/components/editorial";

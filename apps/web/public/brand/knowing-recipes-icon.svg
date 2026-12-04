@@ -1,29 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" color="#12201a" role="img" aria-label="Knowing Recipes">
-  <g class="kf-detail" stroke="currentColor" stroke-width="1.25" opacity="0.72">
-    <path d="M25.5 24.5h2.5 M26.5 27.5h1.5 M25.5 30.5h2.5 M26.5 33.5h1.5 M25.5 36.5h2.5 M26.5 39.5h1.5"/>
-    <path d="M36 24.5h2.5 M36 27.5h1.5 M36 30.5h2.5 M36 33.5h1.5 M36 36.5h2.5 M36 39.5h1.5"/>
-  </g>
-  <!-- Split horizontal beam meeting dial circumference cleanly (100% transparent) -->
-  <path d="M26.6 13.5 H11 V16.7 H26.6 M37.4 13.5 H53 V16.7 H37.4" stroke="currentColor" stroke-width="2.3" stroke-linejoin="miter"/>
-  <!-- Central vertical column starting cleanly at dial bottom -->
-  <rect x="30.2" y="20.7" width="3.6" height="25.3" stroke="currentColor" stroke-width="2.2"/>
-  <!-- Stepped architectural base with ruler graduations -->
-  <path d="M25 46 H39 V49.5 H43 V55.5 H21 V49.5 H25 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/>
-  <path class="kf-detail" d="M24 55.5v-2.6 M27 55.5v-3.6 M30 55.5v-2.6 M32 55.5v-3.8 M34 55.5v-2.6 M37 55.5v-3.6 M40 55.5v-2.6" stroke="currentColor" stroke-width="1.25"/>
-  <!-- Top circular dial (transparent interior) -->
-  <circle cx="32" cy="15.1" r="5.6" stroke="currentColor" stroke-width="2.5"/>
-  <line x1="32" y1="15.1" x2="32" y2="11.4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
-  <circle cx="32" cy="15.1" r="1.4" fill="currentColor"/>
-  <!-- Left hanger yoke, saffron blocks & pan -->
-  <path d="M16 16.7 V29 M13.2 21.5 H18.8 M13.2 21.5 V29 M18.8 21.5 V29" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/>
-  <rect x="14.2" y="29" width="4.2" height="4.2" fill="var(--saffron, #f0ac18)" stroke="currentColor" stroke-width="2"/>
-  <rect x="11.6" y="33.2" width="4.8" height="6.8" fill="var(--saffron, #f0ac18)" stroke="currentColor" stroke-width="2"/>
-  <rect x="16.4" y="35.4" width="4.4" height="4.6" fill="var(--gold, #c98a00)" stroke="currentColor" stroke-width="2"/>
-  <path d="M8.5 40 H23.5 L21.6 43 H10.4 Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="miter"/>
-  <!-- Right hanger yoke, saffron blocks & pan -->
-  <path d="M48 16.7 V29 M45.2 21.5 H50.8 M45.2 21.5 V29 M50.8 21.5 V29" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/>
-  <rect x="45.6" y="29" width="4.2" height="4.2" fill="var(--saffron, #f0ac18)" stroke="currentColor" stroke-width="2"/>
-  <rect x="43.2" y="35.4" width="4.4" height="4.6" fill="var(--saffron, #f0ac18)" stroke="currentColor" stroke-width="2"/>
-  <rect x="47.6" y="33.2" width="4.8" height="6.8" fill="var(--gold, #c98a00)" stroke="currentColor" stroke-width="2"/>
-  <path d="M40.5 40 H55.5 L53.6 43 H42.4 Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="miter"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Balance scale</title>
+  <path d="M32 10v43m-11 0h22M10 17h44M16 18 8 37h16L16 18Zm32 0-8 19h16l-8-19Z" />
+  <path d="M8 37h16c-1 9-15 9-16 0Zm32 0h16c-1 9-15 9-16 0Z" fill="var(--gold, #c98a00)" />
 </svg>

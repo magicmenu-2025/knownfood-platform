@@ -250,7 +250,7 @@ export function Catalog() {
                     </details>
                     <div className="card-actions">
                       <Link href={"/dags/" + r.slug}>
-                        Open graph <ArrowRight size={15} />
+                        Open flow diagram <ArrowRight size={15} />
                       </Link>
                       <Link href={"/dags/" + r.slug + "?action=fork"}>
                         <GitFork size={14} /> Fork

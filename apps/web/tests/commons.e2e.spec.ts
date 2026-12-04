@@ -199,11 +199,11 @@ test("foundation navigation connects all three commons and the organizational st
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { level: 1, name: /Food knowledge should be public infra\u00ad?structure/ }),
+    page.getByRole("heading", { level: 1, name: /Food knowledge belongs to everyone/ }),
   ).toBeVisible();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   const destinations = [
-    { name: "Knowing Food", path: "/food", heading: /What is food/ },
+    { name: "Knowing Food", path: "/food", heading: /Food products and ingredients/ },
     { name: "Knowing Recipes", path: "/recipes", heading: /How can food be combined/ },
     { name: "Knowing Kitchens", path: "/kitchens", heading: /How do culinary processes/ },
     { name: "The Foundation", path: "/about", heading: /An independent home/ },
@@ -311,4 +311,24 @@ test("theme follows the system until the reader chooses an override", async ({ p
   await page.reload();
   await expect(root).toHaveCSS("color-scheme", "light");
   await expect(root).toHaveAttribute("data-theme", "light");
+});
+
+test("each cube face opens its library on desktop and mobile", async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const name of ["Food", "Recipes", "Kitchens"]) {
+      await page.goto("/");
+      const cube = page.getByRole("group", { name: "Explore the three libraries" });
+      const face = cube.getByRole("link", { name: "Open Knowing " + name });
+      if (width === 1280) {
+        await face.focus();
+        await page.keyboard.press("Enter");
+      } else {
+        await face.locator("polygon").click();
+      }
+      await expect(page).toHaveURL(new RegExp("/" + name.toLowerCase() + "$"));
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical!);
+    }
+  }
 });

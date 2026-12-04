@@ -22,17 +22,17 @@ function CubeArt() {
   return (
     <g>
       {FACES.map((f) => (
-        <g key={f.id} className={`d-${f.id}`}>
-          <polygon points={f.points} style={{ fill: "color-mix(in srgb, var(--div) 20%, var(--surface))" }} />
+        <a key={f.id} href={`/${f.id}`} className={`cube-face d-${f.id}`} aria-label={`Open Knowing ${f.id[0].toUpperCase() + f.id.slice(1)}`}>
+          <polygon points={f.points} fill="color-mix(in srgb, var(--div) 20%, var(--surface))" />
           <g transform={f.matrix}>
             <g transform="translate(32 32) scale(0.66) translate(-32 -32)" style={{ color: "var(--ink)" }}>
               <DivisionIcon id={f.id} size={64} />
             </g>
           </g>
-        </g>
+        </a>
       ))}
-      <polygon points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5" stroke="var(--ink)" strokeWidth="1.25" strokeLinejoin="miter" fill="none" />
-      <path d="M32 32 L10.35 19.5 M32 32 L53.65 19.5 M32 32 L32 57" stroke="var(--ink)" strokeWidth="1.25" fill="none" />
+      <polygon pointerEvents="none" points="32,7 53.65,19.5 53.65,44.5 32,57 10.35,44.5 10.35,19.5" stroke="var(--ink)" strokeWidth="1.25" strokeLinejoin="miter" fill="none" />
+      <path pointerEvents="none" d="M32 32 L10.35 19.5 M32 32 L53.65 19.5 M32 32 L32 57" stroke="var(--ink)" strokeWidth="1.25" fill="none" />
     </g>
   )
 }
@@ -62,23 +62,23 @@ export function Facets() {
     <div>
       {/* Wide screens: the cube with a line from each face to its description */}
       <div id="libraries" className="relative hidden lg:block" style={{ aspectRatio: `${W} / ${H}`, scrollMarginTop: "6rem" }}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" role="group" aria-label="Explore the three libraries">
           <g transform="translate(344 26) scale(7)">
             <CubeArt />
           </g>
-          <g fill="none" strokeWidth="4" strokeLinejoin="miter">
+          <g pointerEvents="none" fill="none" strokeWidth="4" strokeLinejoin="miter">
             <path d="M644 119 L704 76 H796" stroke="var(--leaf)" />
             <path d="M416 250 L376 290 H340" stroke="var(--gold)" />
             <path d="M720 250 L760 290 H796" stroke="var(--steel)" />
           </g>
-          <g>
+          <g pointerEvents="none">
             <circle cx="644" cy="119" r="7" fill="var(--leaf)" />
             <circle cx="416" cy="250" r="7" fill="var(--gold)" />
             <circle cx="720" cy="250" r="7" fill="var(--steel)" />
           </g>
         </svg>
         <h2 className="t-h2 absolute left-0 top-0" style={{ width: pct(340, W) }}>
-          The three facets of culinary knowledge.
+          Facets of culinary knowledge
         </h2>
         <Callout id="food" className="absolute" style={{ left: pct(796, W), width: pct(340, W), top: pct(74, H) }} />
         <Callout id="recipes" className="absolute" style={{ left: 0, width: pct(340, W), top: pct(288, H) }} />
@@ -87,9 +87,9 @@ export function Facets() {
 
       {/* Phones and tablets: cube, then one line per facet */}
       <div className="lg:hidden">
-        <h2 className="t-h2 max-w-[14ch]">The three facets of culinary knowledge.</h2>
+        <h2 className="t-h2 max-w-[14ch]">Facets of culinary knowledge</h2>
         <div className="mt-8 grid items-center gap-8 md:grid-cols-[17rem_1fr]">
-          <svg viewBox="7 4 50 56" className="mx-auto block w-full max-w-[17rem]" role="img" aria-label="A cube with one face each for Knowing Food, Knowing Recipes and Knowing Kitchens">
+          <svg viewBox="7 4 50 56" className="mx-auto block w-full max-w-[17rem]" role="group" aria-label="Explore the three libraries">
             <CubeArt />
           </svg>
           <div className="flex flex-col gap-6">
