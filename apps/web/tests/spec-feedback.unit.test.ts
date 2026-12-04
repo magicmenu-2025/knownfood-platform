@@ -120,3 +120,56 @@ it("isolates Stack 2 feedback and validates document, configuration and numbered
     expect((await submit({ ...review, ...change })).status).toBe(400);
   }
 });
+
+it.each(["KFS-1200", "KFS-4200"])(
+  "keeps identically numbered records and receipts edition-specific for %s",
+  async (record) => {
+    const { stack3Edition, stack3Download } = await import("../src/lib/stack3");
+    const first = bySlug.get(record.toLowerCase())!;
+    const third = stack3Download(record);
+    expect(third).toMatchObject({
+      stack: 3,
+      edition: stack3Edition,
+      record,
+      classification: "Numbering example",
+      citations: expect.arrayContaining([
+        expect.objectContaining({
+          section: "1.2",
+          url: expect.stringContaining(
+            "/stack3/" + stack3Edition + "/wp-1#section-1-2",
+          ),
+        }),
+      ]),
+    });
+    expect(first.title).not.toBe(third?.title);
+    const receipts = new Set();
+    for (const scope of [
+      { stack: 1, edition, clause: null },
+      { stack: 3, edition: stack3Edition, clause: null },
+      { stack: 1, edition, clause: first.clauses[0].id },
+      { stack: 3, edition: stack3Edition, clause: "1.2" },
+    ]) {
+      const res = await submit({ ...payload, ...scope, record });
+      expect(res.status).toBe(201);
+      const { receipt } = await res.json();
+      receipts.add(receipt);
+      const stored = send.mock.lastCall![0].input;
+      expect(stored.Key).toBe(
+        "private/spec-feedback/stack" + scope.stack + "/" + receipt + ".json",
+      );
+      expect(JSON.parse(stored.Body)).toMatchObject({
+        ...scope,
+        record,
+        receipt,
+      });
+    }
+    expect(receipts.size).toBe(4);
+    for (const scope of [
+      { stack: 3, edition, clause: null },
+      { stack: 3, edition: stack3Edition, clause: first.clauses[0].id },
+      { stack: 2, edition: "v0.1 · Rev NC", clause: null },
+      { stack: 1, edition, clause: "1.2" },
+    ])
+      expect((await submit({ ...payload, ...scope, record })).status).toBe(400);
+  },
+);

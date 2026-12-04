@@ -480,3 +480,11 @@
 
 /* Let wide specification tables scroll inside the reader on narrow screens. */
 .sp-two-reader article { min-width: 0; }
+
+.sp-cover-three {
+  background-image: linear-gradient(90deg,rgba(77,40,18,.94),rgba(73,35,17,.65)),url('/citrus.jpg');
+  border-left-color: #60391f;
+}
+.sp-inline-link {text-decoration: underline; text-underline-offset: .15em}
+.sp-sourcehash {overflow-wrap: anywhere}
+.sp-three-prose math[display="block"], .sp-three-prose pre {max-width: 100%; overflow-x: auto; display: block}

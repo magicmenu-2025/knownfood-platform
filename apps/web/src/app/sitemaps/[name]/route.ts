@@ -1,3 +1,4 @@
+import { itemUrl, stack3 } from "@/lib/stack3";
 import { stack2Records, stack2Url } from "@/lib/stack2";
 import { definitions, recordUrl } from "@/lib/specs";
 import { ApiError } from "@/lib/api";
@@ -8,7 +9,7 @@ const missing = () => new Response(null, { status: 404, headers: { "Cache-Contro
 export async function GET(_request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   if (name === "static.xml") {
-    return xml("urlset", ["/", "/food", "/search", "/recipes", "/kitchens", "/about", "/transparency", "/contribute", "/developers", "/diets", "/specs", "/specs/stack1", "/specs/stack2", "/specs/stack3", ...definitions.map(r => recordUrl(r.id)), "/specs/stack2/resources", ...stack2Records.map(r => stack2Url(r.id))].map(path =>
+    return xml("urlset", ["/", "/food", "/search", "/recipes", "/kitchens", "/about", "/transparency", "/contribute", "/developers", "/diets", "/specs", "/specs/stack1", "/specs/stack2", "/specs/stack3", ...definitions.map(r => recordUrl(r.id)), "/specs/stack2/resources", ...stack2Records.map(r => stack2Url(r.id)), ...[...stack3.packages, ...stack3.references].map(r => itemUrl(r.id))].map(path =>
       urlEntry(site() + path, process.env.KNOWNFOOD_WEB_BUILD_DATE!)));
   }
   const match = /^products-(0|[1-9]\d*)\.xml$/.exec(name);
