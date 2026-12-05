@@ -25,7 +25,7 @@ test("the specifications section presents only the preserved Stack 2 library", a
 test("search, family filters, views and sort survive a shareable URL", async ({ page }) => {
   await page.goto("/specs");
   await page.getByRole("button", { name: /KFS Food specifications/ }).click();
-  await expect(page.getByRole("status")).toHaveText("12 of 82 specifications");
+  await expect(page.getByRole("status")).toHaveText("10 of 82 specifications");
   await page.getByLabel("Search specifications").fill("chicken");
   await expect(page.locator(".sp-result-list li")).toHaveCount(1);
   await page.getByRole("button", { name: "List view", exact: true }).click();
