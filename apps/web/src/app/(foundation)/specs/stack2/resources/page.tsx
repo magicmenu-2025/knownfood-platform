@@ -5,7 +5,7 @@ import { editorialMetadata } from "@/lib/site";
 import { stack2Base as base, stack2ArchiveHash } from "@/lib/stack2";
 export const metadata = editorialMetadata(
   base + "/resources",
-  "Stack 2 downloads and examples",
+  "Specification downloads and examples",
   "Download the review documents, inspect schema definitions and explore synthetic validation examples.",
 );
 const assets = "/specifications/stack2";
@@ -24,7 +24,7 @@ export default async function Resources() {
       <div className="sp-crumb">
         <Link href="/specs">Specifications</Link>
         <span>/</span>
-        <Link href={base}>Stack 2</Link>
+        <Link href="/specs#library">Library</Link>
         <span>/</span>Resources
       </div>
       <div className="sp-intro">
@@ -105,3 +105,4 @@ export default async function Resources() {
     </>
   );
 }
+

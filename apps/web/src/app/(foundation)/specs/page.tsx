@@ -1,51 +1,46 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { ArrowRight, BookOpen, ClipboardCheck, Download, Layers } from "lucide-react";
+import { SpecExplorer } from "@/components/specs/explorer";
 import { editorialMetadata } from "@/lib/site";
-export const metadata = editorialMetadata(
-  "/specs",
-  "Specifications for public review",
-  "Explore three candidate specification stacks and help shape the final foodservice standards.",
-);
-export default function Specifications() {
-  return (
-    <>
-      <div className="sp-crumb">
-        <Link href="/">Foundation</Link>
-        <span>/</span>Specifications
+import { downloadStem, stack2Records } from "@/lib/stack2";
+export const metadata = editorialMetadata("/specs", "Specifications", "Explore 82 draft specifications and 40 food configurations. Search food requirements, processes, test methods and kitchen qualifications.");
+export default async function Specifications() {
+  const entries = await Promise.all(stack2Records.map(async (record) => ({
+    id: record.id, title: record.title, family: record.family, summary: record.summary,
+    sections: record.sections.length, configs: record.configs,
+    text: (await readFile(path.join(process.cwd(), "public", downloadStem(record.id) + ".md"), "utf8"))
+      .replace(/[#*`|_]/g, "").replace(/\s+/g, " "),
+  })));
+  return <>
+    <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Foundation</Link><span aria-hidden="true">/</span><span>Specifications</span></nav>
+    <div className="sp-hero">
+      <div className="rise">
+        <p className="sp-label"><span className="sp-live-dot" /> Open knowledge / Specifications</p>
+        <h1>Shared standards.<br /><span className="grad">Better food.</span></h1>
+        <p className="sp-lead">A common language for the food we buy, the processes we use, and the evidence we trust.</p>
+        <p className="sp-hero-description">Explore the Foundation’s specification system for commercial kitchens. From a food’s identity to its preparation and verification, every requirement has a place.</p>
+        <div className="sp-actions"><a className="sp-action" href="#library">Explore specifications <ArrowRight size={18} /></a><Link href="/specs/stack2/ksp-0001">How the system works <ArrowRight size={17} /></Link></div>
       </div>
-      <div className="sp-intro">
-        <p className="sp-label">Public consultation</p>
-        <h1>Specifications</h1>
-        <p>
-          How should kitchens, buyers and manufacturers describe food and verify
-          it? We’re sharing three proposed sets of standards for public input
-          before choosing a final set.
-        </p>
+      <div className="sp-system-label rise rise-2">
+        <div className="sp-system-top"><BookOpen size={23} /><span>Knowing Food Foundation</span></div>
+        <p className="sp-system-title">Specification<br />system</p>
+        <div className="sp-system-edition"><span>Stack 2</span><span>v0.1 / Rev NC</span></div>
+        <dl><div><dt>Draft documents</dt><dd>82</dd></div><div><dt>Food configurations</dt><dd>40</dd></div><div><dt>Document families</dt><dd>7</dd></div></dl>
+        <p className="sp-system-foot"><span className="sp-live-dot" /> Open for public review</p>
       </div>
-      <div className="sp-stacks">
-        {[1, 2, 3].map((n) => (
-          <Link
-            className="sp-stack-card sp-featured"
-            href={"/specs/stack" + n}
-            key={n}
-          >
-            <div className="sp-card-top">
-              <BookOpen size={23} />
-              <span>Open for comment</span>
-            </div>
-            <h2>Stack {n}</h2>
-            <p>
-              {n === 1
-                ? "Foundation specifications for US institutional foodservice. Read the draft and comment on a specific clause or the whole proposal."
-                : n === 2 ? "A document-based proposal for food configurations, processes, test methods and qualifications. Review the draft section by section." : "Eight work packages on engineering food specifications. Explore the numbering examples, evidence proposals and qualification methods."}
-            </p>
-            <strong>
-              Explore the draft{" "}
-              <ArrowRight size={17} />
-            </strong>
-          </Link>
-        ))}
+    </div>
+    <nav className="sp-section-nav" aria-label="Specification navigation"><a href="#library">Browse & search <ArrowRight size={15} /></a><a href="#start">Where to start</a><Link href="/specs/stack2/resources">Downloads & schemas</Link><Link href="/specs/stack2/comment">Give feedback</Link></nav>
+    <SpecExplorer entries={entries} />
+    <section id="start" className="sp-section sp-start"><div className="sp-section-heading"><div><p className="sp-label">A path through the system</p><h2>Start with a question.</h2></div></div>
+      <div className="sp-guides">
+        <Link href="/specs/stack2/ksp-0001"><BookOpen /><strong>How does it fit together?</strong><span>Start with document types, identifiers, revisions and evidence.</span><span className="sp-guide-link">Understand the system <ArrowRight size={16} /></span></Link>
+        <Link href="/specs/stack2/kfs-3101"><ClipboardCheck /><strong>What exactly am I buying?</strong><span>Follow a chicken breast specification from identity to acceptance.</span><span className="sp-guide-link">Explore a food specification <ArrowRight size={16} /></span></Link>
+        <Link href="/specs/stack2/ksp-0006"><Layers /><strong>How do I put it to work?</strong><span>Connect recipe steps to foods, processes and the evidence they require.</span><span className="sp-guide-link">Connect a recipe to a process <ArrowRight size={16} /></span></Link>
       </div>
-    </>
-  );
+    </section>
+    <div className="sp-download"><Download size={25} /><div><strong>Take the knowledge with you.</strong><p>Markdown, JSON, schemas and synthetic examples in one place.</p></div><Link href="/specs/stack2/resources">Open resources <ArrowRight size={17} /></Link></div>
+    <p className="sp-note sp-review-note">Stack 2 · v0.1 · Rev NC · 4 Dec 2026. All documents are AI-drafted and await curator review. Regulatory citations and proposed limits need independent verification. This edition grants no conformance or clinical authorization.</p>
+  </>;
 }

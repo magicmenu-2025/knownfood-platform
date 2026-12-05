@@ -12,8 +12,8 @@ import {
 export const metadata = {
   ...editorialMetadata(
     base + "/comment",
-    "Comment on Stack 2",
-    "Send a comment on the second public-review candidate.",
+    "Comment on a specification",
+    "Send feedback on the Foundation’s specification system.",
   ),
   robots: { index: false },
 };
@@ -28,14 +28,14 @@ export default async function Comment({
   const section = r?.sections.find((s) => s.id === clause);
   const title = section
     ? r?.title + " · " + section.title
-    : r?.title || "The whole stack";
+    : r?.title || "The specification system";
   return (
     <>
       <div className="sp-crumb">
         <Link href="/specs">Specifications</Link>
         <span>/</span>
-        <Link href={r ? stack2Url(r.id) + (clause ? "#" + clause : "") : base}>
-          {r?.id || "Stack 2"}
+        <Link href={r ? stack2Url(r.id) + (clause ? "#" + clause : "") : "/specs"}>
+          {r?.id || "Library"}
         </Link>
         <span>/</span>Feedback
       </div>
@@ -57,3 +57,4 @@ export default async function Comment({
     </>
   );
 }
+

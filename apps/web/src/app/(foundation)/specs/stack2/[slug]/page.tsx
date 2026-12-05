@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReaderNav } from "@/components/specs/reader-nav";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { readFile } from "node:fs/promises";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props) {
   const r = lookup((await params).slug);
   return editorialMetadata(
     stack2Url(r.id),
-    r.title + " · " + r.id + " · Stack 2",
+    r.title + " · " + r.id,
     r.summary,
   );
 }
@@ -48,12 +49,12 @@ export default async function Document({ params }: Props) {
       <div className="sp-crumb">
         <Link href="/specs">Specifications</Link>
         <span>/</span>
-        <Link href={base}>Stack 2</Link>
+        <Link href="/specs#library">Library</Link>
         <span>/</span>
         {r.id}
       </div>
       <div className="sp-reader-head">
-        <p className="sp-label">{r.family} · Rev NC · Draft</p>
+        <p className="sp-label">{r.id} · {r.family} · Rev NC · Draft</p>
         <h1>{r.title}</h1>
         <p className="sp-lead">{r.summary}</p>
         <div className="sp-actions">
@@ -76,16 +77,7 @@ export default async function Document({ params }: Props) {
         need verification before operational use.
       </p>
       <div className="sp-reader sp-two-reader">
-        <aside>
-          <strong>In this document</strong>
-          {r.sections.map((s, i) => (
-            <a key={s.id} href={"#" + s.id}>
-              {i + 1}. {s.title}
-            </a>
-          ))}
-          <a href="#provenance">Source and related documents</a>
-          <Link href={base + "#library"}>← Back to library</Link>
-        </aside>
+        <ReaderNav sections={r.sections} />
         <article>
           {r.sections.map((s, i) => (
             <section key={s.id} id={s.id} className="sp-two-section">
@@ -177,8 +169,13 @@ export default async function Document({ params }: Props) {
               </ul>
             )}
           </section>
+          <nav className="sp-document-pager" aria-label="Adjacent specifications">
+            {stack2Records[stack2Records.indexOf(r) - 1] && <Link href={stack2Url(stack2Records[stack2Records.indexOf(r) - 1].id)}><small>← Previous specification</small><strong>{stack2Records[stack2Records.indexOf(r) - 1].id}</strong><span>{stack2Records[stack2Records.indexOf(r) - 1].title}</span></Link>}
+            {stack2Records[stack2Records.indexOf(r) + 1] && <Link href={stack2Url(stack2Records[stack2Records.indexOf(r) + 1].id)}><small>Next specification →</small><strong>{stack2Records[stack2Records.indexOf(r) + 1].id}</strong><span>{stack2Records[stack2Records.indexOf(r) + 1].title}</span></Link>}
+          </nav>
         </article>
       </div>
     </>
   );
 }
+
