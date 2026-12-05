@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createHash } from "node:crypto";
-import { stack2ArchiveHash, stack2Records } from "../src/lib/stack2";
+import { stack2Records } from "../src/lib/stack2";
 
 test("the specifications section presents only the preserved Stack 2 library", async ({ page, request }) => {
   await page.goto("/specs");
@@ -19,7 +19,7 @@ test("the specifications section presents only the preserved Stack 2 library", a
     expect(res.headers().location).toBe("/specs");
   }
   const archive = await request.get("/specifications/stack2/definitions.zip");
-  expect(createHash("sha256").update(await archive.body()).digest("hex")).toBe(stack2ArchiveHash);
+  expect(createHash("sha256").update(await archive.body()).digest("hex")).toBe("4899f01a4907cf93139ec255d9f4e4dff63eaf19b534f9d236fd6fb5c2e98dbd");
 });
 
 test("search, family filters, views and sort survive a shareable URL", async ({ page }) => {
