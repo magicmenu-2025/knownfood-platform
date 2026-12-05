@@ -12,7 +12,10 @@ export function ReaderNav({ sections }: { sections: { id: string; title: string 
       let current = ids[0];
       for (const id of ids) {
         const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= 110) current = id;
+        if (element) {
+          const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + parseFloat(getComputedStyle(element).scrollMarginTop);
+          if (element.getBoundingClientRect().top <= Math.max(100, offset + 8)) current = id;
+        }
       }
       setActive(current);
     };

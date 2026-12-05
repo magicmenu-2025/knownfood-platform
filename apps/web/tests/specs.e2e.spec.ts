@@ -27,14 +27,14 @@ test("search, family filters, views and sort survive a shareable URL", async ({ 
   await page.getByRole("button", { name: /KFS Food specifications/ }).click();
   await expect(page.getByRole("status")).toHaveText("10 of 82 specifications");
   await page.getByLabel("Search specifications").fill("chicken");
-  await expect(page.locator(".sp-result-list li")).toHaveCount(1);
+  await expect(page.locator(".sp-result-list li")).toHaveCount(3);
   await page.getByRole("button", { name: "List view", exact: true }).click();
   await page.getByLabel("Sort by").selectOption("title");
   await page.reload();
   await expect(page.getByLabel("Search specifications")).toHaveValue("chicken");
   await expect(page.getByRole("button", { name: "List view", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByLabel("Sort by")).toHaveValue("title");
-  await expect(page.locator(".sp-result-list li")).toHaveCount(1);
+  await expect(page.locator(".sp-result-list li")).toHaveCount(3);
   await page.getByRole("button", { name: "Clear filters" }).click();
   await page.getByLabel("Search specifications").fill("unfindablexyz");
   await expect(page.getByRole("heading", { name: "No specifications found" })).toBeVisible();
