@@ -7,6 +7,14 @@ export default {
   outputFileTracingRoot: root,
   turbopack: { root },
   env: { KNOWNFOOD_WEB_BUILD_DATE: new Date().toISOString() },
+  async redirects() {
+    return [
+      { source: "/specs/stack1/:path*", destination: "/specs", permanent: true },
+      { source: "/specs/stack3/:path*", destination: "/specs", permanent: true },
+      { source: "/specifications/stack1/:path*", destination: "/specs", permanent: true },
+      { source: "/specifications/stack3/:path*", destination: "/specs", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/product/:slug", headers: [{ key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" }] },
@@ -15,3 +23,4 @@ export default {
   },
   poweredByHeader: false,
 };
+

@@ -70,7 +70,7 @@ export function FeedbackForm({
         <p>
           Reference <code>{receipt}</code>
         </p>
-        <Link href={"/specs/stack" + stack}>Return to Stack {stack} →</Link>
+        <Link href={stack === 2 ? "/specs" : "/specs/stack" + stack}>Return to specifications →</Link>
       </section>
     );
   return (
@@ -100,3 +100,4 @@ export function FeedbackForm({
     </form>
   );
 }
+
