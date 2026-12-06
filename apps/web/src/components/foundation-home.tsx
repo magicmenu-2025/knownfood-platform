@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/site";
+import { pilotPrice } from "@/lib/food-plans";
+import { SearchBox } from "./SearchBox";
+import { SITE_NAME, contactHref } from "@/lib/site";
 import { Arrow, SectionHead } from "@/components/editorial"
 import { Facets, SharedData } from "./home-diagrams"
 
@@ -31,22 +33,34 @@ export function FoundationHome() {
     <div className="editorial">
       {/* Hero */}
       <section className="editorial-wrap pb-14 pt-10 md:pb-20 md:pt-16">
-        <p className="eyebrow flex items-center gap-2 rise">
-          <span className="inline-block h-[0.6rem] w-[0.6rem] rounded-full bg-spruce" aria-hidden="true" />A new approach to
-          culinary knowledge
-        </p>
-        <h1 className="t-hero mt-5 rise rise-2">
-          Food knowledge <br className="hidden md:block" />
-          <span className="grad">belongs to everyone.</span>
-        </h1>
-        <p className="t-lede mt-8 rise rise-3 lg:mt-10">
-          We are rethinking how the world understands food. The {SITE_NAME} gathers what is known about
-          ingredients, recipes, and kitchens—verifies it, standardizes it, and opens it to cooks, dietitians, researchers,
-          and software builders.
-        </p>
-        <div className="mt-12 rise rise-4 md:mt-16">
-          <Facets />
+        <p className="eyebrow">Food data API</p>
+        <h1 className="t-hero mt-5">The Connected <span className="grad">Food Intelligence API.</span></h1>
+        <p className="t-lede mt-8">{SITE_NAME} links retail and foodservice products to six-state allergen evidence, nutrition per serving and per 100 g, pack hierarchy from case to serving, active recalls and modeled price bands. Allergen assessments and nutrition values cite their sources. Commercial records are kept apart from share-alike data.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link className="btn" href="/developers#food-access">Get an API key</Link>
+          <a className="btn btn-line" href="#founding-partner">Book a Founding Partner pilot</a>
         </div>
+        <div className="label knownfood-surface mt-8"><SearchBox instant /></div>
+      </section>
+      <section className="editorial-wrap">
+        <p className="eyebrow">What one request connects</p>
+        <div className="mt-6 grid gap-8 lg:grid-cols-3">
+          <article className="border-t-4 border-ink pt-4">
+            <h2 className="t-h3">SKU and line-item resolution</h2>
+            <code>POST /v1/resolve/batch</code>
+            <p className="mt-3">Send up to 100 lines: a GTIN, a manufacturer number and brand, or a description and pack size. Each line comes back in order with ranked matches, a confidence score, the pack hierarchy from case to serving, six-state allergens and modeled price bands. A line with no match stays unresolved.</p>
+          </article>
+          <article className="border-t-4 border-ink pt-4">
+            <h2 className="t-h3">Allergen and nutrition evidence.</h2>
+            <p className="mt-3">Fifteen allergens, including the U.S. Big 9, each in one of six states. Missing data stays Unknown and is never treated as allergen-free. Verified free-from requires affirmative evidence that is reviewed or brand-attested. Nutrition covers sixteen nutrients, including sodium, potassium and phosphorus.</p>
+          </article>
+          <article className="border-t-4 border-ink pt-4">
+            <h2 className="t-h3">Commercial data rights.</h2>
+            <p className="mt-3">Every source is assigned one rights class at intake. Share-alike (ODbL) data is held in a separate database schema and is never merged into commercial records. Product data sheets and batch resolution read only the commercial schema.</p>
+            <Link className="link mt-4" href="/legal/data-rights">How the data is licensed <Arrow /></Link>
+          </article>
+        </div>
+        <div className="py-14"><Facets /></div>
       </section>
 
       {/* Mission */}
@@ -156,18 +170,17 @@ export function FoundationHome() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <SectionHead eyebrow="How the work is paid for" title="Free to read. Paid to scale.">
-              Basic, rights-cleared knowledge stays open to the public. Organizations pay for the services that make it
-              dependable at volume.
+              Product data sheets on this site are free to read. Organizations pay for API volume, onboarding and support.
             </SectionHead>
-            <Link className="link mt-8" href="/about#funding">
-              See the full funding model <Arrow size={16} />
+            <Link className="link mt-8" href="/developers#food-access">
+              See plans <Arrow size={16} />
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
             <div className="border-t-[9px] border-ink pt-4">
               <h3 className="t-h3">Open to everyone</h3>
               <ul className="mt-3">
-                {["Rights-cleared food, recipe and process records", "Sources and verification levels", "The open interchange format", "Published research datasets"].map((t) => (
+                {["Rights-cleared food, recipe and process records", "Sources and verification levels"].map((t) => (
                   <li key={t} className="border-t border-line py-2 font-display text-[0.97rem]">
                     {t}
                   </li>
@@ -177,7 +190,7 @@ export function FoundationHome() {
             <div className="border-t-[9px] pt-4" style={{ borderColor: "var(--saffron)" }}>
               <h3 className="t-h3">Paid services</h3>
               <ul className="mt-3">
-                {["Enterprise API access", "Bulk data delivery", "Verification and standardization services", "Version management, advanced search and support"].map((t) => (
+                {["Enterprise API access", "Onboarding and support"].map((t) => (
                   <li key={t} className="border-t border-line py-2 font-display text-[0.97rem]">
                     {t}
                   </li>
@@ -188,26 +201,12 @@ export function FoundationHome() {
         </div>
       </section>
 
-      {/* Get involved */}
-      <section className="editorial-wrap pb-20">
+      <section id="founding-partner" className="editorial-wrap pb-20">
         <div className="rule-heavy pt-8">
-          <div className="grid gap-8 lg:grid-cols-12">
-            <h2 className="t-h2 lg:col-span-5">Help build the commons.</h2>
-            <div className="flex flex-col gap-5 lg:col-span-7">
-              <p className="t-lede">
-                Institutional kitchens, manufacturers, dietitians, educators and developers each hold a piece of what is
-                known about feeding people.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link className="btn" href="/contribute">
-                  Ways to take part <Arrow />
-                </Link>
-                <Link href="/about" className="btn btn-line">
-                  About the foundation
-                </Link>
-              </div>
-            </div>
-          </div>
+          <SectionHead eyebrow="Founding Design Partner program · 30 days" title="Building in food-as-medicine, hospitality software or food AI?">
+            Founding Partners get crosswalk onboarding for their top 1,000 SKUs and direct engineering Slack access. {pilotPrice}.
+          </SectionHead>
+          <a className="btn mt-6" href={contactHref(`${SITE_NAME} Founding Partner Pilot`)}>Book a Founding Partner pilot <Arrow /></a>
         </div>
       </section>
     </div>
