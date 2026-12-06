@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   robots: new URL(SITE_ORIGIN).hostname.startsWith("staging.") ? { index: false, follow: false } : undefined,
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: `${SITE_NAME} — Food, recipes and kitchen practices`,
+    default: `${SITE_NAME} — The connected food intelligence API`,
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  openGraph: { title: SITE_NAME, description: SITE_DESCRIPTION, siteName: SITE_NAME, locale: "en_US", type: "website", images: [{ url: "/tomatoes.jpg", alt: `${SITE_NAME} — food knowledge for the common good` }] },
+  openGraph: { title: SITE_NAME, description: SITE_DESCRIPTION, siteName: SITE_NAME, locale: "en_US", type: "website", images: [{ url: "/tomatoes.jpg", alt: SITE_DESCRIPTION }] },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images: ["/tomatoes.jpg"] },
 };
 export default function Layout({

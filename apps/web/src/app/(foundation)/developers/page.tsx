@@ -38,12 +38,12 @@ export default function DevelopersPage() {
             Product search, formulation evidence, recall information, reviews and
             batch SKU resolution through the existing KnownFood service.
           </p>
-          <code>api.knownfood.org</code>
+          <code>{origin()}</code>
           <div className="page-actions">
             <a className="prose-link" href="#food-access">
               API keys & plans <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a className="prose-link" href="https://api.knownfood.org/docs">
+            <a className="prose-link" href={new URL("/docs", origin()).href}>
               Food API documentation <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>

@@ -2,12 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Play } from "lucide-react";
 const endpoints = {
-  food: { label: "Food search", url: "https://api.knownfood.org/v1/search", local: "/api/catalog/search", parameter: "q", placeholder: "tomato" },
+  food: { label: "Food search", local: "/api/catalog/search", parameter: "q", placeholder: "tomato" },
   recipes: { label: "Recipe catalog", url: "https://api.librekitchen.org/v1/dags", local: "/api/platform/v1/dags", parameter: "q", placeholder: "chicken" },
   diets: { label: "Diet protocols", url: "https://api.librekitchen.org/v1/diets", local: "/api/platform/v1/diets", parameter: "", placeholder: "" },
 };
 type Endpoint = keyof typeof endpoints;
-export function ApiExplorer({ foodOrigin = "https://api.knownfood.org", recipeOrigin = "https://api.librekitchen.org" }: { foodOrigin?: string; recipeOrigin?: string }) {
+export function ApiExplorer({ foodOrigin, recipeOrigin = "https://api.librekitchen.org" }: { foodOrigin: string; recipeOrigin?: string }) {
   const [endpoint, setEndpoint] = useState<Endpoint>("food"), [query, setQuery] = useState("tomato"), [result, setResult] = useState(""), [status, setStatus] = useState(""), [busy, setBusy] = useState(false), [copied, setCopied] = useState(false);
   const controller = useRef<AbortController | null>(null);
   useEffect(() => () => { controller.current?.abort(); controller.current = null; }, []);

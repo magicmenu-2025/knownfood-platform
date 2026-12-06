@@ -9,7 +9,7 @@ import { LibraryHero, OtherLibraries, PageNav } from "@/components/library-landi
 import { SectionHead } from "@/components/editorial";
 import { ApiBlock, type Endpoint } from "@/components/api-summary";
 import Link from "next/link";
-import { api, recallLabel, recallSource, type Stats, type Recall } from "@/lib/api";
+import { origin, api, recallLabel, recallSource, type Stats, type Recall } from "@/lib/api";
 import { SearchBox } from "@/components/SearchBox";
 import { PackDecoder } from "@/components/pack-decoder";
 import { foodPlans } from "@/lib/food-plans";
@@ -224,7 +224,7 @@ export default async function Food() {
           The same records, over HTTPS. Reading is public; batch resolution and reviews need a key.
         </SectionHead>
         <div className="mt-10">
-          <ApiBlock base="https://api.knownfood.org" endpoints={ENDPOINTS} examples={[
+          <ApiBlock base={origin()} endpoints={ENDPOINTS} examples={[
             ["Search", "/v1/search?q=tomato&limit=5"], ["Stats", "/v1/stats"], ["Recalls", "/v1/recalls?limit=5"],
           ]} />
         </div>

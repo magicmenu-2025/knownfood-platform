@@ -617,7 +617,6 @@ body { font-family: var(--sans); }
 .brand-lockup, .header-tools, .site-nav, .site-nav a { display: flex; align-items: center; gap: .6rem; }
 .brand-lockup { line-height: 1; white-space: nowrap; }
 .brand-lockup strong { display: block; font: 820 1.28rem/1 var(--font-display); font-stretch: 78%; }
-.brand-lockup small { display: block; margin-top: 3px; font: .62rem var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .site-nav { gap: clamp(.65rem, 1.4vw, 1.75rem); }
 .site-nav a { gap: .4rem; padding-block: .35rem; border-bottom: 3px solid transparent; font: 640 .98rem/1.2 var(--font-display); font-stretch: 90%; }
 .site-nav a[aria-current] { border-color: var(--ink); }
