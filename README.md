@@ -1,6 +1,6 @@
-# KnownFood.org
+# Knowing Food
 
-The proposed KnownFood umbrella nonprofit connects food knowledge, recipe knowledge and kitchen knowledge through one public website. The active application remains [`apps/web`](apps/web/README.md), combining KnownFood's product data sheets and search with LibreKitchen's recipe catalog and authorized kitchen workspaces. The current public name and canonical domain are **KnownFood.org** and `https://knownfood.org`. The Knowing Food rename and `knowingfood.org` domain transition are deferred; the existing KnownFood staging and production hostnames remain the release targets.
+Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business. The [public site](https://knowingfood.org) offers a food data API for software teams. The active application in [apps/web](apps/web/README.md) connects product data sheets and search with LibreKitchen’s recipe catalog and authorized kitchen workspaces.
 
 The full LibreKitchen source is preserved unchanged under [`platforms/librekitchen`](platforms/librekitchen/). Its backend, credentials, migrations and deployment remain separate. See the [foundation architecture and rollout notes](docs/KNOWINGFOOD_FOUNDATION.md) and the [source import and rights record](docs/LIBREKITCHEN_IMPORT.md). Verify all 220 imported files with `python tools/check_librekitchen_import.py`.
 

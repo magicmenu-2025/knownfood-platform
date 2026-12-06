@@ -1,6 +1,6 @@
-# KnownFood.org web application
+# Knowing Food web application
 
-The active Next.js application for the proposed KnownFood umbrella nonprofit combines the existing KnownFood product experience with the LibreKitchen recipe and operational workspaces. The current public name and canonical domain are **KnownFood.org** and `https://knownfood.org`. Keep staging at `https://staging.knownfood.org`. The Knowing Food rename and `knowingfood.org` transition are deferred; environment-specific runtime configuration remains authoritative.
+Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business. The public site at `https://knowingfood.org` offers a food data API alongside product data sheets, recipes and kitchen workspaces. Production supplies its website and food API origins at runtime.
 
 Repository access is restored, and this application is integrated into `magicmenu-2025/knownfood-platform` for the foundation pull request. The complete original LibreKitchen snapshot remains unchanged at [`../../platforms/librekitchen`](../../platforms/librekitchen/). That snapshot is a separate source archive, not this application's build directory.
 
@@ -62,14 +62,16 @@ Product pages retain server-rendered data sheets, Product JSON-LD, stable `/prod
 
 The `/developers` page retains the original Community key issuance controls and food API console, including public search, product lookup and authenticated `POST /v1/resolve/batch`. A user explicitly generates a key, can copy or hide it, and supplies that key for batch requests. The backend accepts up to 100 lines, preserves order and repeated inputs, and returns up to three matches for each fuzzy line. Leading-zero identifiers remain strings. The established legacy `identifiers` API payload also remains supported by the backend.
 
-| Retained displayed plan | Price | Published access description |
-| --- | --- | --- |
-| Public Web | $0 | Browse product data sheets. |
-| Community Free API | $0 | 5,000 calls per month. |
-| Developer | $49 per month | 50,000 calls per month. |
-| Enterprise / Food Operations | Custom | High-volume batch SKU resolution. |
+| Plan | Price | Allowance | Terms | Access |
+| --- | --- | --- | --- | --- |
+| Developer Sandbox | $0 | 5,000 calls per month · 60 per minute | For evaluation and non-commercial use. Cache responses for up to 24 hours. | Self-serve |
+| Prepaid credit packs | $49 for 10,000 credits · $199 for 50,000 credits | Valid for 12 months · no monthly commitment | Commercial agreement | Contact |
+| Starter | $49 / month | 10,000 credits per month | Commercial agreement | Contact |
+| Growth | $199 / month | 75,000 credits per month | Commercial agreement | Contact |
+| Scale | $499 / month | 350,000 credits per month | Commercial agreement · SLA | Contact |
+| Enterprise | Custom | 1.5 million credits per month and up | Custom SKU crosswalk onboarding · dedicated SLA | Contact |
 
-These are the existing displayed service tiers; this integration does not activate Stripe checkout or recurring billing. Product price bands also retain their established meaning as modeled estimates with methodology and confidence, rather than live supplier quotations.
+Paid plans are set up by our team. Self-serve checkout is unavailable. Product price bands also retain their established meaning as modeled estimates with methodology and confidence, rather than live supplier quotations.
 
 ## Runtime configuration
 
@@ -137,6 +139,6 @@ Set production configuration through the existing KnownFood runtime, with `SITE_
 
 ## Source and organizational status
 
-The repository preserves the complete LibreKitchen source and its source identifiers; active UI copies are adapted in this directory. The import does not grant a blanket software or data license, assign schemas to MagicMenu, or make private operational data public. The foundation is described as an intended nonprofit structure; no tax-exemption or donation-deductibility claim is made.
+The repository preserves the complete LibreKitchen source and its source identifiers; active UI copies are adapted in this directory. The import does not grant a blanket software or data license, assign schemas to MagicMenu, or make private operational data public. Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business.
 
 Editorial assets retain the source rights documented in the imported frontend. `public/tomatoes.jpg` is retained from the existing KnownFood deployment. Third-party fonts, icons and packages keep their own terms. See [LIBREKITCHEN_IMPORT.md](../../docs/LIBREKITCHEN_IMPORT.md) for the exact commits, manifests and reproducible immutable-source audit.

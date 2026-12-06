@@ -10,8 +10,8 @@ export const OWNERSHIP_LINE = `${SITE_NAME} is wholly owned by ${OWNER_NAME}`;
 export const STATUS_LINE = `${SITE_NAME} is a commercial business, wholly owned by ${OWNER_NAME} It is not a nonprofit.`;
 export const STATUS_CHANGED_ON = "2026-12-05";
 export const CONTACT_EMAIL: string = "";
-export const contactHref = (subject: string) =>
-  CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}` : "/contribute";
+export const contactHref = (subject: string, email = CONTACT_EMAIL) =>
+  email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : "/contribute";
 export const SITE_DESCRIPTION = "A food data API that links retail and foodservice products to allergen evidence, nutrition, pack sizes, recalls and modeled prices, with the source of each record.";
 
 export function editorialMetadata(path: string, title: string, description: string): Metadata {
