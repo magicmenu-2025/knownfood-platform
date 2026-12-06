@@ -11,17 +11,9 @@ import { ApiBlock, type Endpoint } from "@/components/api-summary";
 import Link from "next/link";
 import { origin, api, recallLabel, recallSource, type Stats, type Recall } from "@/lib/api";
 import { SearchBox } from "@/components/SearchBox";
+import { AllergenStatesTable } from "@/components/allergen-states-table";
 import { PackDecoder } from "@/components/pack-decoder";
 import { foodPlans, evaluationRights } from "@/lib/food-plans";
-// The public contract distinguishes each cross-contact state and never infers absence.
-const STATES = [
-  ["contains", "Contains", "Declared on the label or by the supplier."],
-  ["may", "May contain · shared equipment", "Made on equipment that also handles the allergen."],
-  ["may", "May contain · shared facility", "Made in a facility that also handles the allergen."],
-  ["nii", "Not intentionally included", "Not an ingredient. Cross-contact is not verified."],
-  ["free", "Verified free-from", "Affirmative reviewed or brand-attested evidence."],
-  ["unknown", "Unknown", "Insufficient data. Never treated as free-from."],
-] as const;
 const SHEET: [string, string][] = [
   ["Identifiers", "GTIN-14, GTIN-12 UPC, manufacturer item number, USDA FDC ID and USDA CN number. Leading zeros are kept, and item numbers are scoped to their manufacturer."],
   ["Item domain", "Food, beverage, supplement, or non-food disposable, chemical or equipment. Retail and foodservice are separate flags."],
@@ -107,33 +99,7 @@ export default async function Food() {
             </SectionHead>
           </div>
           <div className="min-w-0 lg:col-span-8">
-            <div className="scroll-x">
-              <table className="ktable" style={{ minWidth: "34rem" }}>
-                <thead>
-                  <tr>
-                    <th>State</th>
-                    <th>Meaning</th>
-                    <th style={{ textAlign: "center" }}>Strict</th>
-                    <th style={{ textAlign: "center" }}>With NII</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {STATES.map(([state, label, note]) => (
-                    <tr key={label}>
-                      <td>
-                        <span className="flex items-center gap-2">
-                          <span aria-hidden="true" className={`state-swatch badge ${state}`} />
-                          {label}
-                        </span>
-                      </td>
-                      <td style={{ fontWeight: 400, color: "var(--muted)" }}>{note}</td>
-                      <td style={{ textAlign: "center" }}>{state === "free" ? "Passes" : "–"}</td>
-                      <td style={{ textAlign: "center" }}>{state === "free" || state === "nii" ? "Passes" : "–"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <AllergenStatesTable />
             <ul className="mt-6 grid gap-4 sm:grid-cols-3">
               {[
                 ["Fifteen allergens", "The US Big 9, plus gluten, sulfites, mustard, celery, lupin and molluscs."],
