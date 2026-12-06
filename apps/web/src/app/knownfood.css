@@ -533,7 +533,7 @@
   padding: 4px;
 }
 .knownfood-surface .tiers {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .knownfood-surface .tiers strong {
   display: block;

@@ -194,7 +194,7 @@ export default async function Food() {
             ["Search", "/v1/search?q=tomato&limit=5"], ["Stats", "/v1/stats"], ["Recalls", "/v1/recalls?limit=5"],
           ]} />
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {foodPlans.map(({ name, price, allowance }) => (
             <div key={name} className="border-t-4 border-ink pt-3">
               <p className="eyebrow">{name}</p>
