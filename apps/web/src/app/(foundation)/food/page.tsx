@@ -1,7 +1,7 @@
-import { editorialMetadata } from "@/lib/site";
+import { SITE_NAME, editorialMetadata } from "@/lib/site";
 export const dynamic = "force-dynamic";
 export const metadata = editorialMetadata(
-  "/food", "Knowing Food — Ingredients, products and sources",
+  "/food", `${SITE_NAME} — Ingredients, products and sources`,
   "Explore food product identities, ingredients, nutrition, allergen evidence and sourcing across retail and commercial foodservice.",
 );
 
@@ -60,9 +60,9 @@ export default async function Food() {
     <div className="editorial d-food">
       <LibraryHero
         index="1"
-        name="Knowing Food"
+        name={SITE_NAME}
         question="Food products and ingredients"
-        lede="Knowing Food is the public index of what is sold through stores and foodservice distributors: what each product is, what it contains, how it is packed, and where every fact came from."
+        lede={`${SITE_NAME} is the public index of what is sold through stores and foodservice distributors: what each product is, what it contains, how it is packed, and where every fact came from.`}
         facts={facts}
       />
       <PageNav

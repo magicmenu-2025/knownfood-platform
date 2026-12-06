@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ArrowRight, BookOpen, ClipboardCheck, Download, Layers } from "lucide-react";
 import { SpecExplorer } from "@/components/specs/explorer";
-import { editorialMetadata } from "@/lib/site";
+import { SITE_NAME, editorialMetadata } from "@/lib/site";
 import { downloadStem, stack2Records } from "@/lib/stack2";
 export const metadata = editorialMetadata("/specs", "Specifications", "Explore 82 draft specifications and 40 food configurations. Search food requirements, processes, test methods and kitchen qualifications.");
 export default async function Specifications() {
@@ -14,21 +14,21 @@ export default async function Specifications() {
       .replace(/[#*`|_]/g, "").replace(/\s+/g, " "),
   })));
   return <>
-    <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Foundation</Link><span aria-hidden="true">/</span><span>Specifications</span></nav>
+    <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">{SITE_NAME}</Link><span aria-hidden="true">/</span><span>Specifications</span></nav>
     <div className="sp-hero">
       <div className="rise">
-        <p className="sp-label"><span className="sp-live-dot" /> Open knowledge / Specifications</p>
+        <p className="sp-label"><span className="sp-live-dot" /> Specifications</p>
         <h1>Shared standards.<br /><span className="grad">Better food.</span></h1>
         <p className="sp-lead">A common language for the food we buy, the processes we use, and the evidence we trust.</p>
-        <p className="sp-hero-description">Explore the Foundation’s specification system for commercial kitchens. From a food’s identity to its preparation and verification, every requirement has a place.</p>
+        <p className="sp-hero-description">Explore the {SITE_NAME} specification system for commercial kitchens. From a food’s identity to its preparation and verification, every requirement has a place.</p>
         <div className="sp-actions"><a className="sp-action" href="#library">Explore specifications <ArrowRight size={18} /></a><Link href="/specs/stack2/ksp-0001">How the system works <ArrowRight size={17} /></Link></div>
       </div>
       <div className="sp-system-label rise rise-2">
-        <div className="sp-system-top"><BookOpen size={23} /><span>Knowing Food Foundation</span></div>
+        <div className="sp-system-top"><BookOpen size={23} /><span>{SITE_NAME}</span></div>
         <p className="sp-system-title">Specification<br />system</p>
         <div className="sp-system-edition"><span>Stack 2</span><span>v0.1 / Rev NC</span></div>
         <dl><div><dt>Draft documents</dt><dd>82</dd></div><div><dt>Food configurations</dt><dd>40</dd></div><div><dt>Document families</dt><dd>7</dd></div></dl>
-        <p className="sp-system-foot"><span className="sp-live-dot" /> Open for public review</p>
+        <p className="sp-system-foot"><span className="sp-live-dot" /> Draft for review</p>
       </div>
     </div>
     <nav className="sp-section-nav" aria-label="Specification navigation"><a href="#library">Browse & search <ArrowRight size={15} /></a><a href="#start">Where to start</a><Link href="/specs/stack2/resources">Downloads & schemas</Link><Link href="/specs/stack2/comment">Give feedback</Link></nav>
@@ -41,6 +41,6 @@ export default async function Specifications() {
       </div>
     </section>
     <div className="sp-download"><Download size={25} /><div><strong>Take the knowledge with you.</strong><p>Markdown, JSON, schemas and synthetic examples in one place.</p></div><Link href="/specs/stack2/resources">Open resources <ArrowRight size={17} /></Link></div>
-    <p className="sp-note sp-review-note">Stack 2 · v0.1 · Rev NC · 4 Dec 2026. All documents are AI-drafted and await curator review. Regulatory citations and proposed limits need independent verification. This edition grants no conformance or clinical authorization.</p>
+    <p className="sp-note sp-review-note">Stack 2 · v0.1 · Rev NC · 4 Dec 2026. All documents are AI-drafted and await curator review. Regulatory citations and proposed limits need independent verification. This edition grants no conformance or clinical authorization. Not an open standard today. Reading these drafts does not grant a licence to reuse them.</p>
   </>;
 }

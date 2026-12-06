@@ -1,28 +1,24 @@
 import { editorialMetadata } from "@/lib/site";
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, OWNER_NAME, OWNERSHIP_LINE } from "@/lib/site";
 import { Arrow, SectionHead, Plate } from "@/components/editorial";
 import { DivisionIcon, FoundationEmblem } from "@/components/brand-icons";
 import { LIBRARIES } from "@/components/libraries";
 export const dynamic = "force-dynamic";
 export const metadata = editorialMetadata(
-  "/about", "The Foundation",
-  "Mission, independence, funding and roadmap for the three culinary knowledge libraries.",
+  "/about", "About",
+  "Mission, ownership, funding and roadmap for the three culinary knowledge libraries.",
 );
 type LibId = "food" | "recipes" | "kitchens"
 
 const PRINCIPLES = [
-  ["Public benefit comes first", "The foundation has to deliver public benefit in its own right. Its mission is written without reference to any company's commercial success."],
-  ["An independent board", "The proposed governance model calls for independent directors. Any agreement with a related company is made at fair market value."],
-  ["Open to competitors", "Any organization can license the libraries, including companies that compete with one another."],
-  ["No private tools on charitable funds", "Charitable funds are never used to build proprietary technology for a single company."],
   ["No pay for placement", "Sponsorship and partnership never influence a nutrition, safety or product suitability assessment."],
   ["Rights before ingestion", "Every collection and document is reviewed for license, authorship and provenance before it enters a library."],
 ]
 
 const OWNERSHIP: { who: string; sub: string; color: string; items: string[] }[] = [
   {
-    who: "The foundation stewards",
+    who: `${SITE_NAME} holds`,
     sub: "Public knowledge and the open format",
     color: "var(--primary)",
     items: ["Canonical food product database", "Canonical recipe database", "Public food and recipe identifiers", "Open recipe interchange format", "Culinary knowledge reference library", "Generalized cooking process data", "Authorized public research benchmarks"],
@@ -43,11 +39,9 @@ const OWNERSHIP: { who: string; sub: string; color: string; items: string[] }[] 
 
 const REVENUE: [string, boolean, boolean, boolean][] = [
   ["Enterprise API access", true, true, true],
-  ["Bulk data delivery", true, true, true],
   ["Verification services", true, true, true],
   ["Standardization services", true, true, true],
   ["Manufacturer partnerships", true, true, true],
-  ["Research grants", true, true, true],
   ["University partnerships", true, true, true],
   ["Culinary education", false, true, true],
   ["Equipment research", false, false, true],
@@ -60,7 +54,7 @@ const ROADMAP: [string, string, string][] = [
   ["Data", "Publish the interchange format", "Source identifiers, ingredients, quantities, methods, yields, versions, verification status and license."],
   ["Prototype", "Prove the layers separate", "Compile the open format into an independent planning engine without changing the format."],
   ["Prototype", "Capture production evidence", "Authorized pilot kitchens measure yield, duration and equipment use."],
-  ["Organization", "Establish the foundation", "Recruit independent directors, formalize contributor agreements and licensing, and apply for tax-exempt status."],
+  ["Organization", "Open the specification as a standard", "Intended. No date set."],
   ["Organization", "Open the APIs", "Give access to researchers, dietitians, culinary educators and other software providers."],
 ]
 
@@ -82,13 +76,14 @@ const AUDIENCES = [
   },
 ]
 
-const FAQ = [
-  ["Can competing companies use the same libraries?", "Yes. Any organization can license the libraries, and basic records are open to the public. A software company's advantage should come from how well it reasons, plans and executes, and never from exclusive access to ingredient lists and recipes."],
-  ["Is the data free?", "Basic, rights-cleared knowledge is free to read. Organizations pay for the services that make it dependable at scale: high-volume API access, bulk delivery, verification, standardization, version management and support."],
+const FAQ: [string, React.ReactNode][] = [
+  [`Who owns ${SITE_NAME}?`, <>{OWNERSHIP_LINE} <Link className="prose-link" href="/transparency#organizational-status">MagicMenu also makes software for professional kitchens.</Link></>],
+  ["Can competing companies use the same libraries?", <>Companies can read product data sheets on this site. The <Link className="prose-link" href="/developers">API plans</Link> describe access for software teams.</>],
+  ["Is the data free?", <>Product data sheets on this site are free to read. See <Link className="prose-link" href="/developers">Developers and pricing</Link> for the evaluation key and paid plans.</>],
   ["Who owns a recipe I contribute?", "You keep credit and whatever rights you hold. A contribution agreement must specify a license that allows redistribution, adaptation and machine-readable transformation. You need the authority to share it, and employment agreements, employer ownership, confidentiality terms and recipe subscriptions can all limit that authority."],
-  ["Does data from my kitchen flow to the foundation automatically?", "No. Contribution happens through an explicit program that each kitchen opts into. Resident records, staff records and prices stay under the operator's control."],
-  ["Why one foundation and not three?", "The three libraries depend on each other. A recipe references food products, a process transforms ingredients, and execution produces evidence that improves both. One board, one engineering team and one set of identifiers keep them aligned."],
-  ["Are contributions tax-deductible?", "This site does not establish tax-exempt status or promise tax-deductibility. Formal governance and tax-exemption information will be published when finalized."],
+  [`Does data from my kitchen flow to ${SITE_NAME} automatically?`, "No. Contribution happens through an explicit program that each kitchen opts into. Resident records, staff records and prices stay under the operator's control."],
+  ["Why one company and not three?", "The three libraries depend on each other. A recipe references food products, a process transforms ingredients, and execution produces evidence that improves both. One engineering team and one set of identifiers keep them aligned."],
+  [`Is ${SITE_NAME} a nonprofit?`, `No. ${SITE_NAME} is a company, wholly owned by ${OWNER_NAME} It is not tax-exempt, and payments to it are not charitable contributions.`],
 ]
 
 function Check({ on, cls }: { on: boolean; cls: string }) {
@@ -114,14 +109,13 @@ export default function Foundation() {
             <div className="flex items-center gap-3 rise">
               <FoundationEmblem size={36} />
               <p className="eyebrow" style={{ color: "var(--ink)" }}>
-                The Foundation
+                About
               </p>
             </div>
-            <h1 className="t-h1 mt-5 max-w-[16ch] rise rise-2">An independent home for what the world knows about food.</h1>
+            <h1 className="t-h1 mt-5 max-w-[16ch] rise rise-2">A home for what the world knows about food.</h1>
             <div className="mt-3 h-[9px] w-full max-w-[26rem] bg-ink grow-x" />
             <p className="t-lede mt-8 rise rise-3">
-              {SITE_NAME} is a proposed nonprofit that stewards three public libraries of culinary knowledge
-              and the open format that connects them. <Link className="prose-link" href="/transparency#organizational-status">Organizational status</Link>
+              {SITE_NAME} builds three libraries of food knowledge, the specification that links them, and the API that serves them. It is wholly owned by {OWNER_NAME} <Link className="prose-link" href="/transparency#organizational-status">Organizational status</Link>
             </p>
           </div>
           <div className="hidden lg:col-span-4 lg:block rise rise-4">
@@ -149,12 +143,12 @@ export default function Foundation() {
       <section className="editorial-wrap py-16 md:py-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <SectionHead eyebrow="Structure" title="One foundation. Three libraries.">
+            <SectionHead eyebrow="Structure" title="One company. Three libraries.">
               The libraries are separate collections inside a single organization.
             </SectionHead>
             <p className="t-body mt-6">
               A recipe references food products. A culinary process transforms ingredients. Execution generates evidence
-              that improves both. Keeping them under one board, one engineering team and one set of identifiers keeps
+              that improves both. Keeping them under one engineering team and one set of identifiers keeps
               the data connected and the overhead low.
             </p>
           </div>
@@ -162,9 +156,9 @@ export default function Foundation() {
             <div className="flex items-center gap-4 border-2 border-ink bg-surface p-5">
               <FoundationEmblem size={44} />
               <div>
-                <p className="eyebrow">Independent nonprofit, proposed</p>
+                <p className="eyebrow">A {OWNER_NAME} business</p>
                 <p className="t-h3 mt-1 text-[1.6rem]">{SITE_NAME}</p>
-                <p className="t-small text-mute">One board · shared engineering · shared identifiers</p>
+                <p className="t-small text-mute">One team · shared identifiers</p>
               </div>
             </div>
             <div className="mx-auto h-6 w-[2px] bg-ink" aria-hidden="true" />
@@ -187,7 +181,7 @@ export default function Foundation() {
       {/* Independence */}
       <section className="bg-wash">
         <div className="editorial-wrap py-16 md:py-24">
-          <SectionHead id="independence" eyebrow="Independence" title="Six commitments that keep the libraries neutral." />
+          <SectionHead id="independence" eyebrow="Principles" title="Commitments we keep." />
           <ul className="mt-10 grid gap-x-10 md:grid-cols-2">
             {PRINCIPLES.map(([t, d]) => (
               <li key={t} className="border-t-4 border-ink py-5">
@@ -202,7 +196,7 @@ export default function Foundation() {
       {/* Ownership */}
       <section className="editorial-wrap py-16 md:py-24">
         <SectionHead eyebrow="Who holds what" title="A clear line between public knowledge and private work.">
-          The libraries hold what can be reused by everyone. Commercial tools can build on the commons. Engineering and operations stay with the people who do them. Presenting datasets and software together does not transfer ownership. Existing licenses apply, and formal relationships require their own agreements.
+          Commercial tools can build on the libraries. {OWNER_NAME} owns {SITE_NAME} and also makes kitchen software. Engineering and operations stay with the people who do them. Presenting datasets and software together does not transfer ownership. Existing licenses apply, and formal relationships require their own agreements.
         </SectionHead>
         <div className="mt-10 grid gap-8 lg:grid-cols-3">
           {OWNERSHIP.map((o) => (
@@ -229,12 +223,10 @@ export default function Foundation() {
               <p className="eyebrow">Funding</p>
               <h2 className="t-h2 mt-4">Free to read. Paid to scale.</h2>
               <p className="t-lede mt-4" style={{ color: "var(--band-muted)" }}>
-                Basic, rights-cleared knowledge is open to the public. Revenue comes from services that businesses and
-                institutions need, plus grants and partnerships.
+                Product data sheets on this site are free to read. Revenue comes from API plans and the services that businesses and institutions need.
               </p>
               <p className="t-small mt-6" style={{ color: "var(--band-muted)" }}>
-                Paid services cover structured delivery, high-volume access, verification, advanced search, version
-                management, data quality and support.
+                <Link className="link" href="/developers#food-access">See plans <Arrow /></Link>
               </p>
             </div>
             <div className="scroll-x lg:col-span-7">
@@ -273,8 +265,7 @@ export default function Foundation() {
       {/* Roadmap */}
       <section className="editorial-wrap py-16 md:py-24">
         <SectionHead id="roadmap" title="Roadmap">
-          Data work and prototyping come first. The organization is established once the libraries have something real
-          to steward.
+          The libraries share a development sequence.
         </SectionHead>
 
         {/* Wide screens: one horizontal track, steps alternating above and below */}
@@ -313,7 +304,7 @@ export default function Foundation() {
           ))}
         </ol>
 
-        <p className="t-small mt-10 max-w-[39rem] text-mute">Planned sequence. Dates will be published as each step is funded.</p>
+        <p className="t-small mt-10 max-w-[39rem] text-mute">Planned sequence. Dates will be published as each step is scheduled.</p>
       </section>
 
       {/* Get involved */}

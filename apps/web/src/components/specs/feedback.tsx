@@ -1,4 +1,5 @@
 "use client";
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { jsonHeaders } from "@/lib/json-headers";
@@ -64,7 +65,7 @@ export function FeedbackForm({
       <section className="sp-form" role="status">
         <h2>Comment received</h2>
         <p>
-          Your feedback has been saved for Foundation review.
+          Your feedback has been saved for {SITE_NAME} review.
         </p>
         <p>{scope}</p>
         <p>
@@ -89,7 +90,7 @@ export function FeedbackForm({
         aria-describedby="comment-help"
       />
       <p id="comment-help">
-        Up to 4,000 characters. Comments go privately to Foundation reviewers.
+        Up to 4,000 characters. Comments go privately to {SITE_NAME} reviewers.
         Please leave out personal health information and private commercial
         terms.
       </p>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { editorialMetadata } from "@/lib/site";
+import { SITE_NAME, editorialMetadata } from "@/lib/site";
 type Props = { params: Promise<{ pending: string }> };
 function number(slug: string) {
   if (slug !== "stack2" && slug !== "stack3") notFound();
@@ -26,8 +26,8 @@ export default async function Pending({ params }: Props) {
         <p className="sp-label">Forthcoming</p>
         <h1>Stack {n}</h1>
         <p>
-          The Foundation will publish its {n === "2" ? "second" : "third"}{" "}
-          candidate set here. Stack 1 is open for public review now.
+          {SITE_NAME} will publish its {n === "2" ? "second" : "third"}{" "}
+          candidate set here. Stack 1 is a draft for review.
         </p>
         <Link href="/specs/stack1" className="sp-action">
           Review Stack 1 →

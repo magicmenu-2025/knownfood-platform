@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/site";
 import { editorialMetadata } from "@/lib/site";
 import { Catalog } from "@/components/catalog";
 import { PublicPage } from "@/lib/public-pages";
@@ -20,7 +21,7 @@ const CHANNELS: [string, string][] = [
   ["Food manufacturers", "Recipes that show how a product is used, contributed under an explicit license and linked to the product record."],
   ["Commissioned work", "Chefs and registered dietitians fill gaps such as texture-modified meals, multiple-allergen adaptations and standard sauces."],
   ["Openly licensed recipes", "Open cookbook projects, research datasets and community contributions, CC0 and CC BY preferred."],
-  ["Independently developed", "Traditional dishes belong to everyone. The foundation develops, tests and documents its own formulations."],
+  ["Independently developed", `Traditional dishes belong to everyone. ${SITE_NAME} develops, tests and documents its own formulations.`],
 ]
 
 const ENDPOINTS: Endpoint[] = [

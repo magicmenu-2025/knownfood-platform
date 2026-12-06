@@ -1,4 +1,5 @@
 "use client";
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { expandedView } from "@/lib/domain";
 import { useRef, useState } from "react";
@@ -597,7 +598,7 @@ function Offers({
       <p className="muted">
         {s.demo
           ? "These sample offers demonstrate comparison across channels; they are not current supplier quotes."
-          : "Preview offers across channels when a supplier-offer service is connected. KnownFood product price estimates are modeled benchmarks, not supplier quotes or confirmation of availability."}
+          : `Preview offers across channels when a supplier-offer service is connected. ${SITE_NAME} product price estimates are modeled benchmarks, not supplier quotes or confirmation of availability.`}
       </p>
       <label>
         Ingredient

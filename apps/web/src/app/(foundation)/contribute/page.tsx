@@ -17,14 +17,14 @@ export default function ContributePage() {
   return (
     <div className="editorial editorial-wrap foundation-page py-12 md:py-16">
       <header className="editorial-section">
-        <p className="page-kicker eyebrow">CONTRIBUTE TO THE COMMONS</p>
+        <p className="page-kicker eyebrow">CONTRIBUTE</p>
         <h1 className="editorial-title t-h1">
           Bring what you know
           <br />
           <em>to the table.</em>
         </h1>
         <p className="editorial-lead t-lede">
-          A useful commons grows through the people who know their food, care about
+          The libraries grow through the people who know their food, care about
           their recipes, and learn from their kitchens.
         </p>
       </header>
@@ -66,6 +66,7 @@ export default function ContributePage() {
             </p>
           </article>
         </div>
+        <p className="subtle-note">Planned: API credits for contributors who correct stale or missing product records, including label photos. Not available yet.</p>
       </section>
 
       <section className="editorial-section" aria-labelledby="brief-heading">

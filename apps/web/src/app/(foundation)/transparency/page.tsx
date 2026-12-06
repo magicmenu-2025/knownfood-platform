@@ -1,4 +1,4 @@
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, OWNER_NAME, OWNER_URL, OWNERSHIP_LINE, STATUS_CHANGED_ON } from "@/lib/site";
 // Render editorial metadata with the deployment runtime SITE_URL.
 export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
@@ -8,7 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Transparency and principles",
   description:
-    `${SITE_NAME}’s principles for sources, licenses, evidence, privacy and public-interest stewardship.`,
+    `${SITE_NAME}’s principles for sources, licenses, evidence, privacy and ownership.`,
   alternates: { canonical: "/transparency" },
 };
 
@@ -73,16 +73,15 @@ export default function TransparencyPage() {
       </section>
 
       <section id="organizational-status" className="editorial-section" aria-labelledby="governance-heading">
-        <p className="section-eyebrow eyebrow">04 / PUBLIC-INTEREST STEWARDSHIP</p>
-        <h2 id="governance-heading" className="section-title t-h2">A mission that stands on its own.</h2>
+        <p className="section-eyebrow eyebrow">04 / OWNERSHIP AND STATUS</p>
+        <h2 id="governance-heading" className="section-title t-h2">A company with a public mission.</h2>
         <p>
-          {SITE_NAME} is being developed with an intended nonprofit structure.
-          Formal governance and tax-exemption information will be published when
-          finalized. This site does not establish tax-exempt status, promise
-          tax-deductibility, assign intellectual property or replace a licensing
-          agreement. The intended public benefit must extend beyond any particular
-          supplier, software company or founder.
+          {OWNERSHIP_LINE.slice(0, -OWNER_NAME.length)}<a className="prose-link" href={OWNER_URL}>{OWNER_NAME}</a>, a Delaware corporation based in Denver, Colorado. MagicMenu also makes software for professional kitchens. We say so here so that you can weigh it.
         </p>
+        <p>{SITE_NAME} is a commercial business. It is not a nonprofit and it is not tax-exempt. Payments to {SITE_NAME} are not charitable contributions.</p>
+        <p>Our purpose has not changed. {SITE_NAME} exists to help humanity better understand food and cooking, so that people everywhere are fed better.</p>
+        <p>The libraries and the specification are in development. The specification is not an open standard today. Reading a document on this site does not grant a licence to reuse it.</p>
+        <small data-status-change-note>Changed <time dateTime={STATUS_CHANGED_ON}>5 December 2026</time>. Earlier versions of this site described {SITE_NAME} as a proposed nonprofit foundation. No foundation was formed.</small>
       </section>
 
       <section className="editorial-section" aria-labelledby="references-heading">
@@ -107,16 +106,10 @@ export default function TransparencyPage() {
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </li>
-          <li>
-            <a className="prose-link" href="https://www.irs.gov/charities-non-profits/charitable-organizations/inurement-private-benefit-charitable-organizations">
-              IRS · Private benefit and charitable organizations
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </li>
         </ul>
         <p className="subtle-note">
           These references explain particular sources and rules. They do not
-          establish that every item in the commons has the same license or level
+          establish that every item in the libraries has the same license or level
           of review.
         </p>
       </section>
