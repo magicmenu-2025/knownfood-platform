@@ -199,14 +199,14 @@ test("foundation navigation connects all three commons and the organizational st
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { level: 1, name: /Food knowledge belongs to everyone/ }),
+    page.getByRole("heading", { level: 1, name: /The Connected Food Intelligence API/ }),
   ).toBeVisible();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   const destinations = [
     { name: "Knowing Food", path: "/food", heading: /Food products and ingredients/ },
     { name: "Knowing Recipes", path: "/recipes", heading: /How can food be combined/ },
     { name: "Knowing Kitchens", path: "/kitchens", heading: /How do culinary processes/ },
-    { name: "The Foundation", path: "/about", heading: /An independent home/ },
+    { name: "About", path: "/about", heading: /A home for what the world knows/ },
     { name: "Developers", path: "/developers", heading: /Build on knowledge/ },
   ];
   for (const destination of destinations) {
@@ -217,7 +217,7 @@ test("foundation navigation connects all three commons and the organizational st
   await page.getByRole("link", { name: "Organizational status", exact: true }).click();
   await expect(page).toHaveURL(/\/transparency#organizational-status$/);
   await expect(page.locator("#organizational-status")).toContainText(
-    "does not establish tax-exempt status",
+    "It is not a nonprofit",
   );
 });
 

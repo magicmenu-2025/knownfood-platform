@@ -1,6 +1,6 @@
-# KnownFood foundation integration
+# Knowing Food web integration
 
-KnownFood is the proposed public-interest umbrella for three connected areas of knowledge: food and products, recipes, and kitchen practice. The current public name is **KnownFood.org**, with canonical website `https://knownfood.org`. The Knowing Food rename and `knowingfood.org` domain transition are deferred. This change builds that public experience into the existing KnownFood repository and brings in the full LibreKitchen source while preserving each service's operational boundary.
+Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business. The public site at `https://knowingfood.org` connects food products, recipes and kitchen practice while preserving each service’s operational boundary.
 
 ## Current scope and status
 
@@ -20,7 +20,7 @@ The integration changes the website, its documentation and opt-in configuration 
 | Recipe knowledge | Make permitted recipes and their sources, quantities, dependencies and revisions easier to inspect and exchange. | `/recipes`, graph pages, comparison, proposals, diet protocols and verification views. | Each record retains its source rights and version. A graph representation is not permission to reproduce protected source material. |
 | Kitchen knowledge | Support useful, contextual knowledge about methods, observations and kitchen practice. | `/kitchens` links to the preserved operations and reservation workspaces. | Private operational records, employee information and personal dietary information are not automatically public contributions. |
 
-The website presents an intended nonprofit model. It does not claim IRS recognition or promise tax-deductible contributions. Governance, conflict-of-interest procedures, source agreements and any business service agreements must be finalized and published through the appropriate organizational process. The public benefit is intended to extend beyond any single vendor or application.
+Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business.
 
 Public exploration and paid organizational services can be described as the intended access model without implying that every dataset permits commercial redistribution. Metering and API access rights are distinct from a record's underlying license. No checkout, donation form or recurring billing activation is introduced by this change. The contribution form creates a local JSON brief; it does not upload the brief, accept a contribution agreement or grant a license.
 
@@ -30,7 +30,7 @@ Follow the existing KnownFood intake classifications: `PUBLIC_DOMAIN_US_GOV`, `P
 
 For recipes, a source review should distinguish the recipe's factual or functional content from its original prose, images and other contributed material, and record the applicable permission for each. The site links to the [U.S. Copyright Office's Circular 33](https://www.copyright.gov/circs/circ33.pdf), [USDA FoodData Central's API and data guidance](https://fdc.nal.usda.gov/api-guide/) and source-specific license terms. These references do not establish the rights of every item on a government, supplier or recipe website. DAG conversion, normalization and aggregation do not replace that review.
 
-MagicMenu's execution implementation, compiler behavior, optimization and application-specific definitions require their own ownership and licensing agreements. The public foundation can steward contributed knowledge and published interoperability contracts under documented terms. This website neither assigns existing LibreKitchen schemas to MagicMenu nor declares all execution data to be foundation property. The preserved source includes its existing recipe and operational implementations; their ownership is not rewritten by the new navigation or branding.
+MagicMenu's execution implementation, compiler behavior, optimization and application-specific definitions require their own ownership and licensing agreements. Knowing Food can hold contributed knowledge and published interoperability contracts under documented terms. This website neither assigns existing LibreKitchen schemas to MagicMenu nor declares all execution data to be company property. The preserved source includes its existing recipe and operational implementations; their ownership is not rewritten by the new navigation or branding.
 
 Private kitchen telemetry may eventually support authorized research contributions, but publication requires a defined extraction and review process, permission and privacy/confidentiality controls. Running the shared website is not consent to publish a kitchen's operational events or a person's dietary needs. A structurally valid graph, a signed record, a measured run and a clinical review have different scopes and must remain distinguishable.
 

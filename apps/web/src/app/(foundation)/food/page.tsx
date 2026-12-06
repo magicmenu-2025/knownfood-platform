@@ -1,7 +1,7 @@
-import { editorialMetadata } from "@/lib/site";
+import { SITE_NAME, editorialMetadata } from "@/lib/site";
 export const dynamic = "force-dynamic";
 export const metadata = editorialMetadata(
-  "/food", "Knowing Food — Ingredients, products and sources",
+  "/food", `${SITE_NAME} — Ingredients, products and sources`,
   "Explore food product identities, ingredients, nutrition, allergen evidence and sourcing across retail and commercial foodservice.",
 );
 
@@ -9,19 +9,11 @@ import { LibraryHero, OtherLibraries, PageNav } from "@/components/library-landi
 import { SectionHead } from "@/components/editorial";
 import { ApiBlock, type Endpoint } from "@/components/api-summary";
 import Link from "next/link";
-import { api, recallLabel, recallSource, type Stats, type Recall } from "@/lib/api";
+import { origin, api, recallLabel, recallSource, type Stats, type Recall } from "@/lib/api";
 import { SearchBox } from "@/components/SearchBox";
+import { AllergenStatesTable } from "@/components/allergen-states-table";
 import { PackDecoder } from "@/components/pack-decoder";
-import { foodPlans } from "@/lib/food-plans";
-// The public contract distinguishes each cross-contact state and never infers absence.
-const STATES = [
-  ["contains", "Contains", "Declared on the label or by the supplier."],
-  ["may", "May contain · shared equipment", "Made on equipment that also handles the allergen."],
-  ["may", "May contain · shared facility", "Made in a facility that also handles the allergen."],
-  ["nii", "Not intentionally included", "Not an ingredient. Cross-contact is not verified."],
-  ["free", "Verified free-from", "Affirmative reviewed or brand-attested evidence."],
-  ["unknown", "Unknown", "Insufficient data. Never treated as free-from."],
-] as const;
+import { foodPlans, evaluationRights } from "@/lib/food-plans";
 const SHEET: [string, string][] = [
   ["Identifiers", "GTIN-14, GTIN-12 UPC, manufacturer item number, USDA FDC ID and USDA CN number. Leading zeros are kept, and item numbers are scoped to their manufacturer."],
   ["Item domain", "Food, beverage, supplement, or non-food disposable, chemical or equipment. Retail and foodservice are separate flags."],
@@ -68,9 +60,9 @@ export default async function Food() {
     <div className="editorial d-food">
       <LibraryHero
         index="1"
-        name="Knowing Food"
+        name={SITE_NAME}
         question="Food products and ingredients"
-        lede="Knowing Food is the public index of what is sold through stores and foodservice distributors: what each product is, what it contains, how it is packed, and where every fact came from."
+        lede={`${SITE_NAME} is the public index of what is sold through stores and foodservice distributors: what each product is, what it contains, how it is packed, and where every fact came from.`}
         facts={facts}
       />
       <PageNav
@@ -107,33 +99,7 @@ export default async function Food() {
             </SectionHead>
           </div>
           <div className="min-w-0 lg:col-span-8">
-            <div className="scroll-x">
-              <table className="ktable" style={{ minWidth: "34rem" }}>
-                <thead>
-                  <tr>
-                    <th>State</th>
-                    <th>Meaning</th>
-                    <th style={{ textAlign: "center" }}>Strict</th>
-                    <th style={{ textAlign: "center" }}>With NII</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {STATES.map(([state, label, note]) => (
-                    <tr key={label}>
-                      <td>
-                        <span className="flex items-center gap-2">
-                          <span aria-hidden="true" className={`state-swatch badge ${state}`} />
-                          {label}
-                        </span>
-                      </td>
-                      <td style={{ fontWeight: 400, color: "var(--muted)" }}>{note}</td>
-                      <td style={{ textAlign: "center" }}>{state === "free" ? "Passes" : "–"}</td>
-                      <td style={{ textAlign: "center" }}>{state === "free" || state === "nii" ? "Passes" : "–"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <AllergenStatesTable />
             <ul className="mt-6 grid gap-4 sm:grid-cols-3">
               {[
                 ["Fifteen allergens", "The US Big 9, plus gluten, sulfites, mustard, celery, lupin and molluscs."],
@@ -224,24 +190,23 @@ export default async function Food() {
           The same records, over HTTPS. Reading is public; batch resolution and reviews need a key.
         </SectionHead>
         <div className="mt-10">
-          <ApiBlock base="https://api.knownfood.org" endpoints={ENDPOINTS} examples={[
+          <ApiBlock base={origin()} endpoints={ENDPOINTS} examples={[
             ["Search", "/v1/search?q=tomato&limit=5"], ["Stats", "/v1/stats"], ["Recalls", "/v1/recalls?limit=5"],
           ]} />
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {foodPlans.map(([n, p, d]) => (
-            <div key={n} className="border-t-4 border-ink pt-3">
-              <p className="eyebrow">{n}</p>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {foodPlans.map(({ name, price, allowance }) => (
+            <div key={name} className="border-t-4 border-ink pt-3">
+              <p className="eyebrow">{name}</p>
               <p className="font-display text-[2rem] font-[850] leading-tight" style={{ fontStretch: "78%" }}>
-                {p}
+                {price}
               </p>
-              <p className="t-small text-mute">{d}</p>
+              <p className="t-small text-mute">{allowance}</p>
             </div>
           ))}
         </div>
         <p className="t-small mt-6 max-w-[42rem] text-mute">
-          An API key grants access to the service; it does not change a record’s license. Check each source’s terms before
-          you display, adapt or redistribute its material.
+          {evaluationRights}
         </p>
       </section>
 

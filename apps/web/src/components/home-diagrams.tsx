@@ -185,7 +185,7 @@ export function SharedData() {
           <div className="relative flex flex-col items-center gap-3 text-center">
             <HubMark />
             <p className="t-h3">Shared knowledge</p>
-            <p className="t-mono text-mute">checked · standardized · open</p>
+            <p className="t-mono text-mute">checked · standardized · shared</p>
           </div>
           <ul className="relative flex flex-col gap-10">
             {right.map(([who, what]) => (
@@ -203,7 +203,7 @@ export function SharedData() {
             <HubMark size={64} />
             <div>
               <p className="t-h3">Shared knowledge</p>
-              <p className="t-mono text-mute">checked · standardized · open</p>
+              <p className="t-mono text-mute">checked · standardized · shared</p>
             </div>
           </div>
           <ul className="thread mt-2">

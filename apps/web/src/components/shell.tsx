@@ -31,7 +31,7 @@ import {
 import { request, type Session } from "@/lib/api-client";
 import { FoundationEmblem, DivisionIcon } from "./brand-icons";
 import { LIBRARIES } from "./libraries";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, OWNER_NAME, SITE_TAGLINE, STATUS_LINE } from "@/lib/site";
 
 const Context = createContext<Session>({ demo: false, apiKey: "" });
 export const useSession = () => useContext(Context);
@@ -104,8 +104,6 @@ export function Shell({
     const dark = localStorage.getItem("lk-theme");
     if (dark) document.documentElement.dataset.theme = dark;
   }, []);
-  const shortName = SITE_NAME.split(" ").slice(0, -1).join(" ");
-  const qualifier = SITE_NAME.split(" ").at(-1);
   const isActive = (url: string) => pathname.startsWith(url) ||
     (url === "/food" && /^\/(?:search|product)(?:\/|$)/.test(pathname)) ||
     (url === "/recipes" && pathname.startsWith("/dags")) ||
@@ -116,7 +114,7 @@ export function Shell({
         <header className="site-header">
           <div className="editorial-wrap header-row">
             <Link className="brand-lockup" href="/" aria-label={`${SITE_NAME} home`}>
-              <FoundationEmblem /><span><strong>{shortName}</strong><small>{qualifier}</small></span>
+              <FoundationEmblem /><strong>{SITE_NAME}</strong>
             </Link>
             <nav className={menu ? "site-nav expanded" : "site-nav"} aria-label="Main navigation" id="foundation-navigation">
               {LIBRARIES.map(({ id, name, question, cls }) => (
@@ -126,10 +124,10 @@ export function Shell({
                   <DivisionIcon id={id} size={22} /><span>{name}<small>{question}</small></span>
                 </Link>
               ))}
-              {[["/specs", "Specifications"], ["/about", "The Foundation"], ["/developers", "Developers"]].map(([url, label]) => (
+              {[["/specs", "Specifications"], ["/about", "About"], ["/developers", "Developers"]].map(([url, label]) => (
                 <Link key={url} href={url} aria-current={isActive(url) ? "page" : undefined} onClick={() => setMenu(false)}>{label}</Link>
               ))}
-              <Link className="btn mobile-join" href="/contribute" onClick={() => setMenu(false)}>Get involved</Link>
+              <Link className="btn mobile-join" href="/developers#food-access" onClick={() => setMenu(false)}>Get an API key</Link>
             </nav>
             <div className="header-tools">
               {isWorkspace && <button className="status-pill" onClick={() => setAuth(true)}>
@@ -163,7 +161,7 @@ export function Shell({
               >
                 <Moon size={17} />
               </button>
-              <Link className="btn join" href="/contribute">Get involved</Link>
+              <Link className="btn join" href="/developers#food-access">Get an API key</Link>
               <button
                 className="menu-control"
                 aria-label={menu ? "Close navigation" : "Open navigation"}
@@ -179,26 +177,32 @@ export function Shell({
         <main id="content">{children}</main>
         <footer className="band site-footer">
           <div className="editorial-wrap">
-            <p className="t-quote max-w-[22ch]">{shortName} exists to help humanity better understand food and cooking.</p>
+            <p className="t-quote max-w-[22ch]">{SITE_NAME} exists to help humanity better understand food and cooking.</p>
             <div className="mt-12 grid gap-10 border-t border-bandline pt-8 sm:grid-cols-2 lg:grid-cols-4">
               <div className="flex flex-col gap-3"><p className="eyebrow">Libraries</p>
                 {LIBRARIES.map(l => <Link key={l.id} href={`/${l.id}`} className={`${l.cls} flex items-center gap-2`}><DivisionIcon id={l.id} size={20} />{l.name}</Link>)}
               </div>
-              <div className="flex flex-col gap-3"><p className="eyebrow">The Foundation</p>
-                <Link href="/specs">Specifications</Link><Link href="/about">Our purpose</Link><Link href="/transparency">Trust and transparency</Link>
-                <Link href="/contribute">Contribute</Link><Link href="/developers">Developers</Link>
+              <div className="flex flex-col gap-3"><p className="eyebrow">Company</p>
+                <Link href="/about">About</Link>
+                <Link href="/specs">Specifications</Link>
+                <Link href="/legal/data-rights">Data rights</Link>
+                <Link href="/transparency">Trust and transparency</Link>
+                <Link href="/developers">Developers and pricing</Link>
+                <Link href="/brands">For brands</Link>
+                <Link href="/contribute">Contribute</Link>
               </div>
               <div className="flex flex-col gap-3"><p className="eyebrow">Kitchen tools</p>
                 <Link href="/diets">Diet protocols</Link><Link href="/ops/twins/kitchen">Kitchen operations</Link>
                 <Link href="/reserve/kitchen">Reservations</Link><a href="https://spec.librekitchen.org">Interchange contracts <ArrowUpRight size={12} className="inline" /></a>
               </div>
               <div className="flex flex-col gap-3"><p className="eyebrow">Status</p>
-                <p className="t-small text-bandmute">{SITE_NAME} is being developed with an intended nonprofit structure. Formal governance and tax-exemption information will be published when finalized.</p>
+                <p className="t-small text-bandmute">{STATUS_LINE}</p>
                 <Link href="/transparency#organizational-status">Organizational status</Link>
               </div>
             </div>
             <div className="t-mono mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-bandline pt-6 text-bandmute">
-              <span className="flex items-center gap-3"><FoundationEmblem size={28} />© {new Date().getFullYear()} {SITE_NAME}</span>
+              <span className="flex items-center gap-3"><FoundationEmblem size={28} />© {new Date().getFullYear()} {OWNER_NAME}</span>
+              <span>{SITE_NAME} — {SITE_TAGLINE}</span>
               <span>Data and software retain their respective licenses.</span>
             </div>
           </div>

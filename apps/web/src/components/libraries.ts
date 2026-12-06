@@ -1,8 +1,10 @@
+import { SITE_NAME } from "@/lib/site";
+
 export const LIBRARIES = [
   {
     id: "food" as const,
     cls: "d-food",
-    name: "Knowing Food",
+    name: SITE_NAME,
     question: "Food products and ingredients",
     holds: "Ingredients, products, suppliers, nutrition and allergens",
     short: "What exists",

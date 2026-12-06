@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FeedbackForm } from "@/components/specs/feedback";
-import { editorialMetadata } from "@/lib/site";
+import { SITE_NAME, editorialMetadata } from "@/lib/site";
 import {
   stack2Base as base,
   stack2Edition,
@@ -13,7 +13,7 @@ export const metadata = {
   ...editorialMetadata(
     base + "/comment",
     "Comment on a specification",
-    "Send feedback on the Foundation’s specification system.",
+    `Send feedback on the ${SITE_NAME} specification system.`,
   ),
   robots: { index: false },
 };

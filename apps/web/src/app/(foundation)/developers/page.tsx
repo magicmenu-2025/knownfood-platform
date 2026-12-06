@@ -8,13 +8,14 @@ import { origin } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Developers — Build on the commons",
+  title: "Developers and pricing",
   description:
-    "Explore the KnownFood and LibreKitchen APIs, create a Community food API key, and understand published access tiers, data contracts and provenance.",
+    `Explore the ${SITE_NAME} food API and the recipe and kitchen API. Compare plans and generate a free evaluation key.`,
   alternates: { canonical: "/developers" },
 };
 
-import { foodPlans } from "@/lib/food-plans";
+import { SITE_NAME, contactHref } from "@/lib/site";
+import { foodPlans, commercialTerms, evaluationRights } from "@/lib/food-plans";
 
 export default function DevelopersPage() {
   return (
@@ -36,14 +37,14 @@ export default function DevelopersPage() {
           <h2>Food data API</h2>
           <p>
             Product search, formulation evidence, recall information, reviews and
-            batch SKU resolution through the existing KnownFood service.
+            batch SKU resolution through the {SITE_NAME} food API.
           </p>
-          <code>api.knownfood.org</code>
+          <code>{origin()}</code>
           <div className="page-actions">
             <a className="prose-link" href="#food-access">
               API keys & plans <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <a className="prose-link" href="https://api.knownfood.org/docs">
+            <a className="prose-link" href={new URL("/docs", origin()).href}>
               Food API documentation <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
@@ -75,35 +76,44 @@ export default function DevelopersPage() {
       </section>
 
       <section className="editorial-section" id="food-access" aria-labelledby="food-access-title">
-        <p className="section-eyebrow eyebrow">KNOWNFOOD DEVELOPER ACCESS</p>
+        <p className="section-eyebrow eyebrow">FOOD API ACCESS</p>
         <h2 className="t-h2" id="food-access-title">
           From a first request<br />
           <em>to food operations at scale.</em>
         </h2>
         <p>
-          Choose from the KnownFood service’s published access tiers. Create a
-          Community key below to start using the food API. For higher-volume
-          access or a data partnership, <Link className="prose-link" href="/contribute">prepare a partnership brief</Link>.
+          Start with a free evaluation key. For a paid plan, <a className="prose-link" href={contactHref(`${SITE_NAME} API plans`)}>talk to us</a>.
         </p>
+        <p className="border-l-4 border-ink bg-wash p-5">{commercialTerms}</p>
         <div className="knownfood-surface">
-          <div className="tiers" aria-label="Published KnownFood API plans">
-            {foodPlans.map(([name, price, allowance]) => (
-              <article className="panel" key={name}>
-                <h3>{name}</h3>
-                <strong>{price}</strong>
-                <p>{allowance}</p>
+          <div className="tiers" aria-label={`Published ${SITE_NAME} API plans`}>
+            {foodPlans.map(plan => (
+              <article className="panel" key={plan.id}>
+                <h3>{plan.name}</h3>
+                <strong>{plan.price}</strong>
+                <p>{plan.allowance}</p>
+                <p>{plan.terms}</p>
+                {plan.start === "contact"
+                  ? <a className="btn btn-line" href={contactHref(`${SITE_NAME} ${plan.name} plan`)}>Talk to us</a>
+                  : <a className="prose-link" href="#evaluation-key">Get a free evaluation key</a>}
               </article>
             ))}
           </div>
-          <Console slug="" apiOrigin={origin()} />
+          <p>On the food API, one billable request uses one credit. Issuing a key and checking usage are free.</p>
+          <p>Paid plans are set up by our team. Self-serve checkout is not available yet.</p>
+          <p>Product data sheets on this site are free to read.</p>
+          <div id="evaluation-key"><Console slug="" apiOrigin={origin()} /></div>
         </div>
-        <p className="subtle-note">
-          A KnownFood API key authorizes access to the food service. LibreKitchen
-          workspace keys authorize recipe contributions and kitchen operations
-          separately. API permissions and redistribution rights are also
-          separate: check each source’s license before displaying, adapting or
-          redistributing its material.
-        </p>
+        <p className="subtle-note">{evaluationRights} Recipe and kitchen workspace keys are issued separately.</p>
+        <h3 className="t-h3 mt-8">Every key includes</h3>
+        <ul className="content-list">
+          <li>Product search with allergen exclusion filters and product data sheets with identifiers, pack hierarchy and storage.</li>
+          <li>Ingredient graphs, formulation history and source evidence for fifteen allergens in six states. Missing data stays Unknown.</li>
+          <li>Sixteen nutrients per serving and per 100 g, including sodium, potassium and phosphorus.</li>
+          <li>Batch resolution of up to 100 lines in order, with the match method and confidence.</li>
+          <li>Linked undeclared-allergen recalls and modeled price bands from public benchmarks. These prices are estimates, not quotations.</li>
+          <li>Commercial records separated by source rights, and usage reporting for your key.</li>
+        </ul>
       </section>
 
       <section className="editorial-section" aria-labelledby="contracts-title">
@@ -150,7 +160,7 @@ export default function DevelopersPage() {
             <p>
               Kitchen workflows use authorized workspace access. Personal needs,
               operational events and customer records are not automatically
-              contributions to the public commons.
+              contributions to the libraries.
             </p>
             <Link className="prose-link" href="/kitchens">
               Explore kitchen knowledge <ArrowUpRight size={15} aria-hidden="true" />
@@ -159,26 +169,23 @@ export default function DevelopersPage() {
         </div>
       </section>
 
-      <section className="editorial-section" aria-labelledby="sustainability-title">
-        <p className="section-eyebrow eyebrow">SUSTAINING THE COMMONS</p>
-        <h2 className="t-h2" id="sustainability-title">
-          Public access.<br />
-          <em>Services that support it.</em>
-        </h2>
-        <p>
-          Our intended foundation model combines public exploration with paid
-          services for organizations that need higher volumes, curated feeds,
-          verification and support. Commercial access does not change the
-          underlying rights attached to a dataset.
-        </p>
-        <div className="page-actions">
-          <Link className="btn" href="/contribute">
-            Prepare a partnership brief <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-          <Link className="prose-link" href="/transparency">
-            Read our commitments <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
+      <section className="editorial-section" aria-labelledby="roadmap-title">
+        <p className="eyebrow">Coming next</p>
+        <h2 className="t-h2" id="roadmap-title">Where the graph is heading.</h2>
+        <p>These are planned. None is available yet.</p>
+        <ul className="divide-y">
+          {[
+            "POST /v1/recipes/analyze: cooked-recipe nutrition from USDA cooking yields and nutrient retention factors, with HACCP steps and as-purchased and edible-portion costing",
+            "An MCP server for AI agents",
+            "Ultra-processed food (UPF) markers from the ingredient tree",
+            "FSMA 204 Food Traceability List flags on products",
+            "Renal and cardiac diet facets on products",
+            "Bulk snapshots for enterprise sync",
+            "Label-photo extraction, with API credits for contributors",
+            "Self-serve checkout, prepaid balances and daily caps",
+          ].map(item => <li className="flex items-start justify-between gap-4 py-4" key={item}>{item}<span className="chip">Planned</span></li>)}
+        </ul>
+        <a className="btn" href={contactHref(`${SITE_NAME} roadmap`)}>Talk to us about the roadmap</a>
       </section>
     </div>
   );

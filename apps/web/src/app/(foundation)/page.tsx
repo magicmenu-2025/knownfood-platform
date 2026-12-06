@@ -1,8 +1,8 @@
 // Render editorial metadata with the deployment runtime SITE_URL.
 export const dynamic = "force-dynamic";
-import { SITE_NAME, SITE_ORIGIN, SITE_DESCRIPTION, editorialMetadata } from "@/lib/site";
+import { OWNER_NAME, OWNER_URL, SITE_NAME, SITE_ORIGIN, SITE_DESCRIPTION, editorialMetadata } from "@/lib/site";
 import { FoundationHome } from "@/components/foundation-home";
-export const metadata = editorialMetadata("/", "Food, recipes and kitchen practices", SITE_DESCRIPTION);
+export const metadata = editorialMetadata("/", "The connected food intelligence API", SITE_DESCRIPTION);
 export default function Home() {
   const website = {
     "@context": "https://schema.org",
@@ -11,9 +11,13 @@ export default function Home() {
     url: SITE_ORIGIN + "/",
     description: SITE_DESCRIPTION,
   };
+  const organization = {
+    "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_ORIGIN,
+    parentOrganization: { "@type": "Organization", name: OWNER_NAME, url: OWNER_URL },
+  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([website, organization]).replace(/</g, "\\u003c") }} />
       <FoundationHome />
     </>
   );

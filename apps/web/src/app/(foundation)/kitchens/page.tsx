@@ -2,7 +2,7 @@ import { editorialMetadata } from "@/lib/site";
 export const dynamic = "force-dynamic";
 export const metadata = editorialMetadata(
   "/kitchens", "Knowing Kitchens",
-  "Connect culinary processes, equipment and documented observations. Explore the developing kitchen knowledge commons and existing LibreKitchen tools.",
+  "Connect culinary processes, equipment and documented observations. Explore the developing kitchen knowledge library and existing LibreKitchen tools.",
 );
 
 import { LibraryHero, OtherLibraries, PageNav, Anchor, ToolLink } from "@/components/library-landing";

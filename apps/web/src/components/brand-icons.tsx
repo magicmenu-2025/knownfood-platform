@@ -4,7 +4,7 @@ export type KnowingFoodIconProps = React.SVGProps<SVGSVGElement> & {
   size?: number;
 };
 
-/** Knowing Food Foundation — Master Emblem (Tri-Facet Vault) */
+/** Knowing Food — Master Emblem (Tri-Facet Vault) */
 export function FoundationEmblem({ size = 34, style, ...props }: KnowingFoodIconProps) {
   return (
     <svg
