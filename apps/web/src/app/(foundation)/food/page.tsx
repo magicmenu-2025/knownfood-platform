@@ -12,7 +12,7 @@ import Link from "next/link";
 import { origin, api, recallLabel, recallSource, type Stats, type Recall } from "@/lib/api";
 import { SearchBox } from "@/components/SearchBox";
 import { PackDecoder } from "@/components/pack-decoder";
-import { foodPlans } from "@/lib/food-plans";
+import { foodPlans, evaluationRights } from "@/lib/food-plans";
 // The public contract distinguishes each cross-contact state and never infers absence.
 const STATES = [
   ["contains", "Contains", "Declared on the label or by the supplier."],
@@ -229,19 +229,18 @@ export default async function Food() {
           ]} />
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {foodPlans.map(([n, p, d]) => (
-            <div key={n} className="border-t-4 border-ink pt-3">
-              <p className="eyebrow">{n}</p>
+          {foodPlans.map(({ name, price, allowance }) => (
+            <div key={name} className="border-t-4 border-ink pt-3">
+              <p className="eyebrow">{name}</p>
               <p className="font-display text-[2rem] font-[850] leading-tight" style={{ fontStretch: "78%" }}>
-                {p}
+                {price}
               </p>
-              <p className="t-small text-mute">{d}</p>
+              <p className="t-small text-mute">{allowance}</p>
             </div>
           ))}
         </div>
         <p className="t-small mt-6 max-w-[42rem] text-mute">
-          An API key grants access to the service; it does not change a record’s license. Check each source’s terms before
-          you display, adapt or redistribute its material.
+          {evaluationRights}
         </p>
       </section>
 

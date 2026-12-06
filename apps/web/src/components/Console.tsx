@@ -74,7 +74,7 @@ export function Console({
   return (
     <>
       <section className="panel">
-        <h2>Get a Community API key</h2>
+        <h2>Get a free evaluation key</h2>
         <p>5,000 calls per month. Copy your key when it appears.</p>
         {issued ? (
           <>
@@ -104,7 +104,7 @@ export function Console({
               Hide key
             </button>
             <pre>
-              {'curl -H "X-API-Key: $KNOWNFOOD_API_KEY" ' +
+              {'curl -H "X-API-Key: $KNOWINGFOOD_API_KEY" ' +
                 apiOrigin +
                 "/v1/keys/usage"}
             </pre>
