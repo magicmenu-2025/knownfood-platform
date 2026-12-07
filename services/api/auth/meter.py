@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from packages.core.enums import ApiTier
 from packages.core.models import ApiKey, ApiUsageEvent
 
-LIMITS = {ApiTier.FREE: (5000, 60), ApiTier.DEV: (50000, 300)}
+LIMITS = {ApiTier.FREE: (500, 10), ApiTier.DEV: (50000, 300)}
 LOG = logging.getLogger("knownfood.meter")
 
 
@@ -52,7 +52,9 @@ def usage(db: Session, key_id: UUID, since: datetime) -> int:
     )
 
 
-def admit(engine: Engine, key: str, route: str, billable: bool) -> tuple[Principal, UUID | None]:
+def admit(
+    engine: Engine, key: str, route: str, billable: bool, batch_size: int | None = None
+) -> tuple[Principal, UUID | None]:
     with Session(engine) as db, db.begin():
         row = db.scalar(
             select(ApiKey)
@@ -68,13 +70,29 @@ def admit(engine: Engine, key: str, route: str, billable: bool) -> tuple[Princip
         if billable:
             now = db.scalar(select(func.clock_timestamp()))
             assert now is not None
-            if usage(db, row.id, month_start(now)) >= quota:
+            units = 2 if route == "GET /v1/search" or route.endswith(("/graph", "/versions")) else 1
+            if batch_size is not None:
+                maximum = 5 if row.tier == ApiTier.FREE else 100
+                if batch_size > maximum:
+                    raise AdmissionError(422, f"Batch limit is {maximum} items")
+                units = max(2, batch_size)
+            if usage(db, row.id, month_start(now)) + units > quota:
                 raise AdmissionError(
                     429,
                     "Monthly quota exceeded",
                     max(1, int((next_month(now) - now).total_seconds())),
                 )
-            if usage(db, row.id, now - timedelta(seconds=60)) >= rpm:
+            midnight = now.astimezone(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+            if row.tier == ApiTier.FREE and usage(db, row.id, midnight) + units > 50:
+                retry = max(1, int((midnight + timedelta(days=1) - now).total_seconds()))
+                raise AdmissionError(429, "Daily quota exceeded", retry)
+            requests = db.scalar(
+                select(func.count()).select_from(ApiUsageEvent).where(
+                    ApiUsageEvent.api_key_id == row.id,
+                    ApiUsageEvent.occurred_at >= now - timedelta(seconds=60),
+                )
+            )
+            if requests is not None and requests >= rpm:
                 raise AdmissionError(429, "Rate limit exceeded", 60)
             event = uuid4()
             db.add(
@@ -84,7 +102,7 @@ def admit(engine: Engine, key: str, route: str, billable: bool) -> tuple[Princip
                     occurred_at=now,
                     route=route,
                     status_code=500,
-                    units=1,
+                    units=units,
                 )
             )
         return principal, event

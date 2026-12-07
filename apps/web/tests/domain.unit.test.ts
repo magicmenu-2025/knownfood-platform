@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import seed from "../src/lib/seed.json";
+import seed from "@kitchen-demo/seed.json";
 import {
   bounds,
   holdSeconds,

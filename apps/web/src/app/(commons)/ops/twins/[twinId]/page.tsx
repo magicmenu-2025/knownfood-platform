@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { Kitchen } from "@/components/ops";
 export default async function Page({
   params,

@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DataSheet } from "@/components/DataSheet";
-import { api, ApiError, sheet, type Evidence, type Form } from "@/lib/api";
+import { type Evidence, type Form } from "@/lib/api";
+import { api, ApiError, sheet } from "@/lib/catalog-server";
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 3600;
 export function generateStaticParams() {

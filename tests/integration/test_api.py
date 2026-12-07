@@ -39,7 +39,7 @@ def client(api_engine):
         for raw, tier, limit, rpm, reviewer in [
             ("rd", ApiTier.ENTERPRISE, 100, 100, "rd-fixture"),
             ("dev", ApiTier.DEV, 100, 100, None),
-            ("quota", ApiTier.FREE, 1, 10, None),
+            ("quota", ApiTier.FREE, 2, 10, None),
             ("rate", ApiTier.FREE, 100, 1, None),
         ]:
             db.add(
@@ -111,6 +111,8 @@ def test_resolve_and_products(client):
     rows = response.json()["results"]
     retail, broadline, exact, _ = rows
     match, cream = retail["matches"][0], broadline["matches"][0]
+    digital = api.get("/v1/gs1/01/00012345678905")
+    assert digital.status_code == 200 and digital.json()["slug"] == match["pds"]["slug"]
     assert match["match_method"] == "exact_gtin"
     assert cream["match_method"] == "fuzzy_trgm" and cream["allergen_states"]["milk"] == "CONTAINS"
     assert cream["product_id"] == exact["matches"][0]["product_id"]
@@ -188,11 +190,23 @@ def test_quota_rate_and_key_issuance(client, api_engine):
         response = api.get("/v1/search", headers=auth(key))
         assert response.status_code == 429 and response.json()["detail"] == reason
         assert response.headers["Retry-After"]
-        assert api.get("/v1/keys/usage", headers=auth(key)).json()["used"] == 1
+        assert api.get("/v1/keys/usage", headers=auth(key)).json()["used"] == 2
     issued = api.post("/v1/keys")
     assert issued.status_code == 201 and issued.headers["Cache-Control"] == "private, no-store"
     raw = issued.json()["api_key"]
-    assert issued.json()["monthly_quota"] == 5000
+    assert issued.json()["monthly_quota"] == 500
+    assert issued.json()["rate_limit_rpm"] == 10
+    headers = {"X-API-Key": raw}
+    batch = {"items": [{"gtin": "012345678905"}] * 6}
+    assert api.post("/v1/resolve/batch", headers=headers, json=batch).status_code == 422
+    batch["items"].pop()
+    assert api.post("/v1/resolve/batch", headers=headers, json=batch).status_code == 200
+    assert api.get("/v1/keys/usage", headers=headers).json()["used"] == 5
+    for _ in range(9):
+        assert api.post("/v1/resolve/batch", headers=headers, json=batch).status_code == 200
+    daily = api.get("/v1/stats", headers=headers)
+    assert daily.status_code == 429 and daily.json()["detail"] == "Daily quota exceeded"
+    assert api.get("/v1/keys/usage", headers=headers).json()["used"] == 50
     with Session(api_engine) as db:
         assert db.scalar(select(ApiKey).where(ApiKey.key_hash == raw)) is None
         assert db.scalar(select(ApiKey).where(ApiKey.key_hash == key_hash(raw))) is not None

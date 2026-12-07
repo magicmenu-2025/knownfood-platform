@@ -1,4 +1,5 @@
-import compendium from "../../public/specifications/stack3/review-23f51229/compendium.json";
+import { SITE_ORIGIN } from "./site";
+import compendium from "./stack3-feedback-index.json";
 export const stack3 = compendium;
 export const stack3Base = "/specs/stack3";
 export const stack3Edition = stack3.edition;
@@ -60,7 +61,7 @@ export function stack3Download(id: string) {
     edition: stack3Edition,
     status: stack3.status,
     record: id,
-    url: "https://knowingfood.org" + itemUrl(id),
+    url: SITE_ORIGIN + itemUrl(id),
     source: { file: stack3.sourceFile, sha256: stack3.sourceSha256 },
   };
   if (r)
@@ -72,7 +73,7 @@ export function stack3Download(id: string) {
         "Unverified candidate reference. Numbering examples do not qualify a product.",
       citations: r.locations.map((l) => ({
         ...l,
-        url: "https://knowingfood.org" + sectionUrl(l.package, l.section),
+        url: SITE_ORIGIN + sectionUrl(l.package, l.section),
         heading: sectionsById.get(l.section)?.title,
       })),
     };
@@ -82,7 +83,7 @@ export function stack3Download(id: string) {
     notice: p!.notice,
     sections: p!.sections.map((s) => ({
       ...s,
-      url: "https://knowingfood.org" + sectionUrl(id, s.id),
+      url: SITE_ORIGIN + sectionUrl(id, s.id),
     })),
   };
 }

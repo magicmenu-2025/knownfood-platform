@@ -2,9 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Search, SlidersHorizontal, ArrowLeft, ArrowRight } from "lucide-react";
 import { Card } from "@/components/Card";
-import {
-  api, sheet, big9, label, recallLabel, recallSource, type Results, type Recall,
-} from "@/lib/api";
+import { big9, label, recallLabel, recallSource, type Results, type Recall } from "@/lib/api";
+import { api, sheet } from "@/lib/catalog-server";
 type Params = Record<string, string | string[] | undefined>;
 export const metadata: Metadata = {
   title: "Search the food index",
@@ -58,7 +57,7 @@ export default async function SearchPage({
   return (
     <div className="knownfood-surface">
       <section className="wrap sub" aria-labelledby="food-index-title">
-        <p className="kicker">KNOWING FOOD / INDEX</p>
+        <p className="kicker">Knowing.Food / INDEX</p>
         <h1 id="food-index-title">{recall ? "Active allergen recalls" : "Search the food index"}</h1>
         <div className="pills">
           <Link href="/search">Product search</Link>

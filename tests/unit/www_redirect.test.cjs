@@ -57,3 +57,21 @@ test("migration bundle redirects the old apex and both www hosts directly", asyn
     }
   }
 });
+
+test("commercial vanity hosts retain encoded paths, bare keys and repeated parameters", async () => {
+  const next = path.join(bundle, "commercial");
+  fs.mkdirSync(next);
+  fs.copyFileSync(path.join(bundle, "index.js"), path.join(next, "index.js"));
+  const paths = { "knownfood.org": "", "knowing.recipes": "/recipes", "knowing.cooking": "/kitchens" };
+  fs.writeFileSync(path.join(next, "domain.json"), JSON.stringify({ domain: "knowing.food", paths }));
+  const { handler } = require(path.join(next, "index.js"));
+  for (const [host, prefix] of Object.entries(paths)) {
+    for (const uri of ["/", "/a%2Fb/"]) {
+      const request = { headers: { host: [{ value: host }] }, uri, querystring: "x=1&x=2&flag" };
+      const result = await handler({ Records: [{ cf: { request } }] });
+      assert.equal(result.status, "308");
+      const target = prefix && uri === "/" ? prefix : prefix + uri;
+      assert.equal(result.headers.location[0].value, "https://knowing.food" + target + "?x=1&x=2&flag");
+    }
+  }
+});

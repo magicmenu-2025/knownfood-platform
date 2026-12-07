@@ -1,8 +1,14 @@
 import { Reviews } from "@/components/reviews";
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+import { editorialMetadata } from "@/lib/site";
+
+type Props = { params: Promise<{ slug: string }> };
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: Props) {
+  const path = "/dags/" + encodeURIComponent((await params).slug) + "/compare";
+  return editorialMetadata(path, "Compare recipe revisions", "Inspect changes to ingredients, nutrition and allergens.");
+}
+
+export default async function Compare({ params }: Props) {
   return <Reviews slug={(await params).slug} queue={false} />;
 }

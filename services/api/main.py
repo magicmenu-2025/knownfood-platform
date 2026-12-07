@@ -49,7 +49,7 @@ LOG.propagate = False
 
 def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = None) -> FastAPI:
     app = FastAPI(
-        title="KnownFood API",
+        title="Knowing Food API",
         version="1.0.0",
         description="Canonical US retail and foodservice product data, provenance and resolution.",
     )
@@ -81,8 +81,19 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
                 return JSONResponse({"detail": "X-API-Key required"}, status_code=401)
             if key:
                 try:
+                    batch_size = None
+                    if method == "POST" and path == "/v1/resolve/batch":
+                        try:
+                            payload = await request.json()
+                        except (ValueError, UnicodeError):
+                            payload = None
+                        if isinstance(payload, dict):
+                            lines = payload.get("items", payload.get("identifiers"))
+                            if isinstance(lines, list):
+                                batch_size = len(lines)
                     principal, event = await run_in_threadpool(
-                        admit, app.state.engine, key, f"{method} {path}", path != "/v1/keys/usage"
+                        admit, app.state.engine, key, f"{method} {path}", path != "/v1/keys/usage",
+                        batch_size,
                     )
                     request.state.principal = principal
                 except AdmissionError as exc:

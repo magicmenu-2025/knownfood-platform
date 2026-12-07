@@ -16,16 +16,16 @@
       "use": "model"
     },
     {
-      "ref": "librekitchen/dag.v1",
+      "ref": "dag/v1",
       "title": "Recipe graph revision contract",
-      "owner": "Knowing Food Foundation",
+      "owner": "Knowing.Food",
       "rights": "PUBLIC_FACTUAL_CLEAN",
       "use": "adopt"
     },
     {
-      "ref": "librekitchen/ops.v1",
+      "ref": "ops/v1",
       "title": "Kitchen operations contract",
-      "owner": "Knowing Food Foundation",
+      "owner": "Knowing.Food",
       "rights": "PUBLIC_FACTUAL_CLEAN",
       "use": "adopt"
     },

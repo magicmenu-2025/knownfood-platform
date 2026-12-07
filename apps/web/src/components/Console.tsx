@@ -75,7 +75,7 @@ export function Console({
     <>
       <section className="panel">
         <h2>Get a free evaluation key</h2>
-        <p>5,000 calls per month. Copy your key when it appears.</p>
+        <p>500 credits per month, capped at 50 per day. Copy your key when it appears.</p>
         {issued ? (
           <>
             <code className="key">{issued}</code>
@@ -103,6 +103,7 @@ export function Console({
             >
               Hide key
             </button>
+            <p>Usage example for the planned unified gateway.</p>
             <pre>
               {'curl -H "X-API-Key: $KNOWINGFOOD_API_KEY" ' +
                 apiOrigin +

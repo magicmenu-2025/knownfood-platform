@@ -1,4 +1,5 @@
 "use client";
+import { API_ORIGIN } from "@/lib/site";
 import Link from "next/link";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
@@ -94,6 +95,8 @@ export function DietDirectory({ slug }: { slug?: string }) {
           )}
         </section>
       )}
+      {rows.data && <ProtocolConflictTester diets={rows.data} initial={slug} />}
+      <Link className="link" href="/developers">Building Food-as-Medicine or Medically Tailored Meals? Ask about automated checks planned for {new URL(API_ORIGIN).host} →</Link>
       {!slug && (
         <div className="cols">
           {(["CLINICAL_REMEDIATION", "PROACTIVE_FLOURISHING"] as const).map(
@@ -125,7 +128,7 @@ export function DietDirectory({ slug }: { slug?: string }) {
           )}
         </div>
       )}
-      {rows.data && <ProtocolConflictTester diets={rows.data} initial={slug} />}
+
     </div>
   );
 }

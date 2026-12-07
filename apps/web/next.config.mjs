@@ -33,6 +33,12 @@ export default {
   },
   async headers() {
     return [
+      ...["/api/:path*", "/developers/:path*", "/contribute/:path*", "/brands/:path*", "/search", "/specs/stack2/comment"].map(source => ({
+        source, headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      })),
+      ...["/diets", "/recipes", "/dags/:slug/compare"].map(source => ({
+        source, headers: [{ key: "Cache-Control", value: "public, s-maxage=60, stale-while-revalidate=60" }],
+      })),
       { source: "/product/:slug", headers: [{ key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" }] },
       { source: "/robots.txt", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400" }] },
     ];

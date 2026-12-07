@@ -17,10 +17,17 @@ variable "config" {
     zone_id                         = string
     certificate_arn                 = string
     domain                          = string
+    food_api_upstream_url           = optional(string)
+    api_domain                      = optional(string)
+    mcp_domain                      = optional(string, "mcp.knowing.food")
+    stream_domain                   = optional(string, "stream.knowing.food")
+    contact_email                   = optional(string, "hello@knowing.food")
+    redirect_zones                  = optional(map(string), {})
     web_domain                      = optional(string)
     web_zone_id                     = optional(string)
     web_certificate_arn             = optional(string)
-    librekitchen_api_url            = optional(string, "https://api.librekitchen.org")
+    kitchen_api_upstream_url        = optional(string)
+    librekitchen_api_url            = optional(string)
     librekitchen_ws_url             = optional(string, "wss://ws.librekitchen.org")
     librekitchen_ws_transport       = optional(string, "apigateway")
     librekitchen_mock_mode          = optional(bool, false)
@@ -72,7 +79,7 @@ provider "aws" {
   region              = "us-east-1"
   allowed_account_ids = [var.config.account_id]
   default_tags {
-    tags = { Project = "knownfood", Environment = "staging", BillingEntity = "knownfood-nonprofit" }
+    tags = { Project = "knownfood", Environment = "staging", BillingEntity = "knowing-food-commercial" }
   }
 }
 module "platform" {

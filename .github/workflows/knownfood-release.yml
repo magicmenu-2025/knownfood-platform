@@ -38,14 +38,21 @@ jobs:
             echo 'The main branch advanced. Wait for its CI run.'
             exit 1
           fi
+          if [[ "$(git log -1 --format=%s)" == *"[isolated-web]"* ]]; then
+            echo "WEB_ONLY=true" >> "$GITHUB_ENV"
+          fi
       - name: Build release containers
         shell: bash
         run: |
           docker buildx build --platform linux/amd64 --load --provenance=false --sbom=false \
-            --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-web:$RELEASE" apps/web
-          docker buildx build --platform linux/amd64 --load --provenance=false --sbom=false \
-            --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-backend:$RELEASE" .
-          for name in knownfood-web knownfood-backend; do
+            --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-web:$RELEASE" --build-context kitchen_demo=packages/kitchen-demo apps/web
+          images=(knownfood-web)
+          if [[ "${WEB_ONLY:-false}" != true ]]; then
+            images+=(knownfood-backend)
+            docker buildx build --platform linux/amd64 --load --provenance=false --sbom=false \
+              --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-backend:$RELEASE" .
+          fi
+          for name in "${images[@]}"; do
             test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$name:$RELEASE")" = linux/amd64
           done
           docker run --detach --name knownfood-release-health --publish 127.0.0.1:8080:8080 \
@@ -70,7 +77,9 @@ jobs:
           test "$(aws sts get-caller-identity --query Account --output text)" = "$AWS_ACCOUNT_ID"
           aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
 
-          for name in knownfood-web knownfood-backend; do
+          images=(knownfood-web)
+          if [[ "${WEB_ONLY:-false}" != true ]]; then images+=(knownfood-backend); fi
+          for name in "${images[@]}"; do
             if ! digest="$(aws ecr describe-images --repository-name "$name" --image-ids "imageTag=$RELEASE" \
                 --query 'imageDetails[0].imageDigest' --output text 2>"$RUNNER_TEMP/knownfood-ecr-error")"; then
               if ! grep -q ImageNotFoundException "$RUNNER_TEMP/knownfood-ecr-error"; then
@@ -91,6 +100,7 @@ jobs:
             if [[ "$name" == knownfood-web ]]; then web_image="$published"; fi
           done
 
+          if [[ "${WEB_ONLY:-false}" == true ]]; then exit 0; fi
           asset_dir="$(mktemp -d)"
           container="$(docker create --platform linux/amd64 "$web_image")"
           docker cp "$container:/opt/site/.next/static/." "$asset_dir/"

@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api } from "./catalog-server";
 import type { components } from "./contracts";
 import { SITE_ORIGIN } from "./site";
 
@@ -7,9 +7,9 @@ export const site = () => SITE_ORIGIN;
 export const productUrl = (slug: string) => site() + "/product/" + encodeURIComponent(slug);
 
 export const manifest = () =>
-  api<components["schemas"]["Manifest"]>(`/v1/sitemap/manifest?shard_size=${size}`);
+  api<components["schemas"]["Manifest"]>(`/v1/sitemap/manifest?shard_size=${size}`, 3600);
 export const shard = (index: number) =>
-  api<components["schemas"]["SitemapShard"]>(`/v1/sitemap/shards/${index}?shard_size=${size}`);
+  api<components["schemas"]["SitemapShard"]>(`/v1/sitemap/shards/${index}?shard_size=${size}`, 3600);
 
 const entities: Record<string, string> = {
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;",

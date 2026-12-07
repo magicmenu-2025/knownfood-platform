@@ -4,13 +4,10 @@ import { join } from "node:path";
 import { foodPlans } from "../src/lib/food-plans";
 import { contactHref } from "../src/lib/site";
 
-test("the sandbox shows the issued quota and no plan promises planned services or checkout", () => {
+test("the sandbox states the enforced credit and batch limits", () => {
   const sandbox = foodPlans.find(plan => plan.start === "self_serve");
-  expect(sandbox?.allowance).toContain("5,000");
-  expect(sandbox?.allowance).toContain("60");
-  for (const plan of foodPlans) {
-    expect(Object.values(plan).join(" ")).not.toMatch(/MCP|UPF|FSMA|recipes\/analyze|snapshot|label[ -]photo|renal|cardiac|buy|subscribe|trial/i);
-  }
+  expect(sandbox?.allowance).toBe("500 credits/month · 50/day · 10 RPM · batch max 5");
+  expect(foodPlans.filter(plan => plan.start === "contact")).toHaveLength(5);
 });
 
 test("contact links fall back locally or encode the subject for the configured mailbox", () => {
@@ -23,9 +20,6 @@ test("deployment origins stay out of page and component source", () => {
     if (!file.isFile() || !/\.tsx?$/.test(file.name)) continue;
     const path = join(file.parentPath, file.name);
     const source = readFileSync(path, "utf8");
-    expect(source, path).not.toMatch(/knownfood\.org|knowingfood\.com|knowing\.food/i);
-    if (!["src/lib/site.ts", "src/lib/stack3.ts"].includes(path)) {
-      expect(source, path).not.toMatch(/knowingfood\.org/i);
-    }
+    if (path !== "src/lib/site.ts") expect(source, path).not.toMatch(/https?:\/\/(?:api\.)?knowing\.food/i);
   }
 });

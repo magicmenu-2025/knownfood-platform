@@ -69,12 +69,12 @@ export function Catalog() {
   return (
     <div className="wrap home">
           <div className="links">
-            <a href="https://spec.librekitchen.org">
+            <Link href="/specs">
               Read the standards <ArrowUpRight />
-            </a>
-            <a href="https://api.librekitchen.org/docs">
+            </Link>
+            <Link href="/developers">
               API docs <ArrowUpRight />
-            </a>
+            </Link>
             <Link href="/food">Food knowledge <ArrowUpRight /></Link>
           </div>
       <div className="standard-strip">
@@ -216,6 +216,7 @@ export function Catalog() {
                     <span>{info?.[0] ?? "Recipe DAG"}</span>
                   </Link>
                   <div className="recipe-body">
+                    {r.license.includes("BY-SA") && <p className="notice">Share-alike demonstration · outside the commercial API</p>}
                     <div className="section-line">
                       <TrustTierBadge tier={r.revision.trust_tier} />
                       <span className="stars">

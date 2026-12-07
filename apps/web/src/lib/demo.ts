@@ -1,5 +1,5 @@
 import { localHash } from "./revision";
-import seed from "./seed.json";
+import seed from "@kitchen-demo/seed.json";
 import type {
   Audit,
   Dag,

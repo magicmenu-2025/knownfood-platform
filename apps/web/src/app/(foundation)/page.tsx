@@ -7,13 +7,14 @@ export default function Home() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: SITE_NAME,
+    "@id": SITE_ORIGIN + "/#website", name: SITE_NAME,
     url: SITE_ORIGIN + "/",
     description: SITE_DESCRIPTION,
+    publisher: { "@id": SITE_ORIGIN + "/#organization" },
   };
   const organization = {
-    "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_ORIGIN,
-    parentOrganization: { "@type": "Organization", name: OWNER_NAME, url: OWNER_URL },
+    "@context": "https://schema.org", "@type": "Organization", "@id": SITE_ORIGIN + "/#organization", name: OWNER_NAME, url: OWNER_URL,
+    brand: { "@type": "Brand", name: SITE_NAME, url: SITE_ORIGIN },
   };
   return (
     <>

@@ -1,3 +1,4 @@
+import { API_ORIGIN } from "@/lib/site";
 import { SITE_NAME } from "@/lib/site";
 import { editorialMetadata } from "@/lib/site";
 import { Catalog } from "@/components/catalog";
@@ -25,14 +26,14 @@ const CHANNELS: [string, string][] = [
 ]
 
 const ENDPOINTS: Endpoint[] = [
-  ["GET", "/v1/dags", "Public", "Search recipes by text, minimum trust tier and free_from_allergens. Every requested allergen must roll up to FREE_FROM."],
-  ["GET", "/v1/dags/{slug_or_id}", "Public", "One recipe, at any semver, scaled to servings, with sub-recipes expanded on request."],
-  ["POST", "/v1/dags/{id}/forks", "Key", "Fork a recipe under a new slug."],
-  ["POST", "/v1/dags/{id}/pull-requests", "Key", "Propose a revision; the owner merges with a three-way merge."],
-  ["GET", "/v1/revisions/{id}/verify", "Public", "Recompute the content hash and check attestations."],
+  ["GET", "/v1/recipes", "Public", "Search recipes by text, minimum trust tier and free_from_allergens. Every requested allergen must roll up to FREE_FROM."],
+  ["GET", "/v1/recipes/{slug_or_id}", "Public", "One recipe, at any semver, scaled to servings, with sub-recipes expanded on request."],
+  ["POST", "/v1/recipes/{id}/forks", "Key", "Fork a recipe under a new slug."],
+  ["POST", "/v1/recipes/{id}/pull-requests", "Key", "Propose a revision; the owner merges with a three-way merge."],
+  ["GET", "/v1/recipes/revisions/{id}/verify", "Public", "Recompute the content hash and check attestations."],
   ["GET", "/v1/diets", "Public", "Versioned diet protocols with rules, citations and signatures."],
   ["POST", "/v1/diets/check-conflicts", "Key", "Return incompatible protocol bounds with both source URIs."],
-  ["POST", "/v1/compile/evaluate", "Key", "Adapt a recipe to a persona token: swaps, texture, nutrient checks and sourcing."],
+  ["POST", "/v1/kitchens/compile/evaluate", "Key", "Adapt a recipe to a persona token: swaps, texture, nutrient checks and sourcing."],
 ]
 
 export default function RecipesPage() {
@@ -122,7 +123,7 @@ export default function RecipesPage() {
             </div>
             <div className="border-t-[9px] border-saffron bg-surface p-4">
               <h3 className="t-h4">Licensed openly</h3>
-              <p className="t-small mt-1 text-mute">Commons recipes are published under CC BY-SA 4.0. Contributions keep their attribution, and share-alike terms travel with every fork.</p>
+              <p className="t-small mt-1 text-mute">Separately licensed demonstration recipes are excluded from commercial redistribution. Contributions keep their attribution, and share-alike terms travel with every fork.</p>
             </div>
           </div>
           <p className="t-small mt-6 max-w-[44rem] text-mute">
@@ -137,8 +138,8 @@ export default function RecipesPage() {
           Reading is public and metered by address. Writes, forks and persona evaluation need a key.
         </SectionHead>
         <div className="mt-10">
-          <ApiBlock base="https://api.librekitchen.org" endpoints={ENDPOINTS} examples={[
-            ["Catalog", "/v1/dags?limit=5"], ["Protocols", "/v1/diets"],
+          <ApiBlock base={API_ORIGIN} endpoints={ENDPOINTS} examples={[
+            ["Catalog", "/v1/recipes?limit=5"], ["Protocols", "/v1/diets"],
           ]} />
         </div>
       </section>
