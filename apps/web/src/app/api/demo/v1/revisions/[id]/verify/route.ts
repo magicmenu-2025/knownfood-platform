@@ -1,5 +1,5 @@
 import { createHash, createPublicKey, verify } from "node:crypto";
-import seed from "@/lib/seed.json";
+import seed from "@kitchen-demo/seed.json";
 import { canonical, recipeContent } from "@/lib/revision";
 import type { Dag } from "@/types/api";
 export async function GET(

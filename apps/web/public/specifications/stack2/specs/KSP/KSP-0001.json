@@ -6,7 +6,7 @@
   "status": "DRAFT",
   "date": "2026-12-04",
   "derivation": "drafted_llm",
-  "summary": "Defines the Knowing Food Foundation (KFF) document types, their identifiers, revision and change control, status lifecycle, required content, requirement language and precedence. Every other KFF document obeys this one.",
+  "summary": "Defines the Knowing Food (KFF) document types, their identifiers, revision and change control, status lifecycle, required content, requirement language and precedence. Every other KFF document obeys this one.",
   "references": [
     {
       "ref": "MIL-STD-961",

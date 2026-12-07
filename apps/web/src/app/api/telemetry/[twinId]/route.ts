@@ -13,7 +13,7 @@ export async function GET(
   if (!key || !/^([a-f0-9]{8}-)([a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(twinId))
     return new Response(null, { status: key ? 400 : 401 });
   const ws = new WebSocket(
-    process.env.LIBREKITCHEN_WS_TRANSPORT === "apigateway"
+    process.env.KITCHEN_WS_TRANSPORT === "apigateway"
       ? websocketBase() + "/?twin_id=" + encodeURIComponent(twinId)
       : websocketBase() + "/v1/telemetry/stream/" + twinId,
     {

@@ -172,6 +172,9 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url || "/", "http://127.0.0.1:4020");
     const path = url.pathname;
     const params = url.searchParams;
+    if (req.method === "GET" && path === "/v1/gs1/01/" + gtin) {
+      return reply(res, 200, { product_id: productId, slug: products[0].slug });
+    }
     if (req.method === "GET" && path === "/health") {
       return reply(res, 200, { status: "ok", fixture });
     }
@@ -226,7 +229,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "POST" && path === "/v1/keys") {
       await readBody(req);
-      return reply(res, 201, { api_key: fakeKey, prefix: fakeKey.slice(0, 12), tier: "FREE", monthly_quota: 5000, rate_limit_rpm: 60, fixture });
+      return reply(res, 201, { api_key: fakeKey, prefix: fakeKey.slice(0, 12), tier: "FREE", monthly_quota: 500, rate_limit_rpm: 10, fixture });
     }
     if (req.method === "POST" && path === "/v1/resolve/batch") {
       if (req.headers["x-api-key"] !== fakeKey) return reply(res, 401, { detail: "Synthetic fixture key required" });

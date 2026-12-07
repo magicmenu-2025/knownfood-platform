@@ -34,25 +34,6 @@ export type Stats = {
   verified_formulations: number;
   active_recalls: number;
 };
-export const origin = () =>
-  process.env.KNOWNFOOD_API_URL || "http://127.0.0.1:8000";
-export class ApiError extends Error {
-  constructor(public status: number) {
-    super("Catalog request failed");
-  }
-}
-export async function api<T>(path: string, cacheSeconds = 0): Promise<T> {
-  const response = await fetch(
-    origin() + path,
-    cacheSeconds
-      ? { next: { revalidate: cacheSeconds } }
-      : { cache: "no-store" },
-  );
-  if (!response.ok) throw new ApiError(response.status);
-  return response.json();
-}
-export const sheet = (slug: string, ttl = 0) =>
-  api<Sheet>("/v1/products/" + encodeURIComponent(slug), ttl);
 export const big9 = [
   "milk",
   "eggs",

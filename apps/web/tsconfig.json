@@ -21,6 +21,7 @@
       }
     ],
     "paths": {
+      "@kitchen-demo/*": ["../../packages/kitchen-demo/*"],
       "@/*": [
         "./src/*"
       ]

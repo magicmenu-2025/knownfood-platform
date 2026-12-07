@@ -1,5 +1,8 @@
 # KnownFood.org · Milestone 5 handoff
 
+For the current Knowing Food commercial website, use the [December 7 commercial cutover handoff](docs/COMMERCIAL_CUTOVER.md). The milestone instructions below record earlier deployments.
+
+
 The Next.js application in `apps/web` serves public search, Product Data Sheets, recall alerts and a developer portal. It consumes the canonical HTTPS API. Product pages use a one-hour incremental regeneration interval and include Product JSON-LD. The homepage counts a current formulation with at least one RD-reviewed or brand-attested assessment once. The number describes formulation coverage, not verification of every allergen.
 
 ## Run locally
@@ -85,7 +88,7 @@ The generated web schema is `apps/web/lib/contracts.ts`. Regenerate it after a w
 ```sh
 # Set BACKEND_TAG and WEB_TAG to full KnownFood ECR tag references.
 docker buildx build --platform linux/amd64 --provenance=false --push -t "$BACKEND_TAG" .
-docker buildx build --platform linux/amd64 --provenance=false --push -t "$WEB_TAG" apps/web
+docker buildx build --platform linux/amd64 --provenance=false --push -t "$WEB_TAG" --build-context kitchen_demo=packages/kitchen-demo apps/web
 ```
 
 5. **Initialize, review and deploy.** Fill in `terraform.tfvars` from the example. Keep schedules disabled for first deployment. These commands are the deployment sequence for an authorized operator.
@@ -196,9 +199,13 @@ WORK=$(mktemp -d)
 aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
 for repo in knownfood-backend knownfood-web; do
   context=.
-  if [[ $repo == knownfood-web ]]; then context=apps/web; fi
+  inputs=()
+  if [[ $repo == knownfood-web ]]; then
+    context=apps/web
+    inputs=(--build-context kitchen_demo=packages/kitchen-demo)
+  fi
   docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
-    --push -t "$REGISTRY/$repo:$RELEASE" "$context"
+    --push -t "$REGISTRY/$repo:$RELEASE" "${inputs[@]}" "$context"
 done
 image() {
   local digest

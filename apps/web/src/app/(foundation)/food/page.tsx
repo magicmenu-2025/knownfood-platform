@@ -1,15 +1,17 @@
-import { SITE_NAME, editorialMetadata } from "@/lib/site";
-export const dynamic = "force-dynamic";
+import { API_ORIGIN, SITE_NAME, editorialMetadata } from "@/lib/site";
+export const revalidate = 60;
 export const metadata = editorialMetadata(
   "/food", `${SITE_NAME} — Ingredients, products and sources`,
   "Explore food product identities, ingredients, nutrition, allergen evidence and sourcing across retail and commercial foodservice.",
 );
 
-import { LibraryHero, OtherLibraries, PageNav } from "@/components/library-landing";
+import { FoodHero, FoodRecalls } from "@/components/food-feed";
+import { OtherLibraries, PageNav } from "@/components/library-landing";
 import { SectionHead } from "@/components/editorial";
 import { ApiBlock, type Endpoint } from "@/components/api-summary";
 import Link from "next/link";
-import { origin, api, recallLabel, recallSource, type Stats, type Recall } from "@/lib/api";
+import { type Stats, type Recall } from "@/lib/api";
+import { api } from "@/lib/catalog-server";
 import { SearchBox } from "@/components/SearchBox";
 import { AllergenStatesTable } from "@/components/allergen-states-table";
 import { PackDecoder } from "@/components/pack-decoder";
@@ -48,28 +50,17 @@ export default async function Food() {
     api<Stats>("/v1/stats", 60).catch(() => null),
     api<{ results: (Recall & { undeclared_allergens?: string[] })[] }>("/v1/recalls?limit=4&offset=0", 60).catch(() => null),
   ]);
-  const facts: [string, string][] = [];
-  if (stats) {
-    if (Number.isFinite(stats.indexed_skus)) facts.push(["Indexed products", stats.indexed_skus.toLocaleString("en-US")]);
-    if (Number.isFinite(stats.active_recalls)) facts.push(["Active allergen recalls", stats.active_recalls.toLocaleString("en-US")]);
-  }
-  facts.push(["Allergens assessed", "15 per product"]);
-  const recalls = response?.results ?? [];
-
   return (
     <div className="editorial d-food">
-      <LibraryHero
-        index="1"
-        name={SITE_NAME}
-        question="Food products and ingredients"
-        lede={`${SITE_NAME} is the public index of what is sold through stores and foodservice distributors: what each product is, what it contains, how it is packed, and where every fact came from.`}
-        facts={facts}
-      />
+      <FoodHero initial={stats} />
+      <div className="editorial-wrap py-6"><p>GS1 Digital Link <code>/01/{"{gtin}"}</code> resolves a product to its evidence. The commercial roadmap adds federal UPF markers and FSMA 204 traceability.</p>
+        <a className="btn mt-4" href="/developers">Query 400K+ SKUs via /v1/resolve/batch →</a>
+        <p className="t-small">Catalog coverage target. The indexed count above comes from the connected API.</p></div>
       <PageNav
         items={[
           ["Food index", "index"],
           ["Allergen states", "states"],
-          ...(recalls.length ? [["Recall alerts", "recalls"] as [string, string]] : []),
+          ["Recall alerts", "recalls"],
           ["Data sheet", "sheet"],
           ["Sources and rights", "rights"],
           ["API", "api"],
@@ -116,19 +107,7 @@ export default async function Food() {
         </div>
       </section>
 
-      {recalls.length > 0 && <section id="recalls" className="band">
-        <div className="editorial-wrap py-16 md:py-24">
-          <p className="eyebrow">Recall alerts</p><h2 className="t-h2 mt-3">Active allergen recalls</h2>
-          <ul className="mt-8">{recalls.map(r => <li key={r.id} className="border-t border-bandline py-4">
-            <p className="t-mono text-bandmute">{[r.report_date, r.classification].filter(Boolean).join(" · ")}</p>
-            <h3 className="t-h3 mt-2">{recallSource(r) ? <a className="underline" href={recallSource(r)}>{recallLabel(r)}</a> : recallLabel(r)}</h3>
-            <p className="mt-2">{r.reason_for_recall}</p>
-            {r.undeclared_allergens?.length ? <ul aria-label="Undeclared allergens" className="mt-3 flex flex-wrap gap-2">
-              {r.undeclared_allergens.map(allergen => <li className="chip border-bandmute text-bandink" key={allergen}>{allergen.replaceAll("_", " ")}</li>)}
-            </ul> : null}
-          </li>)}</ul><Link className="link mt-6" href="/search?view=recalls">View recall information →</Link>
-        </div>
-      </section>}
+      <FoodRecalls initial={response?.results ?? null} />
 
       <section className="editorial-wrap py-16 md:py-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -190,7 +169,7 @@ export default async function Food() {
           The same records, over HTTPS. Reading is public; batch resolution and reviews need a key.
         </SectionHead>
         <div className="mt-10">
-          <ApiBlock base={origin()} endpoints={ENDPOINTS} examples={[
+          <ApiBlock base={API_ORIGIN} endpoints={ENDPOINTS} examples={[
             ["Search", "/v1/search?q=tomato&limit=5"], ["Stats", "/v1/stats"], ["Recalls", "/v1/recalls?limit=5"],
           ]} />
         </div>

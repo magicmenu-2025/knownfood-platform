@@ -206,8 +206,8 @@ test("foundation navigation connects all three commons and the organizational st
     { name: "Knowing Food", path: "/food", heading: /Food products and ingredients/ },
     { name: "Knowing Recipes", path: "/recipes", heading: /How can food be combined/ },
     { name: "Knowing Kitchens", path: "/kitchens", heading: /How do culinary processes/ },
-    { name: "About", path: "/about", heading: /A home for what the world knows/ },
-    { name: "Developers", path: "/developers", heading: /Build on knowledge/ },
+    { name: "About", path: "/about", heading: /About Knowing Food/ },
+    { name: "Developers", path: "/developers", heading: /Commercial API plans/ },
   ];
   for (const destination of destinations) {
     await navigation.getByRole("link", { name: destination.name, exact: true }).click();

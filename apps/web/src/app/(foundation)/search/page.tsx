@@ -2,9 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Search, SlidersHorizontal, ArrowLeft, ArrowRight } from "lucide-react";
 import { Card } from "@/components/Card";
-import {
-  api, sheet, big9, label, recallLabel, recallSource, type Results, type Recall,
-} from "@/lib/api";
+import { big9, label, recallLabel, recallSource, type Results, type Recall } from "@/lib/api";
+import { api, sheet } from "@/lib/catalog-server";
 type Params = Record<string, string | string[] | undefined>;
 export const metadata: Metadata = {
   title: "Search the food index",

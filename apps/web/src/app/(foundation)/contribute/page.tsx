@@ -1,4 +1,4 @@
-import { SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, contactHref, SITE_NAME } from "@/lib/site";
 // Render editorial metadata with the deployment runtime SITE_URL.
 export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
@@ -24,9 +24,9 @@ export default function ContributePage() {
           <em>to the table.</em>
         </h1>
         <p className="editorial-lead t-lede">
-          The libraries grow through the people who know their food, care about
-          their recipes, and learn from their kitchens.
-        </p>
+          Send a product label, brand specification or recipe to our intake team. Include the GTIN or SKU, source, revision date and permission to redistribute.</p>
+        <a className="btn mt-4" href={contactHref("Brand Spec Intake")}>Email Brand Spec Intake →</a>
+        <p>Attach a shareable label or spec to your email to {CONTACT_EMAIL}. Exclude invoice prices, confidential distributor records and personal information.</p>
       </header>
 
       <section className="editorial-section" aria-labelledby="ways-heading">
@@ -73,10 +73,7 @@ export default function ContributePage() {
         <p className="section-eyebrow eyebrow">YOUR CONTRIBUTION BRIEF</p>
         <h2 id="brief-heading" className="section-title t-h2">Give your knowledge some context.</h2>
         <p>
-          Use this form to prepare a contribution or research partnership brief
-          you can review and share.
-          Downloading creates a JSON file on your device. It does not upload your
-          information, submit a contribution or grant a license.
+          For a structured submission, fill in the fields below and attach the downloaded brief to your intake email.
         </p>
         <p className="subtle-note">
           Include material you are authorized to share. Leave out health

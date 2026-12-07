@@ -1,7 +1,7 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Path
 from pydantic import Field, model_validator
 from sqlalchemy import and_, any_, func, or_, select
 from sqlalchemy.orm import Session
@@ -136,13 +136,20 @@ def candidates(db: Session, line: LineItem) -> list[tuple[CanonicalProduct, Meth
     return sorted(scored, key=lambda entry: (-entry[2], str(entry[0].id)))[:3]
 
 
+@router.get("/v1/gs1/01/{gtin}")
+def digital_link(gtin: Annotated[str, Path(pattern=r"^[0-9]{14}$")], db: DB) -> dict[str, str]:
+    matches = candidates(db, LineItem(gtin=gtin))
+    if len(matches) != 1:
+        raise HTTPException(404, "No unique active product for this GTIN")
+    product = matches[0][0]
+    return {"product_id": str(product.id), "slug": product.slug}
+
+
 @router.post("/v1/resolve/batch", dependencies=[Depends(require_principal)])
 def resolve(
     request: LineBatch | BatchResolveRequest, db: DB
 ) -> LineResponse | BatchResolveResponse:
     if isinstance(request, BatchResolveRequest):
-        from fastapi import HTTPException
-
         if len(request.identifiers) > 100:
             raise HTTPException(422, "At most 100 identifiers are allowed")
         results = []

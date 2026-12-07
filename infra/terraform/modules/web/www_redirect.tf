@@ -5,6 +5,26 @@ terraform {
   }
 }
 
+locals {
+  vanity_paths = {
+    "knownfood.org"       = ""
+    "www.knownfood.org"   = ""
+    "knowingfood.org"     = ""
+    "www.knowingfood.org" = ""
+    "knowing.recipes"     = "/recipes"
+    "knowingrecipes.com"  = "/recipes"
+    "knowingrecipes.org"  = "/recipes"
+    "knowing.kitchen"     = "/kitchens"
+    "knowing.cooking"     = "/kitchens"
+    "knowingkitchens.com" = "/kitchens"
+    "knowingkitchens.org" = "/kitchens"
+    "librekitchen.org"    = "/kitchens"
+  }
+  vanity_records = { for pair in setproduct(keys(var.redirect_zones), ["A", "AAAA"]) :
+    "${pair[0]}:${pair[1]}" => { host = pair[0], type = pair[1] }
+  }
+}
+
 # Lambda@Edge exposes the original query as a string, including repeated and bare keys.
 data "archive_file" "www_redirect" {
   count       = var.redirect_www ? 1 : 0
@@ -16,7 +36,7 @@ data "archive_file" "www_redirect" {
   }
   source {
     filename = "domain.json"
-    content  = jsonencode(var.domain)
+    content  = jsonencode({ domain = var.domain, paths = { for host in keys(var.redirect_zones) : host => local.vanity_paths[host] } })
   }
 }
 
@@ -61,7 +81,7 @@ resource "aws_cloudfront_distribution" "redirect" {
   enabled         = true
   comment         = "${var.name} www HTTPS redirect"
   is_ipv6_enabled = true
-  aliases         = var.prepare_www_transfer ? [] : ["www.${var.domain}"]
+  aliases         = var.prepare_www_transfer ? [] : concat(["www.${var.domain}"], keys(var.redirect_zones))
   price_class     = "PriceClass_100"
   origin {
     domain_name              = aws_s3_bucket.assets.bucket_regional_domain_name
@@ -93,6 +113,18 @@ resource "aws_route53_record" "www_alias" {
   zone_id  = var.zone
   name     = "www.${var.domain}"
   type     = each.key
+  alias {
+    name                   = aws_cloudfront_distribution.redirect[0].domain_name
+    zone_id                = aws_cloudfront_distribution.redirect[0].hosted_zone_id
+    evaluate_target_health = false
+  }
+}
+
+resource "aws_route53_record" "vanity" {
+  for_each = var.redirect_www && !var.prepare_www_transfer ? local.vanity_records : {}
+  zone_id  = var.redirect_zones[each.value.host]
+  name     = each.value.host
+  type     = each.value.type
   alias {
     name                   = aws_cloudfront_distribution.redirect[0].domain_name
     zone_id                = aws_cloudfront_distribution.redirect[0].hosted_zone_id

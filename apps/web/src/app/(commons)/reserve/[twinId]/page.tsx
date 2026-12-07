@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { Reserve } from "@/components/reserve";
 import { partner, ReservationPartnersError } from "@/lib/server";
 export default async function Page({

@@ -1,7 +1,7 @@
 import { editorialMetadata, SITE_NAME } from "@/lib/site";
 import { commercialTerms } from "@/lib/food-plans";
 import { AllergenStatesTable } from "@/components/allergen-states-table";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 export const metadata = editorialMetadata("/legal/data-rights", "Data rights and licensing", `This page describes how ${SITE_NAME} sources, classifies and separates its data. It is a description, not a licence. Your rights to use the data are set by the agreement for your plan.`);
 
 export default function DataRights() {
@@ -46,7 +46,7 @@ export default function DataRights() {
       </section>
       <section className="editorial-section">
         <h2 className="t-h2">Commercial use.</h2>
-        <p>{commercialTerms}</p>
+        <p>{commercialTerms} Private distributor invoices and contract prices from MagicMenu and other tenants stay outside Knowing Food. Clinical workflows require human RD verification. FoodOn attribution is retained when ingested under CC BY 4.0.</p>
       </section>
       <section className="editorial-section">
         <h2 className="t-h2">Sources and attribution.</h2>

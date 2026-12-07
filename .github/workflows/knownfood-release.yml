@@ -42,7 +42,7 @@ jobs:
         shell: bash
         run: |
           docker buildx build --platform linux/amd64 --load --provenance=false --sbom=false \
-            --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-web:$RELEASE" apps/web
+            --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-web:$RELEASE" --build-context kitchen_demo=packages/kitchen-demo apps/web
           docker buildx build --platform linux/amd64 --load --provenance=false --sbom=false \
             --label "org.opencontainers.image.revision=$RELEASE" --tag "knownfood-backend:$RELEASE" .
           for name in knownfood-web knownfood-backend; do

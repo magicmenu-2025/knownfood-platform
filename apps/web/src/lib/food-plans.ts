@@ -12,7 +12,7 @@ export const foodPlans: readonly FoodPlan[] = [
     id: "sandbox",
     name: "Developer Sandbox",
     price: "$0",
-    allowance: "5,000 calls per month · 60 per minute",
+    allowance: "500 credits/month · 50/day · 10 RPM · batch max 5",
     terms: "For evaluation and non-commercial use. Cache responses for up to 24 hours.",
     start: "self_serve",
   },
@@ -21,7 +21,7 @@ export const foodPlans: readonly FoodPlan[] = [
     name: "Prepaid credit packs",
     price: "$49 for 10,000 credits · $199 for 50,000 credits",
     allowance: "Valid for 12 months · no monthly commitment",
-    terms: "Commercial agreement",
+    terms: "Commercial clean-room license",
     start: "contact",
   },
   {
@@ -29,7 +29,7 @@ export const foodPlans: readonly FoodPlan[] = [
     name: "Starter",
     price: "$49 / month",
     allowance: "10,000 credits per month",
-    terms: "Commercial agreement",
+    terms: "Full PDS and ingredient DAG. UPF, clinical facets and knowingfood-mcp at launch.",
     start: "contact",
   },
   {
@@ -37,7 +37,7 @@ export const foodPlans: readonly FoodPlan[] = [
     name: "Growth",
     price: "$199 / month",
     allowance: "75,000 credits per month",
-    terms: "Commercial agreement",
+    terms: "100-item batches. Recipe analysis, FSMA 204 and FDA/FSIS feeds at rollout. No Knowing Food attribution required.",
     start: "contact",
   },
   {
@@ -45,19 +45,18 @@ export const foodPlans: readonly FoodPlan[] = [
     name: "Scale",
     price: "$499 / month",
     allowance: "350,000 credits per month",
-    terms: "Commercial agreement · SLA",
+    terms: "RD verification via POST /v1/reviews, priority refresh queue and 99.5% SLA.",
     start: "contact",
   },
   {
     id: "enterprise",
-    name: "Enterprise",
-    price: "Custom",
+    name: "Enterprise / Founding Partner / Bulk Gold Sync",
+    price: "$750–$2,750+/mo or $15K–$75K/yr",
     allowance: "1.5 million credits per month and up",
-    terms: "Custom SKU crosswalk onboarding · dedicated SLA",
+    terms: "Versioned S3 Parquet/JSONL snapshots or API credits, custom SKU crosswalk onboarding and a dedicated SLA.",
     start: "contact",
   },
 ];
 
-export const pilotPrice = "$500–$1,000 per month";
-export const commercialTerms = "Paid plans come with a commercial agreement that covers caching and use inside multi-tenant software. Share-alike (ODbL) data is kept out of the commercial records.";
-export const evaluationRights = "A free evaluation key grants access to the service. It does not grant redistribution rights. Rights under a paid plan are set by its commercial agreement.";
+export const commercialTerms = "Paid API records in canonical_core are clean-room verified as PUBLIC_DOMAIN_US_GOV, PUBLIC_FACTUAL_CLEAN or BRAND_CONTRIBUTED_COMMERCIAL. Paid plans include commercial caching and multi-tenant SaaS redistribution. Database controls isolate all ODbL records in odbl_isolated.";
+export const evaluationRights = "Sandbox access is for non-commercial evaluation only. Cache responses for up to 24 hours.";

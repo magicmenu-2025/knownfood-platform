@@ -4,13 +4,34 @@ variable "domain" { type = string }
 variable "api_domain" { type = string }
 variable "cert" { type = string }
 variable "zone" { type = string }
+variable "food_api_upstream_url" {
+  type    = string
+  default = null
+}
+variable "mcp_domain" {
+  type    = string
+  default = "mcp.knowing.food"
+}
+variable "stream_domain" {
+  type    = string
+  default = "stream.knowing.food"
+}
+variable "contact_email" {
+  type    = string
+  default = "hello@knowing.food"
+}
+variable "redirect_zones" {
+  description = "Map enabled vanity hosts to their Route 53 zone IDs after verifying domain ownership and ACM coverage."
+  type        = map(string)
+  default     = {}
+}
 variable "server_image" { type = string }
 variable "redirect_www" { type = bool }
 variable "librekitchen_api_url" {
   type    = string
-  default = "https://api.librekitchen.org"
+  default = null
   validation {
-    condition     = can(regex("^https://[^/?#@[:space:]]+(/[^?#[:space:]]*)?$", var.librekitchen_api_url))
+    condition     = var.librekitchen_api_url == null || can(regex("^https://[^/?#@[:space:]]+(/[^?#[:space:]]*)?$", var.librekitchen_api_url))
     error_message = "Use an HTTPS LibreKitchen API base URL without credentials, query parameters or fragments."
   }
 }
@@ -58,16 +79,22 @@ locals {
   # Preserve the pinned LibreKitchen deployment's public service endpoints and
   # live-only mode. Each KnownFood environment can override these independently.
   web_environment = merge({
-    KNOWNFOOD_API_URL         = "https://${var.api_domain}"
+    FOOD_API_UPSTREAM_URL     = coalesce(var.food_api_upstream_url, "https://${var.api_domain}")
+    NEXT_PUBLIC_API_URL       = "https://${var.api_domain}"
+    NEXT_PUBLIC_SITE_URL      = "https://${var.domain}"
+    NEXT_PUBLIC_STREAM_URL    = "wss://${var.stream_domain}"
+    NEXT_PUBLIC_MCP_URL       = "https://${var.mcp_domain}"
+    NEXT_PUBLIC_CONTACT_EMAIL = var.contact_email
     SPEC_FEEDBACK_BUCKET      = aws_s3_bucket.assets.bucket
     SITE_URL                  = "https://${var.domain}"
     PORT                      = "8080"
     AWS_LWA_PORT              = "8080"
     AWS_LWA_INVOKE_MODE       = "response_stream"
-    LIBREKITCHEN_API_URL      = var.librekitchen_api_url
-    LIBREKITCHEN_WS_URL       = var.librekitchen_ws_url
-    LIBREKITCHEN_WS_TRANSPORT = var.librekitchen_ws_transport
+    KITCHEN_WS_URL            = var.librekitchen_ws_url
+    KITCHEN_WS_TRANSPORT      = var.librekitchen_ws_transport
     NEXT_PUBLIC_MOCK_MODE     = tostring(var.librekitchen_mock_mode)
+    }, var.librekitchen_api_url == null ? {} : {
+    KITCHEN_API_UPSTREAM_URL = var.librekitchen_api_url
     }, var.knownfood_offers_api_url == "" ? {} : {
     KNOWNFOOD_OFFERS_API_URL = var.knownfood_offers_api_url
     }, var.reservation_partners_secret_arn == "" ? {} : {
@@ -218,20 +245,7 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
   }
   dynamic "ordered_cache_behavior" {
-    for_each = ["/product/*", "/sitemap.xml", "/sitemaps/*", "/robots.txt"]
-    content {
-      path_pattern               = ordered_cache_behavior.value
-      target_origin_id           = "next"
-      viewer_protocol_policy     = "redirect-to-https"
-      allowed_methods            = ["GET", "HEAD"]
-      cached_methods             = ["GET", "HEAD"]
-      cache_policy_id            = aws_cloudfront_cache_policy.public.id
-      response_headers_policy_id = data.aws_cloudfront_response_headers_policy.headers.id
-      compress                   = true
-    }
-  }
-  dynamic "ordered_cache_behavior" {
-    for_each = ["/api/*", "/developers", "/developers/*"]
+    for_each = ["/api/*", "/developers*", "/contribute*", "/brands*", "/search", "/specs/stack2/comment"]
     content {
       path_pattern               = ordered_cache_behavior.value
       target_origin_id           = "next"
@@ -240,6 +254,19 @@ resource "aws_cloudfront_distribution" "site" {
       cached_methods             = ["GET", "HEAD"]
       cache_policy_id            = data.aws_cloudfront_cache_policy.disabled.id
       origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.forward.id
+      response_headers_policy_id = data.aws_cloudfront_response_headers_policy.headers.id
+      compress                   = true
+    }
+  }
+  dynamic "ordered_cache_behavior" {
+    for_each = ["/product/*", "/01/*", "/food", "/specs", "/specs/*", "/diets", "/dags/*/compare", "/transparency", "/legal/data-rights", "/sitemap.xml", "/sitemaps/*", "/robots.txt"]
+    content {
+      path_pattern               = ordered_cache_behavior.value
+      target_origin_id           = "next"
+      viewer_protocol_policy     = "redirect-to-https"
+      allowed_methods            = ["GET", "HEAD"]
+      cached_methods             = ["GET", "HEAD"]
+      cache_policy_id            = aws_cloudfront_cache_policy.public.id
       response_headers_policy_id = data.aws_cloudfront_response_headers_policy.headers.id
       compress                   = true
     }

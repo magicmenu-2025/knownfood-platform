@@ -10,10 +10,17 @@ variable "config" {
     zone_id                         = string
     certificate_arn                 = string
     domain                          = string
+    food_api_upstream_url           = optional(string)
+    api_domain                      = optional(string)
+    mcp_domain                      = optional(string, "mcp.knowing.food")
+    stream_domain                   = optional(string, "stream.knowing.food")
+    contact_email                   = optional(string, "hello@knowing.food")
+    redirect_zones                  = optional(map(string), {})
     web_domain                      = optional(string)
     web_zone_id                     = optional(string)
     web_certificate_arn             = optional(string)
-    librekitchen_api_url            = optional(string, "https://api.librekitchen.org")
+    kitchen_api_upstream_url        = optional(string)
+    librekitchen_api_url            = optional(string)
     librekitchen_ws_url             = optional(string, "wss://ws.librekitchen.org")
     librekitchen_ws_transport       = optional(string, "apigateway")
     librekitchen_mock_mode          = optional(bool, false)
@@ -45,7 +52,7 @@ variable "config" {
 locals {
   c                   = var.config
   name                = "knownfood-${var.env}"
-  api_domain          = var.env == "prod" ? "api.${local.c.domain}" : "api-${local.c.domain}"
+  api_domain          = coalesce(local.c.api_domain, var.env == "prod" ? "api.${local.c.domain}" : "api-${local.c.domain}")
   web_domain          = coalesce(local.c.web_domain, local.c.domain)
   web_zone_id         = coalesce(local.c.web_zone_id, local.c.zone_id)
   web_certificate_arn = coalesce(local.c.web_certificate_arn, local.c.certificate_arn)
@@ -112,7 +119,12 @@ module "web" {
   cert                            = local.web_certificate_arn
   zone                            = local.web_zone_id
   server_image                    = local.c.web_image
-  librekitchen_api_url            = local.c.librekitchen_api_url
+  food_api_upstream_url           = local.c.food_api_upstream_url
+  mcp_domain                      = local.c.mcp_domain
+  stream_domain                   = local.c.stream_domain
+  contact_email                   = local.c.contact_email
+  redirect_zones                  = local.c.redirect_zones
+  librekitchen_api_url            = local.c.kitchen_api_upstream_url != null ? local.c.kitchen_api_upstream_url : local.c.librekitchen_api_url
   librekitchen_ws_url             = local.c.librekitchen_ws_url
   librekitchen_ws_transport       = local.c.librekitchen_ws_transport
   librekitchen_mock_mode          = local.c.librekitchen_mock_mode

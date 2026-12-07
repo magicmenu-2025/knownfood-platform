@@ -1,3 +1,5 @@
+// The shard count is resolved at request time. xml() sets the public edge TTL.
+export const dynamic = "force-dynamic";
 import { indexEntry, manifest, site, xml } from "@/lib/sitemap";
 
 export async function GET() {

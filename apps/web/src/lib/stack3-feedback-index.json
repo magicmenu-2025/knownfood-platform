@@ -1,0 +1,5663 @@
+{
+  "stack": 3,
+  "edition": "review-23f51229",
+  "status": "public_review_candidate",
+  "sourceFile": "KFF_specification_stack3.md",
+  "sourceSha256": "23f5122953b096390c7349e14c6861f6877a9e953384f12445c4108098b22490",
+  "packages": [
+    {
+      "id": "WP-1",
+      "title": "Architecture and numbering",
+      "notice": "The numbering allocations are examples within this candidate edition. The same ID may describe different foods in another stack.",
+      "sections": [
+        {
+          "id": "1.1",
+          "title": "Complete Aerospace-to-Food Engineering Crosswalk",
+          "start": 8,
+          "end": 30,
+          "identifiers": [
+            "KKQ-410",
+            "KPS-410"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Master Numbering Allocation Registry & Configuration Control",
+          "start": 31,
+          "end": 75,
+          "identifiers": [
+            "KAS-000",
+            "KAS-010",
+            "KAS-016",
+            "KFS-0100",
+            "KFS-0200",
+            "KFS-1100",
+            "KFS-1200",
+            "KFS-2100",
+            "KFS-2200",
+            "KFS-3100",
+            "KFS-3200",
+            "KFS-4100",
+            "KFS-4200",
+            "KFS-5100",
+            "KFS-5500",
+            "KFS-6100",
+            "KFS-6300",
+            "KFS-7100",
+            "KFS-7400",
+            "KFS-8100",
+            "KFS-8500",
+            "KFS-9100",
+            "KFS-9300",
+            "KFS-9999",
+            "KKQ-110",
+            "KKQ-410",
+            "KKQ-420",
+            "KKQ-501",
+            "KKQ-510",
+            "KKQ-620",
+            "KKQ-630",
+            "KPS-010",
+            "KPS-020",
+            "KPS-110",
+            "KPS-120",
+            "KPS-140",
+            "KPS-210",
+            "KPS-230",
+            "KPS-250",
+            "KPS-310",
+            "KPS-320",
+            "KPS-330",
+            "KPS-410",
+            "KPS-420",
+            "KPS-501",
+            "KPS-510",
+            "KPS-620",
+            "KPS-630",
+            "KPS-710",
+            "KPS-720",
+            "KTM-110",
+            "KTM-140",
+            "KTM-160",
+            "KTM-210",
+            "KTM-220",
+            "KTM-230",
+            "KTM-310",
+            "KTM-320",
+            "KTM-330",
+            "KTM-410",
+            "KTM-420",
+            "KTM-430",
+            "KTM-700",
+            "KTM-701",
+            "KTM-710",
+            "KTM-720",
+            "KTM-730",
+            "KTM-810",
+            "KTM-820"
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Public-Domain \"Wrap & Extend\" Architecture & Clean-Room Firewall",
+          "start": 76,
+          "end": 91,
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "id": "WP-2",
+      "title": "Evidence and statistical methods",
+      "notice": "Statistical bases, sample sizes and equations are proposals. The source supplies no independently audited qualification dataset for these values.",
+      "sections": [
+        {
+          "id": "2.1",
+          "title": "Four-Tier Pedigree Basis (KF-A, KF-B, KF-S, KF-U)",
+          "start": 94,
+          "end": 129,
+          "identifiers": [
+            "KAS-001",
+            "KKQ-501",
+            "KKQ-510",
+            "KPS-501",
+            "KTM-700",
+            "KTM-701",
+            "KTM-810",
+            "KTM-820"
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Heterogeneous Particulate vs. Homogeneous Matrix Statistics",
+          "start": 130,
+          "end": 146,
+          "identifiers": [
+            "KTM-720"
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "KQD Pooling, Outlier Screening & Recertification Rules",
+          "start": 147,
+          "end": 156,
+          "identifiers": [
+            "KTM-701"
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Computable Recipe Graph (KRS) Propagation Engine Math",
+          "start": 157,
+          "end": 188,
+          "identifiers": [
+            "KAS-001",
+            "KPS-501",
+            "KTM-701"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WP-3",
+      "title": "Allergen specifications",
+      "notice": "Clinical thresholds and allergen classes are unverified proposals. They cannot establish that a food or serving is safe for a particular person.",
+      "sections": [
+        {
+          "id": "3.1",
+          "title": "Full Baseline Document: KAS-000 Rev A",
+          "start": 191,
+          "end": 246,
+          "identifiers": [
+            "KAS-000",
+            "KKQ-110",
+            "KKQ-501",
+            "KKQ-510",
+            "KPS-501"
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Full Baseline Document: KAS-001 Rev A (Peanut — *Arachis hypogaea*)",
+          "start": 247,
+          "end": 284,
+          "identifiers": [
+            "KAS-000",
+            "KAS-001",
+            "KFS-5100",
+            "KKQ-410",
+            "KKQ-510",
+            "KPS-410",
+            "KPS-501",
+            "KTM-700",
+            "KTM-701",
+            "KTM-710",
+            "KTM-720"
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Complete Reference Matrix: KAS-002 through KAS-016",
+          "start": 285,
+          "end": 315,
+          "identifiers": [
+            "KAS-002",
+            "KAS-003",
+            "KAS-004",
+            "KAS-004-01",
+            "KAS-004-02",
+            "KAS-004-03",
+            "KAS-004-04",
+            "KAS-004-05",
+            "KAS-004-06",
+            "KAS-004-07",
+            "KAS-004-08",
+            "KAS-004-09",
+            "KAS-005",
+            "KAS-006",
+            "KAS-007",
+            "KAS-008",
+            "KAS-009",
+            "KAS-010",
+            "KAS-011",
+            "KAS-012",
+            "KAS-013",
+            "KAS-014",
+            "KAS-015",
+            "KAS-016",
+            "KTM-701",
+            "KTM-702",
+            "KTM-703",
+            "KTM-704",
+            "KTM-705",
+            "KTM-706",
+            "KTM-707",
+            "KTM-708",
+            "KTM-709",
+            "KTM-714",
+            "KTM-715",
+            "KTM-716",
+            "KTM-717",
+            "KTM-718",
+            "KTM-719",
+            "KTM-720",
+            "KTM-725"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WP-4",
+      "title": "Test methods",
+      "notice": "These are proposed test methods and study designs. Performance figures and acceptance targets require independent, matrix-specific validation.",
+      "sections": [
+        {
+          "id": "4.1",
+          "title": "Master KTM-XXX Catalog",
+          "start": 318,
+          "end": 349,
+          "identifiers": [
+            "KAS-000",
+            "KAS-001",
+            "KAS-004",
+            "KAS-005",
+            "KAS-016",
+            "KFS-1100",
+            "KFS-2100",
+            "KFS-3100",
+            "KFS-5100",
+            "KFS-6000",
+            "KKQ-501",
+            "KKQ-620",
+            "KPS-330",
+            "KPS-410",
+            "KPS-501",
+            "KPS-620",
+            "KTM-110",
+            "KTM-120",
+            "KTM-130",
+            "KTM-140",
+            "KTM-150",
+            "KTM-160",
+            "KTM-210",
+            "KTM-220",
+            "KTM-230",
+            "KTM-310",
+            "KTM-320",
+            "KTM-330",
+            "KTM-410",
+            "KTM-420",
+            "KTM-430",
+            "KTM-700",
+            "KTM-701",
+            "KTM-710",
+            "KTM-720",
+            "KTM-725",
+            "KTM-730",
+            "KTM-810",
+            "KTM-820"
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Full Baseline Drafts of 5 Core Test Methods (KTM-700 – KTM-730)",
+          "start": 350,
+          "end": 456,
+          "identifiers": [
+            "KAS-000",
+            "KAS-001",
+            "KAS-002",
+            "KAS-003",
+            "KAS-004",
+            "KAS-004-02",
+            "KAS-004-04",
+            "KAS-005",
+            "KAS-007",
+            "KFS-1100",
+            "KKQ-501",
+            "KPS-501",
+            "KPS-620",
+            "KTM-700",
+            "KTM-701",
+            "KTM-710",
+            "KTM-720",
+            "KTM-730"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WP-5",
+      "title": "Food materials and standard items",
+      "notice": "These are draft food configurations. Proposed limits, yields and statutory interpretations await technical and legal review.",
+      "sections": [
+        {
+          "id": "5.1",
+          "title": "Seed Catalog Blueprint: First 100 Pareto KFS Specifications",
+          "start": 459,
+          "end": 477,
+          "identifiers": [
+            "KFS-1100",
+            "KFS-1105",
+            "KFS-1110",
+            "KFS-1120",
+            "KFS-1200",
+            "KFS-1210",
+            "KFS-1220",
+            "KFS-1300",
+            "KFS-1310",
+            "KFS-1400",
+            "KFS-1410",
+            "KFS-1420",
+            "KFS-1430",
+            "KFS-1500",
+            "KFS-2100",
+            "KFS-2105",
+            "KFS-2110",
+            "KFS-2120",
+            "KFS-2130",
+            "KFS-2140",
+            "KFS-2150",
+            "KFS-2200",
+            "KFS-2210",
+            "KFS-2220",
+            "KFS-2230",
+            "KFS-2240",
+            "KFS-2250",
+            "KFS-2260",
+            "KFS-2270",
+            "KFS-2300",
+            "KFS-2310",
+            "KFS-2320",
+            "KFS-2330",
+            "KFS-2340",
+            "KFS-2350",
+            "KFS-2360",
+            "KFS-3100",
+            "KFS-3110",
+            "KFS-3120",
+            "KFS-3130",
+            "KFS-3200",
+            "KFS-3205",
+            "KFS-3210",
+            "KFS-3220",
+            "KFS-3230",
+            "KFS-3300",
+            "KFS-3310",
+            "KFS-3320",
+            "KFS-3330",
+            "KFS-3400",
+            "KFS-3410",
+            "KFS-3420",
+            "KFS-3430",
+            "KFS-3440",
+            "KFS-4100",
+            "KFS-4105",
+            "KFS-4110",
+            "KFS-4115",
+            "KFS-4120",
+            "KFS-4125",
+            "KFS-4130",
+            "KFS-4140",
+            "KFS-4145",
+            "KFS-4150",
+            "KFS-4155",
+            "KFS-4200",
+            "KFS-4210",
+            "KFS-4300",
+            "KFS-4310",
+            "KFS-5100",
+            "KFS-5110",
+            "KFS-5120",
+            "KFS-5130",
+            "KFS-5140",
+            "KFS-5500",
+            "KFS-5510",
+            "KFS-5520",
+            "KFS-6100",
+            "KFS-6110",
+            "KFS-6120",
+            "KFS-6200",
+            "KFS-6300",
+            "KFS-6310",
+            "KFS-7100",
+            "KFS-7110",
+            "KFS-7200",
+            "KFS-7210",
+            "KFS-7220",
+            "KFS-7230",
+            "KFS-7240",
+            "KFS-7300",
+            "KFS-7400",
+            "KFS-7500",
+            "KFS-8100",
+            "KFS-8110",
+            "KFS-8500",
+            "KFS-8510",
+            "KFS-9100",
+            "KFS-9110",
+            "KFS-9200",
+            "KFS-9300"
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Full Publication-Grade Draft: KFS-1100 Rev A (Wheat Flour, HRW, Bread Grade)",
+          "start": 478,
+          "end": 531,
+          "identifiers": [
+            "KAS-000",
+            "KAS-001",
+            "KAS-006",
+            "KAS-010",
+            "KFS-1100",
+            "KFS-1100-0001",
+            "KFS-1100-0002",
+            "KFS-1100-0003",
+            "KFS-1100-0004",
+            "KFS-1100-0005",
+            "KKQ-110",
+            "KKQ-420",
+            "KKQ-501",
+            "KPS-420",
+            "KPS-501",
+            "KTM-120",
+            "KTM-210",
+            "KTM-230",
+            "KTM-310",
+            "KTM-320",
+            "KTM-410",
+            "KTM-700",
+            "KTM-720"
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Full Publication-Grade Draft: KFS-2100 Rev A (Tomatoes, Canned, Diced)",
+          "start": 532,
+          "end": 585,
+          "identifiers": [
+            "KAS-000",
+            "KFS-2100",
+            "KFS-2100-0001",
+            "KFS-2100-0002",
+            "KFS-2100-0003",
+            "KFS-2100-0004",
+            "KKQ-501",
+            "KKQ-510",
+            "KPS-501",
+            "KTM-110",
+            "KTM-150",
+            "KTM-230",
+            "KTM-330",
+            "KTM-410",
+            "KTM-430"
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Full Publication-Grade Draft: KFS-3100 Rev A (Chicken Breast, Boneless/Skinless)",
+          "start": 586,
+          "end": 639,
+          "identifiers": [
+            "KAS-000",
+            "KFS-3100",
+            "KFS-3100-0001",
+            "KFS-3100-0002",
+            "KFS-3100-0003",
+            "KFS-3100-0004",
+            "KKQ-501",
+            "KKQ-510",
+            "KPS-110",
+            "KPS-410",
+            "KPS-620",
+            "KTM-130",
+            "KTM-210",
+            "KTM-220",
+            "KTM-230",
+            "KTM-310"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WP-6",
+      "title": "Processes and kitchen qualifications",
+      "notice": "These process and qualification examples confer no site accreditation or authorization to prepare or serve a clinical diet.",
+      "sections": [
+        {
+          "id": "6.1",
+          "title": "Standardized 6-Block KPS Engineering Template & 40-Process Priority Catalog",
+          "start": 642,
+          "end": 663,
+          "identifiers": [
+            "KKQ-010",
+            "KKQ-030",
+            "KKQ-110",
+            "KKQ-180",
+            "KKQ-320",
+            "KKQ-330",
+            "KKQ-340",
+            "KKQ-410",
+            "KKQ-420",
+            "KKQ-430",
+            "KKQ-440",
+            "KKQ-450",
+            "KKQ-501",
+            "KKQ-510",
+            "KKQ-520",
+            "KKQ-610",
+            "KKQ-620",
+            "KKQ-625",
+            "KKQ-630",
+            "KKQ-720",
+            "KPS-010",
+            "KPS-020",
+            "KPS-030",
+            "KPS-040",
+            "KPS-110",
+            "KPS-120",
+            "KPS-130",
+            "KPS-140",
+            "KPS-150",
+            "KPS-160",
+            "KPS-170",
+            "KPS-180",
+            "KPS-210",
+            "KPS-220",
+            "KPS-230",
+            "KPS-240",
+            "KPS-250",
+            "KPS-260",
+            "KPS-310",
+            "KPS-320",
+            "KPS-330",
+            "KPS-340",
+            "KPS-350",
+            "KPS-410",
+            "KPS-420",
+            "KPS-430",
+            "KPS-440",
+            "KPS-450",
+            "KPS-501",
+            "KPS-510",
+            "KPS-520",
+            "KPS-530",
+            "KPS-610",
+            "KPS-620",
+            "KPS-625",
+            "KPS-630",
+            "KPS-640",
+            "KPS-650",
+            "KPS-660",
+            "KPS-710",
+            "KPS-720"
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Full Draft Pair 1: KPS-410 Rev A & KKQ-410 Rev A (Deep-Fry, Dedicated Allergen-Safe Oil)",
+          "start": 664,
+          "end": 695,
+          "identifiers": [
+            "KAS-000",
+            "KAS-001",
+            "KAS-002",
+            "KAS-003",
+            "KAS-008",
+            "KAS-010",
+            "KFS-3100",
+            "KFS-5100",
+            "KKQ-410",
+            "KPS-410",
+            "KPS-501",
+            "KTM-140",
+            "KTM-420",
+            "KTM-700",
+            "KTM-701",
+            "KTM-710",
+            "KTM-715"
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "Full Draft Pair 2: KPS-501 Rev A & KKQ-501 Rev A (Allergen Changeover & Line Clearance)",
+          "start": 696,
+          "end": 734,
+          "identifiers": [
+            "KAS-000",
+            "KKQ-501",
+            "KPS-501",
+            "KTM-700",
+            "KTM-710"
+          ]
+        },
+        {
+          "id": "6.4",
+          "title": "Full Draft Pair 3: KPS-620 Rev A & KKQ-620 Rev A (Purée to IDDSI Level 4)",
+          "start": 735,
+          "end": 765,
+          "identifiers": [
+            "KAS-000",
+            "KFS-2100",
+            "KFS-3100",
+            "KFS-5100",
+            "KFS-7100",
+            "KFS-9300",
+            "KKQ-620",
+            "KPS-501",
+            "KPS-620",
+            "KPS-630",
+            "KTM-160",
+            "KTM-710"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WP-7",
+      "title": "Conformity records and digital schemas",
+      "notice": "The templates, code and worked records illustrate a proposed data model. Status fields, signatures, assays and qualifications are examples.",
+      "sections": [
+        {
+          "id": "7.1",
+          "title": "Operational Templates & Lifecycle State Machines (KQP, KQM, KFA, KCC, KNC)",
+          "start": 768,
+          "end": 815,
+          "identifiers": [
+            "KFS-3100-0001",
+            "KKQ-501",
+            "KKQ-620",
+            "KPS-501",
+            "KTM-710"
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "Machine-Readable Digital Architecture (JSON-LD & PostgreSQL 16 canonical_core)",
+          "start": 816,
+          "end": 1201,
+          "identifiers": [
+            "KAS-001",
+            "KAS-002",
+            "KAS-003",
+            "KAS-006",
+            "KAS-007",
+            "KAS-010",
+            "KFS-2100-0003",
+            "KFS-3100",
+            "KFS-3100-0001",
+            "KFS-3100-0004",
+            "KFS-5100-0001",
+            "KKQ-501",
+            "KKQ-620",
+            "KPS-110",
+            "KPS-120",
+            "KPS-501",
+            "KPS-620",
+            "KRS-001",
+            "KTM-130",
+            "KTM-210",
+            "KTM-220",
+            "KTM-230",
+            "KTM-310"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WP-8",
+      "title": "Governance and the proposed rollout",
+      "notice": "Governance structures, legal interpretations, regulatory recognition and pilot outcomes are proposals. Their adoption and legal status are unverified.",
+      "sections": [
+        {
+          "id": "8.1",
+          "title": "Dual-Arm Institutional Governance (SAE + PRI / MMPDS Model)",
+          "start": 1204,
+          "end": 1223,
+          "identifiers": [
+            "KTM-730"
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "Regulatory Recognition Strategy (OMB Circular A-119 / FAA-SAE Analog)",
+          "start": 1224,
+          "end": 1237,
+          "identifiers": [
+            "KAS-000",
+            "KPS-501"
+          ]
+        },
+        {
+          "id": "8.3",
+          "title": "Detailed 36-Month Phased Execution Plan (Phases 0–3)",
+          "start": 1238,
+          "end": 1268,
+          "identifiers": [
+            "KAS-000",
+            "KAS-001",
+            "KAS-002",
+            "KAS-004",
+            "KAS-005",
+            "KAS-010",
+            "KFS-1100",
+            "KFS-1200",
+            "KFS-2100",
+            "KFS-3100",
+            "KFS-5100",
+            "KKQ-410",
+            "KKQ-501",
+            "KKQ-620",
+            "KPS-410",
+            "KPS-501",
+            "KPS-620",
+            "KRS-001",
+            "KTM-700",
+            "KTM-701",
+            "KTM-730"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATRIX",
+      "title": "Cross-document dependency matrix",
+      "notice": "The matrix records the author’s proposed dependencies. Each link still needs independent review.",
+      "sections": [
+        {
+          "id": "matrix",
+          "title": "Cross-document dependency matrix",
+          "start": 1269,
+          "end": 1297,
+          "identifiers": [
+            "KAS-000",
+            "KAS-001",
+            "KFS-1100",
+            "KFS-2100",
+            "KFS-2100-0003",
+            "KFS-3100",
+            "KFS-3100-0004",
+            "KFS-5100",
+            "KFS-5100-0001",
+            "KKQ-110",
+            "KKQ-410",
+            "KKQ-501",
+            "KKQ-620",
+            "KPS-110",
+            "KPS-410",
+            "KPS-501",
+            "KPS-620",
+            "KPS-630",
+            "KRS-001",
+            "KTM-110",
+            "KTM-120",
+            "KTM-130",
+            "KTM-140",
+            "KTM-160",
+            "KTM-700",
+            "KTM-701",
+            "KTM-710",
+            "KTM-720",
+            "KTM-730",
+            "KTM-810",
+            "KTM-820"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "KAS-000",
+      "title": "Allergen control framework",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 49
+        },
+        {
+          "package": "WP-3",
+          "section": "3.1",
+          "line": 195
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 251
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 344
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 400
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 536
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-6",
+          "section": "6.3",
+          "line": 700
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        },
+        {
+          "package": "WP-8",
+          "section": "8.2",
+          "line": 1230
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1245
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1275
+        }
+      ],
+      "stack1Title": "Allergen assurance and evidence framework",
+      "inStack2": false
+    },
+    {
+      "id": "KAS-001",
+      "title": "Peanut allergen profile",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-2",
+          "section": "2.1",
+          "line": 125
+        },
+        {
+          "package": "WP-2",
+          "section": "2.4",
+          "line": 164
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 251
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 337
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 356
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 862
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1255
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": "Peanut evidence and pilot decision profile",
+      "inStack2": false
+    },
+    {
+      "id": "KAS-002",
+      "title": "Milk (Bos taurus & ruminant)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 289
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 385
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 671
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 863
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1255
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-003",
+      "title": "Egg (Gallus gallus & avian)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 290
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 386
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 671
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 864
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004",
+      "title": "Tree Nuts (Speciated Dash Series)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 291
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 342
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 419
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1255
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-01",
+      "title": "— Walnut (Juglans regia)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 292
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-02",
+      "title": "— Cashew (Anacardium occidentale)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 293
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 388
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-03",
+      "title": "— Pistachio (Pistacia vera)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 294
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-04",
+      "title": "— Hazelnut (Corylus avellana)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 295
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 387
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-05",
+      "title": "— Almond (Prunus dulcis)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 296
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-06",
+      "title": "— Pecan (Carya illinoinensis)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 297
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-07",
+      "title": "— Brazil Nut (Bertholletia excelsa)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 298
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-08",
+      "title": "— Macadamia (Macadamia integrifolia)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 299
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-004-09",
+      "title": "— Pine Nut (Pinus spp.)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 300
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-005",
+      "title": "Sesame (Sesamum indicum)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 301
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 342
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 389
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1255
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-006",
+      "title": "Wheat (IgE Protein) (Triticum spp.)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 302
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 865
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-007",
+      "title": "Soy (Glycine max)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 303
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 390
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 866
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-008",
+      "title": "Fish (Finfish, Osteichthyes)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 304
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 671
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-009",
+      "title": "Crustacean Shellfish",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 305
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-010",
+      "title": "Celiac Gluten (Wheat, Barley, Rye, Triticale)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 72
+        },
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 302
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 867
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1246
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-011",
+      "title": "Sulfites ($\\text{SO}_2$ equivalents)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 307
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-012",
+      "title": "Mustard (Sinapis alba, Brassica spp.)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 308
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-013",
+      "title": "Celery (Apium graveolens)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 309
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-014",
+      "title": "Lupin (Lupinus spp.)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 310
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-015",
+      "title": "Molluscs (Bivalves, Cephalopods, Gastropods)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 311
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KAS-016",
+      "title": "Clinical Watchlist: Alpha-Gal (Galactose-$\\alpha$-1,3-galactose) & Pea/Legume Protein",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 72
+        },
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 312
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 343
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-0100",
+      "title": "Potable Process Water",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 37
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-0200",
+      "title": "Non-Iodized Kosher Salt",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 37
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1100",
+      "title": "Wheat Flour, HRW, Bread Grade",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 38
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 323
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 419
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1247
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1100-0001",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 490
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1100-0002",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 491
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1100-0003",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 492
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1100-0004",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 493
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1100-0005",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 494
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1105",
+      "title": "AP Unbleached Flour",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1110",
+      "title": "Whole Wheat Flour",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1120",
+      "title": "Cornmeal",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1200",
+      "title": "Rolled oats (GF)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 38
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1255
+        }
+      ],
+      "stack1Title": "Pasteurized liquid whole egg",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1210",
+      "title": "Long-Grain Parboiled Rice",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1220",
+      "title": "Brown Rice",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1300",
+      "title": "Semolina Elbow Macaroni",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": "Canola frying oil",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1310",
+      "title": "GF Brown Rice Pasta",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1400",
+      "title": "Enriched White Bread (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": "Low-moisture mozzarella cheese",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1410",
+      "title": "Whole-Grain Dinner Roll (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1420",
+      "title": "Corn Tortilla 6\"",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1430",
+      "title": "Flour Tortilla 10\" (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-1500",
+      "title": "Panko Breadcrumbs (GF/Regular)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 465
+        }
+      ],
+      "stack1Title": "Foodservice mayonnaise",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2100",
+      "title": "Tomatoes, Canned, Diced",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 39
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 322
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 536
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1247
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": "Diced canned tomatoes",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2100-0001",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 544
+        }
+      ],
+      "stack1Title": "Grade A no-salt-added canned tomatoes, ½-inch nominal dice, No. 10",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2100-0002",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 545
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2100-0003",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 546
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 962
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1296
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2100-0004",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 547
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2105",
+      "title": "Canned Crushed Tomatoes",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2110",
+      "title": "Tomato Puree",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": "Prepared tomato sauce",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2120",
+      "title": "Canned Green Beans",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2130",
+      "title": "Canned Sweet Corn",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2140",
+      "title": "Canned Peaches in Juice",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2150",
+      "title": "Canned Applesauce Unsweetened",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2200",
+      "title": "Spinach, IQF Chopped",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 39
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2210",
+      "title": "IQF Broccoli Florets",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2220",
+      "title": "IQF Peas & Carrots",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2230",
+      "title": "IQF Cut Green Beans",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2240",
+      "title": "IQF Strawberries",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2250",
+      "title": "IQF Blueberries",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2260",
+      "title": "Frozen Straight-Cut Fries (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2270",
+      "title": "Dehydrated Potato Flakes (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2300",
+      "title": "Fresh Russet Potatoes",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2310",
+      "title": "Fresh Yellow Onions",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2320",
+      "title": "Fresh Carrots",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2330",
+      "title": "Fresh Celery",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2340",
+      "title": "Fresh Iceberg/Romaine",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2350",
+      "title": "Fresh Red Apples",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-2360",
+      "title": "Fresh Bananas",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 466
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3100",
+      "title": "Chicken Breast, Boneless/Skinless",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 40
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 324
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 828
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1247
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": "Raw boneless skinless chicken breast",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3100-0001",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 598
+        },
+        {
+          "package": "WP-7",
+          "section": "7.1",
+          "line": 805
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 818
+        }
+      ],
+      "stack1Title": "Raw IQF chicken breast, nominal 6 oz, zero added solution",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3100-0002",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 599
+        }
+      ],
+      "stack1Title": "Raw IQF chicken breast, nominal 6 oz, up to 15% added solution",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3100-0003",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 600
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3100-0004",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 601
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 877
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1296
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3110",
+      "title": "Chicken Thighs B/S",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": "Fully cooked frozen diced chicken",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3120",
+      "title": "Ground Turkey 85/15",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3130",
+      "title": "Oven-Roasted Turkey Breast Deli (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3200",
+      "title": "Ground Beef 80/20",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 40
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": "Raw ground beef",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3205",
+      "title": "Ground Beef 90/10",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3210",
+      "title": "Beef Chuck Roast",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3220",
+      "title": "Beef Top Round",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3230",
+      "title": "Beef Patties 4 oz IQF",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3300",
+      "title": "Pork Loin Boneless",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3310",
+      "title": "Pork Shoulder Butt",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3320",
+      "title": "Sliced Bacon 14/18 ct (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3330",
+      "title": "Cooked Ham Water-Added (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3400",
+      "title": "Atlantic Salmon Fillet IQF",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3410",
+      "title": "Alaska Pollock Fillet IQF",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3420",
+      "title": "Canned Chunk Light Tuna in Water",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3430",
+      "title": "Raw Shrimp P&D 31/40",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-3440",
+      "title": "Tilapia Fillet IQF",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 467
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4100",
+      "title": "Butter, Unsalted Grade AA",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 41
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4105",
+      "title": "Butter Salted",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4110",
+      "title": "Whole Milk Fluid",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4115",
+      "title": "2% Milk",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4120",
+      "title": "Half & Half 10.5% UHT",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4125",
+      "title": "Heavy Whipping Cream 36%",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4130",
+      "title": "Plain Greek Yogurt",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4140",
+      "title": "Cheddar Cheese Mild Shredded",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4145",
+      "title": "Mozzarella LMPS Shredded",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4150",
+      "title": "Processed American Cheese Sliced (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4155",
+      "title": "Cottage Cheese 2%",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4200",
+      "title": "Liquid whole egg, pasteurized",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 41
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": "Straight-cut frozen French fries",
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4210",
+      "title": "Shell Eggs Grade A Large",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4300",
+      "title": "Oat Milk Barista/Clinical (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-4310",
+      "title": "Soy Milk Unsweetened (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 468
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5100",
+      "title": "High-Oleic Sunflower Frying Oil",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 42
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 280
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 325
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 469
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 742
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1255
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1291
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5100-0001",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 972
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1296
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5110",
+      "title": "Canola Oil RBD",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 469
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5120",
+      "title": "Extra Virgin Olive Oil",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 469
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5130",
+      "title": "Soybean Oil RBD",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 469
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5140",
+      "title": "Pan Release Spray (Non-Soy)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 469
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5500",
+      "title": "Buttermilk Ranch Dressing",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 42
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 469
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5510",
+      "title": "Heavy-Duty Mayonnaise (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 469
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-5520",
+      "title": "Italian Vinaigrette (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 469
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-6000",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 332
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-6100",
+      "title": "Black Beans, Canned Low-Sodium",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 43
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 470
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-6110",
+      "title": "Pinto Beans Dry",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 470
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-6120",
+      "title": "Chickpeas Canned",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 470
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-6200",
+      "title": "Firm Tofu",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 470
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-6300",
+      "title": "SunButter / Seed Spreads",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 43
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 470
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-6310",
+      "title": "Creamy Peanut Butter (Class 0/Contains)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 470
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7100",
+      "title": "Chicken Stock, Low-Sodium",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 44
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 742
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7110",
+      "title": "Vegetable Broth Low-Sodium (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7200",
+      "title": "Tomato Ketchup Grade A (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7210",
+      "title": "Yellow Mustard",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7220",
+      "title": "Tamari Gluten-Free Soy Sauce (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7230",
+      "title": "Distilled White Vinegar 5%",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7240",
+      "title": "Apple Cider Vinegar",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7300",
+      "title": "Marinara Sauce Low-Sodium (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7400",
+      "title": "Tomato Paste, 26% NTSS",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 44
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-7500",
+      "title": "Granulated Garlic & Black Pepper (Irradiated/Steam)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 471
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-8100",
+      "title": "Apple Juice 100%",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 45
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 472
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-8110",
+      "title": "100% Orange Juice",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 472
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-8500",
+      "title": "IDDSI Level 2 Mildly Thick Water",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 45
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 472
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-8510",
+      "title": "Pre-Thickened Water IDDSI Level 3 (Tier 2)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 472
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-9100",
+      "title": "Baking Powder, Aluminum-Free",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 46
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 473
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-9110",
+      "title": "Granulated Cane Sugar",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 473
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-9200",
+      "title": "Cornstarch Native",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 473
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-9300",
+      "title": "Xanthan Gum (Dysphagia Grade)",
+      "kind": "Numbering example",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 46
+        },
+        {
+          "package": "WP-5",
+          "section": "5.1",
+          "line": 473
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KFS-9999",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 33
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-010",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 653
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-030",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 653
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-110",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 65
+        },
+        {
+          "package": "WP-3",
+          "section": "3.1",
+          "line": 212
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 490
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 655
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1288
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-180",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-320",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 656
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-330",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 656
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-340",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 656
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-410",
+      "title": "",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.1",
+          "line": 19
+        },
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 61
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 280
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1246
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1292
+        }
+      ],
+      "stack1Title": "Qualification of dedicated-oil fryer and service path",
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-420",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 61
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 494
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-430",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-440",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-450",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-501",
+      "title": "",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 62
+        },
+        {
+          "package": "WP-2",
+          "section": "2.1",
+          "line": 101
+        },
+        {
+          "package": "WP-3",
+          "section": "3.1",
+          "line": 206
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 340
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 400
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 492
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 544
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 598
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 658
+        },
+        {
+          "package": "WP-6",
+          "section": "6.3",
+          "line": 700
+        },
+        {
+          "package": "WP-7",
+          "section": "7.1",
+          "line": 806
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 870
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1246
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1284
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-510",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 62
+        },
+        {
+          "package": "WP-2",
+          "section": "2.1",
+          "line": 114
+        },
+        {
+          "package": "WP-3",
+          "section": "3.1",
+          "line": 212
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 272
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 546
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 601
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 658
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-520",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 658
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-610",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-620",
+      "title": "",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 63
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 327
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        },
+        {
+          "package": "WP-7",
+          "section": "7.1",
+          "line": 806
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 1009
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1246
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1294
+        }
+      ],
+      "stack1Title": "Qualification of apple preparation and IDDSI Level 4 service",
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-625",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-630",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 63
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KKQ-720",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 660
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-010",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 57
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 653
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-020",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 57
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 653
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-030",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 653
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-040",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 653
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-110",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 58
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 982
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1295
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-120",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 58
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 996
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-130",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-140",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 58
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-150",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-160",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-170",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-180",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 654
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-210",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 59
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 655
+        }
+      ],
+      "stack1Title": "Milk-allergen changeover of a shared mixer",
+      "inStack2": false
+    },
+    {
+      "id": "KPS-220",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 655
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-230",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 59
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 655
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-240",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 655
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-250",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 59
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 655
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-260",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 655
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-310",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 60
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 656
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-320",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 60
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 656
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-330",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 60
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 326
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 656
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-340",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 656
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-350",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 656
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-410",
+      "title": "",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.1",
+          "line": 19
+        },
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 61
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 251
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 325
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1246
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": "Deep-frying straight-cut fries with dedicated oil",
+      "inStack2": false
+    },
+    {
+      "id": "KPS-420",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 61
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 517
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-430",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-440",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-450",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 657
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-501",
+      "title": "",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 62
+        },
+        {
+          "package": "WP-2",
+          "section": "2.1",
+          "line": 101
+        },
+        {
+          "package": "WP-2",
+          "section": "2.4",
+          "line": 167
+        },
+        {
+          "package": "WP-3",
+          "section": "3.1",
+          "line": 195
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 251
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 340
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 400
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 536
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 658
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 692
+        },
+        {
+          "package": "WP-6",
+          "section": "6.3",
+          "line": 700
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        },
+        {
+          "package": "WP-7",
+          "section": "7.1",
+          "line": 809
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 936
+        },
+        {
+          "package": "WP-8",
+          "section": "8.2",
+          "line": 1230
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1246
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-510",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 62
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 658
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-520",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 658
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-530",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 658
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-610",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-620",
+      "title": "",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 63
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 327
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 400
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 1008
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1246
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1280
+        }
+      ],
+      "stack1Title": "Controlled purée to IDDSI Level 4 and point-of-service acceptance",
+      "inStack2": false
+    },
+    {
+      "id": "KPS-625",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-630",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 63
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 755
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1294
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-640",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-650",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-660",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 659
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-710",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 64
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 660
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KPS-720",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 64
+        },
+        {
+          "package": "WP-6",
+          "section": "6.1",
+          "line": 660
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KRS-001",
+      "title": "Worked recipe graph",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 935
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1258
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-110",
+      "title": "Drained Weight & Fill-of-Container Determination (21 CFR 155.3 / USDA AMS)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 66
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 322
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 536
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1289
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-120",
+      "title": "Flour Granulation, Falling Number & Farinograph Rheology (AACCI 56-81.04 / 54-21.02)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 323
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1288
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-130",
+      "title": "Poultry Portion Weight, Trim, Bone & Cartilage Defect AQL Inspection (USDA IMPS/AMS)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 324
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 869
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1290
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-140",
+      "title": "Frying Oil Total Polar Materials (TPM), Free Fatty Acids (FFA) & Smoke Point (AOCS)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 66
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 325
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1291
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-150",
+      "title": "Brix Soluble Solids, Titratable Acidity & pH Calibration (AOAC 932.12 / 981.12)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 326
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 536
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-160",
+      "title": "IDDSI Level 4 Dysphagia Texture Battery (Fork Drip, Spoon Tilt, Fork Pressure, Syneresis)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 66
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 327
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1294
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-210",
+      "title": "Proximate Analysis: Moisture, Kjeldahl/Dumas Protein ($N \\times 5.7$ or $6.25$), Ash (AACCI/AOAC)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 67
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 328
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 869
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-220",
+      "title": "Retained Water & Added Marinade/Solution Percentage Verification (9 CFR 381.66/381.169)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 67
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 329
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 869
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-230",
+      "title": "Deterministic Atwater Caloric Reconciliation & Clinical Micronutrient Audit (Na, K, P, Ca, Fe)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 67
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 330
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 519
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 551
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 605
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 869
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-310",
+      "title": "Pathogen Detection: Salmonella spp., STEC (O157/Big 6), Campylobacter, Listeria (FDA BAM / FSIS MLG)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 68
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 331
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-5",
+          "section": "5.4",
+          "line": 590
+        },
+        {
+          "package": "WP-7",
+          "section": "7.2",
+          "line": 869
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-320",
+      "title": "Mycotoxin Quantification: DON, Ochratoxin A, Aflatoxins by LC-MS/MS (AOAC)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 68
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 332
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 498
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-330",
+      "title": "Howard Mold Count & Commercial Sterility Incubation (AOAC 965.41 / 21 CFR 113)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 68
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 333
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 536
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-410",
+      "title": "Trace Heavy Metals (Pb, Cd, As, Hg) by ICP-MS (FDA EAM 4.7)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 69
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 334
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 498
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 536
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-420",
+      "title": "Lipid Peroxide Value (AOCS Cd 8b-90) & Acrylamide by LC-MS/MS",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 69
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 335
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-430",
+      "title": "Can Lining BPA-NI / Non-Intentional Coating Migration Screening",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 69
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 336
+        },
+        {
+          "package": "WP-5",
+          "section": "5.3",
+          "line": 536
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-700",
+      "title": "Peanut Protein Quantification by Validated ELISA (Full Draft Below)",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 70
+        },
+        {
+          "package": "WP-2",
+          "section": "2.1",
+          "line": 100
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 251
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 337
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 352
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-6",
+          "section": "6.3",
+          "line": 715
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1259
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": "Quantitative peanut protein by sandwich ELISA",
+      "inStack2": false
+    },
+    {
+      "id": "KTM-701",
+      "title": "Multi-Allergen Confirmatory Proteomics by LC-MS/MS (Full Draft Below)",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 70
+        },
+        {
+          "package": "WP-2",
+          "section": "2.1",
+          "line": 100
+        },
+        {
+          "package": "WP-2",
+          "section": "2.3",
+          "line": 150
+        },
+        {
+          "package": "WP-2",
+          "section": "2.4",
+          "line": 177
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 251
+        },
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 289
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 338
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 356
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 684
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1259
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-702",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 289
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-703",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 290
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-704",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 292
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-705",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 301
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-706",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 302
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-707",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 303
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-708",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 304
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-709",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 305
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-710",
+      "title": "Equipment Surface Swab & Final CIP Rinse-Water Allergen Verification (Full Draft Below)",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 70
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 251
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 340
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 396
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 668
+        },
+        {
+          "package": "WP-6",
+          "section": "6.3",
+          "line": 719
+        },
+        {
+          "package": "WP-6",
+          "section": "6.4",
+          "line": 739
+        },
+        {
+          "package": "WP-7",
+          "section": "7.1",
+          "line": 812
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-714",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 311
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-715",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 306
+        },
+        {
+          "package": "WP-6",
+          "section": "6.2",
+          "line": 686
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-716",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 307
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-717",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 308
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-718",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 309
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-719",
+      "title": "",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 310
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-720",
+      "title": "Heterogeneous Particulate & Lot Composite Sampling Plan (Full Draft Below)",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 70
+        },
+        {
+          "package": "WP-2",
+          "section": "2.2",
+          "line": 134
+        },
+        {
+          "package": "WP-3",
+          "section": "3.2",
+          "line": 251
+        },
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 292
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 342
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 356
+        },
+        {
+          "package": "WP-5",
+          "section": "5.2",
+          "line": 482
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1276
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-725",
+      "title": "Alpha-Gal Mammalian DNA/Epitope & Pea Protein Watchlist Assay",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-3",
+          "section": "3.3",
+          "line": 312
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 343
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-730",
+      "title": "Analytical Kit Method Bridging & ISO/IEC 17025 Inter-Lab Ring Trial (Full Draft Below)",
+      "kind": "Specification draft",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 70
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 344
+        },
+        {
+          "package": "WP-4",
+          "section": "4.2",
+          "line": 356
+        },
+        {
+          "package": "WP-8",
+          "section": "8.1",
+          "line": 1212
+        },
+        {
+          "package": "WP-8",
+          "section": "8.3",
+          "line": 1246
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1279
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-810",
+      "title": "Left-Censored Analytical Dataset Estimation (MLE/Tobit, ROS, Kaplan-Meier)",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 71
+        },
+        {
+          "package": "WP-2",
+          "section": "2.1",
+          "line": 105
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 345
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1278
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    },
+    {
+      "id": "KTM-820",
+      "title": "MMPDS-Aligned Tolerance Limit Computation & CUSUM Drift Surveillance",
+      "kind": "Compendium reference",
+      "locations": [
+        {
+          "package": "WP-1",
+          "section": "1.2",
+          "line": 71
+        },
+        {
+          "package": "WP-2",
+          "section": "2.1",
+          "line": 105
+        },
+        {
+          "package": "WP-4",
+          "section": "4.1",
+          "line": 346
+        },
+        {
+          "package": "MATRIX",
+          "section": "matrix",
+          "line": 1278
+        }
+      ],
+      "stack1Title": null,
+      "inStack2": false
+    }
+  ]
+}

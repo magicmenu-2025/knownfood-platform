@@ -234,3 +234,10 @@ test("food landing reports live index counts and links recall evidence", async (
   await page.getByLabel("Pack string decoder").fill("4/5 LB");
   await expect(page.locator("li").filter({ hasText: "Total in case" })).toContainText("20 lb");
 });
+
+test("GS1 Digital Link preserves leading zeros and resolves to the product page", async ({ request }) => {
+  const result = await request.get("/01/" + gtin, { maxRedirects: 0 });
+  expect(result.status()).toBe(307);
+  expect(result.headers().location).toBe("/product/" + slug);
+  expect((await request.get("/01/123")).status()).toBe(404);
+});

@@ -3,17 +3,18 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Play } from "lucide-react";
 const endpoints = {
   food: { label: "Food search", local: "/api/catalog/search", parameter: "q", placeholder: "tomato" },
-  recipes: { label: "Recipe catalog", url: "https://api.librekitchen.org/v1/dags", local: "/api/platform/v1/dags", parameter: "q", placeholder: "chicken" },
-  diets: { label: "Diet protocols", url: "https://api.librekitchen.org/v1/diets", local: "/api/platform/v1/diets", parameter: "", placeholder: "" },
+  recipes: { label: "Recipe catalog", local: "/api/catalog/recipes", parameter: "q", placeholder: "chicken" },
+  diets: { label: "Diet protocols", local: "/api/platform/v1/diets", parameter: "", placeholder: "" },
 };
 type Endpoint = keyof typeof endpoints;
-export function ApiExplorer({ foodOrigin, recipeOrigin = "https://api.librekitchen.org" }: { foodOrigin: string; recipeOrigin?: string }) {
+export function ApiExplorer({ apiOrigin }: { apiOrigin: string }) {
   const [endpoint, setEndpoint] = useState<Endpoint>("food"), [query, setQuery] = useState("tomato"), [result, setResult] = useState(""), [status, setStatus] = useState(""), [busy, setBusy] = useState(false), [copied, setCopied] = useState(false);
   const controller = useRef<AbortController | null>(null);
   useEffect(() => () => { controller.current?.abort(); controller.current = null; }, []);
-  const selected = { ...endpoints[endpoint], url: endpoint === "food" ? foodOrigin.replace(/\/$/, "") + "/v1/search" : recipeOrigin.replace(/\/$/, "") + (endpoint === "recipes" ? "/v1/dags" : "/v1/diets") };
+  const selected = endpoints[endpoint];
+  const publicPath = { food: "/v1/search", recipes: "/v1/recipes", diets: "/v1/diets" }[endpoint];
   const params = selected.parameter && query ? "?" + new URLSearchParams({ [selected.parameter]: query }) : "";
-  const example = `curl --request GET '${selected.url}${params}'`;
+  const example = `curl --request GET '${apiOrigin}${publicPath}${params}'`;
   async function run() {
     controller.current?.abort();
     const next = new AbortController(); controller.current = next;

@@ -662,7 +662,7 @@
   }
 }
 
-/* The shared LibreKitchen stylesheet has form and layout defaults. Keep those
+/* The shared kitchen stylesheet has form and layout defaults. Keep those
    defaults from changing the original product-sheet and catalog controls. */
 .knownfood-surface {
   font-family: var(--sans);

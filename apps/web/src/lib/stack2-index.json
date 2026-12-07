@@ -3,7 +3,7 @@
     "id": "KSP-0001",
     "title": "Specification System and Document Control",
     "family": "Standard Practice",
-    "summary": "Defines the Knowing Food Foundation (KFF) document types, their identifiers, revision and change control, status lifecycle, required content, requirement language and precedence. Every other KFF document obeys this one.",
+    "summary": "Defines the Knowing Food (KFF) document types, their identifiers, revision and change control, status lifecycle, required content, requirement language and precedence. Every other KFF document obeys this one.",
     "sections": [
       {
         "id": "section-1",
@@ -58,7 +58,7 @@
     "uri": "kf:spec:ksp-0001",
     "source": "src/KSP/KSP-0001.md",
     "sourceHash": "80c58d921fb86720c086580010e0f29b0ebdee26b605a957859a64578cccce36",
-    "textHash": "a1acff8a4146bc37b9fa9aa4ac0ce9ac5b2d9499b2dce9b438f3edb0339962b8"
+    "textHash": "6aac3c9e78f840cdfdaab946a8a374d4f32b2d7292e1ac382b7692901b9ed2cd"
   },
   {
     "id": "KSP-0002",
@@ -345,7 +345,7 @@
     "uri": "kf:spec:ksp-0006",
     "source": "src/KSP/KSP-0006.md",
     "sourceHash": "486dc4bfa9da3383f5863b18d58a5f686357db3ac1e43312d334da65610ed2a5",
-    "textHash": "c66e2ee43677d0204ba6ea424766936905e7d59866e949809e707b656a8ef8fe"
+    "textHash": "b1471c21630ebac53fec726a96632aa3e06a86488b797445a46ce4030f7cecb0"
   },
   {
     "id": "KAS-0000",
@@ -1293,7 +1293,7 @@
     "uri": "kf:spec:kfs-1101",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "435e53482f66fc0fee7602abecd2756df73c78ded60fae37284838ab1b9f5603"
+    "textHash": "f1f02aac2dafac4c59538a2ecc8d1ee4c3451064e607d98fd98ac7e45a3d9767"
   },
   {
     "id": "KFS-1201",
@@ -1348,7 +1348,7 @@
     "uri": "kf:spec:kfs-1201",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "d5879d6eb39afff141a3f7ae9cbdcfee31849f5b2e576dad2ae217c9e2ccdc19"
+    "textHash": "23cdb1b2f3343eb36c7037d28aa188f2de1efaa6f12fe4ef61fa31b69486fc3b"
   },
   {
     "id": "KFS-1301",
@@ -1403,7 +1403,7 @@
     "uri": "kf:spec:kfs-1301",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "6982c3d2cf137d9a14785ddff894db0278ab71c8f56f17f56f776723986b835a"
+    "textHash": "94d389c447f92b176a387d2c29eaa9986e0bf960ba831ddf84001a779a5da2d0"
   },
   {
     "id": "KFS-2101",
@@ -1461,7 +1461,7 @@
     "uri": "kf:spec:kfs-2101",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "e668999f57e5fab5c584c809a6784f6211bbbc4ffb66a2a0bf855cb6aca0a2d4"
+    "textHash": "fbabacf34e8592faf40781421e4d057d0a30b8c4d2ef67e1c79427838724fb1d"
   },
   {
     "id": "KFS-2201",
@@ -1516,7 +1516,7 @@
     "uri": "kf:spec:kfs-2201",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "ce3f5db9d041215d59eb02e039178e696404a65a22de6a0f8a779dfc06cb5b0b"
+    "textHash": "10da26f0271b915c87e61a06cc903875466b53b515560fe8585dbc95796d9b70"
   },
   {
     "id": "KFS-3101",
@@ -1575,7 +1575,7 @@
     "uri": "kf:spec:kfs-3101",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "e651dcb6d096fef1f3155998694641e4730c9562cdeacba62291f4428a4cdd2e"
+    "textHash": "a6a7ad323dbed533d8fdf0023f5ee879b24b528d3943d7152d8edce0b521b139"
   },
   {
     "id": "KFS-3201",
@@ -1633,7 +1633,7 @@
     "uri": "kf:spec:kfs-3201",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "8a3ca0b80d394ba9766d53fdc68b74ef027814bd132099c1a5ed8f6addafc008"
+    "textHash": "2b7a44dd8b151a6908a7d52febb62496aa219d943cce01d4ecf61d7c22f46647"
   },
   {
     "id": "KFS-4101",
@@ -1688,7 +1688,7 @@
     "uri": "kf:spec:kfs-4101",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "6922c5d61967dd06be86736809ba025ebf41a7b672c3851b15924a7729bded3c"
+    "textHash": "b485e35a1d0814dc8d2f3affcf43c5f94dc8b62914edc4caa3efa31849652ea6"
   },
   {
     "id": "KFS-4201",
@@ -1743,7 +1743,7 @@
     "uri": "kf:spec:kfs-4201",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "61846bc05ae267fde9ce3d95b7717c39ce85a89b7c3e00bb7e8b1e20b3aa128d"
+    "textHash": "925c156e235712046e9f08d21126eb150288597e40f382e1c249f6e7ac64841f"
   },
   {
     "id": "KFS-5101",
@@ -1800,7 +1800,7 @@
     "uri": "kf:spec:kfs-5101",
     "source": "KFS/foods.yaml",
     "sourceHash": "0ba3f40c797241d4585a856d4f8e1d8d4c3f8d9f9fae42e09c83065f0287f89e",
-    "textHash": "d5df76558eb096e8187cd3c080c2c4a6e9d5d0d088348daf835dfb5708acbb28"
+    "textHash": "3c44c3c9bb93ebc14eb4568b420c86b52b50b0bc56983b5599ca898d1be61b05"
   },
   {
     "id": "KPS-1101",
@@ -1869,7 +1869,7 @@
     "uri": "kf:spec:kps-1101",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "942d7bc746052845432317cfd1046bba88ce42f2bd30f7046e2438645bd9a93f"
+    "textHash": "6b064b3100afab138d0674aadb2f55fe5619df9b6182e29e501285878960fca2"
   },
   {
     "id": "KPS-1201",
@@ -1937,7 +1937,7 @@
     "uri": "kf:spec:kps-1201",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "af89bb2984db8fd75b36a8bfebf94272c131bea9427e334132382f31a8e6fa5a"
+    "textHash": "122c1c34ac8a2883f30dc302f39537558719d6fb7e61e93d0824cd39a6bd0491"
   },
   {
     "id": "KPS-2101",
@@ -2003,7 +2003,7 @@
     "uri": "kf:spec:kps-2101",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "a434074763f83cc3c119096344e02eafe4c81c3648b3b0296eea02f128fdfac2"
+    "textHash": "71a31dd1562dc80407cc7524dbb3e4b19d6f55d40c951fd02f69e54b1d24bc76"
   },
   {
     "id": "KPS-3101",
@@ -2072,7 +2072,7 @@
     "uri": "kf:spec:kps-3101",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "15471cb6f60e21e1efffd2f868a5f783eccbce769659df6f6ed910de4e6cc4ec"
+    "textHash": "79d67ca6ae20b06ae39b275556cb0f35bb23f9715831f9d69d8c5f0d6cfb1a9c"
   },
   {
     "id": "KPS-4101",
@@ -2143,7 +2143,7 @@
     "uri": "kf:spec:kps-4101",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "cde27a03872600a29f5b7f56db57eeac6a7bb1084775004510d2071b8b2fd972"
+    "textHash": "611926fd3d40e7cef51d21d2426f4aaab9e1934dca6080893e1568ae7fa58b4b"
   },
   {
     "id": "KPS-5101",
@@ -2211,7 +2211,7 @@
     "uri": "kf:spec:kps-5101",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "f6596ab3257078ea56c21a2b0c6dba754a324bc06ec0f4fed90408c8a5fe7dd4"
+    "textHash": "fe4e39cca0f0a3c6ae46616c6c089454bde1cbd5afc348cf47b53ed92fd9a99b"
   },
   {
     "id": "KPS-5201",
@@ -2279,7 +2279,7 @@
     "uri": "kf:spec:kps-5201",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "828c38cc7e64faf9abb1c8193ba02b88cd0cce7d5b62335df6d3d7184bfe7ec3"
+    "textHash": "49f0ea9c5b3da6e3f7934c8d54f20f4ae1f0907065829b1f32617d2d5c894128"
   },
   {
     "id": "KPS-5202",
@@ -2347,7 +2347,7 @@
     "uri": "kf:spec:kps-5202",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "27bbc0fc38dec7822e040910cbd83c63e205300b688c027185cc718babd7d362"
+    "textHash": "44051f2d0035459075aecd0ff3eb24628d093506ea088f15617fd887dfa9339b"
   },
   {
     "id": "KPS-5301",
@@ -2415,7 +2415,7 @@
     "uri": "kf:spec:kps-5301",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "1feabc16329e143a650906273e32d5fc72d0e0b107ffccb0d7342a4325219073"
+    "textHash": "ea3a24e410aeb94beeb5ad3752ef227b7d689e94e2772daa81634b457342a1df"
   },
   {
     "id": "KPS-6204",
@@ -2485,7 +2485,7 @@
     "uri": "kf:spec:kps-6204",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "a573cbc314e9d019728071a18b2098ffc8c627659602682f5aaa7d9fad2b0bc0"
+    "textHash": "a9739e0296f787a232b7f5c1f3ba556e0a35c7bc9c544877e87c4546a541cdd6"
   },
   {
     "id": "KPS-6205",
@@ -2554,7 +2554,7 @@
     "uri": "kf:spec:kps-6205",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "ccab46cb0d1a2d02957a053ede9128642c6f08c8028c20d5aac130953752b390"
+    "textHash": "bc5ac0e3fc0acfe89ff7970f5dc18f778332018633714f58c8631db9c4509a97"
   },
   {
     "id": "KPS-6301",
@@ -2622,7 +2622,7 @@
     "uri": "kf:spec:kps-6301",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "b5f4a25f29d236061e7f370a0edf764a45e8e4b0db241f7bf666364b02029848"
+    "textHash": "0be8c0d156df2586466e9bcb3783bd59bcda2caa4f1a9e363b443fc7062aedab"
   },
   {
     "id": "KPS-7101",
@@ -2691,7 +2691,7 @@
     "uri": "kf:spec:kps-7101",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "1698eb1e9a488f19492c292d2968c25b95f64504c56b80e595f0480387a3841d"
+    "textHash": "7fb9725304f49e318d65967f60a77ce8bffd5b03a40763b86103eb538ad606f2"
   },
   {
     "id": "KPS-8101",
@@ -2760,7 +2760,7 @@
     "uri": "kf:spec:kps-8101",
     "source": "KPS/processes.yaml",
     "sourceHash": "9d7989739aba3fd54f38813d29d9f99ef53466b0f395acaaf2779214e3dac5c4",
-    "textHash": "0be5b7f70c7032ddd5757c4568f57cf3e9407e05836daff3888b4a146864bbb7"
+    "textHash": "cfcfd889a6d9101516be7588c393133110d483de7581c30963ae2526fb1e37b3"
   },
   {
     "id": "KTM-0001",
@@ -4369,7 +4369,7 @@
     "uri": "kf:spec:kkq-0001",
     "source": "KKQ/qualifications.yaml",
     "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
-    "textHash": "7a3333a1592a0a1a2f87227faa02163c0f1f31789ec1029614ed7d20da6b1d71"
+    "textHash": "9f2d1b88332f17e40a34c046ccceb314dfaba1135ad0c6c6cb47b821a278af4f"
   },
   {
     "id": "KKQ-4101",
@@ -4438,7 +4438,7 @@
     "uri": "kf:spec:kkq-4101",
     "source": "KKQ/qualifications.yaml",
     "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
-    "textHash": "eebddf7f21122d23f9edebe982b727b51d601c7b9a4dc6928b4c6b4155e5179e"
+    "textHash": "e11b6709cff857d30ea92b8fe336db5effa3527150f32f5c2f1f79303ec44bca"
   },
   {
     "id": "KKQ-6204",
@@ -4504,7 +4504,7 @@
     "uri": "kf:spec:kkq-6204",
     "source": "KKQ/qualifications.yaml",
     "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
-    "textHash": "fde3e492b8946cbd19702ffff1d409364d089862f69e87e823ab247a1f19416c"
+    "textHash": "4f4afcf7773a20e04e9014bdcedfbd491f2185d1144f023da8f789238fe17939"
   },
   {
     "id": "KKQ-7101",
@@ -4571,7 +4571,7 @@
     "uri": "kf:spec:kkq-7101",
     "source": "KKQ/qualifications.yaml",
     "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
-    "textHash": "275df7436fcae3e1ca74a50a91ec1930bb7aee8fcf1c346388e3c8aa611391aa"
+    "textHash": "cee9b5b714ab73eca1023f02454b6880f4197cf562d4068f1db7ac1e7a65a5cb"
   },
   {
     "id": "KKQ-8101",
@@ -4638,7 +4638,7 @@
     "uri": "kf:spec:kkq-8101",
     "source": "KKQ/qualifications.yaml",
     "sourceHash": "9b4c5b8b33304ebd7634992b10467004d88d041cbad71238552a9e6b7735ab80",
-    "textHash": "fb7e71cd18b87c83600e3e05c2a629155bb63b85e1e036a8fd9f8b1333219f7e"
+    "textHash": "49a4bdd23c75cebd378f5bd18aeaadf32e7fa53f635b48f91626d5a287ea4502"
   },
   {
     "id": "KHB-0001",

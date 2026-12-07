@@ -92,8 +92,8 @@ run "offer_origin_is_independent" {
   assert {
     condition = (
       one(aws_lambda_function.web.environment).variables.KNOWNFOOD_OFFERS_API_URL == var.knownfood_offers_api_url &&
-      one(aws_lambda_function.web.environment).variables.KNOWNFOOD_API_URL == "https://${var.api_domain}" &&
-      one(aws_lambda_function.web.environment).variables.LIBREKITCHEN_API_URL == "https://api.librekitchen.org" &&
+      one(aws_lambda_function.web.environment).variables.FOOD_API_UPSTREAM_URL == "https://${var.api_domain}" &&
+      !contains(keys(one(aws_lambda_function.web.environment).variables), "KITCHEN_API_UPSTREAM_URL") &&
       length(aws_iam_role_policy.reservation_partners) == 0
     )
     error_message = "Configuring supplier offers must leave product and recipe origins and partner permissions independent."

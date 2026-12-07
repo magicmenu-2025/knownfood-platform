@@ -32,7 +32,7 @@ beforeEach(() => {
   aws.destroy.mockReset();
   vi.stubEnv("RESERVATION_PARTNERS_SECRET_ARN", undefined);
   vi.stubEnv("RESERVATION_PARTNERS_JSON", undefined);
-  vi.stubEnv("SITE_URL", "https://knownfood.org");
+  vi.stubEnv("SITE_URL", "https://knowing.food");
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -200,9 +200,9 @@ it("verifies card tickets asynchronously and stops accepting the prior key after
   expect(await ticketKey(rotated, reservation)).toBe("test-only-rotated-key");
 });
 
-const handoffRequest = () => new NextRequest("https://knownfood.org/api/platform/v1/reservations/persona-handoff", {
+const handoffRequest = () => new NextRequest("https://knowing.food/api/platform/v1/reservations/persona-handoff", {
   method: "POST",
-  headers: { "Content-Type": "application/json", Origin: "https://knownfood.org" },
+  headers: { "Content-Type": "application/json", Origin: "https://knowing.food" },
   body: JSON.stringify({ twin_id: twin, dag_revision_id: revision, token: "test-only-scoped-token" }),
 });
 const handoffContext = () => ({ params: Promise.resolve({ path: ["reservations", "persona-handoff"] }) });

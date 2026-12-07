@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  backend,
+  kitchenUrl,
   environment,
   cardTicket,
   partner,
@@ -78,7 +78,7 @@ async function proxy(
     );
   }
   const offer = route === "offers/search";
-  let base = backend();
+  let upstream = kitchenUrl(route);
   if (offer) {
     // The product API exposes modeled prices, not supplier offers. Only an
     // explicitly connected offer service may answer this request.
@@ -97,7 +97,7 @@ async function proxy(
         /[?#\s]/.test(configured)
       )
         throw new Error("Invalid supplier-offer service URL");
-      base = url.href.replace(/\/$/, "").replace(/\/v1$/, "");
+      upstream = url.href.replace(/\/$/, "").replace(/\/v1$/, "") + "/v1/" + route;
     } catch {
       return offersUnavailable(
         "SUPPLIER_OFFERS_CONFIGURATION_INVALID",
@@ -106,7 +106,7 @@ async function proxy(
     }
   }
   try {
-    const r = await fetch(base + "/v1/" + route + req.nextUrl.search, {
+    const r = await fetch(upstream + req.nextUrl.search, {
       method: req.method,
       headers: {
         ...(post ? { "Content-Type": "application/json" } : {}),
@@ -115,7 +115,7 @@ async function proxy(
       body: raw,
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(!post && path[0] === "dags" ? 3500 : 20000),
     });
     if (offer && (r.status === 404 || r.status >= 500))
       return offersUnavailable();

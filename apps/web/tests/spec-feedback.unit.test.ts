@@ -19,7 +19,7 @@ const payload = {
 };
 const submit = (body: object) =>
   POST(
-    new Request("https://knowingfood.org/api/spec-feedback", {
+    new Request("https://knowing.food/api/spec-feedback", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),

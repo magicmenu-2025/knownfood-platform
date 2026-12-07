@@ -31,7 +31,7 @@ import {
 import { request, type Session } from "@/lib/api-client";
 import { FoundationEmblem, DivisionIcon } from "./brand-icons";
 import { LIBRARIES } from "./libraries";
-import { SITE_NAME, OWNER_NAME, SITE_TAGLINE, STATUS_LINE } from "@/lib/site";
+import { SITE_NAME, SITE_TAGLINE, STATUS_LINE } from "@/lib/site";
 
 const Context = createContext<Session>({ demo: false, apiKey: "" });
 export const useSession = () => useContext(Context);
@@ -193,7 +193,7 @@ export function Shell({
               </div>
               <div className="flex flex-col gap-3"><p className="eyebrow">Kitchen tools</p>
                 <Link href="/diets">Diet protocols</Link><Link href="/ops/twins/kitchen">Kitchen operations</Link>
-                <Link href="/reserve/kitchen">Reservations</Link><a href="https://spec.librekitchen.org">Interchange contracts <ArrowUpRight size={12} className="inline" /></a>
+                <Link href="/reserve/kitchen">Reservations</Link><Link href="/specs">Interchange contracts <ArrowUpRight size={12} className="inline" /></Link>
               </div>
               <div className="flex flex-col gap-3"><p className="eyebrow">Status</p>
                 <p className="t-small text-bandmute">{STATUS_LINE}</p>
@@ -201,7 +201,7 @@ export function Shell({
               </div>
             </div>
             <div className="t-mono mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-bandline pt-6 text-bandmute">
-              <span className="flex items-center gap-3"><FoundationEmblem size={28} />© {new Date().getFullYear()} {OWNER_NAME}</span>
+              <span className="flex items-center gap-3"><FoundationEmblem size={28} />{SITE_NAME}</span>
               <span>{SITE_NAME} — {SITE_TAGLINE}</span>
               <span>Data and software retain their respective licenses.</span>
             </div>
@@ -214,7 +214,7 @@ export function Shell({
           >
             {demo ? (
               <p>
-                This workspace replays seeded LibreKitchen records. Forks,
+                This workspace replays separately licensed demonstration records. Forks,
                 ratings and reservation cards are saved in this browser tab.
               </p>
             ) : (
@@ -229,11 +229,11 @@ export function Shell({
               >
                 <p>
                   Public recipes and protocols are open to everyone. Enter your
-                  workspace key for private kitchen operations and
+                  Knowing Food API key for authorized kitchen operations and
                   contributions.
                 </p>
                 <label>
-                  Workspace API key
+                  Knowing Food API key
                   <input
                     type="password"
                     autoComplete="off"

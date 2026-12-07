@@ -7,12 +7,12 @@ export default function Home() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: SITE_NAME,
+    "@id": SITE_ORIGIN + "/#website", name: SITE_NAME,
     url: SITE_ORIGIN + "/",
     description: SITE_DESCRIPTION,
   };
   const organization = {
-    "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: SITE_ORIGIN,
+    "@context": "https://schema.org", "@type": "Organization", "@id": SITE_ORIGIN + "/#organization", name: SITE_NAME, url: SITE_ORIGIN,
     parentOrganization: { "@type": "Organization", name: OWNER_NAME, url: OWNER_URL },
   };
   return (

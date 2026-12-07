@@ -30,7 +30,7 @@ vi.mock("ws", async () => {
 const twin = "00000000-0000-4000-8000-000000000001";
 const context = () => ({ params: Promise.resolve({ twinId: twin }) });
 const request = (signal?: AbortSignal) =>
-  new Request("https://knownfood.org/api/telemetry/" + twin, {
+  new Request("https://knowing.food/api/telemetry/" + twin, {
     headers: { "x-api-key": "test-workspace-key" },
     signal,
   });
@@ -43,7 +43,7 @@ function expectReleased(socket: Socket) {
 beforeEach(() => {
   vi.useFakeTimers();
   state.sockets.length = 0;
-  vi.stubEnv("LIBREKITCHEN_WS_URL", "wss://runtime-kitchen.example");
+  vi.stubEnv("KITCHEN_WS_URL", "wss://runtime-kitchen.example");
 });
 afterEach(() => {
   for (const socket of state.sockets) {

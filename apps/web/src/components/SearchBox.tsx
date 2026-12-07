@@ -7,10 +7,12 @@ export function SearchBox({
   initial = "",
   channel = "",
   instant = false,
+  includeSpecs = false,
 }: {
   initial?: string;
   channel?: string;
   instant?: boolean;
+  includeSpecs?: boolean;
 }) {
   const [q, setQ] = useState(initial),
     [suggestions, setSuggestions] = useState<{
@@ -19,11 +21,12 @@ export function SearchBox({
       hits: Hit[];
     } | null>(null),
     [open, setOpen] = useState(false);
-  const hits = instant && suggestions?.query === q && suggestions.channel === channel
+  const [scope, setScope] = useState("products");
+  const hits = scope === "products" && instant && suggestions?.query === q && suggestions.channel === channel
     ? suggestions.hits
     : [];
   useEffect(() => {
-    if (!instant || !q.trim()) return;
+    if (scope !== "products" || !instant || !q.trim()) return;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
@@ -46,7 +49,7 @@ export function SearchBox({
       clearTimeout(timer);
       controller.abort();
     };
-  }, [q, channel, instant]);
+  }, [q, channel, instant, scope]);
   return (
     <div
       className="searchbox"
@@ -54,13 +57,17 @@ export function SearchBox({
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
     >
-      <form action="/search" className="searchline">
+      {includeSpecs && <label className="t-small">Search in{" "}
+        <select value={scope} onChange={event => setScope(event.target.value)}>
+          <option value="products">Food products</option><option value="specs">Specifications</option>
+        </select></label>}
+      <form action={scope === "specs" ? "/specs" : "/search"} className="searchline">
         <Search size={21} />
         <input
-          aria-label="Search food products"
+          aria-label={scope === "specs" ? "Search specifications" : "Search food products"}
           type="search"
           name="q"
-          placeholder="Search food products and descriptions…"
+          placeholder={scope === "specs" ? "Search a food, requirement or document ID…" : "Search food products and descriptions…"}
           value={q}
           onFocus={() => setOpen(true)}
           onChange={(e) => setQ(e.target.value)}

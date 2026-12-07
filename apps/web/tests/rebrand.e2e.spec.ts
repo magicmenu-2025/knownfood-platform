@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { STATUS_LINE, OWNERSHIP_LINE } from "../src/lib/site";
 
-const banned = /\bfoundation\b|non-?profit|tax[- ]exempt|deductib|501\(c\)|charit|\bdonat|independent board|mission grant/i;
+const banned = /\bfoundation\b|non-?profit|tax[- ]exempt|deductib|501\(c\)|charit|\bdonat|independent board|mission.grant/i;
 
 for (const path of ["/", "/food", "/kitchens", "/about", "/developers", "/contribute", "/transparency", "/brands", "/legal/data-rights", "/specs"]) {
   test(`current organizational language on ${path}`, async ({ page }) => {
@@ -11,11 +11,6 @@ for (const path of ["/", "/food", "/kitchens", "/about", "/developers", "/contri
       const copy = document.body.cloneNode(true) as HTMLElement;
       copy.querySelectorAll("script,style,template").forEach(node => node.remove());
       if (path === "/transparency") copy.querySelector("#organizational-status")?.remove();
-      if (path === "/about") {
-        for (const item of copy.querySelectorAll("details")) {
-          if (item.querySelector("summary")?.textContent === "Is Knowing Food a nonprofit?") item.remove();
-        }
-      }
       return path === "/specs"
         ? Array.from(copy.querySelectorAll(".site-header,.site-footer,.sp-hero"), node => node.textContent).join(" ")
         : copy.textContent || "";
@@ -30,7 +25,7 @@ test("ownership appears in the footer, status section and About FAQ", async ({ p
   await page.goto("/");
   await expect(page.locator("footer")).toContainText(STATUS_LINE);
   await page.goto("/transparency");
-  await expect(page.locator("#organizational-status")).toContainText(OWNERSHIP_LINE);
+  await expect(page.locator("#organizational-status")).toContainText(STATUS_LINE);
   await page.goto("/about");
   await expect(page.locator("details[open]")).toContainText(OWNERSHIP_LINE);
 });
@@ -40,8 +35,8 @@ test("home actions link to key access and the pilot across viewport sizes", asyn
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     const hero = page.locator("section").filter({ has: page.locator("h1") });
-    await expect(hero.getByRole("link", { name: "Get an API key" })).toHaveAttribute("href", "/developers#food-access");
-    await expect(hero.getByRole("link", { name: "Book a Founding Partner pilot" })).toHaveAttribute("href", "#founding-partner");
+    await expect(hero.getByRole("link", { name: "Get Commercial API Key" })).toHaveAttribute("href", "/developers");
+    await expect(hero.getByRole("link", { name: "Book a Founding Partner Pilot" })).toHaveAttribute("href", "#founding-partner");
     await expect(page.locator("#founding-partner")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }

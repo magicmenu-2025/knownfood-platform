@@ -117,7 +117,7 @@ export function Article({
             tier={r.trust_tier}
             onClick={() => setModal("trust")}
           />
-          <span className="badge">{d.license}</span>
+          <span className="badge">{d.license.includes("BY-SA") ? "Separate share-alike demo · " + d.license + " · excluded from commercial API rights" : d.license}</span>
           <RatingPopover dag={d} />
           <button className="badge" onClick={() => setModal("fork")}>
             <GitFork size={14} />

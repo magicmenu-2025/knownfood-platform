@@ -1,5 +1,5 @@
 import { stack2Records, stack2Url } from "@/lib/stack2";
-import { ApiError } from "@/lib/api";
+import { ApiError } from "@/lib/catalog-server";
 import { productUrl, shard, site, urlEntry, xml } from "@/lib/sitemap";
 
 const missing = () => new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });

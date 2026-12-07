@@ -5,12 +5,12 @@ import { WebSocketServer } from "ws";
 import { NextRequest } from "next/server";
 import { GET as stream } from "../src/app/api/telemetry/[twinId]/route";
 import { GET, POST } from "../src/app/api/platform/v1/[...path]/route";
-import { backend, websocketBase } from "../src/lib/server";
+import { backend, kitchenUrl, websocketBase } from "../src/lib/server";
 vi.mock("server-only", () => ({}));
 const twin = "00000000-0000-4000-8000-000000000001",
   reservation = "00000000-0000-4000-8000-000000000002",
   approvedRevision = "00000000-0000-4000-8000-000000000003",
-  site = "https://knownfood.org";
+  site = "https://knowing.food";
 const context = (path: string) => ({
   params: Promise.resolve({ path: path.split("/") }),
 });
@@ -26,8 +26,8 @@ const offerRequest = () =>
   });
 beforeEach(() => {
   vi.stubEnv("SITE_URL", site);
-  vi.stubEnv("LIBREKITCHEN_API_URL", undefined);
-  vi.stubEnv("LIBREKITCHEN_WS_URL", undefined);
+  vi.stubEnv("KITCHEN_API_UPSTREAM_URL", undefined);
+  vi.stubEnv("KITCHEN_WS_URL", undefined);
   vi.stubEnv("KNOWNFOOD_API_URL", undefined);
   vi.stubEnv("KNOWNFOOD_OFFERS_API_URL", undefined);
   vi.stubEnv("RESERVATION_PARTNERS_SECRET_ARN", undefined);
@@ -41,12 +41,12 @@ it.each([
   ["native", "/v1/telemetry/stream/" + twin],
   ["apigateway", "/?twin_id=" + twin],
 ])("authenticates the %s socket with the handshake header and forwards readings", async (transport, expectedPath) => {
-  vi.stubEnv("LIBREKITCHEN_WS_TRANSPORT", transport);
+  vi.stubEnv("KITCHEN_WS_TRANSPORT", transport);
   const server = new WebSocketServer({ port: 0, host: "127.0.0.1" });
   await once(server, "listening");
   try {
     vi.stubEnv(
-      "NEXT_PUBLIC_LIBREKITCHEN_WS_URL",
+      "KITCHEN_WS_FALLBACK_URL",
       "ws://127.0.0.1:" + (server.address() as AddressInfo).port,
     );
     let header, path;
@@ -100,7 +100,7 @@ it("scopes guest handoff credentials to the configured twin, dish and resulting 
   expect(upstream).not.toHaveBeenCalled();
   const result = await submit(approvedRevision);
   expect(upstream).toHaveBeenCalledWith(
-    expect.stringContaining("/v1/reservations/persona-handoff"),
+    expect.stringContaining("/v1/kitchens/reservations/persona-handoff"),
     expect.objectContaining({
       headers: expect.objectContaining({ "X-API-Key": "partner-key" }),
     }),
@@ -215,27 +215,27 @@ it("reports an unreachable offer service without exposing the connection error",
     detail: "Supplier-offer search is unavailable. No current supplier quotes could be retrieved.",
   });
 });
-it("uses runtime LibreKitchen service origins before build-time public fallbacks", () => {
-  vi.stubEnv("LIBREKITCHEN_API_URL", "https://runtime-libre.example/v1/");
-  vi.stubEnv("NEXT_PUBLIC_LIBREKITCHEN_API_URL", "https://build-libre.example");
-  vi.stubEnv("LIBREKITCHEN_WS_URL", "wss://runtime-socket.example/staging/");
-  vi.stubEnv("NEXT_PUBLIC_LIBREKITCHEN_WS_URL", "wss://build-socket.example");
+it("uses runtime kitchen service origins before build-time public fallbacks", () => {
+  vi.stubEnv("KITCHEN_API_UPSTREAM_URL", "https://runtime-libre.example/v1/");
+  vi.stubEnv("NEXT_PUBLIC_API_URL", "https://build-libre.example");
+  vi.stubEnv("KITCHEN_WS_URL", "wss://runtime-socket.example/staging/");
+  vi.stubEnv("KITCHEN_WS_FALLBACK_URL", "wss://build-socket.example");
   expect(backend()).toBe("https://runtime-libre.example");
   expect(websocketBase()).toBe("wss://runtime-socket.example/staging");
-  vi.stubEnv("LIBREKITCHEN_API_URL", undefined);
-  vi.stubEnv("LIBREKITCHEN_WS_URL", undefined);
+  vi.stubEnv("KITCHEN_API_UPSTREAM_URL", undefined);
+  vi.stubEnv("KITCHEN_WS_URL", undefined);
   expect(backend()).toBe("https://build-libre.example");
   expect(websocketBase()).toBe("wss://build-socket.example");
-  vi.stubEnv("NEXT_PUBLIC_LIBREKITCHEN_WS_URL", undefined);
+  vi.stubEnv("KITCHEN_WS_FALLBACK_URL", undefined);
   expect(websocketBase()).toBe("wss://build-libre.example");
 });
 it.each([
   "https://attacker.example",
-  "http://knownfood.org",
-  "https://knownfood.org:444",
-  "https://knownfood.org.attacker.example",
-  "https://knownfood.org/path",
-  "https://user@knownfood.org",
+  "http://knowing.food",
+  "https://knowing.food:444",
+  "https://knowing.food.attacker.example",
+  "https://knowing.food/path",
+  "https://user@knowing.food",
   "null",
   "not a URL",
   undefined,
@@ -301,4 +301,13 @@ it.each([
   );
   expect(result.status).toBe(status);
   expect(upstream).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
+});
+
+it("uses public gateway namespaces and preserves native routes for private upstreams", () => {
+  vi.stubEnv("NEXT_PUBLIC_API_URL", "https://public.example");
+  expect(kitchenUrl("dags?q=citrus")).toBe("https://public.example/v1/recipes?q=citrus");
+  expect(kitchenUrl("diets/check-conflicts")).toBe("https://public.example/v1/diets/check-conflicts");
+  expect(kitchenUrl("twins")).toBe("https://public.example/v1/kitchens/twins");
+  vi.stubEnv("KITCHEN_API_UPSTREAM_URL", "https://private.example/v1/");
+  expect(kitchenUrl("dags?q=citrus")).toBe("https://private.example/v1/dags?q=citrus");
 });

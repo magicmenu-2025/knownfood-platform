@@ -4,13 +4,13 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import { backend, demoMode } from "./server";
+import { kitchenUrl, demoMode } from "./server";
 import type { Dag, Page } from "../types/api";
 import { SITE_ORIGIN } from "./site";
 export const workspaceDemo = cache(demoMode);
 const read = cache(async (path: string) => {
-  const response = await fetch(backend() + "/v1/" + path, {
-    cache: "no-store",
+  const response = await fetch(kitchenUrl(path), {
+    next: { revalidate: 60 },
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw Error("Public record unavailable");

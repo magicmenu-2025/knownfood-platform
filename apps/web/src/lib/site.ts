@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 
 export const SITE_NAME = "Knowing Food";
-// SITE_URL is the existing server runtime setting supplied by the KnownFood deployment.
-export const SITE_ORIGIN = new URL(process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || "https://knowingfood.org").origin;
-export const SITE_TAGLINE = "A MagicMenu Company";
+// SITE_URL remains a server fallback for existing deployments.
+export const SITE_ORIGIN = new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://knowing.food").origin;
+export const API_ORIGIN = new URL(process.env.NEXT_PUBLIC_API_URL || "https://api.knowing.food").origin;
+export const MCP_URL = process.env.NEXT_PUBLIC_MCP_URL || "https://mcp.knowing.food";
+export const STREAM_URL = process.env.NEXT_PUBLIC_STREAM_URL || "wss://stream.knowing.food";
+export const SITE_TAGLINE = "A MagicMenu, Inc. Company";
 export const OWNER_NAME = "MagicMenu, Inc.";
 export const OWNER_URL = "https://magicmenu.ai";
 export const OWNERSHIP_LINE = `${SITE_NAME} is wholly owned by ${OWNER_NAME}`;
-export const STATUS_LINE = `${SITE_NAME} is a commercial business, wholly owned by ${OWNER_NAME} It is not a nonprofit.`;
-export const STATUS_CHANGED_ON = "2026-12-05";
-export const CONTACT_EMAIL: string = "";
+export const STATUS_LINE = `${SITE_NAME} is a commercial food-intelligence platform wholly owned by ${OWNER_NAME} It is not a nonprofit. © 2026 MagicMenu, Inc.`;
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@knowing.food";
 export const contactHref = (subject: string, email = CONTACT_EMAIL) =>
   email ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : "/contribute";
-export const SITE_DESCRIPTION = "A food data API that links retail and foodservice products to allergen evidence, nutrition, pack sizes, recalls and modeled prices, with the source of each record.";
+export const SITE_DESCRIPTION = "Commercial food intelligence from Knowing Food, a MagicMenu, Inc. company. Connect retail and foodservice product evidence, computable recipes, clinical diets and kitchen execution.";
 
 export function editorialMetadata(path: string, title: string, description: string): Metadata {
   return {

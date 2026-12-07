@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { PrepCard } from "@/components/reserve";
 export default async function Page({
   params,

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { catalog, request } from "@/lib/api-client";
+import { request } from "@/lib/api-client";
 import { Crumb, ErrorText, useResource, useSession } from "./shell";
 import { GraphCanvas, recipeNodes } from "./graph";
 import type { Changes, Dag, Graph, Page, Pull } from "@/types/api";
@@ -26,7 +26,9 @@ export function Reviews({ slug, queue }: { slug: string; queue: boolean }) {
           <Link href={"/dags/" + slug + "/pull-requests"}>PR queue</Link>
         </div>
       </header>
+      {(d.isLoading || (d.data && prs.isLoading)) && <p role="status">Loading recipe revisions…</p>}
       <ErrorText error={d.error || prs.error} />
+      {(d.error || prs.error) && <button onClick={() => void (d.error ? d.refetch() : prs.refetch())}>Retry comparison</button>}
       {prs.data?.items.length === 0 && (
         <p className="empty">No pull requests for this recipe.</p>
       )}
@@ -61,17 +63,20 @@ function Review({ pull, target }: { pull: Pull; target: Dag }) {
     client = useQueryClient();
   const catalogRows = useQuery({
     queryKey: ["review-sources", s.demo],
-    queryFn: () => catalog(s, new URLSearchParams()),
+    queryFn: ({ signal }) => request<Page<Dag>>(s, "dags?limit=100", undefined, signal),
+    select: page => page.items,
+    retry: false,
   });
   const [override, setOverride] = useState(""),
     [version, setVersion] = useState(""),
-    [forkId, setFork] = useState(""),
+    [sourceSlug, setSourceSlug] = useState<string>(),
+    [selectedSlug, setSelectedSlug] = useState(""),
     forks =
       catalogRows.data?.filter((d) => d.parent_dag_id === target.id) ?? [],
-    fork = forks.find((d) => d.id === forkId) ?? forks[0];
+    fork = forks[0];
   const old = useResource<Dag>(
-    `dags/${fork?.slug}?semver=${encodeURIComponent(override)}`,
-    !!fork && !!override,
+    `dags/${encodeURIComponent(selectedSlug)}?semver=${encodeURIComponent(override)}`,
+    !!selectedSlug && !!override,
   );
   const source = [old.data, ...(catalogRows.data ?? [])].find(
     (d) => d?.revision.id === pull.source_revision_id,
@@ -161,41 +166,28 @@ function Review({ pull, target }: { pull: Pull; target: Dag }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            setOverride(version);
+            setSelectedSlug((sourceSlug ?? fork?.slug ?? "").trim());
+            setOverride(version.trim());
           }}
         >
           <p>
             The source revision is outside the current catalog. Its recorded
             node and edge changes appear below.
           </p>
-          {fork && (
-            <>
-              <label>
-                Source fork
-                <select
-                  value={fork.id}
-                  onChange={(e) => {
-                    setFork(e.target.value);
-                    setOverride("");
-                  }}
-                >
-                  {forks.map((d) => (
-                    <option value={d.id} key={d.id}>
-                      {d.title}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Source fork version
+          <label>
+            Source fork slug
+            <input value={sourceSlug ?? fork?.slug ?? ""} list="review-source-forks"
+              onChange={e => { setSourceSlug(e.target.value); }} required />
+            <datalist id="review-source-forks">{forks.map(d => <option key={d.id} value={d.slug} />)}</datalist>
+          </label>
+          <label>
+            Source fork version
                 <input
                   value={version}
                   onChange={(e) => setVersion(e.target.value)}
                 />
               </label>
-              <button>Load revision</button>
-            </>
-          )}
+          <button>Load revision</button>
         </form>
       )}
       <div className="badges">

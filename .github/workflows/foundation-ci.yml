@@ -46,7 +46,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - name: Build the existing Lambda web image
-        run: docker build -t knowingfood-web:ci .
+        run: docker buildx build --load --build-context kitchen_demo=../../packages/kitchen-demo -t knowingfood-web:ci .
       - name: Check standalone container health
         run: |
           docker run -d --name foundation --publish 127.0.0.1:8080:8080 knowingfood-web:ci
