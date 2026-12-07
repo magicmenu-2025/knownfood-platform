@@ -100,9 +100,9 @@ Owners below are relative to `knowing.food.`. The four assigned Route 53 servers
 
 ### Owner deployment and pre-delegation checks
 
-1. Publish the two ACM CNAMEs in the **current GoDaddy zone** as well. The us-east-1 certificate for both names is `51bb3fa7-0a70-4fe0-b513-5d090a3d5d39`. Its initial status was `PENDING_VALIDATION`. Keep the CNAMEs in Route 53 for renewal.
+1. Certificate issuance is complete. Both authoritative GoDaddy servers returned both CNAMEs with TTL 1800. At 2:25 p.m. Mountain on December 7, 2026, us-east-1 ACM issued certificate `51bb3fa7-0a70-4fe0-b513-5d090a3d5d39`. Both names report `SUCCESS` and the certificate has no attached resources. The corresponding Route 53 CNAMEs use TTL 300 for renewal. Keep the validation records in place.
 2. Use the separate web-only Terraform root at `infra/terraform/envs/knowing-food-web`, with its own S3 state key, the KnownFood backend bucket/locking settings and an immutable reviewed `web_image`. Keep existing prod settings and apply targets separate. This root references the staged zone and certificate and provisions only the new website stack. The old production distribution `E1212T2DNLAIDQ` serves `knowingfood.org` and has no matching alias or certificate for either new hostname. Preflight TLS against that origin failed for both names. The old API hosts remain the server-side upstreams.
-3. After ACM issuance, the owner deploys the web-only stack and uploads the matching image's `.next/static/` contents into `s3://knowing-food-commercial-908244053445-web/_next/static/`. Read `website_targets` from the new state. Verify all A/AAAA answers directly against the four nameservers. The apex uses IPv4 and www supports both address families.
+3. The owner deploys the web-only stack and uploads the matching image's `.next/static/` contents into `s3://knowing-food-commercial-908244053445-web/_next/static/`. Read `website_targets` from the new state. Verify all A/AAAA answers directly against the four nameservers. The apex uses IPv4 and www supports both address families.
 4. Before delegation, use `curl --connect-to knowing.food:443:APEX_TARGET:443 https://knowing.food/` and `curl --connect-to www.knowing.food:443:WWW_TARGET:443 -I 'https://www.knowing.food/food?q=oat'` with the actual CloudFront targets. Verify a trusted certificate on both requests, branded HTTP 200 HTML with working static assets, and HTTP 308 to `https://knowing.food/food?q=oat`. Recheck the existing website and privately routed APIs. Confirm inbound delivery for `hello@knowing.food`.
 5. Present the populated alias targets, HTTPS results, mail results and parent DS check for explicit owner approval before changing GoDaddy delegation. Retain the old record set for rollback and keep `knowingfood.org` serving independently. No registrar action, website deployment, legacy API change or Terraform apply took place during preparation.
 
@@ -265,7 +265,7 @@ Frontend unit suite
 Playwright
 
 ```text
-  52 passed (17.2s)
+  53 passed (14.9s)
 ```
 
 Redirect function tests
