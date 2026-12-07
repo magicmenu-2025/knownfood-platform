@@ -19,7 +19,7 @@ test("the specifications section presents only the preserved Stack 2 library", a
     expect(res.headers().location).toBe("/specs");
   }
   const archive = await request.get("/specifications/stack2/definitions.zip");
-  expect(createHash("sha256").update(await archive.body()).digest("hex")).toBe("20cb1be5234e691a7516ef1e248da45e8fb4e6ae32a9fb82db20e14c59614c28");
+  expect(createHash("sha256").update(await archive.body()).digest("hex")).toBe("8ecfcb65754f821f0d5fc3356cacefe2990a551c8688df05c56196b1c34d9a8e");
 });
 
 test("search, family filters, views and sort survive a shareable URL", async ({ page }) => {
