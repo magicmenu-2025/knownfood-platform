@@ -82,6 +82,11 @@ test("product HTML, evidence and history preserve qualified allergen claims and 
   await expect(fish).toContainText("Unknown");
   const nutrition = page.locator("section.panel").filter({ has: page.getByRole("heading", { name: "Nutrition Facts", exact: true }) });
   await expect(nutrition.locator(".fact")).toContainText("0 kcal");
+  const fdcUrl = "https://fdc.nal.usda.gov/portal-data/external/900002";
+  await expect(nutrition.getByRole("link", { name: /USDA FoodData Central · 900002/ })).toHaveAttribute("href", fdcUrl);
+  await nutrition.locator(".fact summary").click();
+  await expect(nutrition.locator(".fact").getByRole("link")).toHaveAttribute("href", fdcUrl);
+  await expect(page.getByRole("link", { name: /FDC 900001/ })).toHaveAttribute("href", "https://fdc.nal.usda.gov/portal-data/external/900001");
   await expect(nutrition.locator(".clinical > div").filter({ has: page.getByText("sodium", { exact: true }) })).toContainText("0 mg");
   await expect(nutrition.locator(".clinical > div").filter({ has: page.getByText("potassium", { exact: true }) })).toContainText("Unreported");
   await expect(page.getByRole("link", { name: /synthetic fixture label v2/ })).toBeVisible();
@@ -101,6 +106,53 @@ test("recall mode shows a pending recall number with its event reference", async
   await expect(page.getByRole("heading", { name: "Active allergen recalls", exact: true })).toBeVisible();
   await expect(page.getByText("Synthetic fixture recall: undeclared wheat. Not a real recall.")).toBeVisible();
   await expect(page.getByRole("link", { name: "FDA event 900000 · Recall number pending" })).toHaveAttribute("href", /event_id/);
+});
+
+for (const [path, ids] of [
+  ["/food", ["index", "states", "recalls", "sheet", "rights", "api"]],
+  ["/recipes", ["catalog", "protocols", "trust", "sources", "api"]],
+  ["/kitchens", ["twin", "run", "proof", "receiving", "shared", "api"]],
+] as const) {
+  test(`${path} navigation links lead to existing sections on the same page`, async ({ page }) => {
+    await page.goto(path);
+    const links = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
+    await expect(links).toHaveCount(ids.length);
+    for (const [index, id] of ids.entries()) {
+      await expect(links.nth(index)).toHaveAttribute("href", `#${id}`);
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+    }
+    await links.last().click();
+    await expect(page).toHaveURL(`${path}#api`);
+  });
+}
+
+test("old library URLs redirect to the relevant public content", async ({ page, request }) => {
+  const redirects = {
+    "/index": "/food#index",
+    "/states": "/food#states",
+    "/recalls": "/search?view=recalls",
+    "/sheet": "/food#sheet",
+    "/rights": "/food#rights",
+    "/catalog": "/recipes#catalog",
+    "/protocols": "/recipes#protocols",
+    "/trust": "/recipes#trust",
+    "/sources": "/recipes#sources",
+    "/twin": "/kitchens#twin",
+    "/run": "/kitchens#run",
+    "/proof": "/kitchens#proof",
+    "/receiving": "/kitchens#receiving",
+    "/shared": "/kitchens#shared",
+    "/api": "/developers",
+  };
+  await Promise.all(Object.entries(redirects).map(async ([source, target]) => {
+    const response = await request.get(source, { maxRedirects: 0 });
+    expect(response.status(), source).toBe(308);
+    expect(response.headers().location, source).toBe(target);
+  }));
+  expect((await page.goto("/recalls"))?.status()).toBe(200);
+  await expect(page).toHaveURL("/search?view=recalls");
+  await expect(page.getByRole("heading", { level: 1, name: "Active allergen recalls" })).toBeVisible();
+  expect((await request.get("/api/health")).status()).toBe(200);
 });
 
 test("the original Community key and batch console use only the synthetic API", async ({ page, request }) => {

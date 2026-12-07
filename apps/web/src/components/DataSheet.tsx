@@ -12,6 +12,10 @@ import {
   type Sheet,
   type Evidence,
 } from "@/lib/api";
+
+const fdcOrigin = "https://fdc.nal.usda.gov";
+const fdcRecordUrl = (id: number) => `${fdcOrigin}/portal-data/external/${id}`;
+
 const states = {
   CONTAINS: ["Contains", "contains"],
   MAY_CONTAIN_SHARED_EQUIPMENT: ["May contain · shared equipment", "may"],
@@ -110,6 +114,10 @@ function Nutrition({ form }: { form: Form }) {
         " " +
         (key === "calories" ? "kcal" : key.split("_").at(-1));
   const source = form.fdc_nutrition_source;
+  // Existing API responses may still point to USDA's broken browser deep link.
+  const recordUrl = source && source.record_url === `${fdcOrigin}/food-details/${source.fdc_id}/nutrients`
+    ? fdcRecordUrl(source.fdc_id)
+    : source?.record_url;
   const serving = form.packaging_hierarchy_jsonb.case?.inner_pack?.consumer_unit?.serving;
   function citation(key: string) {
     const match = source?.fields[basis + "." + key];
@@ -117,7 +125,7 @@ function Nutrition({ form }: { form: Form }) {
     return (
       <details>
         <summary>Source</summary>
-        <a href={source.record_url}>USDA FoodData Central · {source.fdc_id}</a>
+        <a href={recordUrl}>USDA FoodData Central · {source.fdc_id} (JSON)</a>
         <p>{basis === "per_serving" ? "USDA serving field" : "USDA standardized field"} · <code>{match.field}</code></p>
         {match.derivation && <p>{match.derivation}</p>}
       </details>
@@ -127,7 +135,7 @@ function Nutrition({ form }: { form: Form }) {
     <section className="panel">
       <h2>Nutrition Facts</h2>
       {source && <p>
-        <a href={source.record_url}>USDA FoodData Central · {source.fdc_id}</a>
+        <a href={recordUrl}>USDA FoodData Central · {source.fdc_id} (JSON)</a>
         {source.modified && <> · Source modified {source.modified}</>}
         {source.published && <> · USDA published {source.published}</>}
         {" · Retrieved "}{source.retrieved_at.slice(0, 10)}
@@ -197,13 +205,8 @@ function Ingredients({ form }: { form: Form }) {
           <>
             {n.name}{" "}
             {n.linked_fdc_generic_id && (
-              <a
-                href={
-                  "https://fdc.nal.usda.gov/food-details/" +
-                  n.linked_fdc_generic_id
-                }
-              >
-                FDC {n.linked_fdc_generic_id} ↗
+              <a href={fdcRecordUrl(n.linked_fdc_generic_id)}>
+                FDC {n.linked_fdc_generic_id} (JSON) ↗
               </a>
             )}
           </>
