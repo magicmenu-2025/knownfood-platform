@@ -9,6 +9,22 @@ export default {
   env: { KNOWNFOOD_WEB_BUILD_DATE: new Date().toISOString() },
   async redirects() {
     return [
+      // Preserve links shared before the library navigation used page fragments.
+      { source: "/index", destination: "/food#index", permanent: true },
+      { source: "/states", destination: "/food#states", permanent: true },
+      { source: "/recalls", destination: "/search?view=recalls", permanent: true },
+      { source: "/sheet", destination: "/food#sheet", permanent: true },
+      { source: "/rights", destination: "/food#rights", permanent: true },
+      { source: "/catalog", destination: "/recipes#catalog", permanent: true },
+      { source: "/protocols", destination: "/recipes#protocols", permanent: true },
+      { source: "/trust", destination: "/recipes#trust", permanent: true },
+      { source: "/sources", destination: "/recipes#sources", permanent: true },
+      { source: "/twin", destination: "/kitchens#twin", permanent: true },
+      { source: "/run", destination: "/kitchens#run", permanent: true },
+      { source: "/proof", destination: "/kitchens#proof", permanent: true },
+      { source: "/receiving", destination: "/kitchens#receiving", permanent: true },
+      { source: "/shared", destination: "/kitchens#shared", permanent: true },
+      { source: "/api", destination: "/developers", permanent: true },
       { source: "/specs/stack1/:path*", destination: "/specs", permanent: true },
       { source: "/specs/stack3/:path*", destination: "/specs", permanent: true },
       { source: "/specifications/stack1/:path*", destination: "/specs", permanent: true },

@@ -93,7 +93,7 @@ export function PageNav({ items }: { items: [string, string][] }) {
       <div className="flex flex-wrap items-center gap-2 border-t border-ink pt-4">
         <span className="eyebrow mr-2">On this page</span>
         {items.map(([label, id]) => (
-          <a href={`/${id}`} key={id} className="chip min-h-[2.2rem] cursor-pointer px-3 hover:bg-wash">
+          <a href={`#${id}`} key={id} className="chip min-h-[2.2rem] cursor-pointer px-3 hover:bg-wash">
             {label}
           </a>
         ))}

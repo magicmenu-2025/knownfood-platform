@@ -104,7 +104,7 @@ def fdc_nutrition_source(db: Session, form: ProductFormulation) -> FdcNutritionS
     }
     return FdcNutritionSource(
         fdc_id=fdc_id,
-        record_url=f"https://fdc.nal.usda.gov/food-details/{fdc_id}/nutrients",
+        record_url=f"https://fdc.nal.usda.gov/portal-data/external/{fdc_id}",
         published=row.get("publicationDate"),
         modified=row.get("modifiedDate"),
         evidence_id=artifact.id,

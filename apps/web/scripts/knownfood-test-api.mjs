@@ -26,7 +26,7 @@ const ingredientNodes = [{
   id: "f2000000-0000-4000-8000-000000000001",
   name: "Fixture rolled oats",
   description: "Synthetic ingredient used only by browser tests",
-  linked_fdc_generic_id: null,
+  linked_fdc_generic_id: 900001,
 }];
 const ingredientEdges = [{
   parent_node_id: null,
@@ -68,6 +68,14 @@ function formulation(version) {
       per_100g: { calories: 240, sodium_mg: 0, potassium_mg: null, protein_g: 9 },
       anomaly_flags: [],
     },
+    fdc_nutrition_source: current ? {
+      fdc_id: 900002,
+      record_url: "https://fdc.nal.usda.gov/food-details/900002/nutrients",
+      retrieved_at: updated,
+      evidence_id: evidence[1].id,
+      checksum: evidence[1].checksum,
+      fields: { "per_serving.calories": { field: "labelNutrients.calories.value" } },
+    } : null,
     storage_profile_jsonb: { zone: "ambient", handling_flags: [], confidence: 0.9 },
     packaging_hierarchy_jsonb: {
       pack_string_raw: "6/500 G",
