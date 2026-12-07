@@ -308,3 +308,10 @@ resource "aws_route53_record" "site" {
     evaluate_target_health = false
   }
 }
+
+output "website_targets" {
+  value = {
+    apex = aws_cloudfront_distribution.site.domain_name
+    www  = try(aws_cloudfront_distribution.redirect[0].domain_name, null)
+  }
+}

@@ -4,7 +4,7 @@ import { foodPlans, commercialTerms } from "@/lib/food-plans";
 import { API_ORIGIN, MCP_URL, STREAM_URL, contactHref, editorialMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export const metadata = editorialMetadata("/developers", "Commercial API plans and MCP", "Compare credit pricing and connect product, recipe and kitchen software with one Knowing Food API key.");
+export const metadata = editorialMetadata("/developers", "Commercial API plans and MCP", "Compare credit pricing and connect product, recipe and kitchen software with one Knowing.Food API key.");
 
 const weights = [
   ["1 credit", "Single product, GTIN, GS1 Digital Link, specification or recall lookup"],
@@ -26,16 +26,16 @@ export default function DevelopersPage() {
   } } };
   return <div className="editorial editorial-wrap foundation-page py-12 md:py-16">
     <header><p className="eyebrow">Developer access</p><h1 className="t-h1">Commercial API plans</h1>
-      <p className="t-lede">One Knowing Food key for food ground truth, computable recipes and kitchen execution. Authenticate with <code>X-API-Key</code>.</p></header>
+      <p className="t-lede">One Knowing.Food key for food ground truth, computable recipes and kitchen execution. Authenticate with <code>X-API-Key</code>.</p></header>
     <section id="food-access" className="editorial-section">
       <h2 className="t-h2">Plans and credits</h2>
       <p className="border-l-4 border-ink bg-wash p-5"><strong>Clean-Room Commercial Caching &amp; Multi-Tenant SaaS Redistribution Included on All Paid Plans — Zero ODbL Share-Alike Risk.</strong></p>
       <div className="knownfood-surface"><div className="tiers">{foodPlans.map(plan => <article className="panel" key={plan.id}>
         <h3>{plan.name}</h3><strong>{plan.price}</strong><p>{plan.allowance}</p><p>{plan.terms}</p>
         {plan.start === "self_serve" ? <a className="btn" href="#evaluation-key">Get a sandbox key</a>
-          : <a className="btn btn-line" href={contactHref("Knowing Food " + plan.name)}>{plan.id === "enterprise" ? "Book a partner or bulk license" : "Request " + plan.name}</a>}
+          : <a className="btn btn-line" href={contactHref("Knowing.Food " + plan.name)}>Talk to us</a>}
       </article>)}</div></div>
-      <p>Our team provisions paid access directly. Features marked for rollout are available by pilot agreement.</p>
+      <p>MagicMenu, Inc. signs contracts, sells paid API access and invoices customers through its existing Stripe account. Features marked for rollout are available by pilot agreement.</p>
       <h2 className="t-h2 mt-8">Credit weights</h2>
       <table className="ktable"><thead><tr><th>Cost</th><th>Operation</th></tr></thead><tbody>{weights.map(([cost,operation]) =>
         <tr key={cost}><th scope="row">{cost}</th><td>{operation}</td></tr>)}</tbody></table>

@@ -1,6 +1,6 @@
 # KnownFood.org · Milestone 5 handoff
 
-For the current Knowing Food commercial website, use the [December 7 commercial cutover handoff](docs/COMMERCIAL_CUTOVER.md). The milestone instructions below record earlier deployments.
+For the current Knowing.Food commercial website, use the [December 7 commercial cutover handoff](docs/COMMERCIAL_CUTOVER.md). The milestone instructions below record earlier deployments.
 
 
 The Next.js application in `apps/web` serves public search, Product Data Sheets, recall alerts and a developer portal. It consumes the canonical HTTPS API. Product pages use a one-hour incremental regeneration interval and include Product JSON-LD. The homepage counts a current formulation with at least one RD-reviewed or brand-attested assessment once. The number describes formulation coverage, not verification of every allergen.

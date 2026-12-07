@@ -9,9 +9,9 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:ksp-0001",
     "configurations": 0,
-    "text_sha256": "6aac3c9e78f840cdfdaab946a8a374d4f32b2d7292e1ac382b7692901b9ed2cd",
+    "text_sha256": "15a89b133568d41a40b5ea1f083616501c9a0bd6cbfaf2d21fa2c4b62270065c",
     "source": "src/KSP/KSP-0001.md",
-    "summary": "Defines the Knowing Food (KFF) document types, their identifiers, revision and change control, status lifecycle, required content, requirement language and precedence. Every other KFF document obeys this one."
+    "summary": "Defines the Knowing.Food (KFF) document types, their identifiers, revision and change control, status lifecycle, required content, requirement language and precedence. Every other KFF document obeys this one."
   },
   {
     "id": "KSP-0002",
@@ -37,7 +37,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:ksp-0003",
     "configurations": 0,
-    "text_sha256": "1925b8c189d89fc15252b28f24c1fafa2ac66c12266be36ca569c98d64008077",
+    "text_sha256": "126c19aff51e55afcfabc5a7b24e14ec5c53a46aa7ac0bf16154dd8f05587d5a",
     "source": "src/KSP/KSP-0003.md",
     "summary": "Requires that every specification, requirement, handbook value and claim carry a pedigree: where it came from, under what rights, how it was derived and who reviewed it. Fixes the rights tiers, the derivation vocabulary and the rule that a model inference never supports a safety-critical value."
   },
@@ -79,7 +79,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:ksp-0006",
     "configurations": 0,
-    "text_sha256": "b1471c21630ebac53fec726a96632aa3e06a86488b797445a46ce4030f7cecb0",
+    "text_sha256": "b71dd58e37e6815873cf71e3964311ff237b9922a9f8f4ba125898767a63b4e3",
     "source": "src/KSP/KSP-0006.md",
     "summary": "Defines how a recipe graph binds to KFF specifications and what an implementation must report at each node for allergen class, texture, nutrition, yield and lethality. It states required outcomes and test vectors. It does not prescribe an evaluation method."
   },
@@ -93,7 +93,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kas-0000",
     "configurations": 0,
-    "text_sha256": "0494514c8891076a1842dd70ee84a0d7162547b2cc6885d799a512fd20ff8867",
+    "text_sha256": "ef96b78f3266c8cd0985260a1f848fbead132abd71c5f58b9386aad3af01f1be",
     "source": "src/KAS/KAS-0000.md",
     "summary": "Defines the allergen classes KFF uses for products, process outputs and servings; the evidence each class requires; the reference-dose basis and action-level computation; the test, sampling and qualification requirements for the tested classes; what testing cannot establish; and the limits on claim language. KAS-0001 to KAS-0015 apply it to each allergen."
   },
@@ -233,7 +233,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kas-0010",
     "configurations": 0,
-    "text_sha256": "e6431e10956c843d069aef989223958c9ce9e08d68bdeb39996a5a1d84c7b303",
+    "text_sha256": "fbca61de4a901271459ae68e1d8e5f513061c9389406c3fb173ec7199f92bc5e",
     "source": "src/KAS/allergens.yaml",
     "summary": "Applies the allergen framework to gluten: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits."
   },
@@ -247,7 +247,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kas-0011",
     "configurations": 0,
-    "text_sha256": "2496f5f8a465ea4a06be49fde3625103f05eb4d020014cafac7f283c22c77d0f",
+    "text_sha256": "fc6c4bec08531d8424408f64f6285a739d3649d0fbfe9e5500e63ec31d48fdad",
     "source": "src/KAS/allergens.yaml",
     "summary": "Applies the allergen framework to sulfites: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits."
   },
@@ -261,7 +261,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kas-0012",
     "configurations": 0,
-    "text_sha256": "ad878427b3e80635efb9bb865e94021324b1a324107f41d9f929cdc90406ea8e",
+    "text_sha256": "bcba7c6f67b3793fceb99e01b25ea87b8f48a3dbc987accaf13a5ba79adacd6a",
     "source": "src/KAS/allergens.yaml",
     "summary": "Applies the allergen framework to mustard: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits."
   },
@@ -275,7 +275,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kas-0013",
     "configurations": 0,
-    "text_sha256": "1741a437ae5a98d74ee986aa0d3856bea1cab91b53590b7074de099700885e45",
+    "text_sha256": "29ec9a010f2a0f57d036973c00c1b895c0d5dcf35e276a0ef951c7913adffe9c",
     "source": "src/KAS/allergens.yaml",
     "summary": "Applies the allergen framework to celery: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits."
   },
@@ -289,7 +289,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kas-0014",
     "configurations": 0,
-    "text_sha256": "222d8b5c892ce87279a5c7ddff5a134dfc56d33ff38901013ce895680596012b",
+    "text_sha256": "493f91a31c474d3e3fcd28d394f25b248ac2bd4b63cbd2d99c2205b01f6113e0",
     "source": "src/KAS/allergens.yaml",
     "summary": "Applies the allergen framework to lupin: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits."
   },
@@ -303,7 +303,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kas-0015",
     "configurations": 0,
-    "text_sha256": "ff41586a72f9a1963f9c7e6af7154d42ab31f49dddbd1ab6f8c6b83e4910bc0f",
+    "text_sha256": "2a88d87afe2e441643297030c941115620c3bb81764f31201ef04e3df8d399d2",
     "source": "src/KAS/allergens.yaml",
     "summary": "Applies the allergen framework to molluscs: definition, sources, reference dose and action levels, class rules, method, particulate designation and matrix limits."
   },
@@ -317,7 +317,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-1101",
     "configurations": 4,
-    "text_sha256": "f1f02aac2dafac4c59538a2ecc8d1ee4c3451064e607d98fd98ac7e45a3d9767",
+    "text_sha256": "36f782acafbeff824f2285210c01e6b2ba0cd149d5f812d238e00d5b7ccb59ae",
     "source": "KFS/foods.yaml",
     "summary": "Milled wheat flour for baking and general kitchen use, as defined by the federal standards of identity."
   },
@@ -331,7 +331,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-1201",
     "configurations": 4,
-    "text_sha256": "23cdb1b2f3343eb36c7037d28aa188f2de1efaa6f12fe4ef61fa31b69486fc3b",
+    "text_sha256": "4f03a9503ded0da887e90a016e37838f7d211b8748bce8cd6da369b9576988eb",
     "source": "KFS/foods.yaml",
     "summary": "Long-grain rice, white, parboiled or brown, graded under the US standards for rice."
   },
@@ -345,7 +345,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-1301",
     "configurations": 4,
-    "text_sha256": "94d389c447f92b176a387d2c29eaa9986e0bf960ba831ddf84001a779a5da2d0",
+    "text_sha256": "1ec06f2d86a2e79f114003a73072b0cddd9d930a54d3610cb8a386e387d2f0b5",
     "source": "KFS/foods.yaml",
     "summary": "Sliced pan bread for sandwiches and toast, white or whole wheat. Optional ingredients that carry allergens are configuration attributes."
   },
@@ -359,7 +359,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-2101",
     "configurations": 4,
-    "text_sha256": "fbabacf34e8592faf40781421e4d057d0a30b8c4d2ef67e1c79427838724fb1d",
+    "text_sha256": "b9140e991ed294bb2cfa468f1089908897638f02f503f39c8b87dc5482af09c4",
     "source": "KFS/foods.yaml",
     "summary": "Diced tomatoes packed in juice or puree in hermetically sealed containers for foodservice."
   },
@@ -373,7 +373,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-2201",
     "configurations": 4,
-    "text_sha256": "10da26f0271b915c87e61a06cc903875466b53b515560fe8585dbc95796d9b70",
+    "text_sha256": "50a285c323bde7b7c02590b6db8b0fc524189f5e81f67e16215c8a355c66cefc",
     "source": "KFS/foods.yaml",
     "summary": "Individually quick-frozen green beans for cooking, graded under the US grade standards."
   },
@@ -387,7 +387,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-3101",
     "configurations": 4,
-    "text_sha256": "a6a7ad323dbed533d8fdf0023f5ee879b24b528d3943d7152d8edce0b521b139",
+    "text_sha256": "4d4eace40c5cea950b55f6e766c5b7a81d196952373d42c5e4c69259fa6db531",
     "source": "KFS/foods.yaml",
     "summary": "Raw boneless, skinless chicken breast portions. Added solution is a configuration attribute, because it changes yield, sodium and allergen content."
   },
@@ -401,7 +401,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-3201",
     "configurations": 4,
-    "text_sha256": "2b7a44dd8b151a6908a7d52febb62496aa219d943cce01d4ecf61d7c22f46647",
+    "text_sha256": "f30c49441ecf53453825c9f174867a4408d1112fb77c348b1f7f157895f309ee",
     "source": "KFS/foods.yaml",
     "summary": "Ground beef as defined by the federal standard, by lean point, in bulk or patties."
   },
@@ -415,7 +415,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-4101",
     "configurations": 4,
-    "text_sha256": "b485e35a1d0814dc8d2f3affcf43c5f94dc8b62914edc4caa3efa31849652ea6",
+    "text_sha256": "7439469b4a342756539b23aeb853243fcaa9d05b31f42a0276447b6e05fbb622",
     "source": "KFS/foods.yaml",
     "summary": "Grade A pasteurized fluid cow's milk by fat level and container."
   },
@@ -429,7 +429,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-4201",
     "configurations": 4,
-    "text_sha256": "925c156e235712046e9f08d21126eb150288597e40f382e1c249f6e7ac64841f",
+    "text_sha256": "567873f3c251c34a3d7538f9541ab214a07224efd885fb26f711822f34eee700",
     "source": "KFS/foods.yaml",
     "summary": "Chicken shell eggs by grade, weight class and in-shell pasteurization."
   },
@@ -443,7 +443,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kfs-5101",
     "configurations": 4,
-    "text_sha256": "3c44c3c9bb93ebc14eb4568b420c86b52b50b0bc56983b5599ca898d1be61b05",
+    "text_sha256": "a1bb7799b290662b27ca2c8752eec72f31bea353d502969f6c95fa6a08c3b881",
     "source": "KFS/foods.yaml",
     "summary": "Refined, bleached and deodorized vegetable oil for deep-frying, by botanical source and additives."
   },
@@ -457,7 +457,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-1101",
     "configurations": 0,
-    "text_sha256": "6b064b3100afab138d0674aadb2f55fe5619df9b6182e29e501285878960fca2",
+    "text_sha256": "eeae6d8d47af4ac27dab8e0ac846a06899475b3f9b7c1428d21a65783663bf9e",
     "source": "KPS/processes.yaml",
     "summary": "Receiving of food against a KFS configuration: identity, label, lot, temperature and condition are checked and recorded before the food enters storage."
   },
@@ -471,7 +471,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-1201",
     "configurations": 0,
-    "text_sha256": "122c1c34ac8a2883f30dc302f39537558719d6fb7e61e93d0824cd39a6bd0491",
+    "text_sha256": "ee9ac2cc00754e879d2357f5eb02f8ab3547bdca703d184446c6e3afc50569c5",
     "source": "KPS/processes.yaml",
     "summary": "Controlled thawing of frozen food that needs temperature control."
   },
@@ -485,7 +485,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-2101",
     "configurations": 0,
-    "text_sha256": "71a31dd1562dc80407cc7524dbb3e4b19d6f55d40c951fd02f69e54b1d24bc76",
+    "text_sha256": "e93e8f3768650ccb7a21114465c9726f728b4b955cac904977777a993953f6d9",
     "source": "KPS/processes.yaml",
     "summary": "Washing of whole raw fruits and vegetables before cutting, combining, cooking or serving."
   },
@@ -499,7 +499,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-3101",
     "configurations": 0,
-    "text_sha256": "79d67ca6ae20b06ae39b275556cb0f35bb23f9715831f9d69d8c5f0d6cfb1a9c",
+    "text_sha256": "c3927e44da947539d2724a5a6afd0efdf07477e5d4ddc0150c79704c54d5ef89",
     "source": "KPS/processes.yaml",
     "summary": "Cooking of raw animal foods and of plant foods for hot holding to the internal temperature and time that the Food Code requires for the food's class."
   },
@@ -513,7 +513,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-4101",
     "configurations": 0,
-    "text_sha256": "611926fd3d40e7cef51d21d2426f4aaab9e1934dca6080893e1568ae7fa58b4b",
+    "text_sha256": "fe43a978f5cbeee95b64db4ec39a117a8b565ac7de0a8d902a9378bdbf407793",
     "source": "KPS/processes.yaml",
     "summary": "Deep-frying in oil, in two classes: dedicated oil reserved for foods on an allergen allow-list, and shared oil."
   },
@@ -527,7 +527,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-5101",
     "configurations": 0,
-    "text_sha256": "fe4e39cca0f0a3c6ae46616c6c089454bde1cbd5afc348cf47b53ed92fd9a99b",
+    "text_sha256": "93e26f43d3f990a805e98010b8d35f0776a3446d9ed092596035008b0dce87de",
     "source": "KPS/processes.yaml",
     "summary": "Two-stage cooling of cooked food that needs temperature control, and cooling of food prepared from ambient ingredients."
   },
@@ -541,7 +541,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-5201",
     "configurations": 0,
-    "text_sha256": "49f0ea9c5b3da6e3f7934c8d54f20f4ae1f0907065829b1f32617d2d5c894128",
+    "text_sha256": "11676941deb38b6fba9e7efdfd69856b674a6fada742fdb1abdcb1530b97e2eb",
     "source": "KPS/processes.yaml",
     "summary": "Holding of cooked food hot for service."
   },
@@ -555,7 +555,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-5202",
     "configurations": 0,
-    "text_sha256": "44051f2d0035459075aecd0ff3eb24628d093506ea088f15617fd887dfa9339b",
+    "text_sha256": "725f829be35a889bb28c46911d8514d54cc1d33fa76e8f76f0d63d7e98baf92e",
     "source": "KPS/processes.yaml",
     "summary": "Refrigerated holding of food that needs temperature control, with date marking of ready-to-eat food."
   },
@@ -569,7 +569,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-5301",
     "configurations": 0,
-    "text_sha256": "ea3a24e410aeb94beeb5ad3752ef227b7d689e94e2772daa81634b457342a1df",
+    "text_sha256": "8e20e53a7acd3d9c9ba7c598429a6d5a4560b79ddcb8e4570a1feb128f19d99a",
     "source": "KPS/processes.yaml",
     "summary": "Reheating of cooked and cooled food, and of commercially processed ready-to-eat food, for hot holding."
   },
@@ -583,7 +583,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-6204",
     "configurations": 0,
-    "text_sha256": "a9739e0296f787a232b7f5c1f3ba556e0a35c7bc9c544877e87c4546a541cdd6",
+    "text_sha256": "f45633bc56ea866daf1d614df36510c98460206e2ae7986b3ce9754f6e115aa1",
     "source": "KPS/processes.yaml",
     "summary": "Production of puréed food that meets IDDSI Level 4, verified on every batch by the IDDSI tests."
   },
@@ -597,7 +597,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-6205",
     "configurations": 0,
-    "text_sha256": "bc5ac0e3fc0acfe89ff7970f5dc18f778332018633714f58c8631db9c4509a97",
+    "text_sha256": "d870a66fd302f79c0774e50410c301cf8ef74652f1f109318efa05c5b12c91a0",
     "source": "KPS/processes.yaml",
     "summary": "Production of minced and moist food that meets IDDSI Level 5, verified on every batch."
   },
@@ -611,7 +611,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-6301",
     "configurations": 0,
-    "text_sha256": "0be8c0d156df2586466e9bcb3783bd59bcda2caa4f1a9e363b443fc7062aedab",
+    "text_sha256": "e82eecc1140771218a619ed351f5e0b4aee8e0a43602c6b74e25a8030b93dfb0",
     "source": "KPS/processes.yaml",
     "summary": "Preparation of thickened drinks at IDDSI Levels 1 to 4, verified by the IDDSI Flow Test."
   },
@@ -625,7 +625,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-7101",
     "configurations": 0,
-    "text_sha256": "7fb9725304f49e318d65967f60a77ce8bffd5b03a40763b86103eb538ad606f2",
+    "text_sha256": "4e66ba4bd7bbd38e04ff6a2e94872955211aef2f1966f72c4c21dd223f5e0492",
     "source": "KPS/processes.yaml",
     "summary": "Assembly and delivery of a meal for a named person with an allergy order, so that the served plate is the plate that was planned."
   },
@@ -639,7 +639,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kps-8101",
     "configurations": 0,
-    "text_sha256": "cfcfd889a6d9101516be7588c393133110d483de7581c30963ae2526fb1e37b3",
+    "text_sha256": "b2f47eccc58b1cbbaa552d7683c5280f915fe9726aa46181832e16f31a203d02",
     "source": "KPS/processes.yaml",
     "summary": "Cleaning of equipment and surfaces between a food that contains an allergen and one that does not, validated once and verified at each use."
   },
@@ -1073,7 +1073,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kkq-0001",
     "configurations": 0,
-    "text_sha256": "9f2d1b88332f17e40a34c046ccceb314dfaba1135ad0c6c6cb47b821a278af4f",
+    "text_sha256": "5dcf7a304dec77e55f8879710c0e795fec69d5dc75bca258dedc4c76e2e7c889",
     "source": "KKQ/qualifications.yaml",
     "summary": "States what every station or site qualification requires: prerequisites, the audit, competency records, frequency, suspension and the records that prove it."
   },
@@ -1087,7 +1087,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kkq-4101",
     "configurations": 0,
-    "text_sha256": "e11b6709cff857d30ea92b8fe336db5effa3527150f32f5c2f1f79303ec44bca",
+    "text_sha256": "70e5beeb4f40c4b160b72b62b862d12744d25d2133d97e9382884af75ae4fee9",
     "source": "KKQ/qualifications.yaml",
     "summary": "Qualifies a fryer, its oil and its utensils as reserved for an allow-list of foods, so that KPS-4101 Class D may be relied on for the allergens named."
   },
@@ -1101,7 +1101,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kkq-6204",
     "configurations": 0,
-    "text_sha256": "4f4afcf7773a20e04e9014bdcedfbd491f2185d1144f023da8f789238fe17939",
+    "text_sha256": "ab59b9bca534ca0870a995be3c6fc401f82e714f73b43938b9a828fec66e7723",
     "source": "KKQ/qualifications.yaml",
     "summary": "Qualifies a station and its staff to produce texture-modified foods and thickened liquids under KPS-6204, KPS-6205 and KPS-6301."
   },
@@ -1115,7 +1115,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kkq-7101",
     "configurations": 0,
-    "text_sha256": "cee9b5b714ab73eca1023f02454b6880f4197cf562d4068f1db7ac1e7a65a5cb",
+    "text_sha256": "42eec786910b62835162714d26092e18f00c51a89889d6358a9efebd3f5a33d7",
     "source": "KKQ/qualifications.yaml",
     "summary": "Qualifies a station and its staff to prepare and deliver meals for people with allergy orders under KPS-7101."
   },
@@ -1129,7 +1129,7 @@
     "derivation": "drafted_llm",
     "uri": "kf:spec:kkq-8101",
     "configurations": 0,
-    "text_sha256": "49a4bdd23c75cebd378f5bd18aeaadf32e7fa53f635b48f91626d5a287ea4502",
+    "text_sha256": "62e0986f0873598002fd612bc816856f7118d5ceee22d86ece7f7ad37d3ade33",
     "source": "KKQ/qualifications.yaml",
     "summary": "Qualifies a site's changeover cleaning under KPS-8101 for named equipment and allergens, so that a recorded changeover may clear a station's allergen exposure."
   },

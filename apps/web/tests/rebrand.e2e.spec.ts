@@ -58,3 +58,18 @@ test("specification review and authorization notices remain visible", async ({ p
   await expect(notice).toContainText("All documents are AI-drafted and await curator review");
   await expect(notice).toContainText("This edition grants no conformance or clinical authorization.");
 });
+
+test("the publisher sells paid plans by direct contact under its brand", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Knowing\.Food/);
+  const metadata = await page.locator('script[type="application/ld+json"]').first().textContent();
+  const organization = JSON.parse(metadata!).find((node: { "@type": string }) => node["@type"] === "Organization");
+  expect(organization.name).toBe("MagicMenu, Inc.");
+  expect(organization.brand).toMatchObject({ "@type": "Brand", name: "Knowing.Food" });
+  await page.goto("/developers");
+  await expect(page.getByRole("link", { name: "Get a sandbox key" })).toHaveAttribute("href", "#evaluation-key");
+  const paid = page.getByRole("link", { name: "Talk to us", exact: true });
+  await expect(paid).toHaveCount(5);
+  for (const link of await paid.all()) await expect(link).toHaveAttribute("href", /^mailto:.+\?subject=/);
+  await expect(page.getByText(/MagicMenu, Inc. signs contracts, sells paid API access/)).toBeVisible();
+});

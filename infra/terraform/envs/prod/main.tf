@@ -16,7 +16,7 @@ variable "config" {
     magicmenu_account_id            = string
     zone_id                         = string
     certificate_arn                 = string
-    domain                          = optional(string, "knowing.food")
+    domain                          = string
     food_api_upstream_url           = optional(string)
     api_domain                      = optional(string)
     mcp_domain                      = optional(string, "mcp.knowing.food")

@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Knowing Food
+/* Knowing.Food
    Layout idea: a left-aligned editorial column on a wide grid, structured by the heavy / medium / hairline
    rules of a food label. Each library gets one working specimen (a record, a recipe card, a measurement). */
 :root {

@@ -37,7 +37,7 @@ export const foodPlans: readonly FoodPlan[] = [
     name: "Growth",
     price: "$199 / month",
     allowance: "75,000 credits per month",
-    terms: "100-item batches. Recipe analysis, FSMA 204 and FDA/FSIS feeds at rollout. No Knowing Food attribution required.",
+    terms: "100-item batches. Recipe analysis, FSMA 204 and FDA/FSIS feeds at rollout. No Knowing.Food attribution required.",
     start: "contact",
   },
   {

@@ -37,7 +37,7 @@ export function FoundationHome() {
           <SectionHead eyebrow="30-day Founding Design Partner program" title="Building in Food-as-Medicine, Hospitality Back-of-House SaaS, or Food AI?">
             Lock in a Founding Design Partner slot ($750/mo or $5,500/yr prepaid) including commercial caching &amp; redistribution rights, direct engineering Slack access, and custom crosswalk onboarding for your top 1,000 SKUs.
           </SectionHead>
-          <div className="page-actions"><a className="btn" href={contactHref("Knowing Food Founding Partner Pilot")}>Book a Founding Partner Pilot</a>
+          <div className="page-actions"><a className="btn" href={contactHref("Knowing.Food Founding Partner Pilot")}>Book a Founding Partner Pilot</a>
             <a className="link" href={contactHref("48-Hour SKU / Recipe Benchmark")}>Send us 25 of your ugliest distributor SKUs or 5 clinical recipes for a free 48-hour benchmark →</a></div>
           <p className="t-small mt-4">Send shareable product identifiers or de-identified recipes. Keep invoices, contract prices and patient information with your organization.</p>
         </div>

@@ -229,11 +229,11 @@ export function Shell({
               >
                 <p>
                   Public recipes and protocols are open to everyone. Enter your
-                  Knowing Food API key for authorized kitchen operations and
+                  Knowing.Food API key for authorized kitchen operations and
                   contributions.
                 </p>
                 <label>
-                  Knowing Food API key
+                  Knowing.Food API key
                   <input
                     type="password"
                     autoComplete="off"

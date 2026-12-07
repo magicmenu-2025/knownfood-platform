@@ -1,6 +1,6 @@
-# Knowing Food web application
+# Knowing.Food web application
 
-Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business. The public site at `https://knowing.food` offers a food data API alongside product data sheets, recipes and kitchen workspaces. Production supplies its website and food API origins at runtime.
+Knowing.Food is a brand of MagicMenu, Inc., which contracts with customers, sells API access and issues paid invoices. The public site at `https://knowing.food` offers a food data API alongside product data sheets, recipes and kitchen workspaces. Production supplies its website and food API origins at runtime.
 
 ## Develop and verify
 
@@ -124,6 +124,6 @@ Set the four public variables for both the image build (Docker build arguments) 
 
 ## Source and organizational status
 
-The repository preserves the complete kitchen service source and its source identifiers; active UI copies are adapted in this directory. The import does not grant a blanket software or data license, assign schemas to MagicMenu, or make private operational data public. Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business.
+The repository preserves the complete kitchen service source and its source identifiers; active UI copies are adapted in this directory. The import does not grant a blanket software or data license, assign schemas to MagicMenu, or make private operational data public. Knowing.Food is a brand of MagicMenu, Inc., which contracts with customers, sells API access and issues paid invoices.
 
 Editorial assets retain the source rights documented in the imported frontend. `public/tomatoes.jpg` is retained from the existing KnownFood deployment. Third-party fonts, icons and packages keep their own terms. The pinned upstream import manifest records the original sources.

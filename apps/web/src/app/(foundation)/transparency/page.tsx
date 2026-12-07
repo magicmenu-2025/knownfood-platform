@@ -77,7 +77,7 @@ export default function TransparencyPage() {
         <h2 id="governance-heading" className="section-title t-h2">Commercial Clean-Room Governance &amp; Tenant Privacy Wall</h2>
         <p>{STATUS_LINE}</p>
         <p>Database constraints and role grants separate canonical_core from odbl_isolated. Commercial credentials read only canonical records. Open Food Facts payloads, evidence and derived fields stay within the isolated schema.</p>
-        <p>Private distributor invoices and contract prices belonging to MagicMenu or any other tenant stay out of Knowing Food, including its raw evidence and price models.</p>
+        <p>Private distributor invoices and contract prices belonging to MagicMenu or any other tenant stay out of Knowing.Food, including its raw evidence and price models.</p>
         <p>When we ingest a permissive ontology such as FoodOn under CC BY 4.0, we retain its attribution. Six-state allergen assessments fail closed. Clinical workflows require a human registered dietitian to verify affirmative evidence before relying on a free-from claim.</p>
       </section>
 

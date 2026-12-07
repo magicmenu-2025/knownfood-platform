@@ -200,7 +200,7 @@ export function ContributionForm() {
       </div>
 
       {error && <p role="alert" className="subtle-note"><AlertCircle size={18} aria-hidden="true" /> {error}</p>}
-      {message && <a className="btn" href={contactHref("Knowing Food structured intake")}>Email the completed brief →</a>}
+      {message && <a className="btn" href={contactHref("Knowing.Food structured intake")}>Email the completed brief →</a>}
       {message && <p role="status" className="subtle-note"><CheckCircle2 size={18} aria-hidden="true" /> {message}</p>}
       <p className="subtle-note">Fields marked * are required. This form does not send data to a server or save it between visits.</p>
     </form>

@@ -46,7 +46,7 @@ export default function DataRights() {
       </section>
       <section className="editorial-section">
         <h2 className="t-h2">Commercial use.</h2>
-        <p>{commercialTerms} Private distributor invoices and contract prices from MagicMenu and other tenants stay outside Knowing Food. Clinical workflows require human RD verification. FoodOn attribution is retained when ingested under CC BY 4.0.</p>
+        <p>{commercialTerms} Private distributor invoices and contract prices from MagicMenu and other tenants stay outside Knowing.Food. Clinical workflows require human RD verification. FoodOn attribution is retained when ingested under CC BY 4.0.</p>
       </section>
       <section className="editorial-section">
         <h2 className="t-h2">Sources and attribution.</h2>

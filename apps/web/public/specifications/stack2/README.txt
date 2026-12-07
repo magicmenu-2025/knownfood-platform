@@ -1,4 +1,4 @@
-Knowing Food | Stack 2, v0.1, Rev NC | 4 December 2026
+Knowing.Food | Stack 2, v0.1, Rev NC | 4 December 2026
 82 AI-drafted, curator-unreviewed documents and 40 draft configurations. Regulatory citations and proposed limits require source verification. No conformance or clinical authorization.
 The files in schemas/examples are synthetic, including deliberately invalid records.
 Source: KFF-Spec-Stack2-v0.1.zip

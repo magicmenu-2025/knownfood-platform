@@ -1,8 +1,8 @@
-# Knowing Food commercial cutover
+# Knowing.Food commercial cutover
 
 December 7, 2026 · `pivot/knowing-food-commercial` · based on `origin/main` at `8654a5017316f94acf23b22ddf635b0354fdb131`.
 
-The commercial website, sandbox limits, GS1 resolver and pre-cutover routing are ready for review. This branch was built in a separate local checkout to protect existing edits. Production still requires a separate gateway, billing and DNS release.
+The commercial website, sandbox limits, GS1 resolver and pre-cutover routing are ready for review. This branch was built in a separate local checkout to protect existing edits. The owner will deploy the website. The unified gateway and hosted MCP have independent release schedules.
 
 ## Repository reconnaissance
 
@@ -24,7 +24,7 @@ Paths below are relative to the repository root. The existing Next.js route grou
 
 ## Commerce and availability
 
-The developer page offers a working sandbox key flow and direct commercial intake. The base branch has no Stripe Checkout route, paid subscription provisioner or prepaid balance ledger. The paid CTAs open a plan-specific email. Brand specs and label photos use structured email intake pending an upload service. The 400K+ SKU figure is a coverage target. Observed catalog counts come from the API. The manufacturer cost comparison is also presented as a target.
+The developer page offers a working sandbox key flow and direct commercial intake. MagicMenu, Inc. is the contracting party and seller. All five paid Talk to us buttons open plan-specific emails. MagicMenu issues paid invoices through its existing Stripe account. The website requires no Stripe key, checkout, or account-wide changes. Brand specs and label photos use structured email intake pending an upload service. The 400K+ SKU figure is a coverage target. Observed catalog counts come from the API. The manufacturer cost comparison is also presented as a target.
 
 | Offer | Website terms | Billing implementation found |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The developer page offers a working sandbox key flow and direct commercial intak
 | Scale | $499/month, 350K credits | Separate billing branch lists $499/month, or $399/month equivalent annually. |
 | Enterprise / Founding / Bulk | $750–$2,750+/month or $15K–$75K/year. The 30-day founding offer is $750/month or $5,500/year prepaid. | Separate branch has a $1,250 default Enterprise rate. The founding offer needs a negotiated entitlement. |
 
-There is no `services/api/billing/tiers.py` in this branch. The separate local `phase-c2/product-growth-web` revision `d5e18c5` contains that file, the commercial credit allowances, an older grant plan, and runtime `STRIPE_PRICE_ID_*` and `STRIPE_METER_PRICE_ID_*` lookups. Live Stripe product/price IDs and their currency, interval and amounts were unverified. Reconcile those IDs and Starter/Growth prices before enabling automated checkout. On the current base the legacy DEV entitlement still caps at 50,000 credits and 300 RPM, while Enterprise uses operator-configured limits. Paid plans require manual provisioning consistent with the agreement.
+There is no `services/api/billing/tiers.py` in this branch. The separate local `phase-c2/product-growth-web` revision `d5e18c5` contains that file, the commercial credit allowances, an older grant plan, and runtime `STRIPE_PRICE_ID_*` and `STRIPE_METER_PRICE_ID_*` lookups. Live Stripe product/price IDs and their currency, interval and amounts were unverified. Use the agreed customer price when MagicMenu issues a direct invoice. The separate billing code is outside the website flow. On the current base the legacy DEV entitlement still caps at 50,000 credits and 300 RPM, while Enterprise uses operator-configured limits. Paid plans require manual provisioning consistent with the agreement.
 
 The public route map documents the unified gateway contract. The food backend on this branch supports canonical product reads, metered batch resolution, GS1 lookup, recalls and existing RD review. The GS1 lookup also needs the backend release. Specification REST aliases, cross-library key authorization and kitchen gateway aliases require gateway work. Recipe analysis and label-photo ingestion are marked for rollout. The 5-credit and 10-credit rates and the conditional zero-credit waiver describe those future endpoints. The working web specification registry and its 82 exports are available independently.
 
@@ -53,7 +53,7 @@ Share-alike demo DAGs retain their original license and are identified as isolat
 
 The CloudFront default disables caching. Public product, GS1, food, diet, specification, sitemap, robots and rights routes have explicit cache policies. The interactive Stack 2 comment form takes precedence over the public specification pattern. API relays, credentials, search, developer, contribution and brand pages are private/no-store. No PostgreSQL model, schema or migration changed.
 
-## Production settings for RJ
+## Production settings for the deployment owner
 
 Set the public values both when building the Next.js image and on the web Lambda. Client bundles include build-time values. The Docker build accepts each public setting below as a build argument and requires the named local source context `--build-context kitchen_demo=packages/kitchen-demo` when invoked from the repository root.
 
@@ -70,17 +70,41 @@ Set the public values both when building the Next.js image and on the web Lambda
 | `KITCHEN_WS_URL`, `KITCHEN_WS_TRANSPORT` | Preserve the existing live gateway, currently `wss://ws.librekitchen.org` and `apigateway`, until telemetry is available on the reserved hostname. |
 | `NEXT_PUBLIC_MOCK_MODE` | `false` for live production upstreams |
 
-In the production Terraform config set `domain = "knowing.food"` and `api_domain = "api.knowing.food"`. Set `mcp_domain`, `stream_domain` and `contact_email` to the public values above without schemes on the domain fields. During transition set `food_api_upstream_url` and `kitchen_api_upstream_url` to the private upstream values. Clear legacy `librekitchen_api_url` when removing the kitchen override. Supply actual KnownFood-owned Route 53 zone IDs and us-east-1 ACM certificate ARNs. If using a separate web-zone override, set `web_domain`, `web_zone_id` and `web_certificate_arn` together. Preserve an explicit legacy domain in pre-cutover environment inputs until ready to transfer it. The canonical web domain also supplies the production web origin to the API configuration.
+## DNS and HTTPS approval packet
 
-The dedicated distribution adds www.knowing.food automatically. Configure `redirect_zones` with each of the other enabled legacy and vanity hostnames and its authoritative hosted zone ID. The redirect certificate must cover all enabled alternate names. The existing www ownership-transfer procedure in `HANDOFF.md` applies to the separately managed www redirect distribution. Preserve existing distribution ownership until the transfer is coordinated.
+**Hold delegation.** The new public Route 53 zone in KnownFood account `908244053445` is `Z07244731P9ITHB74FYQG`. The GoDaddy export covered only `knowing.food`. Both of its live authoritative servers agreed on the DMARC policy, Domain Connect CNAME and old www CNAME. Neither returned an apex MX or TXT record. The export contains no other mail or ownership records. The parked apex and the old SOA/NS were excluded. A monitored `hello@knowing.food` mailbox still needs its mail provider's real routing and verification settings before the commercial mail links can receive leads.
 
-| Legacy or vanity host | 308 destination prefix |
-| --- | --- |
-| www.knowing.food, knowingfood.org, knownfood.org | https://knowing.food |
-| knowing.recipes, knowingrecipes.com, knowingrecipes.org | https://knowing.food/recipes |
-| knowing.kitchen, knowing.cooking, knowingkitchens.com, knowingkitchens.org, librekitchen.org | https://knowing.food/kitchens |
+### Route 53 delegation for owner review
 
-Redirects preserve paths and query arguments. MCP and stream domain settings reserve names. Their endpoint services, target records and TLS still require provisioning. Verification was local. No cloud release, DNS change or Terraform apply was performed.
+| Assigned nameservers for knowing.food |
+| --- |
+| `ns-298.awsdns-37.com` |
+| `ns-607.awsdns-11.net` |
+| `ns-1415.awsdns-48.org` |
+| `ns-1765.awsdns-28.co.uk` |
+
+The current registrar delegation remains `ns75.domaincontrol.com` and `ns76.domaincontrol.com`. Two authoritative .food servers returned NOERROR with zero DS answers and signed denial records. The new zone reports `NOT_SIGNING`. Recheck the parent DS before the owner approves a nameserver change.
+
+### Records for review
+
+Owners below are relative to `knowing.food.`. The four assigned Route 53 servers were queried directly and returned the four staged records identically. Route 53 also serves its own SOA and NS.
+
+| Owner | Type | TTL | Value or alias target | State |
+| --- | --- | --- | --- | --- |
+| `_dmarc` | TXT | 3600 | `v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;` | Staged |
+| `_domainconnect` | CNAME | 3600 | `_domainconnect.gd.domaincontrol.com.` | Staged |
+| `_409ad06285be12f24f7a39cfc018825a` | CNAME | 300 | `_881f32ffdf7a6251f5136ac10d27e7ed.wzccmgtwzk.acm-validations.aws.` | Staged for ACM |
+| `_a6aa2b3a75f23f2ea158626859181867.www` | CNAME | 300 | `_de8156f0db26a1906f177bae015a33ef.wzccmgtwzk.acm-validations.aws.` | Staged for ACM |
+| `@` | A alias | inherited | Web-only CloudFront site distribution | Prepared in Terraform, target allocated at deployment |
+| `www` | A and AAAA aliases | inherited | IPv6-enabled CloudFront 308 redirect distribution | Prepared in Terraform, target allocated at deployment |
+
+### Owner deployment and pre-delegation checks
+
+1. Publish the two ACM CNAMEs in the **current GoDaddy zone** as well. The us-east-1 certificate for both names is `51bb3fa7-0a70-4fe0-b513-5d090a3d5d39`. Its initial status was `PENDING_VALIDATION`. Keep the CNAMEs in Route 53 for renewal.
+2. Use the separate web-only Terraform root at `infra/terraform/envs/knowing-food-web`, with its own S3 state key, the KnownFood backend bucket/locking settings and an immutable reviewed `web_image`. Keep existing prod settings and apply targets separate. This root references the staged zone and certificate and provisions only the new website stack. The old production distribution `E1212T2DNLAIDQ` serves `knowingfood.org` and has no matching alias or certificate for either new hostname. Preflight TLS against that origin failed for both names. The old API hosts remain the server-side upstreams.
+3. After ACM issuance, the owner deploys the web-only stack and uploads the matching image's `.next/static/` contents into `s3://knowing-food-commercial-908244053445-web/_next/static/`. Read `website_targets` from the new state. Verify all A/AAAA answers directly against the four nameservers. The apex uses IPv4 and www supports both address families.
+4. Before delegation, use `curl --connect-to knowing.food:443:APEX_TARGET:443 https://knowing.food/` and `curl --connect-to www.knowing.food:443:WWW_TARGET:443 -I 'https://www.knowing.food/food?q=oat'` with the actual CloudFront targets. Verify a trusted certificate on both requests, branded HTTP 200 HTML with working static assets, and HTTP 308 to `https://knowing.food/food?q=oat`. Recheck the existing website and privately routed APIs. Confirm inbound delivery for `hello@knowing.food`.
+5. Present the populated alias targets, HTTPS results, mail results and parent DS check for explicit owner approval before changing GoDaddy delegation. Retain the old record set for rollback and keep `knowingfood.org` serving independently. No registrar action, website deployment, legacy API change or Terraform apply took place during preparation.
 
 ## Verification evidence
 
@@ -90,7 +114,7 @@ The requested grep was run over a fresh export of the staged files so dependenci
 
 ```text
 apps/web/tests/commons.e2e.spec.ts:220:    "It is not a nonprofit",
-apps/web/src/lib/site.ts:13:export const STATUS_LINE = `${SITE_NAME} is a commercial food-intelligence platform wholly owned by ${OWNER_NAME} It is not a nonprofit. © 2026 MagicMenu, Inc.`;
+apps/web/src/lib/site.ts:13:export const STATUS_LINE = `${SITE_NAME} is a commercial food-intelligence brand of ${OWNER_NAME} It is not a nonprofit. © 2026 MagicMenu, Inc.`;
 ```
 
 ### Pricing leak check
@@ -277,7 +301,7 @@ Success! The configuration is valid.
 
 ## Changed-file manifest
 
-Paths are relative to the repository root. Renames show both paths. The manifest includes this handoff.
+Paths are relative to the repository root. Renames show both paths.
 
 ```text
 M  .env.example
@@ -287,9 +311,17 @@ M  HANDOFF.md
 M  apps/web/Dockerfile
 M  apps/web/README.md
 M  apps/web/next.config.mjs
+M  apps/web/public/brand/knowing-food-foundation-emblem.svg
 M  apps/web/public/specifications/stack2/README.txt
 M  apps/web/public/specifications/stack2/definitions.zip
 M  apps/web/public/specifications/stack2/registry.json
+M  apps/web/public/specifications/stack2/specs/KAS/KAS-0000.md
+M  apps/web/public/specifications/stack2/specs/KAS/KAS-0010.md
+M  apps/web/public/specifications/stack2/specs/KAS/KAS-0011.md
+M  apps/web/public/specifications/stack2/specs/KAS/KAS-0012.md
+M  apps/web/public/specifications/stack2/specs/KAS/KAS-0013.md
+M  apps/web/public/specifications/stack2/specs/KAS/KAS-0014.md
+M  apps/web/public/specifications/stack2/specs/KAS/KAS-0015.md
 M  apps/web/public/specifications/stack2/specs/KFS/KFS-1101.md
 M  apps/web/public/specifications/stack2/specs/KFS/KFS-1201.md
 M  apps/web/public/specifications/stack2/specs/KFS/KFS-1301.md
@@ -321,6 +353,7 @@ M  apps/web/public/specifications/stack2/specs/KPS/KPS-7101.md
 M  apps/web/public/specifications/stack2/specs/KPS/KPS-8101.md
 M  apps/web/public/specifications/stack2/specs/KSP/KSP-0001.json
 M  apps/web/public/specifications/stack2/specs/KSP/KSP-0001.md
+M  apps/web/public/specifications/stack2/specs/KSP/KSP-0003.md
 M  apps/web/public/specifications/stack2/specs/KSP/KSP-0006.json
 M  apps/web/public/specifications/stack2/specs/KSP/KSP-0006.md
 M  apps/web/scripts/knownfood-test-api.mjs
@@ -349,6 +382,7 @@ M  apps/web/src/app/api/catalog/[...parts]/route.ts
 M  apps/web/src/app/api/demo/v1/revisions/[id]/verify/route.ts
 M  apps/web/src/app/api/platform/v1/[...path]/route.ts
 M  apps/web/src/app/api/telemetry/[twinId]/route.ts
+M  apps/web/src/app/icon.svg
 M  apps/web/src/app/knowing.css
 M  apps/web/src/app/knownfood.css
 M  apps/web/src/app/robots.ts
@@ -358,6 +392,7 @@ M  apps/web/src/components/Console.tsx
 M  apps/web/src/components/SearchBox.tsx
 M  apps/web/src/components/api-explorer.tsx
 M  apps/web/src/components/article.tsx
+M  apps/web/src/components/brand-icons.tsx
 M  apps/web/src/components/catalog.tsx
 M  apps/web/src/components/contribution-form.tsx
 M  apps/web/src/components/diets.tsx
@@ -392,6 +427,8 @@ M  apps/web/vitest.config.mts
 A  docs/COMMERCIAL_CUTOVER.md
 R100  apps/web/public/specifications/stack3/review-23f51229/compendium.json  docs/archive/stack3/review-23f51229/compendium.json
 R100  apps/web/public/specifications/stack3/review-23f51229/compendium.md  docs/archive/stack3/review-23f51229/compendium.md
+A  infra/terraform/envs/knowing-food-web/.terraform.lock.hcl
+A  infra/terraform/envs/knowing-food-web/main.tf
 M  infra/terraform/envs/prod/main.tf
 M  infra/terraform/envs/staging/main.tf
 M  infra/terraform/modules/platform/main.tf
