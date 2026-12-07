@@ -96,7 +96,7 @@ export function DietDirectory({ slug }: { slug?: string }) {
         </section>
       )}
       {rows.data && <ProtocolConflictTester diets={rows.data} initial={slug} />}
-      <Link className="link" href="/developers">Building Food-as-Medicine or Medically Tailored Meals? Run automated diet-conflict &amp; cooked-nutrition checks via {new URL(API_ORIGIN).host} →</Link>
+      <Link className="link" href="/developers">Building Food-as-Medicine or Medically Tailored Meals? Ask about automated checks planned for {new URL(API_ORIGIN).host} →</Link>
       {!slug && (
         <div className="cols">
           {(["CLINICAL_REMEDIATION", "PROACTIVE_FLOURISHING"] as const).map(

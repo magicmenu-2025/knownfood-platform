@@ -23,7 +23,7 @@ export function ApiBlock({base, endpoints, examples}: {
   };
   return <div className="grid gap-6 lg:grid-cols-2">
     <div className="label min-w-0">
-      <p className="eyebrow">Endpoint reference</p>
+      <p className="eyebrow">Planned gateway endpoints</p>
       <ul>{endpoints.map(([method, path, access, description]) =>
         <li className="border-b border-line py-3" key={method + path}>
           <div className="flex flex-wrap items-baseline justify-between gap-2"><code>{method} {path}</code><span className="chip">{access}</span></div>

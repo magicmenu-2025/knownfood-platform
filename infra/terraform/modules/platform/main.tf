@@ -20,7 +20,7 @@ variable "config" {
     web_zone_id                     = optional(string)
     web_certificate_arn             = optional(string)
     kitchen_api_upstream_url        = optional(string)
-    librekitchen_api_url            = optional(string)
+    librekitchen_api_url            = optional(string, "https://api.librekitchen.org")
     librekitchen_ws_url             = optional(string, "wss://ws.librekitchen.org")
     librekitchen_ws_transport       = optional(string, "apigateway")
     librekitchen_mock_mode          = optional(bool, false)

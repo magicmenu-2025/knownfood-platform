@@ -5,7 +5,7 @@ import { WebSocketServer } from "ws";
 import { NextRequest } from "next/server";
 import { GET as stream } from "../src/app/api/telemetry/[twinId]/route";
 import { GET, POST } from "../src/app/api/platform/v1/[...path]/route";
-import { backend, kitchenUrl, websocketBase } from "../src/lib/server";
+import { backend, demoMode, kitchenUrl, websocketBase } from "../src/lib/server";
 vi.mock("server-only", () => ({}));
 const twin = "00000000-0000-4000-8000-000000000001",
   reservation = "00000000-0000-4000-8000-000000000002",
@@ -310,4 +310,15 @@ it("uses public gateway namespaces and preserves native routes for private upstr
   expect(kitchenUrl("twins")).toBe("https://public.example/v1/kitchens/twins");
   vi.stubEnv("KITCHEN_API_UPSTREAM_URL", "https://private.example/v1/");
   expect(kitchenUrl("dags?q=citrus")).toBe("https://private.example/v1/dags?q=citrus");
+});
+
+it("requires explicit demo mode in production even when upstreams are unavailable", async () => {
+  vi.stubEnv("NODE_ENV", "production");
+  vi.stubEnv("NEXT_PUBLIC_MOCK_MODE", undefined);
+  const fetch = vi.fn();
+  vi.stubGlobal("fetch", fetch);
+  expect(await demoMode()).toBe(false);
+  vi.stubEnv("NEXT_PUBLIC_MOCK_MODE", "true");
+  expect(await demoMode()).toBe(true);
+  expect(fetch).not.toHaveBeenCalled();
 });

@@ -26,7 +26,7 @@ export default function DevelopersPage() {
   } } };
   return <div className="editorial editorial-wrap foundation-page py-12 md:py-16">
     <header><p className="eyebrow">Developer access</p><h1 className="t-h1">Commercial API plans</h1>
-      <p className="t-lede">One Knowing.Food key for food ground truth, computable recipes and kitchen execution. Authenticate with <code>X-API-Key</code>.</p></header>
+      <p className="t-lede">Use a free evaluation key for food data. Cross-library key access is planned with the unified gateway. Authenticate with <code>X-API-Key</code>.</p></header>
     <section id="food-access" className="editorial-section">
       <h2 className="t-h2">Plans and credits</h2>
       <p className="border-l-4 border-ink bg-wash p-5"><strong>Clean-Room Commercial Caching &amp; Multi-Tenant SaaS Redistribution Included on All Paid Plans — Zero ODbL Share-Alike Risk.</strong></p>
@@ -43,7 +43,7 @@ export default function DevelopersPage() {
       <div id="evaluation-key" className="knownfood-surface"><Console slug="" apiOrigin={API_ORIGIN} /></div>
     </section>
     <section className="editorial-section"><h2 className="t-h2">Unified route map</h2>
-      <p>REST base <code>{API_ORIGIN}</code>. The explorer uses the connected services today. Specification, recipe and kitchen namespace aliases and cross-library key authorization roll out with the unified gateway.</p>
+      <p>Planned REST gateway <code>{API_ORIGIN}</code>. The explorer uses the connected services today. Specification, recipe and kitchen namespace aliases and cross-library key authorization roll out with the unified gateway.</p>
       {routes.map(([name, paths]) => <article key={name}><h3>{name}</h3><code>{paths}</code></article>)}
       <p>Reserved real-time telemetry endpoint <code>{STREAM_URL}</code>.</p>
       <ApiExplorer apiOrigin={API_ORIGIN} />

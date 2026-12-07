@@ -103,6 +103,7 @@ export function Console({
             >
               Hide key
             </button>
+            <p>Usage example for the planned unified gateway.</p>
             <pre>
               {'curl -H "X-API-Key: $KNOWINGFOOD_API_KEY" ' +
                 apiOrigin +

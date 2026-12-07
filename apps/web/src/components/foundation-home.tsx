@@ -11,7 +11,7 @@ export function FoundationHome() {
       <section className="editorial-wrap pb-14 pt-10 md:pb-20 md:pt-16">
         <p className="eyebrow">Food-as-Medicine · Hospitality SaaS · Food AI</p>
         <h1 className="t-hero mt-5">The Connected <span className="grad">Food Intelligence API.</span></h1>
-        <p className="t-lede mt-8">Food data, computable recipes, clinical diet protocols, and kitchen physics—unified in one clean-room commercial API and MCP server with multi-tenant SaaS caching rights included.</p>
+        <p className="t-lede mt-8">Explore food data, computable recipes, clinical diet protocols and kitchen physics. Paid API plans include multi-tenant SaaS caching rights. The unified gateway and hosted MCP server are planned.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link className="btn" href="/developers">Get Commercial API Key</Link>
           <a className="btn btn-line" href="#founding-partner">Book a Founding Partner Pilot</a>

@@ -84,7 +84,7 @@ export function sameSitePost(request: Request) {
 export async function demoMode() {
   const flag = environment("NEXT_PUBLIC_MOCK_MODE");
   if (flag === "true") return true;
-  if (flag === "false") return false;
+  if (flag === "false" || environment("NODE_ENV") === "production") return false;
   try {
     const r = await fetch(kitchenUrl("dags?limit=1"), {
       signal: AbortSignal.timeout(2200),

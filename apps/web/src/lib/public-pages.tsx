@@ -1,4 +1,5 @@
 import { cache, type ReactNode } from "react";
+import { connection } from "next/server";
 import {
   dehydrate,
   HydrationBoundary,
@@ -7,7 +8,11 @@ import {
 import { kitchenUrl, demoMode } from "./server";
 import type { Dag, Page } from "../types/api";
 import { SITE_ORIGIN } from "./site";
-export const workspaceDemo = cache(demoMode);
+export const workspaceDemo = cache(async () => {
+  // The same standalone image can serve live traffic or explicit demo tests.
+  await connection();
+  return demoMode();
+});
 const read = cache(async (path: string) => {
   const response = await fetch(kitchenUrl(path), {
     next: { revalidate: 60 },
