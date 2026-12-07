@@ -2,8 +2,7 @@ import { Reviews } from "@/components/reviews";
 import { editorialMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
-export const revalidate = 60;
-export function generateStaticParams() { return []; }
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props) {
   const path = "/dags/" + encodeURIComponent((await params).slug) + "/compare";
