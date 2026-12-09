@@ -176,6 +176,9 @@ test("the original Community key and batch console use only the synthetic API", 
   expect(payload.results[1].matches).toEqual([]);
   expect(payload.results[2].matches[0].product_id).toBe(payload.results[0].matches[0].product_id);
   expect(payload.results[0].matches[0].pds.identifiers[0].identifier_value).toBe(gtin);
+  await console.getByLabel("Endpoint", { exact: true }).selectOption("usage");
+  await console.getByRole("button", { name: "Run request", exact: true }).click();
+  await expect(output).toContainText('"monthly_quota": 500');
   await access.getByRole("button", { name: "Hide key", exact: true }).click();
   await expect(access.locator("code.key")).toHaveCount(0);
   await expect(console.getByLabel("API key", { exact: true })).toHaveValue("");

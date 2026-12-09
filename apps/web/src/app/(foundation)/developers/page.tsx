@@ -7,10 +7,10 @@ export const dynamic = "force-dynamic";
 export const metadata = editorialMetadata("/developers", "Commercial API plans and MCP", "Compare credit pricing and connect product, recipe and kitchen software with one Knowing.Food API key.");
 
 const weights = [
-  ["1 credit", "Single product, GTIN, GS1 Digital Link, specification or recall lookup"],
+  ["1 credit", "Single product, GTIN, GS1 Digital Link or recall lookup. Specification lookup is planned."],
   ["2 credits", "Faceted search, ingredient DAG or version history"],
   ["1 credit per item (minimum 2)", "POST /v1/resolve/batch · up to 100 SKU lines"],
-  ["5 credits", "POST /v1/recipes/analyze · Launching in 30-Day Sprint"],
+  ["5 credits", "POST /v1/recipes/analyze · Planned rate at launch"],
   ["10 credits", "POST /v1/ingest/label-photo · Planned. Commercial Contribute-to-Earn waiver: 0 credits for missing SKUs or records over 180 days stale."],
 ];
 const routes = [
@@ -35,7 +35,7 @@ export default function DevelopersPage() {
         {plan.start === "self_serve" ? <a className="btn" href="#evaluation-key">Get a sandbox key</a>
           : <a className="btn btn-line" href={contactHref("Knowing.Food " + plan.name)}>Talk to us</a>}
       </article>)}</div></div>
-      <p>MagicMenu, Inc. signs contracts, sells paid API access and invoices customers through its existing Stripe account. Features marked for rollout are available by pilot agreement.</p>
+      <p>MagicMenu, Inc. signs contracts, sells paid API access and invoices customers through its existing Stripe account. We confirm available features and verified credit limits before issuing a manual invoice.</p>
       <h2 className="t-h2 mt-8">Credit weights</h2>
       <table className="ktable"><thead><tr><th>Cost</th><th>Operation</th></tr></thead><tbody>{weights.map(([cost,operation]) =>
         <tr key={cost}><th scope="row">{cost}</th><td>{operation}</td></tr>)}</tbody></table>
