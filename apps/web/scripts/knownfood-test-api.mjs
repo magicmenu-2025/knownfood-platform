@@ -227,6 +227,10 @@ const server = createServer(async (req, res) => {
       }
       return reply(res, 200, product);
     }
+    if (req.method === "GET" && path === "/v1/keys/usage") {
+      if (req.headers["x-api-key"] !== fakeKey) return reply(res, 401, { detail: "Synthetic fixture key required" });
+      return reply(res, 200, { plan: "sandbox", monthly_quota: 500, rate_limit_rpm: 10 });
+    }
     if (req.method === "POST" && path === "/v1/keys") {
       await readBody(req);
       return reply(res, 201, { api_key: fakeKey, prefix: fakeKey.slice(0, 12), tier: "FREE", monthly_quota: 500, rate_limit_rpm: 10, fixture });

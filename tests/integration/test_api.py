@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from packages.core.enums import ApiTier, LicenseTier
@@ -16,19 +16,6 @@ from packages.core.models import (
 from services.api.auth.meter import key_hash
 from services.api.main import create_app
 from services.pipelines.seed_local import seed
-
-from .conftest import disposable_database, migrate
-
-
-@pytest.fixture(scope="module")
-def api_engine():
-    with disposable_database() as url:
-        migrate(url, "upgrade", "head")
-        engine = create_engine(url)
-        try:
-            yield engine
-        finally:
-            engine.dispose()
 
 
 @pytest.fixture(scope="module")

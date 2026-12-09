@@ -12,7 +12,7 @@ async function relay(
   const allowed =
     req.method === "POST"
       ? ["keys", "resolve/batch"].includes(path)
-      : ["search", "stats", "recalls", "recipes"].includes(path) || /^products\/[\w-]+$/.test(path);
+      : ["search", "stats", "recalls", "recipes", "keys/usage"].includes(path) || /^products\/[\w-]+$/.test(path);
   if (!allowed) return new Response(null, { status: 404 });
   const headers = new Headers({ "Content-Type": "application/json" });
   const outgoing = new Headers({

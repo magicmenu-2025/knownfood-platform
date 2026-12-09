@@ -1,5 +1,6 @@
 import hashlib
 import logging
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
@@ -10,8 +11,8 @@ from sqlalchemy.orm import Session
 
 from packages.core.enums import ApiTier
 from packages.core.models import ApiKey, ApiUsageEvent
+from services.api.auth.plans import LIMITS, PAID_PLANS, SANDBOX_BATCH, SANDBOX_DAILY, pack_expiry
 
-LIMITS = {ApiTier.FREE: (500, 10), ApiTier.DEV: (50000, 300)}
 LOG = logging.getLogger("knownfood.meter")
 
 
@@ -22,6 +23,14 @@ class Principal:
     reviewer_id: str | None
     quota: int
     rpm: int
+    plan: str | None
+    batch_limit: int
+    pack_start: datetime | None
+
+    def period(self, now: datetime) -> tuple[datetime, datetime]:
+        if self.pack_start is not None:
+            return self.pack_start, pack_expiry(self.pack_start)
+        return month_start(now), next_month(now)
 
 
 class AdmissionError(Exception):
@@ -65,29 +74,60 @@ def admit(
             raise AdmissionError(401, "Invalid API key")
         tier_quota, tier_rpm = LIMITS.get(row.tier, (row.monthly_quota, row.rate_limit_rpm))
         quota, rpm = min(tier_quota, row.monthly_quota), min(tier_rpm, row.rate_limit_rpm)
-        principal = Principal(row.id, row.tier, row.rd_reviewer_id, quota, rpm)
+        plan = next(
+            (name for name, terms in PAID_PLANS.items() if row.prefix.startswith(terms.prefix)),
+            None,
+        )
+        pack_start = None
+        maximum = SANDBOX_BATCH if row.tier == ApiTier.FREE else 100
+        if plan is not None:
+            terms = PAID_PLANS[plan]
+            if row.tier != ApiTier.ENTERPRISE:
+                raise AdmissionError(403, "Invalid commercial grant")
+            maximum = terms.batch
+            rpm = min(rpm, terms.rpm)
+            if terms.prepaid:
+                quota, pack_start = terms.credits, row.created_at
+            elif plan != "enterprise":
+                quota = min(quota, terms.credits)
+        principal = Principal(
+            row.id, row.tier, row.rd_reviewer_id, quota, rpm, plan, maximum, pack_start
+        )
         event = None
         if billable:
             now = db.scalar(select(func.clock_timestamp()))
             assert now is not None
-            units = 2 if route == "GET /v1/search" or route.endswith(("/graph", "/versions")) else 1
+            start, end = principal.period(now)
+            if pack_start is not None and now >= end:
+                raise AdmissionError(403, "Prepaid grant expired")
+            units = (
+                2
+                if route == "GET /v1/search"
+                or re.fullmatch(r"GET /v1/products/[^/]+/(graph|versions)", route)
+                else 1
+            )
+            if route == "POST /v1/resolve/batch" and not batch_size:
+                raise AdmissionError(422, "Supply a non-empty items or identifiers list")
             if batch_size is not None:
-                maximum = 5 if row.tier == ApiTier.FREE else 100
                 if batch_size > maximum:
                     raise AdmissionError(422, f"Batch limit is {maximum} items")
                 units = max(2, batch_size)
-            if usage(db, row.id, month_start(now)) + units > quota:
+            if usage(db, row.id, start) + units > quota:
+                if pack_start is not None:
+                    raise AdmissionError(429, "Prepaid credits exhausted")
                 raise AdmissionError(
                     429,
                     "Monthly quota exceeded",
                     max(1, int((next_month(now) - now).total_seconds())),
                 )
             midnight = now.astimezone(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
-            if row.tier == ApiTier.FREE and usage(db, row.id, midnight) + units > 50:
+            if row.tier == ApiTier.FREE and usage(db, row.id, midnight) + units > SANDBOX_DAILY:
                 retry = max(1, int((midnight + timedelta(days=1) - now).total_seconds()))
                 raise AdmissionError(429, "Daily quota exceeded", retry)
             requests = db.scalar(
-                select(func.count()).select_from(ApiUsageEvent).where(
+                select(func.count())
+                .select_from(ApiUsageEvent)
+                .where(
                     ApiUsageEvent.api_key_id == row.id,
                     ApiUsageEvent.occurred_at >= now - timedelta(seconds=60),
                 )

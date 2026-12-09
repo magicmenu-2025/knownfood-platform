@@ -42,8 +42,8 @@ def migrate(url: URL, *args: str) -> None:
     subprocess.run([sys.executable, "-m", "alembic", *args], env=env, cwd=ROOT, check=True)
 
 
-@pytest.fixture(scope="session")
-def db_engine() -> Iterator[Engine]:
+@contextmanager
+def migrated_engine() -> Iterator[Engine]:
     with disposable_database() as url:
         migrate(url, "upgrade", "head")
         engine = sa.create_engine(url)
@@ -51,6 +51,18 @@ def db_engine() -> Iterator[Engine]:
             yield engine
         finally:
             engine.dispose()
+
+
+@pytest.fixture(scope="session")
+def db_engine() -> Iterator[Engine]:
+    with migrated_engine() as engine:
+        yield engine
+
+
+@pytest.fixture(scope="module")
+def api_engine() -> Iterator[Engine]:
+    with migrated_engine() as engine:
+        yield engine
 
 
 @pytest.fixture

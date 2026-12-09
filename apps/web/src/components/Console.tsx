@@ -24,7 +24,7 @@ export function Console({
       ? "search?q=" + encodeURIComponent(query)
       : route === "products"
         ? "products/" + encodeURIComponent(product)
-        : "resolve/batch";
+        : route === "usage" ? "keys/usage" : "resolve/batch";
   async function issue() {
     setBusy(true);
     setMsg("");
@@ -38,6 +38,9 @@ export function Console({
       const data = await r.json();
       setKey(data.api_key);
       setIssued(data.api_key);
+      if (Number.isInteger(data.monthly_quota) && Number.isInteger(data.rate_limit_rpm)) {
+        setMsg(`Your key allows ${data.monthly_quota.toLocaleString("en-US")} per month and ${data.rate_limit_rpm} requests per minute.`);
+      }
     } catch {
       setMsg("Key issuance failed. Please try again.");
     } finally {
@@ -56,7 +59,7 @@ export function Console({
       const r = await fetch("/api/catalog/" + path, {
         method: batch ? "POST" : "GET",
         body: batch ? body : undefined,
-        headers: batch ? await jsonHeaders(body, key) : {},
+        headers: batch ? await jsonHeaders(body, key) : key ? { "X-API-Key": key } : {},
       });
       setOutput(
         r.status +
@@ -75,7 +78,7 @@ export function Console({
     <>
       <section className="panel">
         <h2>Get a free evaluation key</h2>
-        <p>500 credits per month, capped at 50 per day. Copy your key when it appears.</p>
+        <p>Copy your key when it appears. Select usage in the console to check its current allowance and balance.</p>
         {issued ? (
           <>
             <code className="key">{issued}</code>
@@ -139,28 +142,18 @@ export function Console({
             <option value="search">GET /v1/search</option>
             <option value="products">GET /v1/products/&#123;slug&#125;</option>
             <option value="batch">POST /v1/resolve/batch</option>
+            <option value="usage">GET /v1/keys/usage</option>
           </select>
         </label>
         {route === "batch" ? (
-          <>
-            <label>
-              Request JSON
-              <textarea
-                value={body}
-                onChange={(e) => setBody(e.target.value)}
-              />
-            </label>
-            <label>
-              API key
-              <input
-                type="password"
-                autoComplete="off"
-                value={key}
-                onChange={(e) => setKey(e.target.value)}
-              />
-            </label>
-          </>
-        ) : (
+          <label>
+            Request JSON
+            <textarea
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+            />
+          </label>
+        ) : route === "usage" ? null : (
           <label>
             {route === "search" ? "Search term" : "Product slug"}
             <input
@@ -174,6 +167,15 @@ export function Console({
             />
           </label>
         )}
+        <label>
+          API key
+          <input
+            type="password"
+            autoComplete="off"
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+          />
+        </label>
         <p>
           <code>
             {route === "batch" ? "POST" : "GET"} /v1/{path}

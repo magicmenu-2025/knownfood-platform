@@ -12,6 +12,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.base import RequestResponseEndpoint
+from starlette.routing import Match
 
 from packages.core.db import database_url
 from services.api.auth.meter import AdmissionError, admit, finish
@@ -91,8 +92,15 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
                             lines = payload.get("items", payload.get("identifiers"))
                             if isinstance(lines, list):
                                 batch_size = len(lines)
+                    billable = path != "/v1/keys/usage" and any(
+                        endpoint.matches(request.scope)[0] is Match.FULL for endpoint in app.routes
+                    )
                     principal, event = await run_in_threadpool(
-                        admit, app.state.engine, key, f"{method} {path}", path != "/v1/keys/usage",
+                        admit,
+                        app.state.engine,
+                        key,
+                        f"{method} {path}",
+                        billable,
                         batch_size,
                     )
                     request.state.principal = principal
