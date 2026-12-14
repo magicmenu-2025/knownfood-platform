@@ -3,7 +3,7 @@ import index from "./stack2-index.json";
 export const stack2Base = "/specs/stack2";
 export const stack2Edition = "v0.1 · Rev NC";
 export const stack2ArchiveHash =
-  "07a5859dd44eff7f03b98789692c65aa88cb7a0fe1ad57ad940029061f26a214";
+  "04597937c0f4f1e77b8c8e14e0d66981060bcaad1d5a8aaa548a7580d4503a9d";
 export const stack2Records = index;
 export const stack2Record = new Map(index.map((r) => [r.id.toLowerCase(), r]));
 export const stack2Config = new Map(

@@ -199,13 +199,21 @@ def build():
             op["gates"],
             op["recovery"],
             "Retain the measured values, inputs, vessel and pass decision.",
-            op["op_id"] + " follows " + ", ".join(op["upstream"]),
+            op["op_id"]
+            + " · applicable upstream operations include "
+            + ", ".join(op["upstream"] + op["upstream_plating_operations"]),
         ]
         emit(
             op["id"],
             op["title"],
             list(zip(heads, bodies, strict=True)),
-            op | dict(parameters=params, dag=dict(op_id=op["op_id"], upstream=op["upstream"])),
+            op
+            | dict(
+                parameters=params,
+                dag=dict(
+                    op_id=op["op_id"], upstream=op["upstream"] + op["upstream_plating_operations"]
+                ),
+            ),
             op["ref_ids"],
             links,
         )

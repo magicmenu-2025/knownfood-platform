@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Broken-Oil / Herb-Oil Suspension Drizzle and Perimeter Ring",
   "type_name": "Process Specification",
-  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
   "references": [
     {
       "ref": "KSP-0008",
@@ -22,6 +22,14 @@
     },
     {
       "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3206",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3312",
       "internal": true
     }
   ],
@@ -40,8 +48,13 @@
     "controls": "Dispense 3–8 mL total (strict ceiling preventing \"greasy\" perception) via 1.5 mm squeeze tip or spoon droplets in a broken ring or light figure-eight; oil must cover $\\le 15\\%$ of liquid surface.",
     "gates": "Distinct circular jewel-like oil beads ($\\Delta E_{00} \\ge 25$ vs. base) floating cleanly; zero greasy rim transfer.",
     "recovery": "*Failure:* Excess oil merges into a continuous greasy slick. *Recovery:* Drag absorbent paper-towel corner lightly across surface to wick excess, then re-dot sparingly.",
-    "upstream": [],
-    "upstream_specs": [],
+    "upstream": [
+      "UO-06"
+    ],
+    "upstream_specs": [
+      "KPS-3206",
+      "KPS-3312"
+    ],
     "modes": [
       "home",
       "commercial"
@@ -67,8 +80,13 @@
     "recovery_protocols": [
       "*Failure:* Excess oil merges into a continuous greasy slick. *Recovery:* Drag absorbent paper-towel corner lightly across surface to wick excess, then re-dot sparingly."
     ],
-    "upstream_uo": [],
+    "upstream_uo": [
+      "UO-06"
+    ],
     "myth_ids": [],
+    "upstream_plating_operations": [
+      "PO-12"
+    ],
     "parameters": [
       {
         "id": "R1",
@@ -87,7 +105,10 @@
     ],
     "dag": {
       "op_id": "PO-14",
-      "upstream": []
+      "upstream": [
+        "UO-06",
+        "PO-12"
+      ]
     }
   },
   "evidence_tier": "CRAFT_CONSENSUS",

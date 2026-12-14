@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Record terminal optical, thermal and physical measurements for each proposed service.",
   "type_name": "Standard Practice",
-  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
   "references": [
     {
       "ref": "KHB-0004",

@@ -1677,7 +1677,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Vessel Geometry, Color, and Contrast Selection",
     "configurations": 0,
-    "text_sha256": "99ba6bf8c6bbf472d4d79480fc3fa3d8cb31603587365f3244a78c2549eb6051"
+    "text_sha256": "f2773d0e7099e718acfcec81f4df0bc0bc3898a538d88ad5a1ee6d939509e6de"
   },
   {
     "id": "KPS-3302",
@@ -1691,7 +1691,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Hot Vessel Thermal Pre-Conditioning",
     "configurations": 0,
-    "text_sha256": "e81caeecbed3043a5dac717085c6a551b4b9912779bdb674ba34513c7fe4f6c8"
+    "text_sha256": "78242d228494612c14eba3aee60f372a1ad2d6f3cbe0ede793370512fbf75a3c"
   },
   {
     "id": "KPS-3303",
@@ -1705,7 +1705,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Cryogenic / Cold Vessel Conditioning",
     "configurations": 0,
-    "text_sha256": "2d3a2826c059feee618db8700b0ebeeb9342fe9740f3e1069d5fb552cdb4309b"
+    "text_sha256": "99a26de71a05be85fc02ef670745e1ed020f7659653f2c5369ef74dd92a79018"
   },
   {
     "id": "KPS-3304",
@@ -1719,7 +1719,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Puree Plinth / Cushion Deposition",
     "configurations": 0,
-    "text_sha256": "84d7dc1386c87d866763f42c23abc5b65e7db5a9c7e38b0be945815fb1f2e088"
+    "text_sha256": "332d650b9ee28d40a8f536135339794426acb5a073a23ad5da878496fac57ae7"
   },
   {
     "id": "KPS-3305",
@@ -1733,7 +1733,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Directional Puree Swoosh / Quenelle Pull",
     "configurations": 0,
-    "text_sha256": "c78b1dea1ad18347fb08dfc93fc4bdea68af68fe798df71fc1a5e00c9ebd50d1"
+    "text_sha256": "f1c96de67a446f0f9e5f4da5219b34833121ad645027d66629d1bf348a808053"
   },
   {
     "id": "KPS-3306",
@@ -1747,7 +1747,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Viscous Moisture Dam and Thermal Isolation Ring",
     "configurations": 0,
-    "text_sha256": "750be9bab3ba472d9401c802d5a802efed7fed1a1d75baec59e5737ad995e842"
+    "text_sha256": "1b93eead077841c31de0b841cf86fb2812939ad9135a4f22c2920934181c12d1"
   },
   {
     "id": "KPS-3307",
@@ -1761,7 +1761,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Ring-Mold / Timbale Grain and Starch Foundation",
     "configurations": 0,
-    "text_sha256": "271e454dc8bad75b4dfcbcd93ba9305e824e28edb24058f4ad37c30898f759d0"
+    "text_sha256": "a136e59ad0b4cd307d386c6830b0474d20039b47dfb1be34d67f1dc4ada21070"
   },
   {
     "id": "KPS-3308",
@@ -1775,7 +1775,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Precision Bias Slicing and Interior Reveal",
     "configurations": 0,
-    "text_sha256": "462b32098d8362188de04accb858b470bc5ad126b810a116f371df3f8958d387"
+    "text_sha256": "ee0ef6d4cb8ec5611f1ddd3c7d08694c3d30c3f8bc0a6b62e8df3f2bc6065ad1"
   },
   {
     "id": "KPS-3309",
@@ -1789,7 +1789,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Shingled / Fanned Anchor Deployment",
     "configurations": 0,
-    "text_sha256": "c0a1dcc0b181b2b3c55b28f8b984a043ef58f0450de1b5b5b88b84ba4d5be223"
+    "text_sha256": "d148e7e2fde946edc79f06230663ad4caaf0633af02e558fdfaebb012312e04b"
   },
   {
     "id": "KPS-3310",
@@ -1803,7 +1803,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Architectural Lean and Controlled Verticality",
     "configurations": 0,
-    "text_sha256": "caa1877c9b6f3721e0482f09d171b9d63f3c1aa51164a56b027a7c4981130e3f"
+    "text_sha256": "dfea8f0530a117308f4f19cd949777f1fe3bcd46280ec50e685e9e29dce8b4d8"
   },
   {
     "id": "KPS-3311",
@@ -1817,7 +1817,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Focal Coordinate and Orientation Anchoring",
     "configurations": 0,
-    "text_sha256": "ca78811cdfac7cb26a056d95c409326f6126f6670e5bcc91de87644c1db6f179"
+    "text_sha256": "2be41c4b0cca2d9c05e44c6e34d9a1c9efba8626b55dfbc97614fe7af20a04fa"
   },
   {
     "id": "KPS-3312",
@@ -1831,7 +1831,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Mirror Nappe Pool Deposition",
     "configurations": 0,
-    "text_sha256": "908b968ea8533e0848f5653f3e4111f8f60e2dee09fd778a7dd1fb686683fba7"
+    "text_sha256": "91bb3272a6c7fc578d288ec14f092336d9bf85ee517f14cc2d1a07f67dad7aee"
   },
   {
     "id": "KPS-3313",
@@ -1845,7 +1845,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Viscoplastic Dot and Fluid-Gel Placement",
     "configurations": 0,
-    "text_sha256": "a1f1a2a7dd6bb20b18ca43fd8f4009e136390c546c20ee867f4cac23417ba2d5"
+    "text_sha256": "def74730bf4453c94bea222e366905f08dd4b5928127318dd952902e43efaed4"
   },
   {
     "id": "KPS-3314",
@@ -1859,7 +1859,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Broken-Oil / Herb-Oil Suspension Drizzle and Perimeter Ring",
     "configurations": 0,
-    "text_sha256": "0dae7548884998fa2faad8996459b3d4ac3c265b59180b11ac2e5310aae044b0"
+    "text_sha256": "61160892e87812a43b5a4198b0ff6eb6e9a7a043f7b7c9b3b48a6e01d7ce6cab"
   },
   {
     "id": "KPS-3315",
@@ -1873,7 +1873,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Tableside / Side-Car Sauce Delivery (Crisp Preservation)",
     "configurations": 0,
-    "text_sha256": "44ed44bc19822c0de18ff55f1da4f7fe1c6a4ef2c7c42cc40708f8b46bdf9644"
+    "text_sha256": "b9f4f0430c696c5bce09ecc8639b3d5cc52df659a915213762303e9a71ca4b56"
   },
   {
     "id": "KPS-3316",
@@ -1887,7 +1887,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Specular Glaze / Butter-Sheen Brushing",
     "configurations": 0,
-    "text_sha256": "1c3bf41b670a17e03e70be43c0adda4e8270997d0390351d51d69a9ad2c21518"
+    "text_sha256": "0ca5e5fe729104bc13d6afd4b25b44131e0cb096c00ba95797ecb2f6bb76895e"
   },
   {
     "id": "KPS-3317",
@@ -1901,7 +1901,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Directional Micro-Crystalline and Aromatic Dusting",
     "configurations": 0,
-    "text_sha256": "b64f2f1ea907a640d08ea0ed807af84eef3c891491f44c63ac4df75e759681b5"
+    "text_sha256": "3997174e17f2558d12fb6aa771de4117bd9ea018dc3151858d15ebb0c875186f"
   },
   {
     "id": "KPS-3318",
@@ -1915,7 +1915,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Functional Crisp and Tuile Integration",
     "configurations": 0,
-    "text_sha256": "5860c0cb59a05e1aaf4efc93262199ba49cce8ad2a71fb3f1cd86e7457f48a58"
+    "text_sha256": "0952e318137007c14f464ed72632886a28ddb81cd5758c8f70ff965d5b6362d2"
   },
   {
     "id": "KPS-3319",
@@ -1929,7 +1929,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Botanical / Micro-Herb Vertical Placement",
     "configurations": 0,
-    "text_sha256": "76bb65ec866f0d62ae8f0b2b471fd4d49d4d903805e38f11e50bc4943bd302c1"
+    "text_sha256": "a1c1d1d8e8192d95f2e33b9762c2d4d55362d8bdcabed59402a50be8b9810882"
   },
   {
     "id": "KPS-3320",
@@ -1943,7 +1943,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Rim Sanitation and Boundary Wipe Gate",
     "configurations": 0,
-    "text_sha256": "0c65c9ff57b552336da4eb9676b27c3e83bd6fee0cafc8670aac0e04f4f08c8f"
+    "text_sha256": "7566c859cf724c78735ac019508e149668dcbb8978c68d26925c034c7415240c"
   },
   {
     "id": "KPS-3321",
@@ -1957,7 +1957,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Thermal Survival and Service-Window Audit",
     "configurations": 0,
-    "text_sha256": "62199343fa72e9aa06d085548ccd5dc7d715afa756c0decc4831af278cf8d6ed"
+    "text_sha256": "050166fc48019312207cf83c808df904f29ff867f66c046780469419555e4b8e"
   },
   {
     "id": "KPS-3322",
@@ -1971,7 +1971,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Steam-Table-to-Plate Transfer Defense",
     "configurations": 0,
-    "text_sha256": "b4f9eef3862867f316cfb35043b8277b1c82b3e2769d88e94d42d9eadc824335"
+    "text_sha256": "e18aa4b74d6de0b9a66564ca843f30a960e54c64ee810e74842f067a8e54f376"
   },
   {
     "id": "KPS-3323",
@@ -1985,7 +1985,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "Memory Care High-Contrast Vessel and Tonal Layout",
     "configurations": 0,
-    "text_sha256": "0487c828273946f0ac4defd5fec55e1d2320d3b793290c72c110a6f41fa51da4"
+    "text_sha256": "be60d85f3825fd773179af08dad8d3f05092dd660f4a110ca0582efa04b32789"
   },
   {
     "id": "KPS-3324",
@@ -1999,7 +1999,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "IDDSI Level 4 Molded and Piped Visual Dignity Assembly",
     "configurations": 0,
-    "text_sha256": "60babea9a13da9a694439487eca73d9792d732300dc68c68cfb21f6404af9d51"
+    "text_sha256": "a0306cc40c1b532031888efb2b29d53aadaa28b2c7633230182aa5f66d887598"
   },
   {
     "id": "KPS-3325",
@@ -2013,7 +2013,7 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "summary": "IDDSI Level 5 Cohesive Minced-and-Moist Composed Plating",
     "configurations": 0,
-    "text_sha256": "fec6f525212184a9b4d5ab82562d2896317be3399e0a1d1002eea8399546bcb2"
+    "text_sha256": "4f15f2e7ece83721f7e6effc26e86a8559cc19138681c9223c0184dabba85e0a"
   },
   {
     "id": "KHB-0004",

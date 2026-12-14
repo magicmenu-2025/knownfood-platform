@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Shingled / Fanned Anchor Deployment",
   "type_name": "Process Specification",
-  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
   "references": [
     {
       "ref": "KSP-0008",
@@ -22,6 +22,14 @@
     },
     {
       "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3308",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3302",
       "internal": true
     }
   ],
@@ -41,7 +49,10 @@
     "gates": "Rhythmic uniform shingle cadence; crisp skin/crust 100% clear of liquid; generous horizontal readability within $\\le 65\\%$ well fill.",
     "recovery": "*Failure:* Wide gaps between slices cool food below $55^\\circ\\text{C}$ inside 2 min and look scattered. *Recovery:* Compress slices tightly with offset spatula into one unified overlapping ribbon.",
     "upstream": [],
-    "upstream_specs": [],
+    "upstream_specs": [
+      "KPS-3308",
+      "KPS-3302"
+    ],
     "modes": [
       "home",
       "commercial"
@@ -69,6 +80,10 @@
     ],
     "upstream_uo": [],
     "myth_ids": [],
+    "upstream_plating_operations": [
+      "PO-08",
+      "PO-02"
+    ],
     "parameters": [
       {
         "id": "R1",
@@ -87,7 +102,10 @@
     ],
     "dag": {
       "op_id": "PO-09",
-      "upstream": []
+      "upstream": [
+        "PO-08",
+        "PO-02"
+      ]
     }
   },
   "evidence_tier": "CRAFT_CONSENSUS",

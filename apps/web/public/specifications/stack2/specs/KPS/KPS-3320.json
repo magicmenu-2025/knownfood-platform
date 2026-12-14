@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Rim Sanitation and Boundary Wipe Gate",
   "type_name": "Process Specification",
-  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
   "references": [
     {
       "ref": "KSP-0008",
@@ -22,6 +22,70 @@
     },
     {
       "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3304",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3305",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3306",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3307",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3308",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3309",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3310",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3311",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3312",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3313",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3314",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3315",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3316",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3317",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3318",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3319",
       "internal": true
     }
   ],
@@ -41,7 +105,24 @@
     "gates": "Binary Pass/Fail cleanliness gate: 0 smudges, thumbprints, stray droplets, or spice dust in perimeter annulus.",
     "recovery": "*Failure:* Dry paper towel smears viscous droplet into a dull streak. *Recovery:* Lift blob with folded cloth corner, wipe with vinegar-dampened cloth, and dry-buff to uniform sheen.",
     "upstream": [],
-    "upstream_specs": [],
+    "upstream_specs": [
+      "KPS-3304",
+      "KPS-3305",
+      "KPS-3306",
+      "KPS-3307",
+      "KPS-3308",
+      "KPS-3309",
+      "KPS-3310",
+      "KPS-3311",
+      "KPS-3312",
+      "KPS-3313",
+      "KPS-3314",
+      "KPS-3315",
+      "KPS-3316",
+      "KPS-3317",
+      "KPS-3318",
+      "KPS-3319"
+    ],
     "modes": [
       "home",
       "commercial",
@@ -68,6 +149,24 @@
     ],
     "upstream_uo": [],
     "myth_ids": [],
+    "upstream_plating_operations": [
+      "PO-04",
+      "PO-05",
+      "PO-06",
+      "PO-07",
+      "PO-08",
+      "PO-09",
+      "PO-10",
+      "PO-11",
+      "PO-12",
+      "PO-13",
+      "PO-14",
+      "PO-15",
+      "PO-16",
+      "PO-17",
+      "PO-18",
+      "PO-19"
+    ],
     "parameters": [
       {
         "id": "R1",
@@ -86,7 +185,24 @@
     ],
     "dag": {
       "op_id": "PO-20",
-      "upstream": []
+      "upstream": [
+        "PO-04",
+        "PO-05",
+        "PO-06",
+        "PO-07",
+        "PO-08",
+        "PO-09",
+        "PO-10",
+        "PO-11",
+        "PO-12",
+        "PO-13",
+        "PO-14",
+        "PO-15",
+        "PO-16",
+        "PO-17",
+        "PO-18",
+        "PO-19"
+      ]
     }
   },
   "evidence_tier": "CRAFT_CONSENSUS",

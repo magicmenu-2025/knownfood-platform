@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Architectural Lean and Controlled Verticality",
   "type_name": "Process Specification",
-  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
   "references": [
     {
       "ref": "KSP-0008",
@@ -30,6 +30,10 @@
     },
     {
       "ref": "KPS-3211",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3304",
       "internal": true
     }
   ],
@@ -56,7 +60,8 @@
     ],
     "upstream_specs": [
       "KPS-3205",
-      "KPS-3211"
+      "KPS-3211",
+      "KPS-3304"
     ],
     "modes": [
       "home",
@@ -94,6 +99,9 @@
     "myth_ids": [
       "MYTH-P07"
     ],
+    "upstream_plating_operations": [
+      "PO-04"
+    ],
     "parameters": [
       {
         "id": "R1",
@@ -114,7 +122,8 @@
       "op_id": "PO-10",
       "upstream": [
         "UO-05",
-        "UO-11"
+        "UO-11",
+        "PO-04"
       ]
     }
   },

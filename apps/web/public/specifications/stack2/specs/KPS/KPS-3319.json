@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Botanical / Micro-Herb Vertical Placement",
   "type_name": "Process Specification",
-  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
   "references": [
     {
       "ref": "KSP-0008",
@@ -22,6 +22,10 @@
     },
     {
       "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3218",
       "internal": true
     }
   ],
@@ -42,8 +46,12 @@
     "controls": "Tweezer-place (or delicately pinch) 3–7 distinct sprigs clustered naturally in 1–3 organic groups (never uniform confetti scatter) nestled into crevices so botanicals grow upright from the dish. Place strictly after hot sauce so steam cannot blacken leaves.",
     "gates": "Upright turgid posture; vivid chlorophyll green ($a^* < -6$); zero bruised stems, zero wilted leaves, zero inedible sprigs.",
     "recovery": "*Failure:* Tender micro-herbs wilt flat within 15 s on $>70^\\circ\\text{C}$ food. *Recovery:* Substitute sturdy aromatics (thyme, fried sage, scallion curls) for very hot plates, or perch tender herbs atop dry crisps (`PO-18`).",
-    "upstream": [],
-    "upstream_specs": [],
+    "upstream": [
+      "UO-18"
+    ],
+    "upstream_specs": [
+      "KPS-3218"
+    ],
     "modes": [
       "home",
       "commercial"
@@ -75,10 +83,13 @@
     "recovery_protocols": [
       "*Failure:* Tender micro-herbs wilt flat within 15 s on $>70^\\circ\\text{C}$ food. *Recovery:* Substitute sturdy aromatics (thyme, fried sage, scallion curls) for very hot plates, or perch tender herbs atop dry crisps (`PO-18`)."
     ],
-    "upstream_uo": [],
+    "upstream_uo": [
+      "UO-18"
+    ],
     "myth_ids": [
       "MYTH-P09"
     ],
+    "upstream_plating_operations": [],
     "parameters": [
       {
         "id": "R1",
@@ -97,7 +108,9 @@
     ],
     "dag": {
       "op_id": "PO-19",
-      "upstream": []
+      "upstream": [
+        "UO-18"
+      ]
     }
   },
   "evidence_tier": "CRAFT_CONSENSUS",

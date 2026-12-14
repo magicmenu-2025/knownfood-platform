@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Focal Coordinate and Orientation Anchoring",
   "type_name": "Process Specification",
-  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
   "references": [
     {
       "ref": "KSP-0008",
@@ -22,6 +22,18 @@
     },
     {
       "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3301",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3309",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3310",
       "internal": true
     }
   ],
@@ -45,7 +57,11 @@
     "gates": "Balanced visual torque around plate centroid; Slot 1 unambiguously dominates first gaze; ergonomic cutting access for diner.",
     "recovery": "*Failure:* Heavy components crowded against left rim. *Recovery:* Rotate plate $180^\\circ$ or counterweight empty quadrant with Slot 3 or Slot 4 pool.",
     "upstream": [],
-    "upstream_specs": [],
+    "upstream_specs": [
+      "KPS-3301",
+      "KPS-3309",
+      "KPS-3310"
+    ],
     "modes": [
       "home",
       "commercial",
@@ -78,6 +94,11 @@
       "MYTH-P01",
       "MYTH-P06"
     ],
+    "upstream_plating_operations": [
+      "PO-01",
+      "PO-09",
+      "PO-10"
+    ],
     "parameters": [
       {
         "id": "R1",
@@ -96,7 +117,11 @@
     ],
     "dag": {
       "op_id": "PO-11",
-      "upstream": []
+      "upstream": [
+        "PO-01",
+        "PO-09",
+        "PO-10"
+      ]
     }
   },
   "evidence_tier": "CRAFT_CONSENSUS",

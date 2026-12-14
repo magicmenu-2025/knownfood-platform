@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "IDDSI Level 5 Cohesive Minced-and-Moist Composed Plating",
   "type_name": "Process Specification",
-  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
   "references": [
     {
       "ref": "KSP-0008",
@@ -26,6 +26,10 @@
     },
     {
       "ref": "KPS-3223",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3323",
       "internal": true
     }
   ],
@@ -47,7 +51,8 @@
       "UO-23"
     ],
     "upstream_specs": [
-      "KPS-3223"
+      "KPS-3223",
+      "KPS-3323"
     ],
     "modes": [
       "clinical_iddsi"
@@ -75,6 +80,9 @@
       "UO-23"
     ],
     "myth_ids": [],
+    "upstream_plating_operations": [
+      "PO-23"
+    ],
     "parameters": [
       {
         "id": "R1",
@@ -94,7 +102,8 @@
     "dag": {
       "op_id": "PO-25",
       "upstream": [
-        "UO-23"
+        "UO-23",
+        "PO-23"
       ]
     }
   },

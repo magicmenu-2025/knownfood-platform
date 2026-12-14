@@ -1098,7 +1098,8 @@
       "myth_ids": [
         "MYTH-P02",
         "MYTH-P05"
-      ]
+      ],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-02",
@@ -1155,7 +1156,8 @@
       ],
       "myth_ids": [
         "MYTH-P12"
-      ]
+      ],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-03",
@@ -1206,7 +1208,8 @@
       "upstream_uo": [
         "UO-14"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-04",
@@ -1264,7 +1267,8 @@
       ],
       "myth_ids": [
         "MYTH-P11"
-      ]
+      ],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-05",
@@ -1280,7 +1284,8 @@
         "UO-12"
       ],
       "upstream_specs": [
-        "KPS-3212"
+        "KPS-3212",
+        "KPS-3302"
       ],
       "modes": [
         "home",
@@ -1316,6 +1321,9 @@
       ],
       "myth_ids": [
         "MYTH-P11"
+      ],
+      "upstream_plating_operations": [
+        "PO-02"
       ]
     },
     {
@@ -1367,7 +1375,8 @@
         "UO-12",
         "UO-14"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-07",
@@ -1415,7 +1424,8 @@
       "upstream_uo": [
         "UO-12"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-08",
@@ -1471,7 +1481,8 @@
         "UO-05",
         "UO-09"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-09",
@@ -1484,7 +1495,10 @@
       "gates": "Rhythmic uniform shingle cadence; crisp skin/crust 100% clear of liquid; generous horizontal readability within $\\le 65\\%$ well fill.",
       "recovery": "*Failure:* Wide gaps between slices cool food below $55^\\circ\\text{C}$ inside 2 min and look scattered. *Recovery:* Compress slices tightly with offset spatula into one unified overlapping ribbon.",
       "upstream": [],
-      "upstream_specs": [],
+      "upstream_specs": [
+        "KPS-3308",
+        "KPS-3302"
+      ],
       "modes": [
         "home",
         "commercial"
@@ -1511,7 +1525,11 @@
         "*Failure:* Wide gaps between slices cool food below $55^\\circ\\text{C}$ inside 2 min and look scattered. *Recovery:* Compress slices tightly with offset spatula into one unified overlapping ribbon."
       ],
       "upstream_uo": [],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": [
+        "PO-08",
+        "PO-02"
+      ]
     },
     {
       "op_id": "PO-10",
@@ -1529,7 +1547,8 @@
       ],
       "upstream_specs": [
         "KPS-3205",
-        "KPS-3211"
+        "KPS-3211",
+        "KPS-3304"
       ],
       "modes": [
         "home",
@@ -1566,6 +1585,9 @@
       ],
       "myth_ids": [
         "MYTH-P07"
+      ],
+      "upstream_plating_operations": [
+        "PO-04"
       ]
     },
     {
@@ -1579,7 +1601,11 @@
       "gates": "Balanced visual torque around plate centroid; Slot 1 unambiguously dominates first gaze; ergonomic cutting access for diner.",
       "recovery": "*Failure:* Heavy components crowded against left rim. *Recovery:* Rotate plate $180^\\circ$ or counterweight empty quadrant with Slot 3 or Slot 4 pool.",
       "upstream": [],
-      "upstream_specs": [],
+      "upstream_specs": [
+        "KPS-3301",
+        "KPS-3309",
+        "KPS-3310"
+      ],
       "modes": [
         "home",
         "commercial",
@@ -1611,6 +1637,11 @@
       "myth_ids": [
         "MYTH-P01",
         "MYTH-P06"
+      ],
+      "upstream_plating_operations": [
+        "PO-01",
+        "PO-09",
+        "PO-10"
       ]
     },
     {
@@ -1661,7 +1692,8 @@
         "UO-15",
         "UO-17"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-13",
@@ -1711,7 +1743,8 @@
         "UO-14",
         "UO-23"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-14",
@@ -1723,8 +1756,13 @@
       "controls": "Dispense 3–8 mL total (strict ceiling preventing \"greasy\" perception) via 1.5 mm squeeze tip or spoon droplets in a broken ring or light figure-eight; oil must cover $\\le 15\\%$ of liquid surface.",
       "gates": "Distinct circular jewel-like oil beads ($\\Delta E_{00} \\ge 25$ vs. base) floating cleanly; zero greasy rim transfer.",
       "recovery": "*Failure:* Excess oil merges into a continuous greasy slick. *Recovery:* Drag absorbent paper-towel corner lightly across surface to wick excess, then re-dot sparingly.",
-      "upstream": [],
-      "upstream_specs": [],
+      "upstream": [
+        "UO-06"
+      ],
+      "upstream_specs": [
+        "KPS-3206",
+        "KPS-3312"
+      ],
       "modes": [
         "home",
         "commercial"
@@ -1750,8 +1788,13 @@
       "recovery_protocols": [
         "*Failure:* Excess oil merges into a continuous greasy slick. *Recovery:* Drag absorbent paper-towel corner lightly across surface to wick excess, then re-dot sparingly."
       ],
-      "upstream_uo": [],
-      "myth_ids": []
+      "upstream_uo": [
+        "UO-06"
+      ],
+      "myth_ids": [],
+      "upstream_plating_operations": [
+        "PO-12"
+      ]
     },
     {
       "op_id": "PO-15",
@@ -1798,7 +1841,8 @@
         "UO-05",
         "UO-17"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-16",
@@ -1851,7 +1895,8 @@
         "UO-11",
         "UO-15"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-17",
@@ -1901,7 +1946,8 @@
       ],
       "myth_ids": [
         "MYTH-P09"
-      ]
+      ],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-18",
@@ -1951,7 +1997,8 @@
       ],
       "myth_ids": [
         "MYTH-P09"
-      ]
+      ],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-19",
@@ -1963,8 +2010,12 @@
       "controls": "Tweezer-place (or delicately pinch) 3–7 distinct sprigs clustered naturally in 1–3 organic groups (never uniform confetti scatter) nestled into crevices so botanicals grow upright from the dish. Place strictly after hot sauce so steam cannot blacken leaves.",
       "gates": "Upright turgid posture; vivid chlorophyll green ($a^* < -6$); zero bruised stems, zero wilted leaves, zero inedible sprigs.",
       "recovery": "*Failure:* Tender micro-herbs wilt flat within 15 s on $>70^\\circ\\text{C}$ food. *Recovery:* Substitute sturdy aromatics (thyme, fried sage, scallion curls) for very hot plates, or perch tender herbs atop dry crisps (`PO-18`).",
-      "upstream": [],
-      "upstream_specs": [],
+      "upstream": [
+        "UO-18"
+      ],
+      "upstream_specs": [
+        "KPS-3218"
+      ],
       "modes": [
         "home",
         "commercial"
@@ -1996,10 +2047,13 @@
       "recovery_protocols": [
         "*Failure:* Tender micro-herbs wilt flat within 15 s on $>70^\\circ\\text{C}$ food. *Recovery:* Substitute sturdy aromatics (thyme, fried sage, scallion curls) for very hot plates, or perch tender herbs atop dry crisps (`PO-18`)."
       ],
-      "upstream_uo": [],
+      "upstream_uo": [
+        "UO-18"
+      ],
       "myth_ids": [
         "MYTH-P09"
-      ]
+      ],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-20",
@@ -2012,7 +2066,24 @@
       "gates": "Binary Pass/Fail cleanliness gate: 0 smudges, thumbprints, stray droplets, or spice dust in perimeter annulus.",
       "recovery": "*Failure:* Dry paper towel smears viscous droplet into a dull streak. *Recovery:* Lift blob with folded cloth corner, wipe with vinegar-dampened cloth, and dry-buff to uniform sheen.",
       "upstream": [],
-      "upstream_specs": [],
+      "upstream_specs": [
+        "KPS-3304",
+        "KPS-3305",
+        "KPS-3306",
+        "KPS-3307",
+        "KPS-3308",
+        "KPS-3309",
+        "KPS-3310",
+        "KPS-3311",
+        "KPS-3312",
+        "KPS-3313",
+        "KPS-3314",
+        "KPS-3315",
+        "KPS-3316",
+        "KPS-3317",
+        "KPS-3318",
+        "KPS-3319"
+      ],
       "modes": [
         "home",
         "commercial",
@@ -2038,7 +2109,25 @@
         "*Failure:* Dry paper towel smears viscous droplet into a dull streak. *Recovery:* Lift blob with folded cloth corner, wipe with vinegar-dampened cloth, and dry-buff to uniform sheen."
       ],
       "upstream_uo": [],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": [
+        "PO-04",
+        "PO-05",
+        "PO-06",
+        "PO-07",
+        "PO-08",
+        "PO-09",
+        "PO-10",
+        "PO-11",
+        "PO-12",
+        "PO-13",
+        "PO-14",
+        "PO-15",
+        "PO-16",
+        "PO-17",
+        "PO-18",
+        "PO-19"
+      ]
     },
     {
       "op_id": "PO-21",
@@ -2051,7 +2140,11 @@
       "gates": "Temperature gate passed; transit countdown inside thermal budget; zero condensation drip inside tray cover.",
       "recovery": "*Failure:* Plate stalls $>3\\text{ min}$ under pass infrared lamp (splits sauces, grays greens). *Recovery:* Cap heat-lamp dwell at 90 s; refire fresh sauce/veg wave if delayed longer.",
       "upstream": [],
-      "upstream_specs": [],
+      "upstream_specs": [
+        "KPS-3302",
+        "KPS-3303",
+        "KPS-3320"
+      ],
       "modes": [
         "home",
         "commercial",
@@ -2077,7 +2170,12 @@
         "*Failure:* Plate stalls $>3\\text{ min}$ under pass infrared lamp (splits sauces, grays greens). *Recovery:* Cap heat-lamp dwell at 90 s; refire fresh sauce/veg wave if delayed longer."
       ],
       "upstream_uo": [],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": [
+        "PO-02",
+        "PO-03",
+        "PO-20"
+      ]
     },
     {
       "op_id": "PO-22",
@@ -2090,10 +2188,14 @@
       "gates": "Zero watery steam-table purge flooding well; vivid emerald greens ($a^* < -5$, vented lid hold); smooth sauces free of skinning or oil slick.",
       "recovery": "*Failure:* Un-drained solid spoon dumps gray vegetable water into mashed potatoes. *Recovery:* Switch immediately to perforated utensil, blot plate edge cleanly, and rotate in fresh 15-minute veg wave pan.",
       "upstream": [
-        "UO-20"
+        "UO-20",
+        "UO-11",
+        "UO-21"
       ],
       "upstream_specs": [
-        "KPS-3220"
+        "KPS-3220",
+        "KPS-3211",
+        "KPS-3221"
       ],
       "modes": [
         "home",
@@ -2119,9 +2221,12 @@
         "*Failure:* Un-drained solid spoon dumps gray vegetable water into mashed potatoes. *Recovery:* Switch immediately to perforated utensil, blot plate edge cleanly, and rotate in fresh 15-minute veg wave pan."
       ],
       "upstream_uo": [
-        "UO-20"
+        "UO-20",
+        "UO-11",
+        "UO-21"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": []
     },
     {
       "op_id": "PO-23",
@@ -2137,7 +2242,8 @@
         "UO-22"
       ],
       "upstream_specs": [
-        "KPS-3222"
+        "KPS-3222",
+        "KPS-3301"
       ],
       "modes": [
         "clinical_iddsi"
@@ -2171,6 +2277,9 @@
         "MYTH-P02",
         "MYTH-P04",
         "MYTH-P10"
+      ],
+      "upstream_plating_operations": [
+        "PO-01"
       ]
     },
     {
@@ -2184,10 +2293,13 @@
       "gates": "Recognizable shapes across 3 distinct hues ($\\Delta E_{00} \\ge 20$ between items); zero syneresis weeping at $45^\\circ$ tilt; passes all 3 IDDSI Level 4 bedside tests; pass temp $\\ge 60^\\circ\\text{C}$ (holds $>57.2^\\circ\\text{C}$ for ~5.3 min in dome form).",
       "recovery": "*Failure 1 (Choking Hazard — IDDSI 2020 Warning):* Over-dosing agar/gelatin for clean demolding creates a firm slippery gel violating Level 4 limits. *Recovery:* Reject firm gels immediately; re-shear with warm reduced stock + modified starch/xanthan until Spoon-Tilt compliant, or use star-tip piping (no rigid gelling needed). *Failure 2:* Watery halo weeps under puree. *Recovery:* High-shear blend 0.1–0.2% xanthan or clear thickener and wipe plate completely dry before service.",
       "upstream": [
-        "UO-23"
+        "UO-23",
+        "UO-22"
       ],
       "upstream_specs": [
-        "KPS-3223"
+        "KPS-3223",
+        "KPS-3222",
+        "KPS-3323"
       ],
       "modes": [
         "clinical_iddsi"
@@ -2218,10 +2330,14 @@
         "*Failure 1 (Choking Hazard — IDDSI 2020 Warning):* Over-dosing agar/gelatin for clean demolding creates a firm slippery gel violating Level 4 limits. *Recovery:* Reject firm gels immediately; re-shear with warm reduced stock + modified starch/xanthan until Spoon-Tilt compliant, or use star-tip piping (no rigid gelling needed). *Failure 2:* Watery halo weeps under puree. *Recovery:* High-shear blend 0.1–0.2% xanthan or clear thickener and wipe plate completely dry before service."
       ],
       "upstream_uo": [
-        "UO-23"
+        "UO-23",
+        "UO-22"
       ],
       "myth_ids": [
         "MYTH-P13"
+      ],
+      "upstream_plating_operations": [
+        "PO-23"
       ]
     },
     {
@@ -2238,7 +2354,8 @@
         "UO-23"
       ],
       "upstream_specs": [
-        "KPS-3223"
+        "KPS-3223",
+        "KPS-3323"
       ],
       "modes": [
         "clinical_iddsi"
@@ -2265,7 +2382,10 @@
       "upstream_uo": [
         "UO-23"
       ],
-      "myth_ids": []
+      "myth_ids": [],
+      "upstream_plating_operations": [
+        "PO-23"
+      ]
     }
   ],
   "myths": [
