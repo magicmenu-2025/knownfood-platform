@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Reference tables for plating, presentation and pairing under recorded service conditions.",
   "type_name": "Handbook",
-  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
   "references": [
     {
       "ref": "KSP-0008",
@@ -89,7 +89,14 @@
         ],
         "applied_in": [
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P01"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High: Authoritative synthesis across fMRI and behavioral literature."
       },
       {
         "ref_id": "REF-P02",
@@ -112,7 +119,14 @@
         ],
         "applied_in": [
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P02"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High: Replicated in subsequent ERP/MEG spatiotemporal food-cue studies."
       },
       {
         "ref_id": "REF-P03",
@@ -136,7 +150,14 @@
         "applied_in": [
           "KHB-0004",
           "MYTH-P15"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P03"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (PRISMA Review, $n = 775$): Essential corrective against exaggerated pop-science insulin claims."
       },
       {
         "ref_id": "REF-P04",
@@ -161,7 +182,14 @@
           "KPS-3316",
           "KHB-0004",
           "KTM-5205"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P04"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Refined): Combined model (positive skew + highlight-gradient consistency) is physically robust."
       },
       {
         "ref_id": "REF-P05",
@@ -186,7 +214,14 @@
           "KPS-3316",
           "KHB-0004",
           "KTM-5205"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P05"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate–High: Validated on real decaying food time-series stimuli."
       },
       {
         "ref_id": "REF-P06",
@@ -209,7 +244,14 @@
         ],
         "applied_in": [
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P06"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High: Foundational neuroscience monograph."
       },
       {
         "ref_id": "REF-P07",
@@ -232,7 +274,14 @@
         ],
         "applied_in": [
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P07"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate–High: Synthesizes both robust effects and exploratory lab trials; cross-check against newer replications."
       },
       {
         "ref_id": "REF-P08",
@@ -256,7 +305,14 @@
         "applied_in": [
           "KHB-0004",
           "MYTH-P02"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P08"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate (Context-Dependent): Contrast effect varies by food color; not a universal \"white is always sweeter\" rule."
       },
       {
         "ref_id": "REF-P09",
@@ -281,7 +337,14 @@
           "KPS-3311",
           "KHB-0004",
           "MYTH-P06"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P09"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate–Strong: Naturalistic 163-diner dining room validation; effect varies with art-infusion framing."
       },
       {
         "ref_id": "REF-P10",
@@ -305,7 +368,14 @@
         "applied_in": [
           "KPS-3311",
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P10"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate: Upward triangle preference widely replicated (except slant-angle ads); oblique vs. horizontal depends on linearity."
       },
       {
         "ref_id": "REF-P11",
@@ -331,7 +401,14 @@
           "KHB-0004",
           "MYTH-P01",
           "MYTH-P06"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P11"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High: Large-scale Science Museum + online experiments across 7 trials."
       },
       {
         "ref_id": "REF-P12",
@@ -355,7 +432,14 @@
         "applied_in": [
           "KPS-3320",
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P12"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High: Replicated across lab and Culinary Institute of America naturalistic dining rooms."
       },
       {
         "ref_id": "REF-P13",
@@ -381,7 +465,14 @@
           "KHB-0004",
           "MYTH-P06",
           "MYTH-P07"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P13"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Strong: Replicated across online and naturalistic dining cohorts ($n = 124$)."
       },
       {
         "ref_id": "REF-P14",
@@ -406,7 +497,14 @@
           "KPS-3301",
           "KHB-0004",
           "MYTH-P05"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P14"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (McClain & Holden); Caveated (Wansink lab): Separates solid optical framing math from discredited dieting claims."
       },
       {
         "ref_id": "REF-P15",
@@ -429,7 +527,14 @@
         ],
         "applied_in": [
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P15"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate: Weight/sensation transference replicates well; shape main effects are small and interact with color/food type."
       },
       {
         "ref_id": "REF-P16",
@@ -453,7 +558,14 @@
         "applied_in": [
           "KHB-0004",
           "MYTH-P04"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P16"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Failed Replication: Critical negative benchmark blocking erroneous \"red = diet plate\" rules."
       },
       {
         "ref_id": "REF-P17",
@@ -485,7 +597,14 @@
           "MYTH-P02",
           "MYTH-P04",
           "MYTH-P10"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P17"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate ($n = 9$ in Dunne; mixed overall in EDWINA): Tonal contrast physics ($\\Delta\\text{LRV} \\ge 30$) is solid; requires multicomponent deployment."
       },
       {
         "ref_id": "REF-P18",
@@ -518,7 +637,14 @@
           "LAW-02",
           "MYTH-P13"
         ],
-        "gel_warning_url": "https://www.iddsi.org/images/Publications-Resources/AuditTools/English/audittooll4pureed26sep2020.pdf"
+        "gel_warning_url": "https://www.iddsi.org/images/Publications-Resources/AuditTools/English/audittooll4pureed26sep2020.pdf",
+        "ref_ids": [
+          "REF-P18"
+        ],
+        "basis": "CRAFT",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "High (Clinical Standard): IDDSI 2.0 is the binding international life-safety standard; shaping gains require density + safety compliance."
       },
       {
         "ref_id": "REF-P19",
@@ -556,7 +682,14 @@
           "MYTH-P02",
           "MYTH-P14"
         ],
-        "formula_validation_url": "https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/"
+        "formula_validation_url": "https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/",
+        "ref_ids": [
+          "REF-P19"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Physical Metrology): Standardized instrumental colorimetry and spectral physics."
       },
       {
         "ref_id": "REF-P20",
@@ -588,7 +721,14 @@
           "KPS-3324",
           "KHB-0004",
           "KTM-5202"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P20"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Continuum Mechanics): Invariant fluid mechanics."
       },
       {
         "ref_id": "REF-P21",
@@ -621,7 +761,14 @@
           "AP-10",
           "LAW-02",
           "LAW-05"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P21"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Physical Chemistry): Invariant thermodynamic transport law."
       },
       {
         "ref_id": "REF-P22",
@@ -646,7 +793,14 @@
           "KHB-0004",
           "KSP-0008",
           "LAW-04"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P22"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate: Cultural and motivational moderation applies (Turkish cohort in Akdeniz; Korean/consumer framing in Joo)."
       },
       {
         "ref_id": "REF-P23",
@@ -683,7 +837,14 @@
           "AP-12",
           "LAW-03",
           "MYTH-P09"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P23"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High Craft Consensus (caveat: odd-number dogma later overturned by `REF-P11`)."
       },
       {
         "ref_id": "REF-P24",
@@ -716,7 +877,14 @@
           "AP-05",
           "MYTH-P11",
           "MYTH-P12"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P24"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Physics-Backed): Bridges laboratory food science with Michelin-level execution."
       },
       {
         "ref_id": "REF-P25",
@@ -751,7 +919,14 @@
           "AP-08",
           "MYTH-P11",
           "MYTH-P12"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P25"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High Industry Standard: Institutional benchmark across North American culinary programs."
       },
       {
         "ref_id": "REF-P26",
@@ -776,7 +951,14 @@
           "KHB-0004",
           "KSP-0008",
           "LAW-03"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P26"
+        ],
+        "basis": "CRAFT",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "High Cultural Craft: Centuries-codified spatial ergonomics aligned with modern Gestalt principles."
       },
       {
         "ref_id": "REF-P27",
@@ -799,7 +981,14 @@
         ],
         "applied_in": [
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P27"
+        ],
+        "basis": "CRAFT",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "High Commercial Craft (inedible photography tricks strictly excluded)."
       },
       {
         "ref_id": "REF-P28",
@@ -825,7 +1014,14 @@
           "KSP-0008",
           "LAW-01",
           "MYTH-P08"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P28"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Computational Benchmark): Shows shared-volatile hypothesis is culturally specific, not universal."
       },
       {
         "ref_id": "REF-P29",
@@ -851,7 +1047,14 @@
           "KSP-0008",
           "LAW-01",
           "MYTH-P08"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P29"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Open Academic Data): Freely accessible computational gastronomy corpus (verify commercial licensing terms)."
       },
       {
         "ref_id": "REF-P30",
@@ -877,7 +1080,14 @@
           "KSP-0008",
           "AP-03",
           "AP-12"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P30"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High Culinary Prior (Subjective): Captures proven chef consensus rather than analytical chemistry."
       },
       {
         "ref_id": "REF-P31",
@@ -900,7 +1110,14 @@
         ],
         "applied_in": [
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P31"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate–High: *Flavorama* bridges chemistry and craft rigorously; *Flavor Matrix* requires contrast-law guardrails."
       },
       {
         "ref_id": "REF-P32",
@@ -930,7 +1147,14 @@
           "AP-11",
           "LAW-06",
           "MYTH-P09"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P32"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Very High: One of the most robustly replicated phenomena in ingestive behavior neuroscience."
       },
       {
         "ref_id": "REF-P33",
@@ -961,7 +1185,14 @@
           "BEV-02",
           "BEV-03",
           "BEV-06"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P33"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High: Peer-reviewed sensory regressions quantifying classical sommelier rules."
       },
       {
         "ref_id": "REF-P34",
@@ -990,7 +1221,14 @@
           "BEV-04",
           "BEV-05",
           "MYTH-P03"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P34"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Very High (Molecular Biophysics): Direct mechanistic laboratory evidence for chemical clashes."
       },
       {
         "ref_id": "REF-P35",
@@ -1014,7 +1252,14 @@
         "applied_in": [
           "KHB-0004",
           "KTM-5205"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P35"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (CV Benchmark): Standard dataset for food-aesthetics triage models."
       },
       {
         "ref_id": "REF-P36",
@@ -1037,7 +1282,14 @@
         ],
         "applied_in": [
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P36"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Scientific Use License): Standardized experimental stimulus database."
       },
       {
         "ref_id": "REF-P37",
@@ -1061,7 +1313,14 @@
         "applied_in": [
           "KHB-0004",
           "KTM-5205"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P37"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Open Dataset + July 2026 Preprint): Quantifies real-world VLM accuracy and unit economics (\\$0.10–\\$0.59/1K images)."
       },
       {
         "ref_id": "REF-P38",
@@ -1087,7 +1346,14 @@
           "KHB-0004",
           "KTM-5201",
           "KTM-5205"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P38"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "High (Production CV Primitives): Directly executable open-source vision pipeline modules."
       },
       {
         "ref_id": "REF-P39",
@@ -1111,7 +1377,14 @@
         "applied_in": [
           "KPS-3313",
           "KHB-0004"
-        ]
+        ],
+        "ref_ids": [
+          "REF-P39"
+        ],
+        "basis": "LIT",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-B",
+        "replication_caveat": "Moderate–High (Applied Craft & Large Corpus): Filter craft tips against Tier 1 trials (e.g., reject odd-number dogma)."
       }
     ],
     "operations": [
@@ -4958,7 +5231,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "name": "Overcooked Veg (Pheophytin)",
@@ -4970,7 +5247,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "name": "Glazed Carrot ($\\beta$-Carotene)",
@@ -4982,7 +5263,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "name": "Ripe Tomato / Coulis (Lycopene)",
@@ -4994,7 +5279,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "name": "Roasted Beet (Betalain)",
@@ -5006,7 +5295,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "name": "Seared Beef Crust (Maillard)",
@@ -5018,7 +5311,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "name": "Beef Med-Rare Interior (OxyMb)",
@@ -5030,7 +5327,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "name": "Poached Chicken / Pale Puree",
@@ -5042,7 +5343,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "name": "Mashed Potato / Cauliflower Puree",
@@ -5054,7 +5359,11 @@
         "ref_ids": [
           "REF-P19",
           "REF-P17"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       }
     ],
     "vessels": [
@@ -5068,7 +5377,11 @@
         "ref_ids": [
           "REF-P17",
           "REF-P19"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "sku": "Black slate",
@@ -5081,7 +5394,10 @@
           "REF-P17",
           "REF-P19"
         ],
-        "replication_caveat": "Table 4.1 contrast values imply b* = -1. The neutral black custom sample (20,0,0) yields the same LRV."
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface.",
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S"
       },
       {
         "sku": "Warm stoneware",
@@ -5094,7 +5410,10 @@
           "REF-P17",
           "REF-P19"
         ],
-        "replication_caveat": "Representative Lab profile reconstructed from the rounded Table 4.1 contrasts."
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface.",
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S"
       },
       {
         "sku": "Clinical red",
@@ -5107,7 +5426,10 @@
           "REF-P17",
           "REF-P19"
         ],
-        "replication_caveat": "Representative Lab profile reconstructed from the rounded Table 4.1 contrasts."
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface.",
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S"
       },
       {
         "sku": "Clinical blue",
@@ -5119,7 +5441,11 @@
         "ref_ids": [
           "REF-P17",
           "REF-P19"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       }
     ],
     "thermal_coefficients": {
@@ -5241,7 +5567,11 @@
         "ref_ids": [
           "REF-P17",
           "REF-P19"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "profile_kind": "optical",
@@ -5255,7 +5585,10 @@
           "REF-P17",
           "REF-P19"
         ],
-        "replication_caveat": "Table 4.1 contrast values imply b* = -1. The neutral black custom sample (20,0,0) yields the same LRV."
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface.",
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S"
       },
       {
         "profile_kind": "optical",
@@ -5269,7 +5602,10 @@
           "REF-P17",
           "REF-P19"
         ],
-        "replication_caveat": "Representative Lab profile reconstructed from the rounded Table 4.1 contrasts."
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface.",
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S"
       },
       {
         "profile_kind": "optical",
@@ -5283,7 +5619,10 @@
           "REF-P17",
           "REF-P19"
         ],
-        "replication_caveat": "Representative Lab profile reconstructed from the rounded Table 4.1 contrasts."
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface.",
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S"
       },
       {
         "profile_kind": "optical",
@@ -5296,7 +5635,11 @@
         "ref_ids": [
           "REF-P17",
           "REF-P19"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Handbook reference profile. Color varies with substrate, illuminant and processing. Verify instrument readings for the actual surface."
       },
       {
         "sku": "porcelain",
@@ -5308,7 +5651,11 @@
         "ref_ids": [
           "REF-P24",
           "REF-P25"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "stoneware",
@@ -5320,7 +5667,11 @@
         "ref_ids": [
           "REF-P24",
           "REF-P25"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "slate",
@@ -5332,7 +5683,11 @@
         "ref_ids": [
           "REF-P24",
           "REF-P25"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "melamine",
@@ -5344,7 +5699,11 @@
         "ref_ids": [
           "REF-P24",
           "REF-P25"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "oak",
@@ -5356,7 +5715,11 @@
         "ref_ids": [
           "REF-P24",
           "REF-P25"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "cast_iron",
@@ -5368,7 +5731,11 @@
         "ref_ids": [
           "REF-P24",
           "REF-P25"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "geometry-1",
@@ -5378,7 +5745,11 @@
         "rim_cm": 1.0,
         "ref_ids": [
           "REF-P14"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "geometry-2",
@@ -5388,7 +5759,11 @@
         "rim_cm": 2.0,
         "ref_ids": [
           "REF-P14"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "geometry-3",
@@ -5398,7 +5773,11 @@
         "rim_cm": 1.8,
         "ref_ids": [
           "REF-P14"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "geometry-4",
@@ -5408,7 +5787,11 @@
         "rim_cm": 3.0,
         "ref_ids": [
           "REF-P14"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "geometry-5",
@@ -5418,7 +5801,11 @@
         "rim_cm": 4.5,
         "ref_ids": [
           "REF-P14"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       },
       {
         "sku": "geometry-6",
@@ -5428,7 +5815,11 @@
         "rim_cm": 0.5,
         "ref_ids": [
           "REF-P14"
-        ]
+        ],
+        "basis": "C",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "pedigree_basis": "KF-S",
+        "replication_caveat": "Reference material or vessel geometry. Measure the actual vessel for service use."
       }
     ],
     "thermal_grid": [
@@ -5447,7 +5838,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "porcelain",
@@ -5464,7 +5857,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "porcelain",
@@ -5481,7 +5876,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "porcelain",
@@ -5498,7 +5895,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "porcelain",
@@ -5515,7 +5914,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "porcelain",
@@ -5532,7 +5933,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "porcelain",
@@ -5549,7 +5952,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "porcelain",
@@ -5566,7 +5971,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "stoneware",
@@ -5583,7 +5990,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "stoneware",
@@ -5600,7 +6009,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "stoneware",
@@ -5617,7 +6028,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "stoneware",
@@ -5634,7 +6047,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "stoneware",
@@ -5651,7 +6066,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "stoneware",
@@ -5668,7 +6085,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "stoneware",
@@ -5685,7 +6104,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "stoneware",
@@ -5702,7 +6123,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "slate",
@@ -5719,7 +6142,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "slate",
@@ -5736,7 +6161,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "slate",
@@ -5753,7 +6180,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "slate",
@@ -5770,7 +6199,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "slate",
@@ -5787,7 +6218,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "slate",
@@ -5804,7 +6237,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "slate",
@@ -5821,7 +6256,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "slate",
@@ -5838,7 +6275,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "melamine",
@@ -5855,7 +6294,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "melamine",
@@ -5872,7 +6313,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "melamine",
@@ -5889,7 +6332,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "melamine",
@@ -5906,7 +6351,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "melamine",
@@ -5923,7 +6370,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "melamine",
@@ -5940,7 +6389,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "melamine",
@@ -5957,7 +6408,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "melamine",
@@ -5974,7 +6427,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "oak",
@@ -5991,7 +6446,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "oak",
@@ -6008,7 +6465,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "oak",
@@ -6025,7 +6484,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "oak",
@@ -6042,7 +6503,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "oak",
@@ -6059,7 +6522,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "oak",
@@ -6076,7 +6541,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "oak",
@@ -6093,7 +6560,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "oak",
@@ -6110,7 +6579,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "cast_iron",
@@ -6127,7 +6598,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "cast_iron",
@@ -6144,7 +6617,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "cast_iron",
@@ -6161,7 +6636,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "cast_iron",
@@ -6178,7 +6655,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "cast_iron",
@@ -6195,7 +6674,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "cast_iron",
@@ -6212,7 +6693,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "cast_iron",
@@ -6229,7 +6712,9 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       },
       {
         "material": "cast_iron",
@@ -6246,10 +6731,13 @@
           "REF-P24",
           "REF-P25"
         ],
-        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe."
+        "replication_caveat": "Effective coefficients fitted to Table 4.4 under an assumed 50% relative humidity. Other loads are extrapolations. Verify actual food temperature with a probe.",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "pedigree_basis": "KF-S"
       }
     ]
   },
+  "basis": "CRAFT",
   "evidence_tier": "CRAFT_CONSENSUS",
   "pedigree_basis": "KF-S",
   "replication_caveat": "Draft service specification. Validate the operating limits locally."

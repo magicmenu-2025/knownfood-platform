@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Fit the plate ellipse, segment the well, compare the clean rim against its reference and inspect directional highlights and free liquid.",
   "type_name": "Test Method",
-  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
   "references": [
     {
       "ref": "KHB-0004",
@@ -33,6 +33,7 @@
     "procedure": "Fit the plate ellipse, segment the well, compare the clean rim against its reference and inspect directional highlights and free liquid.",
     "acceptance": "Use an overhead calibrated sRGB image and aligned label mask. Require ellipse intersection-over-union ≥0.95. Each connected rim anomaly above ΔE00 4 requires correction. Record IR and physical checks separately."
   },
+  "basis": "CRAFT",
   "evidence_tier": "CRAFT_CONSENSUS",
   "pedigree_basis": "KF-S",
   "replication_caveat": "Draft service specification. Validate the operating limits locally."

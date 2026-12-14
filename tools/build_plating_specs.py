@@ -132,6 +132,7 @@ def build():
             ref_ids=ref_ids,
             related_myth_ids=myths,
             data=facts,
+            basis=facts.get("basis", "CRAFT"),
             evidence_tier=facts.get("evidence_tier", "CRAFT_CONSENSUS"),
             pedigree_basis=facts.get("pedigree_basis", "KF-S"),
             replication_caveat=facts.get(

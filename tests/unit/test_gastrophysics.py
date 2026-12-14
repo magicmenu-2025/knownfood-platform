@@ -366,6 +366,11 @@ def test_pedigree_and_regression_vectors():
     assert valid == {f"REF-P{i:02}" for i in range(1, 40)} and len(CATALOG["myths"]) == 15
     assert len(RULES) == 24
     for collection in [
+        CATALOG["pigments"],
+        CATALOG["vessels"],
+        CATALOG["vessel_profiles"],
+        CATALOG["thermal_grid"],
+        list(CATALOG["thermal_coefficients"].values()),
         CATALOG["operations"],
         CATALOG["rules"],
         CATALOG["myths"],
@@ -373,6 +378,7 @@ def test_pedigree_and_regression_vectors():
     ]:
         for row in collection:
             assert row["ref_ids"] and set(row["ref_ids"]) <= valid and row["replication_caveat"]
+            assert all(row.get(k) for k in ("basis", "evidence_tier", "pedigree_basis"))
     for op in CATALOG["operations"]:
         doc = json.loads((assets / "KPS" / (op["id"] + ".json")).read_text())
         md = (assets / "KPS" / (op["id"] + ".md")).read_text()

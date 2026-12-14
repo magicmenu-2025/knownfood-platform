@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Record the sensory vector and measured beverage iron. Screen marine lipids for iron contact and spicy components for ethanol.",
   "type_name": "Test Method",
-  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
   "references": [
     {
       "ref": "KHB-0004",
@@ -30,6 +30,7 @@
     "procedure": "Record the sensory vector and measured beverage iron. Screen marine lipids for iron contact and spicy components for ethanol.",
     "acceptance": "For a marine lipid pairing require measured iron below 1.5 mg/L. Check acidity, sweetness, tannins and ethanol against the measured dish profile."
   },
+  "basis": "CRAFT",
   "evidence_tier": "CRAFT_CONSENSUS",
   "pedigree_basis": "KF-S",
   "replication_caveat": "Draft service specification. Validate the operating limits locally."

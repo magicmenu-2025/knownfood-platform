@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Botanical / Micro-Herb Vertical Placement",
   "type_name": "Process Specification",
-  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
   "references": [
     {
       "ref": "KSP-0008",
@@ -113,6 +113,7 @@
       ]
     }
   },
+  "basis": "CRAFT",
   "evidence_tier": "CRAFT_CONSENSUS",
   "pedigree_basis": "KF-S",
   "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."

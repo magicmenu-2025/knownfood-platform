@@ -10,7 +10,7 @@
   "source": "packages/core/gastrophysics/catalog-v1.json",
   "summary": "Measure the flow curve at service temperature, fit the yield stress and verify the deposited shape after straining.",
   "type_name": "Test Method",
-  "source_sha256": "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
   "references": [
     {
       "ref": "KHB-0004",
@@ -29,6 +29,7 @@
     "procedure": "Measure the flow curve at service temperature, fit the yield stress and verify the deposited shape after straining.",
     "acceptance": "Verify the intended deposition window. Swoosh requires 18–35 Pa and transit ≤90 s. Dots require 20–55 Pa. Record the sieve and measured yield stress."
   },
+  "basis": "CRAFT",
   "evidence_tier": "CRAFT_CONSENSUS",
   "pedigree_basis": "KF-S",
   "replication_caveat": "Draft service specification. Validate the operating limits locally."

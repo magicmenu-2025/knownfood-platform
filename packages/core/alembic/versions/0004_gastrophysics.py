@@ -124,7 +124,7 @@ def define_tables(metadata: sa.MetaData) -> dict[str, sa.Table]:
     return tables
 
 
-EDITION_SHA = "6ccf084b699340edc5a0481403cdacaef3bde481083aa436c34f5b2994f3ffb7"
+EDITION_SHA = "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea"
 EVIDENCE_ID = PyUUID("24cb7518-a074-4ebb-84e1-1d07fdf16740")
 
 
