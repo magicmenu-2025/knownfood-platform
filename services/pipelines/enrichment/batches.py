@@ -24,6 +24,8 @@ def ingest_batches(
     baselines: list[PriceBaseline],
     as_of: date,
     batch_size: int | None = None,
+    *,
+    selection_hash: str | None = None,
 ) -> int:
     size = int(os.getenv("INGEST_BATCH_SIZE", "1000")) if batch_size is None else batch_size
     if not 1 <= size <= 2500:
@@ -33,7 +35,13 @@ def ingest_batches(
         return 0
     source = first.evidence
     stream = chain([first], records)
-    key = (source.source_url, source.checksum)
+    # A filtered stream has different row offsets from the full source release.
+    checkpoint_url = (
+        (source.source_url + "#selection=" + selection_hash)
+        if selection_hash
+        else source.source_url
+    )
+    key = (checkpoint_url, source.checksum)
     processed = 0
     start = monotonic()
     if source.license_tier == LicenseTier.ODBL_SHARE_ALIKE_ISOLATED:

@@ -1,0 +1,73 @@
+{
+  "id": "KPS-3208",
+  "title": "Sear",
+  "type": "KPS",
+  "type_name": "Process Specification",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "UO-08 defines operating conditions, completion and recovery for sear.",
+  "uri": "kf:spec:kps-3208",
+  "references": [
+    {
+      "ref": "KSP-0007",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0003",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "classes": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Operating conditions",
+        "limit": "Dry-brined/blotted surface, high-mass skillet (cast iron, carbon steel, clad SS; NOT PTFE >240°C), pan **375–450°F (190–232°C)**, low-PUFA fat, **≤55% load**.",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "KHB-0003"
+      },
+      {
+        "id": "R2",
+        "parameter": "Completion gate",
+        "limit": "deep mahogany crust (no black carbon), clean release, golden fond.",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "UO-08"
+      },
+      {
+        "id": "R3",
+        "parameter": "Applicable safety controls",
+        "limit": "Law → KSP → KAS → KFS/KPS → KTM/KKQ → KHB. Apply the governing safety limit before optimizing a quality target.",
+        "criticality": "safety",
+        "monitor": "Record per node and per batch.",
+        "source": "KPS-3101 / KAS-0000"
+      }
+    ],
+    "output": {
+      "state": "deep mahogany crust (no black carbon), clean release, golden fond.",
+      "allergen": "Retain input assessments and station cross-contact evidence.",
+      "texture": "deep mahogany crust (no black carbon), clean release, golden fond.",
+      "nutrition": "Use measured yield and documented retention factors.",
+      "lethality": "Evaluate the applicable KPS-3101 class independently.",
+      "yield": "Measured mass at operation exit."
+    },
+    "dag": {
+      "process_spec_ref": "kf:spec:kps-3208",
+      "uo_id": "UO-08",
+      "hardware_capabilities": [
+        "INDUCTION"
+      ]
+    },
+    "mechanism": "Heat transfer"
+  }
+}

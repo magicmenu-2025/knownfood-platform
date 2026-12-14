@@ -4,7 +4,7 @@ export const SITE_NAME = "Knowing.Food";
 // SITE_URL remains a server fallback for existing deployments.
 export const SITE_ORIGIN = new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://knowing.food").origin;
 export const API_ORIGIN = new URL(process.env.NEXT_PUBLIC_API_URL || "https://api.knowing.food").origin;
-export const MCP_URL = process.env.NEXT_PUBLIC_MCP_URL || "https://mcp.knowing.food";
+export const MCP_URL = process.env.NEXT_PUBLIC_MCP_URL || API_ORIGIN + "/mcp";
 export const STREAM_URL = process.env.NEXT_PUBLIC_STREAM_URL || "wss://stream.knowing.food";
 export const SITE_TAGLINE = "A brand of MagicMenu, Inc.";
 export const OWNER_NAME = "MagicMenu, Inc.";

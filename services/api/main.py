@@ -67,6 +67,12 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
     async def authenticate(request: Request, call_next: RequestResponseEndpoint) -> Response:
         path, method = request.url.path, request.method
         key = request.headers.get("X-API-Key")
+        authorization = request.headers.get("Authorization")
+        if authorization:
+            scheme, _, token = authorization.partition(" ")
+            if scheme.lower() != "bearer" or not token or (key and key != token):
+                return JSONResponse({"detail": "Invalid authorization"}, status_code=401)
+            key = token
         sitemap_read = method == "GET" and path.startswith("/v1/sitemap/")
         if sitemap_read:
             key = None
@@ -92,7 +98,11 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
                             if isinstance(lines, list):
                                 batch_size = len(lines)
                     principal, event = await run_in_threadpool(
-                        admit, app.state.engine, key, f"{method} {path}", path != "/v1/keys/usage",
+                        admit,
+                        app.state.engine,
+                        key,
+                        f"{method} {path}",
+                        path != "/v1/keys/usage",
                         batch_size,
                     )
                     request.state.principal = principal
@@ -133,9 +143,21 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
         CORSMiddleware,
         allow_origins=origins,
         allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "X-API-Key"],
+        allow_headers=["Content-Type", "Authorization", "X-API-Key"],
         expose_headers=["X-Data-License", "X-Data-Attribution", "Retry-After"],
     )
+
+    @app.middleware("http")
+    async def legacy_domain(request: Request, call_next: RequestResponseEndpoint) -> Response:
+        response = await call_next(request)
+        domain = request.scope.get("aws.event", {}).get("requestContext", {}).get("domainName")
+        if domain == "api.knownfood.org":
+            response.headers["Deprecation"] = "true"
+            response.headers["Sunset"] = "Sun, 31 Dec 2028 23:59:59 GMT"
+            response.headers.append(
+                "Link", '<https://api.knowing.food/docs>; rel="successor-version"'
+            )
+        return response
 
     @app.get("/health", tags=["Health"])
     def health(db: DB) -> Response:

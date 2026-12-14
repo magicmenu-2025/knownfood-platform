@@ -19,6 +19,7 @@ export interface Revision {
   base_servings: number;
   graph: Graph;
   trust_tier: number;
+  physics_audit?: { passed: boolean; missing_evidence: string[]; violations: unknown[] };
   lint_report: {
     errors: { message: string }[];
     warnings: { message: string }[];

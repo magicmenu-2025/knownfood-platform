@@ -29,6 +29,7 @@ from packages.core.schemas.catalog import (
     IngredientEdge,
     IngredientGraphNode,
     NutrientLocator,
+    PhysicalChemistry,
     PriceEstimateDTO,
     RecallDTO,
 )
@@ -185,7 +186,45 @@ def product_sheet(db: Session, product: CanonicalProduct) -> ProductDataSheet:
         .where(ProductIdentifier.product_id == product.id)
         .order_by(ProductIdentifier.identifier_type, ProductIdentifier.identifier_value)
     )
+    chemistry = None
+    if form and form.source_evidence_id:
+        artifact = db.get(EvidenceArtifact, form.source_evidence_id)
+        if (
+            artifact
+            and artifact.source_system == "usda_fdc"
+            and artifact.license_tier == "PUBLIC_DOMAIN_US_GOV"
+        ):
+            raw = artifact.raw_excerpt_jsonb
+            if raw.get("dataType") in {"Foundation", "SR Legacy"}:
+                grams: dict[int, float] = {}
+                for fact in raw.get("foodNutrients") or []:
+                    nutrient = fact.get("nutrient") or {}
+                    amount = fact.get("amount")
+                    if (
+                        str(nutrient.get("unitName")).lower() == "g"
+                        and type(amount) in {float, int}
+                        and 0 <= amount <= 100
+                        and nutrient.get("id") in {1051, 1004, 1258, 1292, 1293}
+                    ):
+                        grams[nutrient["id"]] = amount
+                fats = {
+                    label: grams[code]
+                    for code, label in [
+                        (1004, "total_g_100g"),
+                        (1258, "saturated_g_100g"),
+                        (1292, "monounsaturated_g_100g"),
+                        (1293, "polyunsaturated_g_100g"),
+                    ]
+                    if code in grams
+                }
+                if grams:
+                    chemistry = PhysicalChemistry(
+                        evidence_id=artifact.id,
+                        moisture_pct=grams.get(1051),
+                        fat_profile=fats or None,
+                    )
     return ProductDataSheet(
+        physical_chemistry=chemistry,
         id=product.id,
         slug=product.slug,
         item_domain=product.item_domain,

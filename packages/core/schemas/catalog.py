@@ -238,7 +238,31 @@ class BrandDTO(Contract):
     normalized_aliases: list[str] = Field(default_factory=list)
 
 
+PHValue = Annotated[float, Field(ge=0, le=14)]
+NonnegativeMeasurement = Annotated[float, Field(ge=0, allow_inf_nan=False)]
+
+
+class PhysicalChemistry(Contract):
+    evidence_id: UUID
+    moisture_pct: Percentage | None = None
+    water_activity_aw: Annotated[float, Field(ge=0, le=1)] | None = None
+    ph_range: tuple[PHValue, PHValue] | None = None
+    starch_amylose_pct: Percentage | None = None
+    free_glutamate_mg_100g: NonnegativeMeasurement | None = None
+    imp_mg_100g: NonnegativeMeasurement | None = None
+    gmp_mg_100g: NonnegativeMeasurement | None = None
+    fat_profile: dict[str, NonnegativeMeasurement] | None = None
+    thermal_diffusivity_mm2_s: NonnegativeMeasurement | None = None
+
+    @model_validator(mode="after")
+    def ordered_ph(self) -> Self:
+        if self.ph_range and self.ph_range[0] > self.ph_range[1]:
+            raise ValueError("pH range must be ordered")
+        return self
+
+
 class ProductDataSheet(Contract):
+    physical_chemistry: PhysicalChemistry | None = None
     id: UUID
     slug: Text
     item_domain: ItemDomain
@@ -261,6 +285,8 @@ class ProductDataSheet(Contract):
     @model_validator(mode="after")
     def check_references(self) -> Self:
         refs = {r.evidence_id for r in self.recalls}
+        if self.physical_chemistry:
+            refs.add(self.physical_chemistry.evidence_id)
         if self.formulation is not None:
             if self.formulation.product_id != self.id:
                 raise ValueError("formulation belongs to a different product")

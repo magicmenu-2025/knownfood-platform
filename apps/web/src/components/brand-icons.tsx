@@ -51,9 +51,10 @@ export function FoundationEmblem({ size = 34, style, ...props }: KnowingFoodIcon
   );
 }
 
-type Division = "food" | "recipes" | "kitchens";
+type Division = "food" | "recipes" | "kitchens" | "physics";
 
 const marks: Record<Division, React.ReactNode> = {
+  physics: <><path d="M25 9h14m-11 0v16L13 49a5 5 0 0 0 4 7h30a5 5 0 0 0 4-7L36 25V9" /><path d="M21 39h22l8 13H13Z" fill="var(--steel, #2f6690)" /></>,
   food: (
     <>
       <path d="M32 19c-6 0-8 5-10 11-2 5-8 8-8 15 0 8 7 12 18 12s18-4 18-12c0-7-6-10-8-15-2-6-4-11-10-11Z" fill="var(--leaf, #2c7a4b)" />

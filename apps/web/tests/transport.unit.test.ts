@@ -100,7 +100,7 @@ it("scopes guest handoff credentials to the configured twin, dish and resulting 
   expect(upstream).not.toHaveBeenCalled();
   const result = await submit(approvedRevision);
   expect(upstream).toHaveBeenCalledWith(
-    expect.stringContaining("/v1/kitchens/reservations/persona-handoff"),
+    expect.stringContaining("/v1/reservations/persona-handoff"),
     expect.objectContaining({
       headers: expect.objectContaining({ "X-API-Key": "partner-key" }),
     }),
@@ -303,11 +303,11 @@ it.each([
   expect(upstream).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
 });
 
-it("uses public gateway namespaces and preserves native routes for private upstreams", () => {
+it("uses the same versioned paths on the gateway and private upstreams", () => {
   vi.stubEnv("NEXT_PUBLIC_API_URL", "https://public.example");
-  expect(kitchenUrl("dags?q=citrus")).toBe("https://public.example/v1/recipes?q=citrus");
+  expect(kitchenUrl("dags?q=citrus")).toBe("https://public.example/v1/dags?q=citrus");
   expect(kitchenUrl("diets/check-conflicts")).toBe("https://public.example/v1/diets/check-conflicts");
-  expect(kitchenUrl("twins")).toBe("https://public.example/v1/kitchens/twins");
+  expect(kitchenUrl("twins")).toBe("https://public.example/v1/twins");
   vi.stubEnv("KITCHEN_API_UPSTREAM_URL", "https://private.example/v1/");
   expect(kitchenUrl("dags?q=citrus")).toBe("https://private.example/v1/dags?q=citrus");
 });

@@ -1,5 +1,7 @@
 # KnownFood release readiness
 
+Current production clients use the [Knowing Food API](https://api.knowing.food/docs) and the [physics workbench](https://knowing.food/physics). This historical record identifies the original services by their former hostnames. Both former API hostnames are compatibility aliases with a December 31, 2028 sunset.
+
 This record covers the foundation/LibreKitchen integration in [PR #5](https://github.com/magicmenu-2025/knownfood-platform/pull/5). Observations below were made on **December 2, 2026, Mountain time**. They are a point-in-time release assessment, not a claim that the proposed site has been deployed.
 
 ## Current naming decision — December 3, 2026

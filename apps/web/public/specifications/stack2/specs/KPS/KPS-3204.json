@@ -1,0 +1,73 @@
+{
+  "id": "KPS-3204",
+  "title": "Velveting / Alkaline Pre-Treatment",
+  "type": "KPS",
+  "type_name": "Process Specification",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "UO-04 defines operating conditions, completion and recovery for velveting / alkaline pre-treatment.",
+  "uri": "kf:spec:kps-3204",
+  "references": [
+    {
+      "ref": "KSP-0007",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0003",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "classes": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Operating conditions",
+        "limit": "0.25%–0.75% baking soda by meat wt (15–30 min, max 45 min) OR egg-white/cornstarch oil/water pass (275–300°F oil / 185°F water, 30–60 s).",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "KHB-0003"
+      },
+      {
+        "id": "R2",
+        "parameter": "Completion gate",
+        "limit": "glossy slick coat / opaque exterior film.",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "UO-04"
+      },
+      {
+        "id": "R3",
+        "parameter": "Applicable safety controls",
+        "limit": "Law → KSP → KAS → KFS/KPS → KTM/KKQ → KHB. Apply the governing safety limit before optimizing a quality target.",
+        "criticality": "safety",
+        "monitor": "Record per node and per batch.",
+        "source": "KPS-3101 / KAS-0000"
+      }
+    ],
+    "output": {
+      "state": "glossy slick coat / opaque exterior film.",
+      "allergen": "Retain input assessments and station cross-contact evidence.",
+      "texture": "glossy slick coat / opaque exterior film.",
+      "nutrition": "Use measured yield and documented retention factors.",
+      "lethality": "Evaluate the applicable KPS-3101 class independently.",
+      "yield": "Measured mass at operation exit."
+    },
+    "dag": {
+      "process_spec_ref": "kf:spec:kps-3204",
+      "uo_id": "UO-04",
+      "hardware_capabilities": [
+        "MANUAL_PREP"
+      ]
+    },
+    "mechanism": "Protein chemistry"
+  }
+}

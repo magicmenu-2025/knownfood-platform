@@ -28,7 +28,7 @@ export function LibraryHero({
           <div className="flex items-center gap-3 rise">
             <DivisionIcon id={id} size={36} />
             <p className="eyebrow" style={{ color: "var(--ink)" }}>
-              Library {index} of 3 · {name}
+              Library {index} of 4 · {name}
             </p>
           </div>
           <h1 className="t-h1 mt-5 max-w-[15ch] rise rise-2">{question}</h1>
@@ -58,13 +58,13 @@ export function LibraryHero({
   )
 }
 
-/** Closing block on each library page: the other two libraries. */
+/** Closing block on each library page: the other libraries. */
 export function OtherLibraries({ current }: { current: LibraryId }) {
   const rest = LIBRARIES.filter((l) => l.id !== current)
   return (
     <section className="editorial-wrap pb-20 pt-4">
       <div className="rule-heavy pt-6">
-        <p className="eyebrow">The other two libraries</p>
+        <p className="eyebrow">The other libraries</p>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           {rest.map((l) => (
             <Link

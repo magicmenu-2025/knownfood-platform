@@ -1,0 +1,73 @@
+{
+  "id": "KPS-3217",
+  "title": "Steam",
+  "type": "KPS",
+  "type_name": "Process Specification",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "UO-17 defines operating conditions, completion and recovery for steam.",
+  "uri": "kf:spec:kps-3217",
+  "references": [
+    {
+      "ref": "KSP-0007",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0003",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "classes": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Operating conditions",
+        "limit": "Saturated vapor **212°F** (202.4°F @ 5,280 ft), single perforated layer.",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "KHB-0003"
+      },
+      {
+        "id": "R2",
+        "parameter": "Completion gate",
+        "limit": "emerald greens (2–5 min), open shellfish, translucent dough.",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "UO-17"
+      },
+      {
+        "id": "R3",
+        "parameter": "Applicable safety controls",
+        "limit": "Law → KSP → KAS → KFS/KPS → KTM/KKQ → KHB. Apply the governing safety limit before optimizing a quality target.",
+        "criticality": "safety",
+        "monitor": "Record per node and per batch.",
+        "source": "KPS-3101 / KAS-0000"
+      }
+    ],
+    "output": {
+      "state": "emerald greens (2–5 min), open shellfish, translucent dough.",
+      "allergen": "Retain input assessments and station cross-contact evidence.",
+      "texture": "emerald greens (2–5 min), open shellfish, translucent dough.",
+      "nutrition": "Use measured yield and documented retention factors.",
+      "lethality": "Evaluate the applicable KPS-3101 class independently.",
+      "yield": "Measured mass at operation exit."
+    },
+    "dag": {
+      "process_spec_ref": "kf:spec:kps-3217",
+      "uo_id": "UO-17",
+      "hardware_capabilities": [
+        "STEAM"
+      ]
+    },
+    "mechanism": "Moist heat"
+  }
+}

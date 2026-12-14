@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, ClipboardCheck, Download, Layers } from "lucide-r
 import { SpecExplorer } from "@/components/specs/explorer";
 import { SITE_NAME, editorialMetadata } from "@/lib/site";
 import { downloadStem, stack2Records } from "@/lib/stack2";
-export const metadata = editorialMetadata("/specs", "Specifications", "Explore 82 draft specifications and 40 food configurations. Search food requirements, processes, test methods and kitchen qualifications.");
+export const metadata = editorialMetadata("/specs", "Specifications", "Explore draft specifications and 40 food configurations. Search food requirements, processes, test methods and kitchen qualifications.");
 export default async function Specifications() {
   const entries = await Promise.all(stack2Records.map(async (record) => ({
     id: record.id, title: record.title, family: record.family, summary: record.summary,
@@ -21,13 +21,13 @@ export default async function Specifications() {
         <h1>Shared standards.<br /><span className="grad">Better food.</span></h1>
         <p className="sp-lead">A common language for the food we buy, the processes we use, and the evidence we trust.</p>
         <p className="sp-hero-description">Explore the {SITE_NAME} specification system for commercial kitchens. From a food’s identity to its preparation and verification, every requirement has a place.</p>
-        <div className="sp-actions"><a className="sp-action" href="#library">Explore specifications <ArrowRight size={18} /></a><Link href="/specs/stack2/ksp-0001">How the system works <ArrowRight size={17} /></Link></div>
+        <div className="sp-actions"><a className="sp-action" href="#library">Explore specifications <ArrowRight size={18} /></a><Link href="/specs/monograph">Culinary physics monograph</Link><Link href="/specs/stack2/ksp-0001">How the system works <ArrowRight size={17} /></Link></div>
       </div>
       <div className="sp-system-label rise rise-2">
         <div className="sp-system-top"><BookOpen size={23} /><span>{SITE_NAME}</span></div>
         <p className="sp-system-title">Specification<br />system</p>
         <div className="sp-system-edition"><span>Stack 2</span><span>v0.1 / Rev NC</span></div>
-        <dl><div><dt>Draft documents</dt><dd>82</dd></div><div><dt>Food configurations</dt><dd>40</dd></div><div><dt>Document families</dt><dd>7</dd></div></dl>
+        <dl><div><dt>Draft documents</dt><dd>{stack2Records.length}</dd></div><div><dt>Food configurations</dt><dd>40</dd></div><div><dt>Document families</dt><dd>7</dd></div></dl>
         <p className="sp-system-foot"><span className="sp-live-dot" /> Draft for review</p>
       </div>
     </div>

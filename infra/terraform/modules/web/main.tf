@@ -83,7 +83,7 @@ locals {
     NEXT_PUBLIC_API_URL       = "https://${var.api_domain}"
     NEXT_PUBLIC_SITE_URL      = "https://${var.domain}"
     NEXT_PUBLIC_STREAM_URL    = "wss://${var.stream_domain}"
-    NEXT_PUBLIC_MCP_URL       = "https://${var.mcp_domain}"
+    NEXT_PUBLIC_MCP_URL       = var.api_domain == "api.knowing.food" ? "https://${var.api_domain}/mcp" : "https://${var.mcp_domain}"
     NEXT_PUBLIC_CONTACT_EMAIL = var.contact_email
     SPEC_FEEDBACK_BUCKET      = aws_s3_bucket.assets.bucket
     SITE_URL                  = "https://${var.domain}"

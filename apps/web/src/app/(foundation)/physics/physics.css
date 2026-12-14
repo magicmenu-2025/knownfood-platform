@@ -1,0 +1,199 @@
+.physics {
+  padding-block: 3rem 6rem;
+}
+.physics-title,
+.physics-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 4rem);
+}
+.physics-title {
+  align-items: end;
+  padding-bottom: 2rem;
+}
+.physics-tool {
+  border-top: 2px solid var(--ink);
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+.physics-tool h2,
+.physics-tool h3 {
+  font-family: var(--font-newsreader), Georgia, serif;
+  line-height: 1.15;
+}
+.physics-tool h2 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  margin: 1rem 0;
+}
+.physics-tool h3 {
+  font-size: 1.75rem;
+  margin: 0.7rem 0;
+}
+.physics-tool label,
+.physics-tool legend,
+.physics-tool summary,
+.physics-tool small {
+  font: inherit;
+  font-size: 0.86rem;
+}
+.tool-form,
+.operation-filters {
+  display: grid;
+  gap: 0.8rem;
+}
+.tool-form > label,
+.operation-filters label {
+  display: grid;
+  gap: 0.25rem;
+}
+.physics-tool input:not([type="checkbox"]),
+.physics-tool select,
+.physics-tool textarea {
+  width: 100%;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+}
+.physics-tool input[type="checkbox"] {
+  margin-right: 0.35rem;
+}
+.physics-tool fieldset label,
+.tool-tabs button,
+.graph-nodes button,
+.audit-panel button,
+.physics-tool details button {
+  display: inline-block;
+  margin: 0.2rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
+}
+.physics-tool button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.tool-tabs {
+  margin: 1rem 0;
+}
+.audit-panel {
+  padding: 1rem 1.4rem;
+  background: var(--wash);
+  border-top: 3px solid var(--steel);
+  align-self: start;
+  min-height: 10rem;
+}
+.audit-panel article,
+.lab-results div {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+}
+.audit-panel p {
+  margin: 0.5rem 0;
+}
+.audit-panel a,
+.text-button,
+.physics-tool summary {
+  text-decoration: underline;
+  cursor: pointer;
+}
+.text-button {
+  text-align: left;
+}
+.physics-tool pre {
+  overflow: auto;
+  max-height: 22rem;
+  max-width: 100%;
+  font-size: 0.8rem;
+}
+.physics-tool details {
+  min-width: 0;
+  margin: 0.5rem 0;
+}
+.graph-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+.graph-nodes button small,
+.operations small {
+  display: block;
+  font-family: monospace;
+}
+.state-value {
+  font-family: monospace;
+  display: inline-block;
+  margin: 0.25rem;
+}
+.operation-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.operations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 1rem;
+}
+.operations a {
+  background: var(--surface);
+  padding: 1rem;
+}
+.operations a:hover {
+  background: var(--wash);
+}
+.lab-results dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.physics-columns > * {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .physics-title,
+  .physics-columns {
+    grid-template-columns: 1fr;
+  }
+  .physics {
+    padding-top: 1.5rem;
+  }
+  .operation-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diagram-scroll {
+  overflow: auto;
+  max-height: 25rem;
+  border-block: 1px solid var(--line);
+  background: var(--wash);
+  color: var(--ink);
+  margin-block: 1rem;
+}
+.diagram-node {
+  cursor: pointer;
+}
+.diagram-node:focus rect {
+  stroke: var(--steel);
+  stroke-width: 3;
+}
+.physics-curve,
+.water-budget {
+  margin: 1rem 0;
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.physics-curve svg,
+.water-budget meter {
+  width: 100%;
+  display: block;
+}
+.physics-curve svg {
+  max-height: 11rem;
+}
+.physics-curve figcaption,
+.water-budget figcaption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}

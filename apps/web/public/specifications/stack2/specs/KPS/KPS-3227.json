@@ -1,0 +1,73 @@
+{
+  "id": "KPS-3227",
+  "title": "Rest, Carryover & Thermal Equilibration",
+  "type": "KPS",
+  "type_name": "Process Specification",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "UO-27 defines operating conditions, completion and recovery for rest, carryover & thermal equilibration.",
+  "uri": "kf:spec:kps-3227",
+  "references": [
+    {
+      "ref": "KSP-0007",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0003",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "classes": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Operating conditions",
+        "limit": "Uncovered warm wire rack (3–5 min fillets, 5–10 min steaks, 15–45 min roasts, 1–12 hr @ 145–155°F BBQ hold).",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "KHB-0003"
+      },
+      {
+        "id": "R2",
+        "parameter": "Completion gate",
+        "limit": "peak carryover plateau reached and outer pressure subsides.",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "UO-27"
+      },
+      {
+        "id": "R3",
+        "parameter": "Applicable safety controls",
+        "limit": "Law → KSP → KAS → KFS/KPS → KTM/KKQ → KHB. Apply the governing safety limit before optimizing a quality target.",
+        "criticality": "safety",
+        "monitor": "Record per node and per batch.",
+        "source": "KPS-3101 / KAS-0000"
+      }
+    ],
+    "output": {
+      "state": "peak carryover plateau reached and outer pressure subsides.",
+      "allergen": "Retain input assessments and station cross-contact evidence.",
+      "texture": "peak carryover plateau reached and outer pressure subsides.",
+      "nutrition": "Use measured yield and documented retention factors.",
+      "lethality": "Evaluate the applicable KPS-3101 class independently.",
+      "yield": "Measured mass at operation exit."
+    },
+    "dag": {
+      "process_spec_ref": "kf:spec:kps-3227",
+      "uo_id": "UO-27",
+      "hardware_capabilities": [
+        "THERMOMETER"
+      ]
+    },
+    "mechanism": "Heat transfer"
+  }
+}

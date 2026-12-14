@@ -40,8 +40,8 @@ module "web" {
   server_image          = var.web_image
   redirect_www          = true
   api_domain            = "api.knowing.food"
-  food_api_upstream_url = "https://api.knownfood.org"
-  librekitchen_api_url  = "https://api.librekitchen.org"
+  food_api_upstream_url = "https://api.knowing.food"
+  librekitchen_api_url  = "https://api.knowing.food"
 }
 
 output "website_targets" {

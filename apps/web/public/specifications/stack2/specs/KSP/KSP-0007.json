@@ -1,0 +1,180 @@
+{
+  "id": "KSP-0007",
+  "title": "Culinary Physics State Propagation and Deterministic DAG Linting",
+  "type": "KSP",
+  "type_name": "Standard Practice",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "Propagate material state along recipe edges and evaluate deterministic physics constraints.",
+  "uri": "kf:spec:ksp-0007",
+  "references": [
+    {
+      "ref": "KSP-0001",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0006",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0003",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "rules": [
+      {
+        "id": "PHY-T1",
+        "category": "Thermal & Moisture",
+        "trigger": "Crowding >60% pan/tray area",
+        "invariant": "Latent heat wall (2,257 kJ/kg) collapses skillet <285°F (`UO-07`/`UO-08`)",
+        "criticality": "major",
+        "repair": "Divide the load among batches or increase usable pan area."
+      },
+      {
+        "id": "PHY-T2",
+        "category": "Thermal & Moisture",
+        "trigger": "Searing/roasting wet unblotted food or PTFE >240°C",
+        "invariant": "Surface water pins exterior at 212°F; PTFE fumes >500°F & blocks fond",
+        "criticality": "major",
+        "repair": "Dry the surface and select cookware rated for the target temperature."
+      },
+      {
+        "id": "PHY-T3",
+        "category": "Thermal & Moisture",
+        "trigger": "Missing preheat or clock-only doneness",
+        "invariant": "Conduction scales as $t \\propto L^2$",
+        "criticality": "major",
+        "repair": "Add a preheat criterion and a measured or sensory endpoint."
+      },
+      {
+        "id": "PHY-T4",
+        "category": "Thermal & Moisture",
+        "trigger": "Pulling gradient roast *at* final target OR boiling a braise",
+        "invariant": "Ignores +5–15°F carryover (`UO-27`); boiling dries fibers before collagen melts (`UO-14`)",
+        "criticality": "major",
+        "repair": "Use a probe endpoint and rest profile, or lower the braising liquid below its local boil."
+      },
+      {
+        "id": "PHY-C1",
+        "category": "Sequencing & Chemical",
+        "trigger": "Minced garlic sautéed alongside onions >2 min at ≥150°C",
+        "invariant": "Garlic chars bitter >300°F within 90 s (`UO-21`)",
+        "criticality": "major",
+        "repair": "Bloom minced garlic briefly before adding liquid."
+      },
+      {
+        "id": "PHY-C2",
+        "category": "Sequencing & Chemical",
+        "trigger": "Adding acid (pH <4.6) before legumes/root veg soften",
+        "invariant": "Acid protonates pectin and locks cell walls firm",
+        "criticality": "major",
+        "repair": "Move acid addition downstream of the tenderness gate."
+      },
+      {
+        "id": "PHY-C3",
+        "category": "Sequencing & Chemical",
+        "trigger": "Boiling low-fat dairy in acid (pH <5.0) OR boiling butter mount",
+        "invariant": "Casein precipitates at pH 4.6 + heat (`UO-26`); boiling splits `UO-24`",
+        "criticality": "major",
+        "repair": "Temper the dairy off heat or cool the sauce before mounting butter."
+      },
+      {
+        "id": "PHY-C4",
+        "category": "Sequencing & Chemical",
+        "trigger": "Boiling soft herbs/citrus long OR salting mushrooms early on weak heat",
+        "invariant": "Volatilizes monoterpenes (`UO-28`); dumps osmotic water",
+        "criticality": "major",
+        "repair": "Add delicate herbs at service and season mushrooms after browning."
+      },
+      {
+        "id": "PHY-R1",
+        "category": "Structural & Ratio",
+        "trigger": "Wrong starch ratio, boiling root starch, freezing cornstarch, rinsing risotto rice",
+        "invariant": "Granule rupture/acid thinning; amylose freeze syneresis; stripped amylopectin",
+        "criticality": "major",
+        "repair": "Select a starch and dose compatible with the service regime."
+      },
+      {
+        "id": "PHY-R2",
+        "category": "Structural & Ratio",
+        "trigger": "Fully salting *before* 50%–75% reduction OR ambiguous volume salt",
+        "invariant": "Reduction doubles–quadruples NaCl; Morton 4.8 g vs. Diamond Crystal 2.8 g/tsp",
+        "criticality": "major",
+        "repair": "Weigh the salt and season after measuring the reduced mass."
+      },
+      {
+        "id": "PHY-R3",
+        "category": "Structural & Ratio",
+        "trigger": "Unemulsified fat overload / pre-shredded cheese without citrate/roux",
+        "invariant": "Casein Ca²⁺ clumping; oil phase inversion",
+        "criticality": "major",
+        "repair": "Adjust fat and continuous phase and use a suitable emulsifier."
+      },
+      {
+        "id": "PHY-R4",
+        "category": "Structural & Ratio",
+        "trigger": "Flat taste architecture (no acid, single-half umami, no contrast)",
+        "invariant": "Fails cross-modal synergy & triggers sensory adaptation",
+        "criticality": "minor",
+        "repair": "Retaste at service temperature and introduce the missing contrast."
+      },
+      {
+        "id": "PHY-W1",
+        "category": "DAG & Workflow",
+        "trigger": "Serializing parallelizable prep",
+        "invariant": "Wastes critical path",
+        "criticality": "minor",
+        "repair": "Release independent preparation activities in parallel."
+      },
+      {
+        "id": "PHY-W2",
+        "category": "DAG & Workflow",
+        "trigger": "Sealing crisp low-$a_w$ crusts in steam or pre-drenching in sauce",
+        "invariant": "Moisture migration plasticizes brittle crust ($a_w > 0.60$)",
+        "criticality": "major",
+        "repair": "Vent the crust and add sauce immediately before service."
+      },
+      {
+        "id": "PHY-W3",
+        "category": "DAG & Workflow",
+        "trigger": "Washing raw poultry, Danger Zone >4 hr, failed FSIS lethality, ferment pH >4.6",
+        "invariant": "60% sink / 26% salad splash; pathogen/botulism hazard",
+        "criticality": "safety",
+        "repair": "Remove the hazard and verify the governing process using measured evidence."
+      }
+    ],
+    "section_ids": [
+      "section-1",
+      "section-2",
+      "R-T1",
+      "R-T2",
+      "R-T3",
+      "R-T4",
+      "R-C1",
+      "R-C2",
+      "R-C3",
+      "R-C4",
+      "R-R1",
+      "R-R2",
+      "R-R3",
+      "R-R4",
+      "R-W1",
+      "R-W2",
+      "R-W3",
+      "eligibility"
+    ]
+  }
+}

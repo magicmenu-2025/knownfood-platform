@@ -30,6 +30,16 @@
       "path": "kff/knc.v1.json",
       "title": "KffNonconformanceReportV1",
       "sha256": "f16fccccf3c03ccb12b4ccb06d68d421a9d488b35b95fd24017d0af9127e1475"
+    },
+    {
+      "title": "PhysicsStateV1",
+      "path": "kff/physics-state.v1.json",
+      "sha256": "8064db3f5b293ce6869601c48bd010af290b11dbb30a99fc74149f6f30542f7d"
+    },
+    {
+      "title": "RecipeDAGRevisionV11",
+      "path": "kff/dag.v1.1.json",
+      "sha256": "c13ebc0ba9e1b94bebd07ae80d592ee3c2dcf64feab9117b97862c21a0c46d4e"
     }
   ]
 }

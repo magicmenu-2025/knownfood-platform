@@ -109,8 +109,9 @@ export function Article({
         </div>
         <h1>{d.title}</h1>
         <p>{d.description}</p>
+        {r.physics_audit && <Link href={"/physics?dag="+encodeURIComponent(`kf:dag:${d.slug}@${r.semver}`)}>{r.physics_audit.passed ? "Tier 1P · Plan verified" : "Inspect physics audit"} →</Link>}
         <code className="uri">
-          {d.canonical_uri}@{r.semver}
+          {`kf:dag:${d.slug}@${r.semver}`}
         </code>
         <div className="badges">
           <TrustTierBadge

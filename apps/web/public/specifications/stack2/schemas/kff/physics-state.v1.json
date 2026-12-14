@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PhysicsStateV1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mass_g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "thickness_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "core_temp_c": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -273.15
+    },
+    "surface_temp_c": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -273.15
+    },
+    "surface_aw": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "surface_free_water_g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "ph": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 14
+    },
+    "salinity_pct": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "fat_pct": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "euc_mg_100g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "collagen_hydrolysis_pct": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "emulsion_phase": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "viscosity_regime": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

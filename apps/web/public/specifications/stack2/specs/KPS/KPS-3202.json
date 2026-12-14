@@ -1,0 +1,73 @@
+{
+  "id": "KPS-3202",
+  "title": "Wet-Brine",
+  "type": "KPS",
+  "type_name": "Process Specification",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "UO-02 defines operating conditions, completion and recovery for wet-brine.",
+  "uri": "kf:spec:kps-3202",
+  "references": [
+    {
+      "ref": "KSP-0007",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0003",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "classes": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Operating conditions",
+        "limit": "Timed 3.5%–6.0% NaCl (water wt) ≤24 hr at ≤40°F (beans ~1.4%–1.5%), OR equilibrium 1.2%–1.8% NaCl by *(meat + water)* weight 12–48 hr.",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "KHB-0003"
+      },
+      {
+        "id": "R2",
+        "parameter": "Completion gate",
+        "limit": "plumper flesh / smooth bean skins.",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "UO-02"
+      },
+      {
+        "id": "R3",
+        "parameter": "Applicable safety controls",
+        "limit": "Law → KSP → KAS → KFS/KPS → KTM/KKQ → KHB. Apply the governing safety limit before optimizing a quality target.",
+        "criticality": "safety",
+        "monitor": "Record per node and per batch.",
+        "source": "KPS-3101 / KAS-0000"
+      }
+    ],
+    "output": {
+      "state": "plumper flesh / smooth bean skins.",
+      "allergen": "Retain input assessments and station cross-contact evidence.",
+      "texture": "plumper flesh / smooth bean skins.",
+      "nutrition": "Use measured yield and documented retention factors.",
+      "lethality": "Evaluate the applicable KPS-3101 class independently.",
+      "yield": "Measured mass at operation exit."
+    },
+    "dag": {
+      "process_spec_ref": "kf:spec:kps-3202",
+      "uo_id": "UO-02",
+      "hardware_capabilities": [
+        "HOLD_COLD"
+      ]
+    },
+    "mechanism": "Diffusion"
+  }
+}

@@ -363,7 +363,7 @@ function LiveTelemetryChart({
             }
             if (
               sample.twin_id === twin.id &&
-              sample.event?.run_graph_id === "lk:run:" + run.id &&
+              sample.event?.run_graph_id?.replace(/^lk:/, "kf:") === "kf:run:" + run.id &&
               sample.event.metric === "TEMPERATURE"
             ) {
               delay = 1000;

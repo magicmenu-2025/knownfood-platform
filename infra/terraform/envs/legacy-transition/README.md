@@ -1,0 +1,9 @@
+# Legacy domain transition
+
+Use this root once per owner in us-east-1. Food uses account 908244053445, bucket `knownfood-908244053445-prod-state` and key `knownfood/legacy-transition/terraform.tfstate`. Kitchen uses account 935087864170, bucket `librekitchen-tfstate-935087864170-us-east-1` and key `knowing-food/legacy-transition/terraform.tfstate`. Use a separate `TF_DATA_DIR` per account and set `TF_VAR_owner` to `food` or `kitchen`.
+
+Initialize with the corresponding bucket and key. Review the Terraform plan before applying. The resources add sibling routes to the existing HTTP API, a redirect handler version, and its execution role. The canonical gateway calls native execute-api origins. The two original services continue to own their original routes, tenant data, signatures and credentials.
+
+After deploying and testing the canonical website and its immutable static assets, run `attach_edge.py OWNER VERSION --backup PATH` to preview affected behaviors and save the distribution configuration. Run again with a fresh backup path and `--apply` to switch the viewer-request handlers. The script checks the account, hostnames, immutable function version and CloudFront configuration ETag. It preserves the origins, certificate, DNS, cache policies, and other event handlers. Wait for the distribution to be deployed and test every apex and www alias with a path containing encoded and repeated query values.
+
+To roll back the redirect, restore the saved viewer-request associations on the current distribution configuration with its current ETag. To roll back the canonical release, restore the recorded Lambda image digests and gateway alias version. Keep the previously published static assets accessible to cached pages. Only the transition root owns the additional API routes. Keep the legacy distribution modules aligned with the published edge association during subsequent infrastructure releases.

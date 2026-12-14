@@ -266,7 +266,7 @@ export async function demoRequest(
       const selected = (body as { linked_diet_uris: string[] })
         .linked_diet_uris;
       const merged = bounds(
-        diets.filter((d) => selected.includes(d.canonical_uri)),
+        diets.filter((d) => selected.some(uri => uri.replace(/^lk:/, "kf:") === d.canonical_uri.replace(/^lk:/, "kf:"))),
       );
       return {
         conflicts: Object.entries(merged)

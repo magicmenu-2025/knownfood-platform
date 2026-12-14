@@ -1,7 +1,7 @@
 import { ApiExplorer } from "@/components/api-explorer";
 import { Console } from "@/components/Console";
 import { foodPlans, commercialTerms } from "@/lib/food-plans";
-import { API_ORIGIN, MCP_URL, STREAM_URL, contactHref, editorialMetadata } from "@/lib/site";
+import { API_ORIGIN, MCP_URL, contactHref, editorialMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata = editorialMetadata("/developers", "Commercial API plans and MCP", "Compare credit pricing and connect product, recipe and kitchen software with one Knowing.Food API key.");
@@ -15,18 +15,18 @@ const weights = [
 ];
 const routes = [
   ["Food & specifications", "/v1/products/* · /v1/search · /v1/resolve/batch · /v1/gs1/01/{gtin} · /v1/recalls · /v1/specs/*"],
-  ["Recipes & clinical diets", "/v1/recipes/* · /v1/recipes/analyze · /v1/diets/*"],
-  ["Kitchen planning & execution", "/v1/kitchens/*"],
+  ["Recipes & clinical diets", "/v1/dags/* · /v1/dags/synthesize · /v1/diets/*"],
+  ["Culinary physics", "/v1/physics/audit · /v1/physics/simulate · /v1/physics/diagnose-taste"],
+  ["Kitchen planning & execution", "/v1/twins · /v1/runs/* · /v1/telemetry/ingest"],
 ];
 
 export default function DevelopersPage() {
   const desktop = { mcpServers: { knowingfood: {
-    command: "uvx", args: ["knowingfood-mcp"],
-    env: { KNOWINGFOOD_API_KEY: "replace-with-your-key", KNOWINGFOOD_API_URL: API_ORIGIN },
+    url: MCP_URL, headers: { Authorization: "Bearer YOUR_KEY" },
   } } };
   return <div className="editorial editorial-wrap foundation-page py-12 md:py-16">
     <header><p className="eyebrow">Developer access</p><h1 className="t-h1">Commercial API plans</h1>
-      <p className="t-lede">Use a free evaluation key for food data. Cross-library key access is planned with the unified gateway. Authenticate with <code>X-API-Key</code>.</p></header>
+      <p className="t-lede">Request a scoped evaluation key at <code>POST /v1/keys</code> and send <code>Authorization: Bearer YOUR_KEY</code>.</p></header>
     <section id="food-access" className="editorial-section">
       <h2 className="t-h2">Plans and credits</h2>
       <p className="border-l-4 border-ink bg-wash p-5"><strong>Clean-Room Commercial Caching &amp; Multi-Tenant SaaS Redistribution Included on All Paid Plans — Zero ODbL Share-Alike Risk.</strong></p>
@@ -43,17 +43,16 @@ export default function DevelopersPage() {
       <div id="evaluation-key" className="knownfood-surface"><Console slug="" apiOrigin={API_ORIGIN} /></div>
     </section>
     <section className="editorial-section"><h2 className="t-h2">Unified route map</h2>
-      <p>Planned REST gateway <code>{API_ORIGIN}</code>. The explorer uses the connected services today. Specification, recipe and kitchen namespace aliases and cross-library key authorization roll out with the unified gateway.</p>
+      <p>Explore the <a href={API_ORIGIN + "/docs"}>Knowing Food API</a> or try the <a href="/physics">physics workbench</a>.</p>
       {routes.map(([name, paths]) => <article key={name}><h3>{name}</h3><code>{paths}</code></article>)}
-      <p>Reserved real-time telemetry endpoint <code>{STREAM_URL}</code>.</p>
       <ApiExplorer apiOrigin={API_ORIGIN} />
     </section>
     <section className="editorial-section"><h2 className="t-h2">Official MCP quickstart</h2>
-      <p>After package publication, run <code>uvx knowingfood-mcp</code>. The hosted MCP endpoint for the gateway rollout is <code>{MCP_URL}</code>. Use your commercial API key.</p>
-      <h3>Claude Desktop and Cursor</h3><p>Add this entry to your local Claude Desktop configuration or Cursor’s <code>.cursor/mcp.json</code>.</p>
+      <p>Connect a remote HTTP MCP client to <code>{MCP_URL}</code> for food search, recipe auditing, synthesis, taste diagnosis and physics simulation.</p>
+      <h3>Remote HTTP clients</h3><p>Add this entry to a compatible client such as Cursor’s <code>.cursor/mcp.json</code>.</p>
       <pre className="code"><code>{JSON.stringify(desktop, null, 2)}</code></pre>
-      <h3>Codex</h3><p>Set <code>KNOWINGFOOD_API_KEY</code> in your environment and add the hosted server to <code>~/.codex/config.toml</code> after launch.</p>
-      <pre className="code"><code>{`[mcp_servers.knowingfood]\nurl = "${MCP_URL}"\nenv_http_headers = { "X-API-Key" = "KNOWINGFOOD_API_KEY" }`}</code></pre>
+      <h3>Codex</h3><p>Set <code>KNOWINGFOOD_API_KEY</code> in your environment and add the hosted server to <code>~/.codex/config.toml</code>.</p>
+      <pre className="code"><code>{`[mcp_servers.knowingfood]\nurl = "${MCP_URL}"\nbearer_token_env_var = "KNOWINGFOOD_API_KEY"`}</code></pre>
     </section>
   </div>;
 }

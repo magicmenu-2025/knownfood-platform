@@ -12,18 +12,8 @@ export function backend() {
     .replace(/\/$/, "")
     .replace(/\/v1$/, "");
 }
-// The pre-cutover service exposes its original route names. The public gateway
-// groups recipe and execution operations while retaining the diet namespace.
 export function kitchenUrl(path: string) {
-  let route = path;
-  if (!environment("KITCHEN_API_UPSTREAM_URL")) {
-    const resource = path.split(/[/?]/, 1)[0];
-    if (resource === "dags") route = path.replace(/^dags/, "recipes");
-    else if (resource === "diets") route = path;
-    else if (["revisions", "pull-requests"].includes(resource)) route = "recipes/" + path;
-    else route = "kitchens/" + path;
-  }
-  return backend() + "/v1/" + route;
+  return backend() + "/v1/" + path;
 }
 export function websocketBase() {
   return (

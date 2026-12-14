@@ -26,14 +26,14 @@ const CHANNELS: [string, string][] = [
 ]
 
 const ENDPOINTS: Endpoint[] = [
-  ["GET", "/v1/recipes", "Public", "Search recipes by text, minimum trust tier and free_from_allergens. Every requested allergen must roll up to FREE_FROM."],
-  ["GET", "/v1/recipes/{slug_or_id}", "Public", "One recipe, at any semver, scaled to servings, with sub-recipes expanded on request."],
-  ["POST", "/v1/recipes/{id}/forks", "Key", "Fork a recipe under a new slug."],
-  ["POST", "/v1/recipes/{id}/pull-requests", "Key", "Propose a revision; the owner merges with a three-way merge."],
-  ["GET", "/v1/recipes/revisions/{id}/verify", "Public", "Recompute the content hash and check attestations."],
+  ["GET", "/v1/dags", "Public", "Search recipes by text, minimum trust tier and free_from_allergens. Every requested allergen must roll up to FREE_FROM."],
+  ["GET", "/v1/dags/{slug_or_id}", "Public", "One recipe, at any semver, scaled to servings, with sub-recipes expanded on request."],
+  ["POST", "/v1/dags/{id}/forks", "Key", "Fork a recipe under a new slug."],
+  ["POST", "/v1/dags/{id}/pull-requests", "Key", "Propose a revision; the owner merges with a three-way merge."],
+  ["GET", "/v1/revisions/{id}/verify", "Public", "Recompute the content hash and check attestations."],
   ["GET", "/v1/diets", "Public", "Versioned diet protocols with rules, citations and signatures."],
   ["POST", "/v1/diets/check-conflicts", "Key", "Return incompatible protocol bounds with both source URIs."],
-  ["POST", "/v1/kitchens/compile/evaluate", "Key", "Adapt a recipe to a persona token: swaps, texture, nutrient checks and sourcing."],
+  ["POST", "/v1/compile/evaluate", "Key", "Adapt a recipe to a persona token: swaps, texture, nutrient checks and sourcing."],
 ]
 
 export default function RecipesPage() {
@@ -139,7 +139,7 @@ export default function RecipesPage() {
         </SectionHead>
         <div className="mt-10">
           <ApiBlock base={API_ORIGIN} endpoints={ENDPOINTS} examples={[
-            ["Catalog", "/v1/recipes?limit=5"], ["Protocols", "/v1/diets"],
+            ["Catalog", "/v1/dags?limit=5"], ["Protocols", "/v1/diets"],
           ]} />
         </div>
       </section>

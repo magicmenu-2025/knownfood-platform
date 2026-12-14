@@ -46,7 +46,9 @@ def pricing_writer(engine: Engine) -> Iterator[None]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("job", choices=["recalls", "pricing", "fdc", "cn", "reprice_all"])
+    parser.add_argument(
+        "job", choices=["recalls", "pricing", "fdc", "cn", "reprice_all", "physics_foundation"]
+    )
     job = parser.parse_args().job
     location = urlsplit(os.environ["FEED_CONFIG_S3_URI"])
     if location.scheme != "s3" or not location.netloc:
@@ -57,7 +59,7 @@ def main() -> None:
         s3.get_object(Bucket=bucket, Key=location.path.lstrip("/"))["Body"].read()
     )
     supplier_secret = os.getenv("FEED_SECRET_ARN")
-    if supplier_secret:
+    if supplier_secret and job != "physics_foundation":
         credentials = json.loads(
             boto3.client("secretsmanager").get_secret_value(SecretId=supplier_secret)[
                 "SecretString"
@@ -70,7 +72,11 @@ def main() -> None:
     try:
         with Session(engine) as db:
             as_of = datetime.now(UTC).date()
-            if job == "recalls":
+            if job == "physics_foundation":
+                baselines = snapshot(s3, bucket, cfg.baseline_key or LATEST)[0]
+                for selection, archive in usda_fdc.physics_archives():
+                    ingest_batches(db, archive, baselines, as_of, selection_hash=selection)
+            elif job == "recalls":
                 for recall in openfda_recalls.ingest(url=cfg.recall_url, pages=cfg.recall_pages):
                     with db.begin():
                         openfda_recalls.publish(db, recall)

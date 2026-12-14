@@ -1,5 +1,7 @@
 # Knowing.Food commercial cutover
 
+Current production clients use the [Knowing Food API](https://api.knowing.food/docs) and the [physics workbench](https://knowing.food/physics). This historical record identifies the original services by their former hostnames. Both former API hostnames are compatibility aliases with a December 31, 2028 sunset.
+
 December 7, 2026 · `pivot/knowing-food-commercial` · based on `origin/main` at `8654a5017316f94acf23b22ddf635b0354fdb131`.
 
 The commercial website, sandbox limits, GS1 resolver and pre-cutover routing are ready for review. This branch was built in a separate local checkout to protect existing edits. The owner will deploy the website. The unified gateway and hosted MCP have independent release schedules.
