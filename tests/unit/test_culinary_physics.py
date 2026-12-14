@@ -75,4 +75,21 @@ def test_openapi_and_mcp():
     for path in ["/v1/search", "/v1/twins", "/v1/dags/synthesize", "/v1/physics/simulate"]:
         assert path in schema["paths"]
     rpc = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
-    assert len(rpc.json()["result"]["tools"]) == 5
+    tools = rpc.json()["result"]["tools"]
+    assert len(tools) == 5
+    assert all(t["inputSchema"]["type"] == "object" for t in tools)
+
+
+def test_bare_graph_and_signed_namespace():
+    from services.gateway.namespace import translate
+
+    graph = case_graph("tomato-basil-soup").model_dump(exclude_none=True, exclude_unset=True)
+    response = TestClient(app).post("/v1/physics/audit", json=graph)
+    assert response.status_code == 200 and response.json()["passed"]
+    signed = {"diet_uri": "lk:diet:example", "attestations": [{"signature": "unchanged"}]}
+    record = {"canonical_uri": "lk:diet:example@1.0.0", "diet_v1": signed}
+    projected = translate(record, "kf")
+    assert projected == {"canonical_uri": "kf:diet:example@1.0.0", "diet_v1": signed}
+    assert translate({"dag_revision": "kf:dag:soup@1.0.0"}, "lk") == {
+        "dag_revision": "lk:dag:soup@1.0.0"
+    }

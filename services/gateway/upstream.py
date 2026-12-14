@@ -10,7 +10,10 @@ from urllib.parse import quote
 
 import httpx
 from fastapi import HTTPException, Request
+from fastapi.responses import JSONResponse
 from starlette.responses import Response
+
+from services.gateway.namespace import IDENTIFIER, translate
 
 ROOT = Path(__file__).parent / "contracts"
 CONTRACTS = {key: json.loads((ROOT / f"{key}.json").read_bytes()) for key in ("food", "kitchen")}
@@ -68,7 +71,16 @@ def headers_for(response: httpx.Response) -> dict[str, str]:
         for k, v in response.headers.items()
         if k in RESPONSE_HEADERS
         or k.startswith(
-            ("x-data-", "x-credit", "x-rate", "x-license", "x-quota", "x-attribution", "x-credits-")
+            (
+                "x-data-",
+                "x-credit",
+                "x-rate",
+                "x-license",
+                "x-quota",
+                "x-attribution",
+                "x-credits-",
+                "x-canonical-",
+            )
         )
     }
 
@@ -131,15 +143,45 @@ async def relay(owner: str, request: Request) -> Response:
     if request.headers.get("content-type"):
         headers["content-type"] = request.headers["content-type"]
     path = request.url.path
+    content = await request.body()
+    pinned_diet = None
+    if owner == "kitchen":
+        parts = path.split("/")
+        if len(parts) > 3 and (identifier := IDENTIFIER.fullmatch(parts[3])):
+            if (parts[2], identifier[1]) in {("runs", "run"), ("twins", "twin"), ("diets", "diet")}:
+                parts[3] = identifier[2]
+                if parts[2] == "diets":
+                    parts[3], _, pinned_diet = parts[3].partition("@")
+                path = "/".join(parts)
+        if content and "application/json" in headers.get("content-type", ""):
+            try:
+                content = json.dumps(translate(json.loads(content), "lk")).encode()
+            except (ValueError, UnicodeError):
+                pass
     response = await call(
         owner,
         request.method,
         path,
         headers=headers,
         params=request.query_params.multi_items(),
-        content=await request.body(),
+        content=content,
     )
     output = headers_for(response)
     if headers.get("X-API-Key") or request.method != "GET":
         output["cache-control"] = "private, no-store"
+    if (
+        owner == "kitchen"
+        and response.is_success
+        and "application/json" in output.get("content-type", "")
+        and response.content
+    ):
+        original = response.json()
+        if pinned_diet and original.get("semver") != pinned_diet:
+            raise HTTPException(404, "Diet revision unavailable")
+        translated = translate(original, "kf")
+        if isinstance(translated, dict) and translated.get("canonical_uri"):
+            output["x-canonical-id"] = translated["canonical_uri"]
+        if translated != original:
+            output.pop("etag", None)
+            return JSONResponse(translated, status_code=response.status_code, headers=output)
     return Response(response.content, status_code=response.status_code, headers=output)

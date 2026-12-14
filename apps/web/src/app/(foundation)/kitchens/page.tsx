@@ -1,4 +1,4 @@
-import { API_ORIGIN, STREAM_URL } from "@/lib/site";
+import { API_ORIGIN } from "@/lib/site";
 import { editorialMetadata } from "@/lib/site";
 export const dynamic = "force-dynamic";
 export const metadata = editorialMetadata(
@@ -53,14 +53,13 @@ const DEVICES: [string, string][] = [
 ]
 
 const ENDPOINTS: Endpoint[] = [
-  ["POST", "/v1/kitchens/twins", "API key", "Describe a kitchen: zones, stations, capabilities and inventory."],
-  ["POST", "/v1/kitchens/runs/compile", "API key", "Merge orders into shared batches, assign stations and plan sourcing."],
-  ["POST", "/v1/kitchens/telemetry/ingest", "API key", "Accept device readings for a run, node and station, sent through the edge bridge."],
-  ["WS", "/v1/kitchens/telemetry/stream/{twin_id}", "API key", "Stream committed readings live."],
-  ["POST", "/v1/kitchens/runs/{id}/receive", "API key", "Record a receipt and write its traceability event."],
-  ["GET", "/v1/kitchens/runs/{id}/compliance", "API key", "The evidence behind every proof hash."],
-  ["GET", "/v1/kitchens/runs/{id}/fhir-intake", "API key", "An R4 Observation of the nutrients prepared for an order."],
-  ["GET", "/v1/kitchens/reservations/{id}/prep-card", "API key", "The chef's card: adapted steps, swaps, texture checks, zone and lot."],
+  ["POST", "/v1/twins", "API key", "Describe a kitchen: zones, stations, capabilities and inventory."],
+  ["POST", "/v1/runs/compile", "API key", "Merge orders into shared batches, assign stations and plan sourcing."],
+  ["POST", "/v1/telemetry/ingest", "API key", "Accept device readings for a run, node and station, sent through the edge bridge."],
+  ["POST", "/v1/runs/{id}/receive", "API key", "Record a receipt and write its traceability event."],
+  ["GET", "/v1/runs/{id}/compliance", "API key", "The evidence behind every proof hash."],
+  ["GET", "/v1/runs/{id}/fhir-intake", "API key", "An R4 Observation of the nutrients prepared for an order."],
+  ["GET", "/v1/reservations/{id}/prep-card", "API key", "The chef's card: adapted steps, swaps, texture checks, zone and lot."],
 ]
 
 export default function Kitchens() {
@@ -184,11 +183,11 @@ export default function Kitchens() {
 
       <section className="editorial-wrap pb-16 md:pb-24">
         <SectionHead id="api" eyebrow="Kitchen operations API" title="Private by default.">
-          The unified gateway will expose these operations under /v1/kitchens. Real-time probe and IoT telemetry is reserved at {STREAM_URL}. Operations use the authorized tenant’s API key. Nothing here is public unless the kitchen contributes it.
+          Send a bearer key with the kitchen:ops scope. The kitchen workspace streams committed readings for the selected twin.
         </SectionHead>
         <div className="mt-10">
           <ApiBlock base={API_ORIGIN} endpoints={ENDPOINTS} examples={[
-            ["Kitchen twins", "/v1/kitchens/twins"], ["Operations contract", "/openapi.json"],
+            ["Kitchen twins", "/v1/twins"], ["Operations contract", "/openapi.json"],
           ]} />
         </div>
       </section>

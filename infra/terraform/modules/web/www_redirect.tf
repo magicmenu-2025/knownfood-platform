@@ -7,18 +7,19 @@ terraform {
 
 locals {
   vanity_paths = {
-    "knownfood.org"       = ""
-    "www.knownfood.org"   = ""
-    "knowingfood.org"     = ""
-    "www.knowingfood.org" = ""
-    "knowing.recipes"     = "/recipes"
-    "knowingrecipes.com"  = "/recipes"
-    "knowingrecipes.org"  = "/recipes"
-    "knowing.kitchen"     = "/kitchens"
-    "knowing.cooking"     = "/kitchens"
-    "knowingkitchens.com" = "/kitchens"
-    "knowingkitchens.org" = "/kitchens"
-    "librekitchen.org"    = "/kitchens"
+    "knownfood.org"        = ""
+    "www.knownfood.org"    = ""
+    "knowingfood.org"      = ""
+    "www.knowingfood.org"  = ""
+    "knowing.recipes"      = "/recipes"
+    "knowingrecipes.com"   = "/recipes"
+    "knowingrecipes.org"   = "/recipes"
+    "knowing.kitchen"      = "/kitchens"
+    "knowing.cooking"      = "/kitchens"
+    "knowingkitchens.com"  = "/kitchens"
+    "knowingkitchens.org"  = "/kitchens"
+    "librekitchen.org"     = ""
+    "www.librekitchen.org" = ""
   }
   vanity_records = { for pair in setproduct(keys(var.redirect_zones), ["A", "AAAA"]) :
     "${pair[0]}:${pair[1]}" => { host = pair[0], type = pair[1] }

@@ -75,8 +75,8 @@ export const presets = {
     label: "Heart healthy · diabetic · tree nut exclusion",
     body: {
       linked_diet_uris: [
-        "lk:diet:fimc-diabetic-friendly",
-        "lk:diet:fimc-heart-healthy",
+        "kf:diet:fimc-diabetic-friendly",
+        "kf:diet:fimc-heart-healthy",
       ],
       safety_boundaries: {
         allergies: [{ allergen: "tree_nuts", cross_contact_zero: true }],
@@ -87,7 +87,7 @@ export const presets = {
   texture: {
     label: "Renal ESKD · IDDSI level 6",
     body: {
-      linked_diet_uris: ["lk:diet:fimc-renal-eskd"],
+      linked_diet_uris: ["kf:diet:fimc-renal-eskd"],
       safety_boundaries: { iddsi: { food_level: 6 } },
     },
   },

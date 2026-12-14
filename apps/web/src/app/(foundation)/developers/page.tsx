@@ -1,7 +1,7 @@
 import { ApiExplorer } from "@/components/api-explorer";
 import { Console } from "@/components/Console";
 import { foodPlans, commercialTerms } from "@/lib/food-plans";
-import { API_ORIGIN, MCP_URL, STREAM_URL, contactHref, editorialMetadata } from "@/lib/site";
+import { API_ORIGIN, MCP_URL, contactHref, editorialMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata = editorialMetadata("/developers", "Commercial API plans and MCP", "Compare credit pricing and connect product, recipe and kitchen software with one Knowing.Food API key.");
@@ -45,7 +45,6 @@ export default function DevelopersPage() {
     <section className="editorial-section"><h2 className="t-h2">Unified route map</h2>
       <p>Explore the <a href={API_ORIGIN + "/docs"}>Knowing Food API</a> or try the <a href="/physics">physics workbench</a>.</p>
       {routes.map(([name, paths]) => <article key={name}><h3>{name}</h3><code>{paths}</code></article>)}
-      <p>Reserved real-time telemetry endpoint <code>{STREAM_URL}</code>.</p>
       <ApiExplorer apiOrigin={API_ORIGIN} />
     </section>
     <section className="editorial-section"><h2 className="t-h2">Official MCP quickstart</h2>
