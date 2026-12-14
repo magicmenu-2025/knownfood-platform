@@ -74,8 +74,8 @@ def main() -> None:
             as_of = datetime.now(UTC).date()
             if job == "physics_foundation":
                 baselines = snapshot(s3, bucket, cfg.baseline_key or LATEST)[0]
-                for archive in usda_fdc.physics_archives():
-                    ingest_batches(db, archive, baselines, as_of)
+                for selection, archive in usda_fdc.physics_archives():
+                    ingest_batches(db, archive, baselines, as_of, selection_hash=selection)
             elif job == "recalls":
                 for recall in openfda_recalls.ingest(url=cfg.recall_url, pages=cfg.recall_pages):
                     with db.begin():

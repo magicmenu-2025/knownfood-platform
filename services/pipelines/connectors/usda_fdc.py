@@ -129,7 +129,7 @@ def ingest(
                     yield parse(row, bronze)
 
 
-def physics_archives() -> Iterator[Iterator[RawProduct]]:
+def physics_archives() -> Iterator[tuple[str, Iterator[RawProduct]]]:
     """Replay the pinned federal archive with its original retrieval evidence."""
     root = Path(__file__).resolve().parents[2] / "physics"
     for filename, data_type, root_key in [
@@ -137,7 +137,8 @@ def physics_archives() -> Iterator[Iterator[RawProduct]]:
         ("sr-ingredients.json", "SR Legacy", "SRLegacyFoods"),
     ]:
         manifest = json.loads((root / filename).read_bytes())
-        yield replay_archive(manifest, data_type, root_key)
+        selection = hashlib.sha256(",".join(sorted(manifest["foods"])).encode()).hexdigest()
+        yield selection, replay_archive(manifest, data_type, root_key)
 
 
 def replay_archive(manifest: JSONDict, data_type: str, root_key: str) -> Iterator[RawProduct]:

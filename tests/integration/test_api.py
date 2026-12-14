@@ -91,6 +91,18 @@ def auth(key):
     return {"X-API-Key": key}
 
 
+def test_scoped_reviewer_delegation(client):
+    api, _ = client
+    scope = {"scopes": ["rd:review"]}
+    assert api.post("/v1/keys", json=scope).status_code == 403
+    assert api.post("/v1/keys", json=scope, headers=auth("dev")).status_code == 403
+    child = api.post("/v1/keys", json=scope, headers={"Authorization": "Bearer rd"})
+    assert child.status_code == 201 and child.json()["scopes"] == ["rd:review"]
+    headers = auth(child.json()["api_key"])
+    assert api.get("/v1/keys/usage", headers=headers).json()["scopes"] == ["rd:review"]
+    assert api.get("/v1/search", headers=headers).status_code == 403
+
+
 def test_resolve_and_products(client):
     api, _ = client
     payload = {
