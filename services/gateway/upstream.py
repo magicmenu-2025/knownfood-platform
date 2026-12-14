@@ -117,6 +117,12 @@ def combined_schema(native: dict[str, Any]) -> dict[str, Any]:
                         operation["security"] = [{"BearerKey": []}, {"LegacyKey": []}]
                     schema["paths"].setdefault(path, {}).setdefault(method, operation)
     schemes["LegacyKey"] = {"type": "apiKey", "in": "header", "name": "X-API-Key"}
+    schema["paths"]["/v1/keys"]["post"]["description"] = (
+        "Issue a scoped key. Include an authorized reviewer bearer credential to delegate rd:review for the same identity."
+    )
+    schema["paths"]["/v1/dags/{slug_or_id}"]["get"]["description"] = (
+        "Resolve a slug, UUID or pinned lk:dag:/kf:dag: alias. The canonical response includes X-Canonical-Id and revision.physics_audit."
+    )
     return schema
 
 

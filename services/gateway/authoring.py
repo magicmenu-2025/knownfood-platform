@@ -14,10 +14,11 @@ from pydantic import Field, ValidationError, model_validator
 
 from services.gateway.blueprint import Blueprint
 from services.gateway.upstream import call, dag_record
-from services.gateway.validation import FOODS, lint_plan
+from services.gateway.validation import lint_plan
 from services.physics.gate import CulinaryPhysicsGate, Dag, Json
 from services.physics.models import KitchenContext, Payload
-from services.physics.operations import WINDOWS
+from services.physics.operations import NAMES, WINDOWS
+from services.physics.registry import FOODS
 
 
 class Environment(Payload):
@@ -35,6 +36,13 @@ class AuditRequest(Environment):
     dag: Dag | None = None
     recipe_text: str | None = Field(None, min_length=1, max_length=12000)
     repair: bool = False
+
+    @model_validator(mode="before")
+    @classmethod
+    def inline_graph(cls, data):
+        if isinstance(data, dict) and "nodes" in data and "edges" in data:
+            return {"dag": data}
+        return data
 
     @model_validator(mode="after")
     def one_source(self):
@@ -170,7 +178,7 @@ def propose(instruction: str, payload: Json) -> Dag:
         "Call the recipe_graph tool exactly once. Return a compact blueprint. Use hyphenated lowercase IDs. "
         "Every ingredient needs its own unique id, gram mass and exact FDC identifier from the supplied registry if known. "
         "Connect ingredient and step ids into a single served dish via inputs and serve_inputs. Every step requires actual food inputs. "
-        "Put preheating inside cooking conditions, never as an empty input step. Never add a separate serving step. Reserve id serve. "
+        "Put preheating inside cooking conditions, never as an empty input step. Never add a separate serving step. Reserve id serve. Select a UO by NAME, use the named control and its numerical unit. Do not encode grams or durations in a temperature field. "
         "Use at most five material steps when sufficient. For extraction omit information genuinely absent; for design supply reasonable values. "
         "Steps use integer uo, one numeric control_value in that operation's units, a sensory completion_gate, "
         "and optional conditions using the listed measurement names. Do not include null or undefined values. "
@@ -211,11 +219,13 @@ def propose(instruction: str, payload: Json) -> Dag:
             if words.intersection(re.findall(r"[a-z]{3,}", FOODS[k]["name"].lower()))
         }
     )
+    if payload.get("pantry_ids") is not None:
+        registry = {k: FOODS[k]["name"] for k in payload["pantry_ids"]}
     payload = {
         **payload,
         "ingredient_registry": registry,
         "operations": {
-            k: {"control": v.parameter, "typical_range": [v.low, v.high]}
+            k: {"name": NAMES[k], "control": v.parameter, "typical_range": [v.low, v.high]}
             for k, v in WINDOWS.items()
         },
         "condition_names": list(Dag.model_json_schema()["$defs"]["Parameters"]["properties"]),
@@ -379,7 +389,7 @@ async def synthesize(
     ingredients = []
     for name in req.available_ingredients:
         result = await call(
-            "food", "GET", "/v1/search", params={"q": name, "limit": 3, "item_domain": "food"}
+            "food", "GET", "/v1/search", params={"q": name, "limit": 30, "item_domain": "food"}
         )
         if not result.is_success:
             raise HTTPException(503, "Ingredient search unavailable")
@@ -389,9 +399,22 @@ async def synthesize(
         "ingredients": ingredients,
         "servings": req.servings,
         "flavor_prior": req.flavor_prior,
+        "diet_preferences": req.diet_preferences,
         "diet_protocols": req.diet_protocols,
         "kitchen_context": ctx.model_dump(),
     }
+    pantry = None
+    if ingredients:
+        pantry = set()
+        for ingredient in ingredients:
+            names = {c["name"].casefold() for c in ingredient["candidates"]}
+            ids = [k for k, v in FOODS.items() if v["name"].casefold() in names]
+            if not ids:
+                raise HTTPException(
+                    422, f"No evidenced physics ingredient resolved for {ingredient['query']}"
+                )
+            pantry.update(ids)
+        prompt["pantry_ids"] = sorted(pantry)
     trace = []
     graph = None
     report = {}
@@ -408,6 +431,17 @@ async def synthesize(
                 )
             lint = await lint_plan(graph)
             report = CulinaryPhysicsGate().audit(graph, ctx, structural_lint=lint)
+            if pantry is not None:
+                for node in graph.nodes:
+                    if (
+                        node.type == "INGREDIENT"
+                        and str(getattr(node, "concept_uri", "")).removeprefix("kf:concept:fdc-")
+                        not in pantry
+                    ):
+                        report["missing_evidence"].append(
+                            f"{node.node_id}: outside the resolved available ingredients"
+                        )
+                        report.update(passed=False, trust_tier_eligible=None)
             assess_diets(report, graph, req)
             report["structural_lint"] = lint
             trace.append({"iteration": round_no, **report})

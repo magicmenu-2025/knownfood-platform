@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from services.physics.calculators import boiling_point, required_hold, simulate
 from services.physics.models import Cookware, KitchenContext, Pan, Payload, Percent, Umami
 from services.physics.operations import WINDOWS
+from services.physics.registry import FOODS
 
 Json = dict[str, Any]
 Temperature = Annotated[float, Field(ge=-100, le=550)]
@@ -382,6 +383,13 @@ class CulinaryPhysicsGate:
             violations.extend(inspect(n, ctx, firm[key], state))
             if n.type == "INGREDIENT" and n.si_unit == "g":
                 state.mass_g = n.quantity
+            ingredient = (
+                FOODS.get(str(getattr(n, "concept_uri", "")).removeprefix("kf:concept:fdc-"))
+                if n.type == "INGREDIENT"
+                else None
+            )
+            if ingredient:
+                state.fat_pct = ingredient.get("total_fat_g_100g")
             if n.yield_factor is not None and state.mass_g is not None:
                 state.mass_g *= n.yield_factor
             if n.output_mass_g is not None:
@@ -407,6 +415,16 @@ class CulinaryPhysicsGate:
             for field, original in state.model_dump(exclude_none=True).items():
                 if field == "mass_g" and field in updates and updates[field] != original:
                     incomplete.append(f"{key}: declared mass conflicts with material balance")
+                    updates.pop(field)
+                elif (
+                    field == "fat_pct"
+                    and ingredient
+                    and field in updates
+                    and updates[field] != original
+                ):
+                    incomplete.append(
+                        f"{key}: declared fat conflicts with the USDA ingredient record"
+                    )
                     updates.pop(field)
             states[key] = PhysicsState.model_validate(state.model_dump() | updates)
             if n.type == "PROCESS":

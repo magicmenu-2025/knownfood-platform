@@ -1,16 +1,40 @@
 """Stateless MCP Streamable HTTP endpoint with JSON responses."""
 
 import json
+from uuid import UUID
 
 from fastapi import HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import TypeAdapter, ValidationError
 
+from services.gateway import jobs
 from services.gateway.authoring import AuditRequest, SynthesisRequest
 from services.gateway.main import physics_audit, synthesis
 from services.gateway.upstream import call, credentials
 from services.physics.calculators import diagnose, simulate
 from services.physics.models import Simulation, Taste
+
+
+def authoring_schema(model):
+    schema = model.model_json_schema()
+    definitions = schema.pop("$defs", {})
+    return {
+        "type": "object",
+        "$defs": definitions,
+        "oneOf": [
+            schema,
+            {
+                "type": "object",
+                "properties": {
+                    "job_id": {"type": "string", "format": "uuid"},
+                    "job_token": {"type": "string", "maxLength": 100},
+                },
+                "required": ["job_id", "job_token"],
+                "additionalProperties": False,
+            },
+        ],
+    }
+
 
 TOOLS = {
     "knowing_food_search": (
@@ -24,11 +48,11 @@ TOOLS = {
     ),
     "knowing_food_audit_recipe": (
         "Audit a recipe plan under KSP-0007.",
-        AuditRequest.model_json_schema(),
+        authoring_schema(AuditRequest),
     ),
     "knowing_food_synthesize_dag": (
         "Generate a recipe plan and inspect its verification trace.",
-        SynthesisRequest.model_json_schema(),
+        authoring_schema(SynthesisRequest),
     ),
     "knowing_food_diagnose_taste": (
         "Compute a corrective tasting trial.",
@@ -36,12 +60,14 @@ TOOLS = {
     ),
     "knowing_food_simulate_physics": (
         "Calculate a culinary physics reference estimate.",
-        TypeAdapter(Simulation).json_schema(),
+        {"type": "object", **TypeAdapter(Simulation).json_schema()},
     ),
 }
 
 
 async def dispatch(rpc: dict, request: Request):
+    if request.headers.get("origin") not in {None, "https://knowing.food"}:
+        raise HTTPException(403, "Unrecognized MCP browser origin")
     identifier = rpc.get("id")
     envelope = {"jsonrpc": "2.0", "id": identifier}
     method = rpc.get("method")
@@ -87,6 +113,12 @@ async def dispatch(rpc: dict, request: Request):
                 if not response.is_success:
                     raise HTTPException(response.status_code, "Search unavailable")
                 data = response.json()
+            elif name in {"knowing_food_audit_recipe", "knowing_food_synthesize_dag"} and set(
+                args
+            ) == {"job_id", "job_token"}:
+                if not isinstance(args["job_token"], str) or not isinstance(args["job_id"], str):
+                    raise ValueError("Expected a job id and token")
+                data = jobs.fetch(UUID(args["job_id"]), args["job_token"])
             elif name == "knowing_food_audit_recipe":
                 data = await physics_audit(AuditRequest.model_validate(args), request)
             elif name == "knowing_food_synthesize_dag":

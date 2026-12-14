@@ -238,17 +238,27 @@ class BrandDTO(Contract):
     normalized_aliases: list[str] = Field(default_factory=list)
 
 
+PHValue = Annotated[float, Field(ge=0, le=14)]
+NonnegativeMeasurement = Annotated[float, Field(ge=0, allow_inf_nan=False)]
+
+
 class PhysicalChemistry(Contract):
     evidence_id: UUID
     moisture_pct: Percentage | None = None
     water_activity_aw: Annotated[float, Field(ge=0, le=1)] | None = None
-    ph_range: tuple[float, float] | None = None
+    ph_range: tuple[PHValue, PHValue] | None = None
     starch_amylose_pct: Percentage | None = None
-    free_glutamate_mg_100g: float | None = None
-    imp_mg_100g: float | None = None
-    gmp_mg_100g: float | None = None
-    fat_profile: dict[str, float] | None = None
-    thermal_diffusivity_mm2_s: float | None = None
+    free_glutamate_mg_100g: NonnegativeMeasurement | None = None
+    imp_mg_100g: NonnegativeMeasurement | None = None
+    gmp_mg_100g: NonnegativeMeasurement | None = None
+    fat_profile: dict[str, NonnegativeMeasurement] | None = None
+    thermal_diffusivity_mm2_s: NonnegativeMeasurement | None = None
+
+    @model_validator(mode="after")
+    def ordered_ph(self) -> Self:
+        if self.ph_range and self.ph_range[0] > self.ph_range[1]:
+            raise ValueError("pH range must be ordered")
+        return self
 
 
 class ProductDataSheet(Contract):

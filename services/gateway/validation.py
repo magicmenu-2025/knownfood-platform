@@ -1,17 +1,13 @@
 """Apply the existing recipe topology, mass-balance and allergen lint to inline plans."""
 
-import json
 from decimal import Decimal
-from pathlib import Path
 
 from app.services.dag_linter import allergen_rollup, material_balance, topology
 from app.services.dag_models import Consumption, Graph, Ingredient, LintReport, Process, SubRecipe
 from pydantic import ValidationError
 
 from services.physics.gate import Dag, Json
-
-FOUNDATION = json.loads((Path(__file__).parents[1] / "physics/ingredients.json").read_bytes())
-FOODS = FOUNDATION["foods"]
+from services.physics.registry import FOODS
 
 
 async def lint_plan(dag: Dag) -> Json:

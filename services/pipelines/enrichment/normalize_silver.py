@@ -49,6 +49,7 @@ class RawProduct:
     pricing_uom: PricingUOM | None = None
     description: str | None = None
     brand_aliases: list[str] = field(default_factory=list)
+    source_anomalies: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -147,6 +148,7 @@ def normalize_silver(db: Session, raw: RawProduct) -> Silver:
     nutrition = validate_nutrition(
         raw.serving, raw.per_serving, raw.per_100g, serving_mass_g=raw.serving_mass_g
     )
+    nutrition.anomaly_flags.extend(raw.source_anomalies)
     domain = raw.item_domain or domain or ItemDomain.FOOD
     edible = domain in {ItemDomain.FOOD, ItemDomain.BEVERAGE, ItemDomain.SUPPLEMENT}
     return Silver(

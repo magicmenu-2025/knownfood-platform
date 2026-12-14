@@ -103,9 +103,9 @@ export function Console({
             >
               Hide key
             </button>
-            <p>Usage example for the planned unified gateway.</p>
+            <p>Check usage for this key.</p>
             <pre>
-              {'curl -H "X-API-Key: $KNOWINGFOOD_API_KEY" ' +
+              {'curl -H "Authorization: Bearer $KNOWINGFOOD_API_KEY" ' +
                 apiOrigin +
                 "/v1/keys/usage"}
             </pre>

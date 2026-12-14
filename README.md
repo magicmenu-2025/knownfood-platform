@@ -75,7 +75,7 @@ Open `http://127.0.0.1:8000/docs` for the OpenAPI interface. The Lambda entry po
 
 Free allows 5,000 calls per month and 60 calls per sliding minute. Dev allows 50,000 and 300. Enterprise uses its configured limits. Send keys with `X-API-Key`. Admitted authenticated calls reserve a usage event before route execution, including calls that return an error. Issuance and usage inspection are unmetered. The metering log provides a Stripe event identifier and payload for a future billing integration.
 
-Provision reviewer credentials through the trusted API key administration path by assigning an RD identity in `rd_reviewer_id`. For an affirmative free-from decision, the trusted evidence intake must first register an immutable artifact whose excerpt includes `product_id`, `attested_allergen`, `attested_state` and the affirmative `statement`. The review request supplies that evidence ID, `affirmative_evidence: true`, notes and the current formulation ID. Nutrition reviews supply `clear_nutrition_flags` and a supporting evidence ID.
+Provision reviewer credentials through the trusted API key administration path with a reviewer identity in `rd_reviewer_id` and the `rd:review` scope. A current reviewer can request a narrower scoped key for the same identity at `POST /v1/keys` using their bearer credential. For an affirmative free-from decision, the trusted evidence intake must first register an immutable artifact whose excerpt includes `product_id`, `attested_allergen`, `attested_state` and the affirmative `statement`. The review request supplies that evidence ID, `affirmative_evidence: true`, notes and the current formulation ID. Nutrition reviews supply `clear_nutrition_flags` and a supporting evidence ID.
 
 ## Ingestion and configuration
 

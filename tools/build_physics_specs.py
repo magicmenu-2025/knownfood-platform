@@ -166,6 +166,20 @@ def requirement(i, name, limit, source, criticality="major"):
     )
 
 
+def safety_review(text):
+    return (
+        text.replace(
+            "pull 120–122°F chef (142°F USDA); rest 3 min.",
+            "quality carryover estimate only. Government consumer endpoint for finfish is 145°F.",
+        )
+        .replace(
+            "5 min rest clears FSIS 7-log:",
+            "site validation and measured cold-point dwell required:",
+        )
+        .replace("FSIS 7-log cleared", "measure the cold-point dwell under the validated process")
+    )
+
+
 def handbook():
     tables = {}
     for name, prefix in [
@@ -190,7 +204,14 @@ def handbook():
                 }
             )
         tables[f"TAB-4.{i}"] = rows
+    for row in tables["TAB-4.5"]:
+        row["value"] = safety_review(row["value"])
     return {
+        "safety_authorities": [
+            "KPS-3101",
+            "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+            "https://fsistraining.fsis.usda.gov/pluginfile.php/17041/mod_resource/content/2/Appendix-A%20.pdf",
+        ],
         "tables": tables,
         "water": {
             "latent_heat_j_g": 2257,
@@ -357,7 +378,7 @@ def build():
         *(f"TAB-4.{i}" for i in range(1, 6)),
         "Reference Registry",
     ]:
-        sections.append((prefix, section(prefix)))
+        sections.append((prefix, safety_review(section(prefix))))
     emit(
         "KHB-0003",
         "Handbook, Volume III — Culinary Physics, Thermodynamics and Flavor Engineering",
@@ -373,7 +394,7 @@ def build():
     ):
         procedure, _, repair = body.partition("Recovery: ")
         limits, _, gate = procedure.partition("Gate: ")
-        limits = limits.strip()
+        limits = safety_review(limits.strip())
         if not gate:
             gate = {
                 "UO-05": "Measure the prepared piece thickness distribution.",
@@ -409,7 +430,11 @@ def build():
             capability,
             "The operator records the completion gate and the batch measurements.",
             limits,
-            "\n".join(f"- {p['id']} · {p['parameter']} · {p['limit']}" for p in params),
+            "| ID | Parameter | Limit |\n| --- | --- | --- |\n"
+            + "\n".join(
+                f"| {p['id']} | {p['parameter']} | {p['limit'].replace('|', '&#124;')} |"
+                for p in params
+            ),
             gate.strip(),
             "Demonstrate the procedure on representative loads with the declared equipment.",
             gate.strip(),

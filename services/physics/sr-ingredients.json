@@ -1,0 +1,130 @@
+{
+  "source_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+  "source_system": "usda_fdc",
+  "license": "PUBLIC_DOMAIN_US_GOV",
+  "archive_sha256": "0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef",
+  "raw_s3_key": "usda_fdc/0fe8ae486a2c8eb42cb96413f058deb51863a46c8fb8eeb4b1fb45006dd338ef.zip",
+  "retrieved_at": "2026-12-14T04:59:53Z",
+  "foods": {
+    "167747": {
+      "name": "Lemon juice, raw",
+      "category": "Fruits and Fruit Juices",
+      "total_fat_g_100g": 0.24,
+      "moisture_pct": 92.3
+    },
+    "168436": {
+      "name": "Mushrooms, shiitake, dried",
+      "category": "Vegetables and Vegetable Products",
+      "moisture_pct": 9.5,
+      "total_fat_g_100g": 0.99
+    },
+    "168931": {
+      "name": "Rice, white, short-grain, raw, unenriched",
+      "category": "Cereal Grains and Pasta",
+      "total_fat_g_100g": 0.52,
+      "moisture_pct": 13.3
+    },
+    "169599": {
+      "name": "Gelatins, dry powder, unsweetened",
+      "category": "Sweets",
+      "total_fat_g_100g": 0.1,
+      "moisture_pct": 13.0
+    },
+    "169640": {
+      "name": "Honey",
+      "category": "Sweets",
+      "total_fat_g_100g": 0.0,
+      "moisture_pct": 17.1
+    },
+    "169760": {
+      "name": "Rice, white, medium-grain, raw, unenriched",
+      "category": "Cereal Grains and Pasta",
+      "total_fat_g_100g": 0.58,
+      "moisture_pct": 12.9
+    },
+    "170416": {
+      "name": "Parsley, fresh",
+      "category": "Vegetables and Vegetable Products",
+      "moisture_pct": 87.7,
+      "total_fat_g_100g": 0.79
+    },
+    "170499": {
+      "name": "Shallots, raw",
+      "category": "Vegetables and Vegetable Products",
+      "total_fat_g_100g": 0.1,
+      "moisture_pct": 79.8
+    },
+    "170931": {
+      "name": "Spices, pepper, black",
+      "category": "Spices and Herbs",
+      "total_fat_g_100g": 3.26,
+      "moisture_pct": 12.5
+    },
+    "171583": {
+      "name": "Soup, vegetable broth, ready to serve",
+      "category": "Soups, Sauces, and Gravies",
+      "total_fat_g_100g": 0.07,
+      "moisture_pct": 98.0
+    },
+    "171925": {
+      "name": "Alcoholic Beverage, wine, table, red, Merlot",
+      "category": "Beverages",
+      "total_fat_g_100g": 0.0,
+      "moisture_pct": 86.6
+    },
+    "172232": {
+      "name": "Basil, fresh",
+      "category": "Spices and Herbs",
+      "total_fat_g_100g": 0.64,
+      "moisture_pct": 92.1
+    },
+    "172240": {
+      "name": "Vinegar, red wine",
+      "category": "Spices and Herbs",
+      "total_fat_g_100g": 0.0,
+      "moisture_pct": 94.5
+    },
+    "172241": {
+      "name": "Vinegar, balsamic",
+      "category": "Spices and Herbs",
+      "moisture_pct": 76.4,
+      "total_fat_g_100g": 0.0
+    },
+    "172473": {
+      "name": "Soy sauce made from soy and wheat (shoyu), low sodium",
+      "category": "Legumes and Legume Products",
+      "total_fat_g_100g": 0.3,
+      "moisture_pct": 75.1
+    },
+    "172883": {
+      "name": "Soup, stock, beef, home-prepared",
+      "category": "Soups, Sauces, and Gravies",
+      "total_fat_g_100g": 0.09,
+      "moisture_pct": 95.9
+    },
+    "172884": {
+      "name": "Soup, stock, chicken, home-prepared",
+      "category": "Soups, Sauces, and Gravies",
+      "total_fat_g_100g": 1.2,
+      "moisture_pct": 92.2
+    },
+    "173195": {
+      "name": "Alcoholic beverage, wine, table, white, Chenin Blanc",
+      "category": "Beverages",
+      "total_fat_g_100g": 0.0,
+      "moisture_pct": 86.8
+    },
+    "173470": {
+      "name": "Thyme, fresh",
+      "category": "Spices and Herbs",
+      "total_fat_g_100g": 1.68,
+      "moisture_pct": 65.1
+    },
+    "174183": {
+      "name": "Fish, anchovy, european, canned in oil, drained solids",
+      "category": "Finfish and Shellfish Products",
+      "total_fat_g_100g": 9.71,
+      "moisture_pct": 50.3
+    }
+  }
+}

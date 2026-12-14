@@ -22,6 +22,11 @@
   "source": "docs/monographs/culinary-physics-dag-monograph.md",
   "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
   "data": {
+    "safety_authorities": [
+      "KPS-3101",
+      "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+      "https://fsistraining.fsis.usda.gov/pluginfile.php/17041/mod_resource/content/2/Appendix-A%20.pdf"
+    ],
     "tables": {
       "cookware": [
         {
@@ -660,7 +665,7 @@
       "TAB-4.5": [
         {
           "subject": "Salmon (25 mm):** +3°F carryover; pull 120–122°F chef (142°F USDA); rest 3 min.",
-          "value": "**Salmon (25 mm):** +3°F carryover; pull 120–122°F chef (142°F USDA); rest 3 min.",
+          "value": "**Salmon (25 mm):** +3°F carryover; quality carryover estimate only. Government consumer endpoint for finfish is 145°F.",
           "reference": "TAB-4.5"
         },
         {

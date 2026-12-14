@@ -1,10 +1,17 @@
+import hashlib
+import json
+import math
 import os
 from collections.abc import Iterator
+from datetime import datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 from zipfile import ZipFile
 
-from packages.core.enums import IdentifierType
+import boto3
+
+from packages.core.enums import IdentifierType, LicenseTier
 from packages.core.models.base import JSONDict
 from packages.core.parsers.fdc_nutrition import serving_unit, source_nutrients
 from packages.core.schemas.catalog import ProductIdentifierDTO
@@ -52,7 +59,11 @@ def parse(row: JSONDict, bronze: Bronze) -> RawProduct:
         )
     )
     nutrients: dict[str, dict[str, float]] = {"per_serving": {}, "per_100g": {}}
+    anomaly_flags = []
     for basis, key, value, _, _ in source_nutrients(row):
+        if not math.isfinite(value) or value < 0:
+            anomaly_flags.append(f"{basis}.{key}: invalid source amount")
+            continue
         nutrients[basis][key] = value
     size, unit = row.get("servingSize"), serving_unit(row)
     serving = (
@@ -74,6 +85,7 @@ def parse(row: JSONDict, bronze: Bronze) -> RawProduct:
         ),
         foodservice=bool(channels & {"FOOD_SERVICE", "CHILD_NUTRITION_FOOD_PROGRAMS"}),
         evidence=bronze,
+        source_anomalies=anomaly_flags,
         excerpt=row,
         pack=row.get("packageWeight") or "",
         ingredients=row.get("ingredients"),
@@ -115,3 +127,52 @@ def ingest(
             with spool.open("rb") as stream:
                 for row in json_items(stream, roots, "fdcId"):
                     yield parse(row, bronze)
+
+
+def physics_archives() -> Iterator[Iterator[RawProduct]]:
+    """Replay the pinned federal archive with its original retrieval evidence."""
+    root = Path(__file__).resolve().parents[2] / "physics"
+    for filename, data_type, root_key in [
+        ("ingredients.json", "Foundation", "FoundationFoods"),
+        ("sr-ingredients.json", "SR Legacy", "SRLegacyFoods"),
+    ]:
+        manifest = json.loads((root / filename).read_bytes())
+        yield replay_archive(manifest, data_type, root_key)
+
+
+def replay_archive(manifest: JSONDict, data_type: str, root_key: str) -> Iterator[RawProduct]:
+    bucket = os.environ["S3_BUCKET_BRONZE"]
+    key = manifest["raw_s3_key"]
+    checksum = manifest["archive_sha256"]
+    s3 = boto3.client("s3")
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "foundation.zip"
+        s3.download_file(bucket, key, str(path))
+        with path.open("rb") as raw:
+            actual_checksum = hashlib.file_digest(raw, "sha256").hexdigest()
+        if actual_checksum != checksum:
+            raise ValueError("USDA archive checksum mismatch")
+        bronze = Bronze(
+            key,
+            checksum,
+            manifest["source_url"],
+            datetime.fromisoformat(manifest["retrieved_at"]),
+            "usda_fdc",
+            LicenseTier.PUBLIC_DOMAIN_US_GOV,
+        )
+        with ZipFile(path) as archive:
+            names = [n for n in archive.namelist() if n.lower().endswith(".json")]
+            if len(names) != 1:
+                raise ValueError("Expected one Foundation JSON file")
+            with archive.open(names[0]) as member:
+                found = set()
+                for row in json_items(member, {root_key}, "fdcId"):
+                    fdc_id = str(row["fdcId"])
+                    if fdc_id not in manifest["foods"]:
+                        continue
+                    if row.get("dataType") != data_type or fdc_id in found:
+                        raise ValueError("Unexpected USDA Food identity or data type")
+                    found.add(fdc_id)
+                    yield parse(row, bronze)
+                if found != set(manifest["foods"]):
+                    raise ValueError("Incomplete USDA Food archive")

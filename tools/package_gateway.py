@@ -51,7 +51,11 @@ def build(destination: Path) -> None:
         with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
             for p in sorted(target.rglob("*")):
                 if p.is_file():
-                    archive.write(p, p.relative_to(target))
+                    entry = zipfile.ZipInfo(
+                        p.relative_to(target).as_posix(), (2026, 12, 13, 0, 0, 0)
+                    )
+                    entry.external_attr = 0o100644 << 16
+                    archive.writestr(entry, p.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 
 
 if __name__ == "__main__":

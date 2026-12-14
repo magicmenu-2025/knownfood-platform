@@ -36,7 +36,7 @@ from services.gateway.upstream import (
 from services.physics.calculators import diagnose, simulate
 from services.physics.cases import CASES, case_graph
 from services.physics.gate import CulinaryPhysicsGate
-from services.physics.models import KitchenContext, Simulation, Taste
+from services.physics.models import Collagen, KitchenContext, Lethality, Pan, Simulation, Taste
 
 app = FastAPI(
     title="Knowing Food API", version="1.1.0", servers=[{"url": "https://api.knowing.food"}]
@@ -77,6 +77,10 @@ async def private_requests(request: Request, call_next):
         or request.headers.get("x-api-key")
     ):
         response.headers["Cache-Control"] = "private, no-store"
+    if request.headers.get("x-kf-legacy-host") in {"api.knownfood.org", "api.librekitchen.org"}:
+        response.headers["Deprecation"] = "true"
+        response.headers["Sunset"] = "Sun, 31 Dec 2028 23:59:59 GMT"
+        response.headers.append("Link", '<https://api.knowing.food/docs>; rel="successor-version"')
     return response
 
 
@@ -133,8 +137,46 @@ def health():
 
 
 @app.post("/v1/physics/simulate", tags=["Physics"])
-def physics_simulate(payload: Simulation):
-    return simulate(payload)
+def physics_simulate(payload: Simulation, curve: bool = False):
+    result = simulate(payload)
+    if isinstance(payload, Pan):
+        result["water_load_g"] = payload.surface_water_g
+    if curve and isinstance(payload, (Lethality, Collagen)):
+        protein = payload.product if isinstance(payload, Lethality) else "chicken_5pct_fat"
+        first = 136 if protein == "chicken_5pct_fat" else 130
+        dwell = [
+            {
+                "x": t,
+                "y": simulate(
+                    Lethality(calculator="fsis_lethality", product=protein, core_temp_f=t)
+                )["minimum_hold_min"],
+            }
+            for t in range(first, 166)
+        ]
+        collagen = [
+            {
+                "x": t,
+                "y": simulate(Collagen(calculator="collagen_arrhenius", temp_c=(t - 32) / 1.8))[
+                    "estimated_hours_to_80pct"
+                ],
+            }
+            for t in range(180, 213)
+        ]
+        result["curves"] = [
+            {
+                "title": "FSIS reference dwell at the coldest core",
+                "xUnit": "°F",
+                "yUnit": "min",
+                "points": dwell,
+            },
+            {
+                "title": "Modeled time to 80% collagen hydrolysis",
+                "xUnit": "°F",
+                "yUnit": "hr",
+                "points": collagen,
+            },
+        ]
+    return result
 
 
 @app.post("/v1/physics/diagnose-taste", tags=["Physics"])
