@@ -197,7 +197,11 @@ resource "aws_cloudfront_cache_policy" "public" {
     enable_accept_encoding_gzip   = true
     enable_accept_encoding_brotli = true
     cookies_config { cookie_behavior = "none" }
-    query_strings_config { query_string_behavior = "none" }
+    # Next validates this cache key against the RSC headers on client navigation.
+    query_strings_config {
+      query_string_behavior = "whitelist"
+      query_strings { items = ["_rsc"] }
+    }
     headers_config {
       header_behavior = "whitelist"
       headers { items = ["RSC", "Next-Router-State-Tree", "Next-Router-Prefetch", "Next-Router-Segment-Prefetch", "Next-Url"] }

@@ -54,9 +54,10 @@ run "production" {
       one([for b in aws_cloudfront_distribution.site.ordered_cache_behavior : b.cache_policy_id if b.path_pattern == path]) == aws_cloudfront_cache_policy.public.id]) && (
       aws_cloudfront_cache_policy.public.max_ttl >= 90000 && aws_cloudfront_cache_policy.public.min_ttl == 0 &&
       one(one(aws_cloudfront_cache_policy.public.parameters_in_cache_key_and_forwarded_to_origin).cookies_config).cookie_behavior == "none" &&
-      one(one(aws_cloudfront_cache_policy.public.parameters_in_cache_key_and_forwarded_to_origin).query_strings_config).query_string_behavior == "none"
+      one(one(aws_cloudfront_cache_policy.public.parameters_in_cache_key_and_forwarded_to_origin).query_strings_config).query_string_behavior == "whitelist" &&
+      toset(one(one(one(aws_cloudfront_cache_policy.public.parameters_in_cache_key_and_forwarded_to_origin).query_strings_config).query_strings).items) == toset(["_rsc"])
     )
-    error_message = "Public pages need origin-controlled caching without viewer credentials or query strings."
+    error_message = "Public page caching must forward the Next.js RSC parameter and omit viewer credentials."
   }
   assert {
     condition = alltrue([for path in ["/api/*", "/developers", "/developers/*"] :
