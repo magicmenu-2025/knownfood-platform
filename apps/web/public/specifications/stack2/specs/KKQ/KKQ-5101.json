@@ -1,0 +1,48 @@
+{
+  "id": "KKQ-5101",
+  "type": "KKQ",
+  "title": "Clinical plating station qualification",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kkq-5101",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Demonstrate KPS-3323 through KPS-3325 on adult Level 4 and 5 batches. Record independent bedside test results and the two contrast measurements.",
+  "type_name": "Qualification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3323",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3324",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3325",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P17",
+    "REF-P18"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "procedure": "Demonstrate KPS-3323 through KPS-3325 on adult Level 4 and 5 batches. Record independent bedside test results and the two contrast measurements.",
+    "acceptance": "Verify both 30-point LRV boundaries and every applicable physical test at service temperature. Correct the station and requalify on failure."
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Draft service specification. Validate the operating limits locally."
+}

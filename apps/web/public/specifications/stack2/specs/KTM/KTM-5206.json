@@ -1,0 +1,36 @@
+{
+  "id": "KTM-5206",
+  "type": "KTM",
+  "title": "Sensory balance and ferrous iron",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:ktm-5206",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Record the sensory vector and measured beverage iron. Screen marine lipids for iron contact and spicy components for ethanol.",
+  "type_name": "Test Method",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P33",
+    "REF-P34"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "procedure": "Record the sensory vector and measured beverage iron. Screen marine lipids for iron contact and spicy components for ethanol.",
+    "acceptance": "For a marine lipid pairing require measured iron below 1.5 mg/L. Check acidity, sweetness, tannins and ethanol against the measured dish profile."
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Draft service specification. Validate the operating limits locally."
+}

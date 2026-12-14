@@ -1,0 +1,116 @@
+{
+  "id": "KPS-3305",
+  "type": "KPS",
+  "title": "Directional Puree Swoosh / Quenelle Pull",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3305",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Directional Puree Swoosh / Quenelle Pull",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3212",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P20",
+    "REF-P24"
+  ],
+  "related_myth_ids": [
+    "MYTH-P11"
+  ],
+  "data": {
+    "op_id": "PO-05",
+    "id": "KPS-3305",
+    "legacy_alias": "KPS-PLT-005",
+    "title": "Directional Puree Swoosh / Quenelle Pull",
+    "cluster": "B",
+    "input": "Ultra-smooth strained puree or emulsion ($\\tau_0 = 18\\text{--}35\\text{ Pa}$, $n = 0.30\\text{--}0.45$) at $70\\text{--}75^\\circ\\text{C}$ (high starting temperature mandatory due to severe 3 mm cooling rate). Upstream link: `UO-12`, `PO-02`.",
+    "controls": "Drop 30–45 g at origin (e.g., 10 or 8 o'clock); press convex back of warmed spoon at $25\\text{--}30^\\circ$ and pull one decisive smooth arc along a right-ascending vector ($+25^\\circ$ to $+35^\\circ$), tapering from 6 mm head to 2 mm tail without lifting mid-stroke. Execute in $\\le 4\\text{ s}$ on a $55^\\circ\\text{C}$ pre-warmed vessel (`PO-02`) with pass-to-table transit $\\le 90\\text{ s}$.",
+    "gates": "Continuous tapering arc, razor-clean outer edges, zero granular drag marks, unbroken gloss.",
+    "recovery": "*Failure:* Ragged torn streak from unstrained fibers or stiff starch ($>60\\text{ Pa}$). *Recovery:* Wipe plate completely clean (never double-swipe), thin puree 5% with warm stock/cream, pass fine chinois, and re-pull once.",
+    "upstream": [
+      "UO-12"
+    ],
+    "upstream_specs": [
+      "KPS-3212"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P20",
+      "REF-P24"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P11"
+    ],
+    "control_params": {
+      "transit_sec_max": 90,
+      "mass_g": [
+        30,
+        45
+      ]
+    },
+    "completion_gates": {
+      "observation": "Continuous tapering arc, razor-clean outer edges, zero granular drag marks, unbroken gloss."
+    },
+    "recovery_protocols": [
+      "*Failure:* Ragged torn streak from unstrained fibers or stiff starch ($>60\\text{ Pa}$). *Recovery:* Wipe plate completely clean (never double-swipe), thin puree 5% with warm stock/cream, pass fine chinois, and re-pull once."
+    ],
+    "upstream_uo": [
+      "UO-12"
+    ],
+    "myth_ids": [
+      "MYTH-P11"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Drop 30–45 g at origin (e.g., 10 or 8 o'clock); press convex back of warmed spoon at $25\\text{--}30^\\circ$ and pull one decisive smooth arc along a right-ascending vector ($+25^\\circ$ to $+35^\\circ$), tapering from 6 mm head to 2 mm tail without lifting mid-stroke. Execute in $\\le 4\\text{ s}$ on a $55^\\circ\\text{C}$ pre-warmed vessel (`PO-02`) with pass-to-table transit $\\le 90\\text{ s}$.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Continuous tapering arc, razor-clean outer edges, zero granular drag marks, unbroken gloss.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-05",
+      "upstream": [
+        "UO-12"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

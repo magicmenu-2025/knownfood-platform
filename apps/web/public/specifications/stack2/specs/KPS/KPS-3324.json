@@ -1,0 +1,115 @@
+{
+  "id": "KPS-3324",
+  "type": "KPS",
+  "title": "IDDSI Level 4 Molded and Piped Visual Dignity Assembly",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3324",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "IDDSI Level 4 Molded and Piped Visual Dignity Assembly",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3223",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P18",
+    "REF-P20"
+  ],
+  "related_myth_ids": [
+    "MYTH-P13"
+  ],
+  "data": {
+    "op_id": "PO-24",
+    "id": "KPS-3324",
+    "legacy_alias": "KPS-PLT-024",
+    "title": "IDDSI Level 4 Molded and Piped Visual Dignity Assembly",
+    "cluster": "G",
+    "input": "Smooth, lump-free, flavor-amplified ($+15\\text{--}20\\%$ aromatics/umami/acid to overcome viscosity aroma-trapping) IDDSI Level 4 purees prepared strictly with flavor-dense liquids (reduced unsalted stock, cream, butter—never plain water) and stabilized with modified food starch or 0.25–0.4% xanthan gum (`UO-23`). Static yield stress $\\tau_0 = 80\\text{--}150\\text{ Pa}$.",
+    "controls": "Shape each component separately into recognizable forms via food-grade silicone molds (thermal rating to $200^\\circ\\text{C}$, low-adhesion demolding) OR 12–16 mm open-star piping tips forming rosettes/ridges (height 15–20 mm, diameter 40–55 mm). Plate on pre-warmed high-contrast vessel (`PO-02`, `PO-23`) with $\\ge 15\\text{ mm}$ separation channels; pipe glossy Level 4 thickened jus (`UO-23`) cleanly along protein contour for specular sheen (`PO-16`). Mandatory Pre-Service Safety Verification (IDDSI 2.0): Every batch must pass (1) *Fork-Drip Test* (mounds above prongs; at most a short tail, no continuous drip), (2) *Fork-Pressure Test* (prongs leave crisp indentation; zero lumps/seeds), and (3) *Spoon-Tilt Test* (full spoonful slides off cleanly in one cohesive mass with minimal residue—not sticky/gluey and not firm/rubbery).",
+    "gates": "Recognizable shapes across 3 distinct hues ($\\Delta E_{00} \\ge 20$ between items); zero syneresis weeping at $45^\\circ$ tilt; passes all 3 IDDSI Level 4 bedside tests; pass temp $\\ge 60^\\circ\\text{C}$ (holds $>57.2^\\circ\\text{C}$ for ~5.3 min in dome form).",
+    "recovery": "*Failure 1 (Choking Hazard — IDDSI 2020 Warning):* Over-dosing agar/gelatin for clean demolding creates a firm slippery gel violating Level 4 limits. *Recovery:* Reject firm gels immediately; re-shear with warm reduced stock + modified starch/xanthan until Spoon-Tilt compliant, or use star-tip piping (no rigid gelling needed). *Failure 2:* Watery halo weeps under puree. *Recovery:* High-shear blend 0.1–0.2% xanthan or clear thickener and wipe plate completely dry before service.",
+    "upstream": [
+      "UO-23"
+    ],
+    "upstream_specs": [
+      "KPS-3223"
+    ],
+    "modes": [
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P18",
+      "REF-P20"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P13"
+    ],
+    "control_params": {
+      "yield_stress_pa": [
+        80,
+        150
+      ],
+      "smooth": true,
+      "free_liquid_allowed": false
+    },
+    "completion_gates": {
+      "observation": "Recognizable shapes across 3 distinct hues ($\\Delta E_{00} \\ge 20$ between items); zero syneresis weeping at $45^\\circ$ tilt; passes all 3 IDDSI Level 4 bedside tests; pass temp $\\ge 60^\\circ\\text{C}$ (holds $>57.2^\\circ\\text{C}$ for ~5.3 min in dome form)."
+    },
+    "recovery_protocols": [
+      "*Failure 1 (Choking Hazard — IDDSI 2020 Warning):* Over-dosing agar/gelatin for clean demolding creates a firm slippery gel violating Level 4 limits. *Recovery:* Reject firm gels immediately; re-shear with warm reduced stock + modified starch/xanthan until Spoon-Tilt compliant, or use star-tip piping (no rigid gelling needed). *Failure 2:* Watery halo weeps under puree. *Recovery:* High-shear blend 0.1–0.2% xanthan or clear thickener and wipe plate completely dry before service."
+    ],
+    "upstream_uo": [
+      "UO-23"
+    ],
+    "myth_ids": [
+      "MYTH-P13"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Shape each component separately into recognizable forms via food-grade silicone molds (thermal rating to $200^\\circ\\text{C}$, low-adhesion demolding) OR 12–16 mm open-star piping tips forming rosettes/ridges (height 15–20 mm, diameter 40–55 mm). Plate on pre-warmed high-contrast vessel (`PO-02`, `PO-23`) with $\\ge 15\\text{ mm}$ separation channels; pipe glossy Level 4 thickened jus (`UO-23`) cleanly along protein contour for specular sheen (`PO-16`). Mandatory Pre-Service Safety Verification (IDDSI 2.0): Every batch must pass (1) *Fork-Drip Test* (mounds above prongs; at most a short tail, no continuous drip), (2) *Fork-Pressure Test* (prongs leave crisp indentation; zero lumps/seeds), and (3) *Spoon-Tilt Test* (full spoonful slides off cleanly in one cohesive mass with minimal residue—not sticky/gluey and not firm/rubbery).",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Recognizable shapes across 3 distinct hues ($\\Delta E_{00} \\ge 20$ between items); zero syneresis weeping at $45^\\circ$ tilt; passes all 3 IDDSI Level 4 bedside tests; pass temp $\\ge 60^\\circ\\text{C}$ (holds $>57.2^\\circ\\text{C}$ for ~5.3 min in dome form).",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-24",
+      "upstream": [
+        "UO-23"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

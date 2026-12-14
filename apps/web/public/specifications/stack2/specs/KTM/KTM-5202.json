@@ -1,0 +1,35 @@
+{
+  "id": "KTM-5202",
+  "type": "KTM",
+  "title": "Sauce yield stress and slump",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:ktm-5202",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Measure the flow curve at service temperature, fit the yield stress and verify the deposited shape after straining.",
+  "type_name": "Test Method",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P20"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "procedure": "Measure the flow curve at service temperature, fit the yield stress and verify the deposited shape after straining.",
+    "acceptance": "Verify the intended deposition window. Swoosh requires 18–35 Pa and transit ≤90 s. Dots require 20–55 Pa. Record the sieve and measured yield stress."
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Draft service specification. Validate the operating limits locally."
+}

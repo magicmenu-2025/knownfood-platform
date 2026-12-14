@@ -1,0 +1,95 @@
+{
+  "id": "KPS-3320",
+  "type": "KPS",
+  "title": "Rim Sanitation and Boundary Wipe Gate",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3320",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Rim Sanitation and Boundary Wipe Gate",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P12",
+    "REF-P38"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-20",
+    "id": "KPS-3320",
+    "legacy_alias": "KPS-PLT-020",
+    "title": "Rim Sanitation and Boundary Wipe Gate",
+    "cluster": "F",
+    "input": "Fully assembled plate at expo pass. Upstream link: `PO-11`–`PO-19`.",
+    "controls": "Inspect $360^\\circ$ perimeter under $\\ge 500\\text{ lux}$ pass lighting; wipe outer rim annulus ($\\ge 15\\text{ mm}$ coupe margin or 100% wide rim) with dedicated clean lint-free cloth lightly misted with 5% vinegar/hot water for grease, then dry-buff.",
+    "gates": "Binary Pass/Fail cleanliness gate: 0 smudges, thumbprints, stray droplets, or spice dust in perimeter annulus.",
+    "recovery": "*Failure:* Dry paper towel smears viscous droplet into a dull streak. *Recovery:* Lift blob with folded cloth corner, wipe with vinegar-dampened cloth, and dry-buff to uniform sheen.",
+    "upstream": [],
+    "upstream_specs": [],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P12",
+      "REF-P38"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "rim_margin_mm_min": 15,
+      "inspection_lux_min": 500
+    },
+    "completion_gates": {
+      "observation": "Binary Pass/Fail cleanliness gate: 0 smudges, thumbprints, stray droplets, or spice dust in perimeter annulus."
+    },
+    "recovery_protocols": [
+      "*Failure:* Dry paper towel smears viscous droplet into a dull streak. *Recovery:* Lift blob with folded cloth corner, wipe with vinegar-dampened cloth, and dry-buff to uniform sheen."
+    ],
+    "upstream_uo": [],
+    "myth_ids": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Inspect $360^\\circ$ perimeter under $\\ge 500\\text{ lux}$ pass lighting; wipe outer rim annulus ($\\ge 15\\text{ mm}$ coupe margin or 100% wide rim) with dedicated clean lint-free cloth lightly misted with 5% vinegar/hot water for grease, then dry-buff.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Binary Pass/Fail cleanliness gate: 0 smudges, thumbprints, stray droplets, or spice dust in perimeter annulus.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-20",
+      "upstream": []
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

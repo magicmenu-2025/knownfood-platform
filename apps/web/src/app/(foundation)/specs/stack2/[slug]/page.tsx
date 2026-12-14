@@ -1,3 +1,5 @@
+import {SourcePedigreePill, MythCalloutBadge} from "@/components/plating/pedigree";
+import {edition} from "@/components/plating/edition";
 import Link from "next/link";
 import { ReaderNav } from "@/components/specs/reader-nav";
 import Markdown from "react-markdown";
@@ -72,6 +74,7 @@ export default async function Document({ params }: Props) {
           </a>
         </div>
       </div>
+      {r.source.endsWith("catalog-v1.json")&&<aside><SourcePedigreePill refIds={edition.references.filter(ref=>ref.applied_in.includes(r.id)).map(ref=>ref.ref_id)}/>{edition.myths.filter(m=>m.linked_spec_ids.includes(r.id)).map(m=><MythCalloutBadge key={m.myth_id} mythId={m.myth_id}/>)}</aside>}
       <p className="sp-note">
         This AI-drafted candidate awaits curator review. Citations and limits
         need verification before operational use.

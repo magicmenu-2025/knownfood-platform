@@ -61,7 +61,7 @@ export default async function PhysicsPage({
           </Link>
         </div>
       </header>
-      <PhysicsWorkbench
+      <nav><Link href="/plating">Terminal plating workbench</Link> · <Link href="/myths">Culinary myths</Link></nav><PhysicsWorkbench
         operations={operations}
         initialDag={dag}
         initialReport={initialReport}

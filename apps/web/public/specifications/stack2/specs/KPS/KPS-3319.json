@@ -1,0 +1,106 @@
+{
+  "id": "KPS-3319",
+  "type": "KPS",
+  "title": "Botanical / Micro-Herb Vertical Placement",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3319",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Botanical / Micro-Herb Vertical Placement",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P23",
+    "REF-P32"
+  ],
+  "related_myth_ids": [
+    "MYTH-P09"
+  ],
+  "data": {
+    "op_id": "PO-19",
+    "id": "KPS-3319",
+    "legacy_alias": "KPS-PLT-019",
+    "title": "Botanical / Micro-Herb Vertical Placement",
+    "cluster": "E",
+    "input": "Turgid, washed, spun-dry edible herbs/microgreens (100% edible and flavor-congruent) held crisp over damp towel at $4^\\circ\\text{C}$.",
+    "controls": "Tweezer-place (or delicately pinch) 3–7 distinct sprigs clustered naturally in 1–3 organic groups (never uniform confetti scatter) nestled into crevices so botanicals grow upright from the dish. Place strictly after hot sauce so steam cannot blacken leaves.",
+    "gates": "Upright turgid posture; vivid chlorophyll green ($a^* < -6$); zero bruised stems, zero wilted leaves, zero inedible sprigs.",
+    "recovery": "*Failure:* Tender micro-herbs wilt flat within 15 s on $>70^\\circ\\text{C}$ food. *Recovery:* Substitute sturdy aromatics (thyme, fried sage, scallion curls) for very hot plates, or perch tender herbs atop dry crisps (`PO-18`).",
+    "upstream": [],
+    "upstream_specs": [],
+    "modes": [
+      "home",
+      "commercial"
+    ],
+    "ref_ids": [
+      "REF-P23",
+      "REF-P32"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P09"
+    ],
+    "control_params": {
+      "sprigs": [
+        3,
+        7
+      ],
+      "clusters": [
+        1,
+        3
+      ]
+    },
+    "completion_gates": {
+      "observation": "Upright turgid posture; vivid chlorophyll green ($a^* < -6$); zero bruised stems, zero wilted leaves, zero inedible sprigs."
+    },
+    "recovery_protocols": [
+      "*Failure:* Tender micro-herbs wilt flat within 15 s on $>70^\\circ\\text{C}$ food. *Recovery:* Substitute sturdy aromatics (thyme, fried sage, scallion curls) for very hot plates, or perch tender herbs atop dry crisps (`PO-18`)."
+    ],
+    "upstream_uo": [],
+    "myth_ids": [
+      "MYTH-P09"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Tweezer-place (or delicately pinch) 3–7 distinct sprigs clustered naturally in 1–3 organic groups (never uniform confetti scatter) nestled into crevices so botanicals grow upright from the dish. Place strictly after hot sauce so steam cannot blacken leaves.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Upright turgid posture; vivid chlorophyll green ($a^* < -6$); zero bruised stems, zero wilted leaves, zero inedible sprigs.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-19",
+      "upstream": []
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

@@ -99,7 +99,7 @@ export function Shell({
     [auth, setAuth] = useState(false),
     [menu, setMenu] = useState(false);
   const pathname = usePathname();
-  const isWorkspace = /^(?:\/recipes|\/dags|\/diets|\/ops|\/reserve)(?:\/|$)/.test(pathname);
+  const isWorkspace = /^(?:\/plating|\/pairing|\/developers|\/recipes|\/dags|\/diets|\/ops|\/reserve)(?:\/|$)/.test(pathname);
   useEffect(() => {
     const dark = localStorage.getItem("lk-theme");
     if (dark) document.documentElement.dataset.theme = dark;
@@ -124,7 +124,7 @@ export function Shell({
                   <DivisionIcon id={id} size={22} /><span>{name}<small>{question}</small></span>
                 </Link>
               ))}
-              {[["/specs", "Specifications"], ["/about", "About"], ["/developers", "Developers"]].map(([url, label]) => (
+              {[["/specs", "Specifications"], ["/myths","Myths"], ["/about", "About"], ["/developers", "Developers"]].map(([url, label]) => (
                 <Link key={url} href={url} aria-current={isActive(url) ? "page" : undefined} onClick={() => setMenu(false)}>{label}</Link>
               ))}
               <Link className="btn mobile-join" href="/developers#food-access" onClick={() => setMenu(false)}>Get an API key</Link>
@@ -187,7 +187,7 @@ export function Shell({
                 <Link href="/specs">Specifications</Link>
                 <Link href="/legal/data-rights">Data rights</Link>
                 <Link href="/transparency">Trust and transparency</Link>
-                <Link href="/developers">Developers and pricing</Link>
+                <Link href="/plating">Plating</Link><Link href="/pairing">Pairing</Link><Link href="/references">References</Link><Link href="/developers">Developers and pricing</Link>
                 <Link href="/brands">For brands</Link>
                 <Link href="/contribute">Contribute</Link>
               </div>

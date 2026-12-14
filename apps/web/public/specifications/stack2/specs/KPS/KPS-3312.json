@@ -1,0 +1,122 @@
+{
+  "id": "KPS-3312",
+  "type": "KPS",
+  "title": "Mirror Nappe Pool Deposition",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3312",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Mirror Nappe Pool Deposition",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3213",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3215",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3217",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P20",
+    "REF-P24"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-12",
+    "id": "KPS-3312",
+    "legacy_alias": "KPS-PLT-012",
+    "title": "Mirror Nappe Pool Deposition",
+    "cluster": "D",
+    "input": "Strained, lump-free glossy sauce (`UO-13`, `UO-15`, `UO-17`) at $65\\text{--}72^\\circ\\text{C}$ (below emulsion split ceiling); $\\tau_0 < 5\\text{ Pa}$; $\\eta_{50} = 100\\text{--}350\\text{ mPa}\\cdot\\text{s}$.",
+    "controls": "Ladle 30–50 mL (1–1.7 oz) into center/anchor zone of warmed plate prior to setting Slot 1, OR carefully around Slot 1's base without touching crispy crust. Depth 1.5–3.0 mm; diameter 80–110 mm; clean curved meniscus with $\\ge 20\\text{ mm}$ rim clearance.",
+    "gates": "Mirror-like uniform specular sheen; zero surface skinning, zero separated oil beads, zero edge foam bubbles.",
+    "recovery": "*Failure 1:* Watery runoff ($<50\\text{ mPa}\\cdot\\text{s}$). *Recovery:* Return to pan, reduce 20% (`UO-17`), or whisk in 0.1% xanthan / cold butter mount (`UO-15`). *Failure 2:* Emulsion splits oily on hot ceramic. *Recovery:* Whisk broken sauce slowly into 15 mL warm water/stock in a clean bowl (`UO-15`), lower plate temp to $52^\\circ\\text{C}$, and re-plate.",
+    "upstream": [
+      "UO-13",
+      "UO-15",
+      "UO-17"
+    ],
+    "upstream_specs": [
+      "KPS-3213",
+      "KPS-3215",
+      "KPS-3217"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P20",
+      "REF-P24"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "yield_stress_pa_lt": 5
+    },
+    "completion_gates": {
+      "observation": "Mirror-like uniform specular sheen; zero surface skinning, zero separated oil beads, zero edge foam bubbles."
+    },
+    "recovery_protocols": [
+      "*Failure 1:* Watery runoff ($<50\\text{ mPa}\\cdot\\text{s}$). *Recovery:* Return to pan, reduce 20% (`UO-17`), or whisk in 0.1% xanthan / cold butter mount (`UO-15`). *Failure 2:* Emulsion splits oily on hot ceramic. *Recovery:* Whisk broken sauce slowly into 15 mL warm water/stock in a clean bowl (`UO-15`), lower plate temp to $52^\\circ\\text{C}$, and re-plate."
+    ],
+    "upstream_uo": [
+      "UO-13",
+      "UO-15",
+      "UO-17"
+    ],
+    "myth_ids": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Ladle 30–50 mL (1–1.7 oz) into center/anchor zone of warmed plate prior to setting Slot 1, OR carefully around Slot 1's base without touching crispy crust. Depth 1.5–3.0 mm; diameter 80–110 mm; clean curved meniscus with $\\ge 20\\text{ mm}$ rim clearance.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Mirror-like uniform specular sheen; zero surface skinning, zero separated oil beads, zero edge foam bubbles.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-12",
+      "upstream": [
+        "UO-13",
+        "UO-15",
+        "UO-17"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

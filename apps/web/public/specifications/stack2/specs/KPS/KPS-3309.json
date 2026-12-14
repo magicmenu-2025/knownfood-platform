@@ -1,0 +1,96 @@
+{
+  "id": "KPS-3309",
+  "type": "KPS",
+  "title": "Shingled / Fanned Anchor Deployment",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3309",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Shingled / Fanned Anchor Deployment",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P23",
+    "REF-P25"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-09",
+    "id": "KPS-3309",
+    "legacy_alias": "KPS-PLT-009",
+    "title": "Shingled / Fanned Anchor Deployment",
+    "cluster": "C",
+    "input": "Bias-sliced medallions from `PO-08`, pre-warmed vessel (`PO-02`), and foundation (`PO-04`).",
+    "controls": "Transfer intact on offset spatula; overlap slices by 40–50% of slice width with cut interiors facing upward/diner (6 o'clock) and crispy crust capping the top line. Cap footprint expansion at $\\le 1.8\\times$ unsliced area (mitigating the $2.2\\times$ SA/V cooling penalty that cuts cold-plate survival to 131 s). Orient horizontally or right-ascending $+20^\\circ$ to $+35^\\circ$.",
+    "gates": "Rhythmic uniform shingle cadence; crisp skin/crust 100% clear of liquid; generous horizontal readability within $\\le 65\\%$ well fill.",
+    "recovery": "*Failure:* Wide gaps between slices cool food below $55^\\circ\\text{C}$ inside 2 min and look scattered. *Recovery:* Compress slices tightly with offset spatula into one unified overlapping ribbon.",
+    "upstream": [],
+    "upstream_specs": [],
+    "modes": [
+      "home",
+      "commercial"
+    ],
+    "ref_ids": [
+      "REF-P23",
+      "REF-P25"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "overlap_pct": [
+        40,
+        50
+      ]
+    },
+    "completion_gates": {
+      "observation": "Rhythmic uniform shingle cadence; crisp skin/crust 100% clear of liquid; generous horizontal readability within $\\le 65\\%$ well fill."
+    },
+    "recovery_protocols": [
+      "*Failure:* Wide gaps between slices cool food below $55^\\circ\\text{C}$ inside 2 min and look scattered. *Recovery:* Compress slices tightly with offset spatula into one unified overlapping ribbon."
+    ],
+    "upstream_uo": [],
+    "myth_ids": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Transfer intact on offset spatula; overlap slices by 40–50% of slice width with cut interiors facing upward/diner (6 o'clock) and crispy crust capping the top line. Cap footprint expansion at $\\le 1.8\\times$ unsliced area (mitigating the $2.2\\times$ SA/V cooling penalty that cuts cold-plate survival to 131 s). Orient horizontally or right-ascending $+20^\\circ$ to $+35^\\circ$.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Rhythmic uniform shingle cadence; crisp skin/crust 100% clear of liquid; generous horizontal readability within $\\le 65\\%$ well fill.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-09",
+      "upstream": []
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

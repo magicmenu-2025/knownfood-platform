@@ -3,6 +3,27 @@
 For the current Knowing.Food commercial website, use the [December 7 commercial cutover handoff](docs/COMMERCIAL_CUTOVER.md). The milestone instructions below record earlier deployments.
 
 
+## Gastrophysics pillar · December 14, 2026
+
+The food service owns plate composition, terminal plating specifications, physical simulations and station audits. The gateway forwards calls with the existing API credential. Specifications are private to the issuing key. Meal plans and photographs are operational data. The edition archive contains the public facts and bibliography.
+
+| Resource | Included in this edition |
+| --- | --- |
+| Stack 2 | KSP-0008 and KSP-0009, KHB-0004, KPS-3301–3325 (PO-01–25), KTM-5201–5206, KKQ-5101–5102. The approved 5200 range preserves published physics methods. |
+| Canonical database | Alembic revision `0004` seeds 39 reference groups, 15 myths, 25 operations, 24 rules, pigment and vessel profiles, and five rubric fixtures. The eighth table stores owner-scoped plans. |
+| Metered POST | `/v1/pairings/compose` (3), `/v1/pairings/audit` (2), `/v1/plating/specify` (3), `/v1/plating/audit` (5), `/v1/plating/simulate` (1). |
+| Metered GET | `/v1/knowledge/myths`, `/v1/knowledge/myths/{myth_id}`, `/v1/knowledge/references`, `/v1/knowledge/references/{ref_id}` (1 each). |
+| MCP | `compose_plate_pairing`, `audit_plate_pairing`, `specify_plating_dag`, `audit_plated_dish`, `simulate_plating_physics`, `lookup_debunked_myths`. |
+| Site | `/plating`, `/pairing`, `/myths` and `/references`, linked from the specification reader, recipes and DAGs, clinical diets, physics, kitchens and developer explorer. |
+
+For a staged rollout, deploy the edition archive first with `python -m services.pipelines.plating_edition` using the pipeline's configured bronze bucket. Apply Alembic through the existing migration job, then apply the updated application grants. Release the food service, gateway with its pinned OpenAPI contract, and web build in that order. On staging exercise a metered simulator call, cross-key plan lookup, a missing bedside observation and all reference links. Roll application versions back before downgrading the database. Downgrading discards plating plans and removes the edition tables. The immutable evidence is retained.
+
+The audit accepts calibrated image bytes and a co-registered segmentation mask, or measurements from a calibrated station. For object storage, configure `PLATING_PHOTO_BUCKET` and grant the food service read access to its station-photo prefix. Keys follow `plating/{issuing-key-uuid}/{sha256}.png` or `.jpg`. The station supplies segmentation, contour alignment and halo observations. The optional asynchronous semantic hook can annotate a result. Release depends on the deterministic measurements and bedside tests.
+
+Local verification passed 166 pytest cases on PostgreSQL 16, including a migration round trip. The 55 gastrophysics unit tests cover all 766 executable engine statements. Ruff passed across the repository. Strict mypy passed for core, the food API and pipelines, and for the MCP entry point and tools with imported modules checked separately. Checking the full transitive MCP import tree also reaches earlier authoring, gateway and Culinary Physics modules with 56 type errors. The Next.js typecheck and production build passed. Chromium exercised the live thermal calculator, compose–specify–audit flow, missing-observation hold, clinical example, myth filters and evidence links.
+
+Rebuild the public Markdown, JSON, registry, DAG schema index and ZIP with `python tools/build_plating_specs.py`. Published editions are checksum-pinned. Use a new catalog file and migration for subsequent editions. The source contains nine pigment states and seven tabulated thermal benchmark combinations. Material/shape combinations outside those seven use extrapolated coefficients. The five before/after rubric vectors replay the monograph. Its fifth redesign earns a recorded 94, but its specified green puree against blue misses the dual LRV gate. Measuring the real serving and passing each bedside test is required for clinical release.
+
 The Next.js application in `apps/web` serves public search, Product Data Sheets, recall alerts and a developer portal. It consumes the canonical HTTPS API. Product pages use a one-hour incremental regeneration interval and include Product JSON-LD. The homepage counts a current formulation with at least one RD-reviewed or brand-attested assessment once. The number describes formulation coverage, not verification of every allergen.
 
 ## Run locally

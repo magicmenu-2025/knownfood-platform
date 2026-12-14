@@ -1,0 +1,116 @@
+{
+  "id": "KPS-3323",
+  "type": "KPS",
+  "title": "Memory Care High-Contrast Vessel and Tonal Layout",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3323",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Memory Care High-Contrast Vessel and Tonal Layout",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3222",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P17",
+    "REF-P19"
+  ],
+  "related_myth_ids": [
+    "MYTH-P02",
+    "MYTH-P04",
+    "MYTH-P10"
+  ],
+  "data": {
+    "op_id": "PO-23",
+    "id": "KPS-3323",
+    "legacy_alias": "KPS-PLT-023",
+    "title": "Memory Care High-Contrast Vessel and Tonal Layout",
+    "cluster": "G",
+    "input": "Meal components for residents with Alzheimer's disease or low-vision contrast impairment, plus non-glare dining environment (high-CRI $\\ge 90$, 3000K task light; contrasting matte table linen). Upstream link: `PO-01`, `UO-22`.",
+    "controls": "Enforce dual DSDC $\\ge 30\\text{ LRV}$ contrast gates: (1) Table/placemat-to-plate $\\Delta\\text{LRV} \\ge 30$; (2) Plate-to-food $\\Delta\\text{LRV} \\ge 30$—selecting solid matte/satin Royal Blue ($\\text{LRV} \\approx 4.7$) or High-Contrast Red ($\\text{LRV} \\approx 10.1$) whenever pale staples (mashed potatoes LRV 60.3, rice, poultry LRV 46.7) dominate (yielding $\\Delta\\text{LRV} = 36.6\\text{--}55.6$ vs. failing white plates at 25.0). Ban speckled or floral patterns (residents mistake flecks for debris). Segregate items cleanly with $\\ge 15\\text{ mm}$ visual separation channels (40–50% negative space when visual recognition is impaired) and orient easy-scoop items toward dominant hand.",
+    "gates": "Both table-to-plate and food-to-plate $\\Delta\\text{LRV} \\ge 30$; zero glare or rim clutter; zero hidden overlapping foods.",
+    "recovery": "*Failure:* Dark roast beef (LRV 5.5) on dark blue plate (LRV 4.7) drops to $\\Delta\\text{LRV} = 0.8$ (invisible). *Recovery:* Match vessel dynamically to menu; serve dark meats on warm ivory/white wells ($\\Delta\\text{LRV}\\ 80$) or elevate dark meat atop a bright ivory potato cushion (`PO-04`) when plating on blue/red ware.",
+    "upstream": [
+      "UO-22"
+    ],
+    "upstream_specs": [
+      "KPS-3222"
+    ],
+    "modes": [
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P17",
+      "REF-P19"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P02",
+      "MYTH-P04",
+      "MYTH-P10"
+    ],
+    "control_params": {
+      "required_delta_lrv_min": 30
+    },
+    "completion_gates": {
+      "observation": "Both table-to-plate and food-to-plate $\\Delta\\text{LRV} \\ge 30$; zero glare or rim clutter; zero hidden overlapping foods."
+    },
+    "recovery_protocols": [
+      "*Failure:* Dark roast beef (LRV 5.5) on dark blue plate (LRV 4.7) drops to $\\Delta\\text{LRV} = 0.8$ (invisible). *Recovery:* Match vessel dynamically to menu; serve dark meats on warm ivory/white wells ($\\Delta\\text{LRV}\\ 80$) or elevate dark meat atop a bright ivory potato cushion (`PO-04`) when plating on blue/red ware."
+    ],
+    "upstream_uo": [
+      "UO-22"
+    ],
+    "myth_ids": [
+      "MYTH-P02",
+      "MYTH-P04",
+      "MYTH-P10"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Enforce dual DSDC $\\ge 30\\text{ LRV}$ contrast gates: (1) Table/placemat-to-plate $\\Delta\\text{LRV} \\ge 30$; (2) Plate-to-food $\\Delta\\text{LRV} \\ge 30$—selecting solid matte/satin Royal Blue ($\\text{LRV} \\approx 4.7$) or High-Contrast Red ($\\text{LRV} \\approx 10.1$) whenever pale staples (mashed potatoes LRV 60.3, rice, poultry LRV 46.7) dominate (yielding $\\Delta\\text{LRV} = 36.6\\text{--}55.6$ vs. failing white plates at 25.0). Ban speckled or floral patterns (residents mistake flecks for debris). Segregate items cleanly with $\\ge 15\\text{ mm}$ visual separation channels (40–50% negative space when visual recognition is impaired) and orient easy-scoop items toward dominant hand.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Both table-to-plate and food-to-plate $\\Delta\\text{LRV} \\ge 30$; zero glare or rim clutter; zero hidden overlapping foods.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-23",
+      "upstream": [
+        "UO-22"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

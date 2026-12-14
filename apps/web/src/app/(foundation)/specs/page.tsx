@@ -21,7 +21,7 @@ export default async function Specifications() {
         <h1>Shared standards.<br /><span className="grad">Better food.</span></h1>
         <p className="sp-lead">A common language for the food we buy, the processes we use, and the evidence we trust.</p>
         <p className="sp-hero-description">Explore the {SITE_NAME} specification system for commercial kitchens. From a food’s identity to its preparation and verification, every requirement has a place.</p>
-        <div className="sp-actions"><a className="sp-action" href="#library">Explore specifications <ArrowRight size={18} /></a><Link href="/specs/monograph">Culinary physics monograph</Link><Link href="/specs/stack2/ksp-0001">How the system works <ArrowRight size={17} /></Link></div>
+        <div className="sp-actions"><a className="sp-action" href="#library">Explore specifications <ArrowRight size={18} /></a><Link href="/references">Evidence index</Link><Link href="/myths">Myth checks</Link><Link href="/specs/stack2/khb-0004">Gastrophysics handbook</Link><Link href="/specs/monograph">Culinary physics monograph</Link><Link href="/specs/stack2/ksp-0001">How the system works <ArrowRight size={17} /></Link></div>
       </div>
       <div className="sp-system-label rise rise-2">
         <div className="sp-system-top"><BookOpen size={23} /><span>{SITE_NAME}</span></div>

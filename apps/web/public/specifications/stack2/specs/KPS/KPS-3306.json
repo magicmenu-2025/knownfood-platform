@@ -1,0 +1,118 @@
+{
+  "id": "KPS-3306",
+  "type": "KPS",
+  "title": "Viscous Moisture Dam and Thermal Isolation Ring",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3306",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Viscous Moisture Dam and Thermal Isolation Ring",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3212",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3214",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P20",
+    "REF-P21"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-06",
+    "id": "KPS-3306",
+    "legacy_alias": "KPS-PLT-006",
+    "title": "Viscous Moisture Dam and Thermal Isolation Ring",
+    "cluster": "B",
+    "input": "High-yield-stress puree or thick emulsion ($\\tau_0 \\ge 35\\text{ Pa}$) paired with an adjacent crispy anchor ($a_w < 0.60$) or thin aqueous liquid ($a_w > 0.95$). Upstream link: `UO-12`, `UO-14`.",
+    "controls": "Pipe or spoon a continuous 8–10 mm tall, 12–15 mm wide curved barrier or closed ring (diameter 70–90 mm) corralling thin jus inside, OR enforce a dry $\\ge 15\\text{ mm}$ negative-space moat separating acidic Slot 3 from Slots 1–2.",
+    "gates": "Zero breach or seepage under dam wall after 45 s; crispy component remains dry atop elevated crest.",
+    "recovery": "*Failure:* Thin jus breaches dam during server walk. *Recovery:* Raise jus viscosity to $150\\text{--}250\\text{ mPa}\\cdot\\text{s}$ (gelatin/xanthan) or switch to tableside pour (`PO-15`).",
+    "upstream": [
+      "UO-12",
+      "UO-14"
+    ],
+    "upstream_specs": [
+      "KPS-3212",
+      "KPS-3214"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P20",
+      "REF-P21"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "dry_gap_mm_min": 15,
+      "dam_height_mm": [
+        8,
+        10
+      ]
+    },
+    "completion_gates": {
+      "observation": "Zero breach or seepage under dam wall after 45 s; crispy component remains dry atop elevated crest."
+    },
+    "recovery_protocols": [
+      "*Failure:* Thin jus breaches dam during server walk. *Recovery:* Raise jus viscosity to $150\\text{--}250\\text{ mPa}\\cdot\\text{s}$ (gelatin/xanthan) or switch to tableside pour (`PO-15`)."
+    ],
+    "upstream_uo": [
+      "UO-12",
+      "UO-14"
+    ],
+    "myth_ids": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Pipe or spoon a continuous 8–10 mm tall, 12–15 mm wide curved barrier or closed ring (diameter 70–90 mm) corralling thin jus inside, OR enforce a dry $\\ge 15\\text{ mm}$ negative-space moat separating acidic Slot 3 from Slots 1–2.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Zero breach or seepage under dam wall after 45 s; crispy component remains dry atop elevated crest.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-06",
+      "upstream": [
+        "UO-12",
+        "UO-14"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

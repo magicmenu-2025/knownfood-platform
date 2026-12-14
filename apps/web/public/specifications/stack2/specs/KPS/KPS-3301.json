@@ -1,0 +1,118 @@
+{
+  "id": "KPS-3301",
+  "type": "KPS",
+  "title": "Vessel Geometry, Color, and Contrast Selection",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3301",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Vessel Geometry, Color, and Contrast Selection",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3224",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P14",
+    "REF-P17",
+    "REF-P19"
+  ],
+  "related_myth_ids": [
+    "MYTH-P02",
+    "MYTH-P05"
+  ],
+  "data": {
+    "op_id": "PO-01",
+    "id": "KPS-3301",
+    "legacy_alias": "KPS-PLT-001",
+    "title": "Vessel Geometry, Color, and Contrast Selection",
+    "cluster": "A",
+    "input": "Finalized plate component manifest (Slots 1–5), predicted food footprint ($\\text{cm}^2$), dominant CIELAB coordinates, Slot 4 liquid volume (mL), and operational mode (`home`, `commercial`, `clinical_iddsi`). Upstream link: API 1 + `UO-24`.",
+    "controls": "Select total diameter and well diameter so food-to-well fill lands in service-tier band (fine dining 30–45% total / 35–55% well; bistro/home 50–65% well; institutional/clinical 65–75% well); Delboeuf ratio $D_{\\text{out}} / d_{\\text{in}} = 1.25\\text{--}1.60$ for generous perception; food-to-plate $\\Delta E_{00} \\ge 20.0$ (standard) or $\\Delta\\text{LRV} \\ge 30.0$ (`clinical_iddsi`); coupe/bowl depth $\\ge 25\\text{ mm}$ if Slot 4 liquid $>45\\text{ mL}$.",
+    "gates": "Zero chips or water spots; contrast pass verified against brightest and darkest food slots; matte/satin finish mandatory in `clinical_iddsi` to prevent glare.",
+    "recovery": "*Failure:* Pale food vanishes on white porcelain or warm stoneware ($\\Delta E_{00} < 15$). *Recovery:* Swap to matte black slate (fine dining) or high-contrast clinical blue/red dishware, or deposit a dark sauce/herb base (`PO-12`) to restore contour.",
+    "upstream": [
+      "UO-24"
+    ],
+    "upstream_specs": [
+      "KPS-3224"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P14",
+      "REF-P17",
+      "REF-P19"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P02",
+      "MYTH-P05"
+    ],
+    "control_params": {
+      "food_to_plate_de00_min": 20,
+      "clinical_delta_lrv_min": 30
+    },
+    "completion_gates": {
+      "observation": "Zero chips or water spots; contrast pass verified against brightest and darkest food slots; matte/satin finish mandatory in `clinical_iddsi` to prevent glare."
+    },
+    "recovery_protocols": [
+      "*Failure:* Pale food vanishes on white porcelain or warm stoneware ($\\Delta E_{00} < 15$). *Recovery:* Swap to matte black slate (fine dining) or high-contrast clinical blue/red dishware, or deposit a dark sauce/herb base (`PO-12`) to restore contour."
+    ],
+    "upstream_uo": [
+      "UO-24"
+    ],
+    "myth_ids": [
+      "MYTH-P02",
+      "MYTH-P05"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Select total diameter and well diameter so food-to-well fill lands in service-tier band (fine dining 30–45% total / 35–55% well; bistro/home 50–65% well; institutional/clinical 65–75% well); Delboeuf ratio $D_{\\text{out}} / d_{\\text{in}} = 1.25\\text{--}1.60$ for generous perception; food-to-plate $\\Delta E_{00} \\ge 20.0$ (standard) or $\\Delta\\text{LRV} \\ge 30.0$ (`clinical_iddsi`); coupe/bowl depth $\\ge 25\\text{ mm}$ if Slot 4 liquid $>45\\text{ mL}$.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Zero chips or water spots; contrast pass verified against brightest and darkest food slots; matte/satin finish mandatory in `clinical_iddsi` to prevent glare.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-01",
+      "upstream": [
+        "UO-24"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

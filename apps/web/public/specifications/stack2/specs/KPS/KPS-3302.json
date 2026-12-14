@@ -1,0 +1,131 @@
+{
+  "id": "KPS-3302",
+  "type": "KPS",
+  "title": "Hot Vessel Thermal Pre-Conditioning",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3302",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Hot Vessel Thermal Pre-Conditioning",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3205",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3209",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3210",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P24",
+    "REF-P25"
+  ],
+  "related_myth_ids": [
+    "MYTH-P12"
+  ],
+  "data": {
+    "op_id": "PO-02",
+    "id": "KPS-3302",
+    "legacy_alias": "KPS-PLT-002",
+    "title": "Hot Vessel Thermal Pre-Conditioning",
+    "cluster": "A",
+    "input": "Heat-safe vessel (porcelain, bone china, stoneware, or slate; confirm thermal-shock resistance $\\Delta T \\ge 100^\\circ\\text{C}$; keep standard melamine out of $>70^\\circ\\text{C}$ ovens). Upstream link: `PO-01` parallel to `UO-05`/`UO-09`/`UO-10`.",
+    "controls": "Pre-warm uniformly to $49\\text{--}60^\\circ\\text{C}$ ($120\\text{--}140^\\circ\\text{F}$) (target $55^\\circ\\text{C} / 131^\\circ\\text{F}$) in commercial plate warmer, low oven ($150\\text{--}170^\\circ\\text{F} / 65\\text{--}77^\\circ\\text{C}$ for 5–8 min), or boiling-water soak wiped bone dry (hot tap water is thermally insufficient). Safe handling rim ceiling: $60^\\circ\\text{C}$ ($140^\\circ\\text{F}$) standard; $50\\text{--}55^\\circ\\text{C}$ in Memory Care to prevent resident hand burns.",
+    "gates": "IR thermometer reads $49\\text{--}60^\\circ\\text{C}$; zero condensation or residual water droplets in well.",
+    "recovery": "*Failure 1:* Plate $>70^\\circ\\text{C}$ breaks butter emulsions (`UO-15`) on contact. *Recovery:* Air-cool 45 s on stainless pass before plating. *Failure 2:* Plate $<30^\\circ\\text{C}$ drops 3 mm puree below $57.2^\\circ\\text{C}$ in 41 s. *Recovery:* Flash-warm via boiling-water rinse + dry towel buff (15 s).",
+    "upstream": [
+      "UO-05",
+      "UO-09",
+      "UO-10"
+    ],
+    "upstream_specs": [
+      "KPS-3205",
+      "KPS-3209",
+      "KPS-3210"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P24",
+      "REF-P25"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P12"
+    ],
+    "control_params": {
+      "vessel_temp_c": [
+        49,
+        60
+      ]
+    },
+    "completion_gates": {
+      "observation": "IR thermometer reads $49\\text{--}60^\\circ\\text{C}$; zero condensation or residual water droplets in well."
+    },
+    "recovery_protocols": [
+      "*Failure 1:* Plate $>70^\\circ\\text{C}$ breaks butter emulsions (`UO-15`) on contact. *Recovery:* Air-cool 45 s on stainless pass before plating. *Failure 2:* Plate $<30^\\circ\\text{C}$ drops 3 mm puree below $57.2^\\circ\\text{C}$ in 41 s. *Recovery:* Flash-warm via boiling-water rinse + dry towel buff (15 s)."
+    ],
+    "upstream_uo": [
+      "UO-05",
+      "UO-09",
+      "UO-10"
+    ],
+    "myth_ids": [
+      "MYTH-P12"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Pre-warm uniformly to $49\\text{--}60^\\circ\\text{C}$ ($120\\text{--}140^\\circ\\text{F}$) (target $55^\\circ\\text{C} / 131^\\circ\\text{F}$) in commercial plate warmer, low oven ($150\\text{--}170^\\circ\\text{F} / 65\\text{--}77^\\circ\\text{C}$ for 5–8 min), or boiling-water soak wiped bone dry (hot tap water is thermally insufficient). Safe handling rim ceiling: $60^\\circ\\text{C}$ ($140^\\circ\\text{F}$) standard; $50\\text{--}55^\\circ\\text{C}$ in Memory Care to prevent resident hand burns.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "IR thermometer reads $49\\text{--}60^\\circ\\text{C}$; zero condensation or residual water droplets in well.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-02",
+      "upstream": [
+        "UO-05",
+        "UO-09",
+        "UO-10"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

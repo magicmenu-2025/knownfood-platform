@@ -7111,5 +7111,2255 @@
     "source": "docs/monographs/culinary-physics-dag-monograph.md",
     "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
     "textHash": "8b444b031500711ae999acd12576461a8ed2f2c1ca5d1e71d5b9dc3fab20fe38"
+  },
+  {
+    "id": "KPS-3301",
+    "title": "Vessel Geometry, Color, and Contrast Selection",
+    "family": "Process Specification",
+    "summary": "Vessel Geometry, Color, and Contrast Selection",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3224"
+    ],
+    "uri": "kf:spec:kps-3301",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "99ba6bf8c6bbf472d4d79480fc3fa3d8cb31603587365f3244a78c2549eb6051"
+  },
+  {
+    "id": "KPS-3302",
+    "title": "Hot Vessel Thermal Pre-Conditioning",
+    "family": "Process Specification",
+    "summary": "Hot Vessel Thermal Pre-Conditioning",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3205",
+      "KPS-3209",
+      "KPS-3210"
+    ],
+    "uri": "kf:spec:kps-3302",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "e81caeecbed3043a5dac717085c6a551b4b9912779bdb674ba34513c7fe4f6c8"
+  },
+  {
+    "id": "KPS-3303",
+    "title": "Cryogenic / Cold Vessel Conditioning",
+    "family": "Process Specification",
+    "summary": "Cryogenic / Cold Vessel Conditioning",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3214"
+    ],
+    "uri": "kf:spec:kps-3303",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "2d3a2826c059feee618db8700b0ebeeb9342fe9740f3e1069d5fb552cdb4309b"
+  },
+  {
+    "id": "KPS-3304",
+    "title": "Puree Plinth / Cushion Deposition",
+    "family": "Process Specification",
+    "summary": "Puree Plinth / Cushion Deposition",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3212",
+      "KPS-3223"
+    ],
+    "uri": "kf:spec:kps-3304",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "84d7dc1386c87d866763f42c23abc5b65e7db5a9c7e38b0be945815fb1f2e088"
+  },
+  {
+    "id": "KPS-3305",
+    "title": "Directional Puree Swoosh / Quenelle Pull",
+    "family": "Process Specification",
+    "summary": "Directional Puree Swoosh / Quenelle Pull",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3212"
+    ],
+    "uri": "kf:spec:kps-3305",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "c78b1dea1ad18347fb08dfc93fc4bdea68af68fe798df71fc1a5e00c9ebd50d1"
+  },
+  {
+    "id": "KPS-3306",
+    "title": "Viscous Moisture Dam and Thermal Isolation Ring",
+    "family": "Process Specification",
+    "summary": "Viscous Moisture Dam and Thermal Isolation Ring",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3212",
+      "KPS-3214"
+    ],
+    "uri": "kf:spec:kps-3306",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "750be9bab3ba472d9401c802d5a802efed7fed1a1d75baec59e5737ad995e842"
+  },
+  {
+    "id": "KPS-3307",
+    "title": "Ring-Mold / Timbale Grain and Starch Foundation",
+    "family": "Process Specification",
+    "summary": "Ring-Mold / Timbale Grain and Starch Foundation",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3212"
+    ],
+    "uri": "kf:spec:kps-3307",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "271e454dc8bad75b4dfcbcd93ba9305e824e28edb24058f4ad37c30898f759d0"
+  },
+  {
+    "id": "KPS-3308",
+    "title": "Precision Bias Slicing and Interior Reveal",
+    "family": "Process Specification",
+    "summary": "Precision Bias Slicing and Interior Reveal",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3203",
+      "KPS-3205",
+      "KPS-3209"
+    ],
+    "uri": "kf:spec:kps-3308",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "462b32098d8362188de04accb858b470bc5ad126b810a116f371df3f8958d387"
+  },
+  {
+    "id": "KPS-3309",
+    "title": "Shingled / Fanned Anchor Deployment",
+    "family": "Process Specification",
+    "summary": "Shingled / Fanned Anchor Deployment",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004"
+    ],
+    "uri": "kf:spec:kps-3309",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "c0a1dcc0b181b2b3c55b28f8b984a043ef58f0450de1b5b5b88b84ba4d5be223"
+  },
+  {
+    "id": "KPS-3310",
+    "title": "Architectural Lean and Controlled Verticality",
+    "family": "Process Specification",
+    "summary": "Architectural Lean and Controlled Verticality",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3205",
+      "KPS-3211"
+    ],
+    "uri": "kf:spec:kps-3310",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "caa1877c9b6f3721e0482f09d171b9d63f3c1aa51164a56b027a7c4981130e3f"
+  },
+  {
+    "id": "KPS-3311",
+    "title": "Focal Coordinate and Orientation Anchoring",
+    "family": "Process Specification",
+    "summary": "Focal Coordinate and Orientation Anchoring",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004"
+    ],
+    "uri": "kf:spec:kps-3311",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "ca78811cdfac7cb26a056d95c409326f6126f6670e5bcc91de87644c1db6f179"
+  },
+  {
+    "id": "KPS-3312",
+    "title": "Mirror Nappe Pool Deposition",
+    "family": "Process Specification",
+    "summary": "Mirror Nappe Pool Deposition",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3213",
+      "KPS-3215",
+      "KPS-3217"
+    ],
+    "uri": "kf:spec:kps-3312",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "908b968ea8533e0848f5653f3e4111f8f60e2dee09fd778a7dd1fb686683fba7"
+  },
+  {
+    "id": "KPS-3313",
+    "title": "Viscoplastic Dot and Fluid-Gel Placement",
+    "family": "Process Specification",
+    "summary": "Viscoplastic Dot and Fluid-Gel Placement",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3214",
+      "KPS-3223"
+    ],
+    "uri": "kf:spec:kps-3313",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "a1f1a2a7dd6bb20b18ca43fd8f4009e136390c546c20ee867f4cac23417ba2d5"
+  },
+  {
+    "id": "KPS-3314",
+    "title": "Broken-Oil / Herb-Oil Suspension Drizzle and Perimeter Ring",
+    "family": "Process Specification",
+    "summary": "Broken-Oil / Herb-Oil Suspension Drizzle and Perimeter Ring",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004"
+    ],
+    "uri": "kf:spec:kps-3314",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "0dae7548884998fa2faad8996459b3d4ac3c265b59180b11ac2e5310aae044b0"
+  },
+  {
+    "id": "KPS-3315",
+    "title": "Tableside / Side-Car Sauce Delivery (Crisp Preservation)",
+    "family": "Process Specification",
+    "summary": "Tableside / Side-Car Sauce Delivery (Crisp Preservation)",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3205",
+      "KPS-3217"
+    ],
+    "uri": "kf:spec:kps-3315",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "44ed44bc19822c0de18ff55f1da4f7fe1c6a4ef2c7c42cc40708f8b46bdf9644"
+  },
+  {
+    "id": "KPS-3316",
+    "title": "Specular Glaze / Butter-Sheen Brushing",
+    "family": "Process Specification",
+    "summary": "Specular Glaze / Butter-Sheen Brushing",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3209",
+      "KPS-3210",
+      "KPS-3211",
+      "KPS-3215"
+    ],
+    "uri": "kf:spec:kps-3316",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "1c3bf41b670a17e03e70be43c0adda4e8270997d0390351d51d69a9ad2c21518"
+  },
+  {
+    "id": "KPS-3317",
+    "title": "Directional Micro-Crystalline and Aromatic Dusting",
+    "family": "Process Specification",
+    "summary": "Directional Micro-Crystalline and Aromatic Dusting",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3218",
+      "KPS-3222"
+    ],
+    "uri": "kf:spec:kps-3317",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "b64f2f1ea907a640d08ea0ed807af84eef3c891491f44c63ac4df75e759681b5"
+  },
+  {
+    "id": "KPS-3318",
+    "title": "Functional Crisp and Tuile Integration",
+    "family": "Process Specification",
+    "summary": "Functional Crisp and Tuile Integration",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3201",
+      "KPS-3205"
+    ],
+    "uri": "kf:spec:kps-3318",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "5860c0cb59a05e1aaf4efc93262199ba49cce8ad2a71fb3f1cd86e7457f48a58"
+  },
+  {
+    "id": "KPS-3319",
+    "title": "Botanical / Micro-Herb Vertical Placement",
+    "family": "Process Specification",
+    "summary": "Botanical / Micro-Herb Vertical Placement",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004"
+    ],
+    "uri": "kf:spec:kps-3319",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "76bb65ec866f0d62ae8f0b2b471fd4d49d4d903805e38f11e50bc4943bd302c1"
+  },
+  {
+    "id": "KPS-3320",
+    "title": "Rim Sanitation and Boundary Wipe Gate",
+    "family": "Process Specification",
+    "summary": "Rim Sanitation and Boundary Wipe Gate",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004"
+    ],
+    "uri": "kf:spec:kps-3320",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "0c65c9ff57b552336da4eb9676b27c3e83bd6fee0cafc8670aac0e04f4f08c8f"
+  },
+  {
+    "id": "KPS-3321",
+    "title": "Thermal Survival and Service-Window Audit",
+    "family": "Process Specification",
+    "summary": "Thermal Survival and Service-Window Audit",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004"
+    ],
+    "uri": "kf:spec:kps-3321",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "62199343fa72e9aa06d085548ccd5dc7d715afa756c0decc4831af278cf8d6ed"
+  },
+  {
+    "id": "KPS-3322",
+    "title": "Steam-Table-to-Plate Transfer Defense",
+    "family": "Process Specification",
+    "summary": "Steam-Table-to-Plate Transfer Defense",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3220"
+    ],
+    "uri": "kf:spec:kps-3322",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "b4f9eef3862867f316cfb35043b8277b1c82b3e2769d88e94d42d9eadc824335"
+  },
+  {
+    "id": "KPS-3323",
+    "title": "Memory Care High-Contrast Vessel and Tonal Layout",
+    "family": "Process Specification",
+    "summary": "Memory Care High-Contrast Vessel and Tonal Layout",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3222"
+    ],
+    "uri": "kf:spec:kps-3323",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "0487c828273946f0ac4defd5fec55e1d2320d3b793290c72c110a6f41fa51da4"
+  },
+  {
+    "id": "KPS-3324",
+    "title": "IDDSI Level 4 Molded and Piped Visual Dignity Assembly",
+    "family": "Process Specification",
+    "summary": "IDDSI Level 4 Molded and Piped Visual Dignity Assembly",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3223"
+    ],
+    "uri": "kf:spec:kps-3324",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "60babea9a13da9a694439487eca73d9792d732300dc68c68cfb21f6404af9d51"
+  },
+  {
+    "id": "KPS-3325",
+    "title": "IDDSI Level 5 Cohesive Minced-and-Moist Composed Plating",
+    "family": "Process Specification",
+    "summary": "IDDSI Level 5 Cohesive Minced-and-Moist Composed Plating",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009",
+      "KHB-0004",
+      "KPS-3223"
+    ],
+    "uri": "kf:spec:kps-3325",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "fec6f525212184a9b4d5ab82562d2896317be3399e0a1d1002eea8399546bcb2"
+  },
+  {
+    "id": "KHB-0004",
+    "title": "Handbook IV · Gastrophysics of plating and component pairing",
+    "family": "Handbook",
+    "summary": "Reference tables for plating, presentation and pairing under recorded service conditions.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "1.1"
+      },
+      {
+        "id": "section-3",
+        "title": "4.1"
+      },
+      {
+        "id": "section-4",
+        "title": "4.2"
+      },
+      {
+        "id": "section-5",
+        "title": "4.3"
+      },
+      {
+        "id": "section-6",
+        "title": "4.4"
+      },
+      {
+        "id": "section-7",
+        "title": "4.5"
+      },
+      {
+        "id": "section-8",
+        "title": "templates"
+      },
+      {
+        "id": "section-9",
+        "title": "rubric"
+      },
+      {
+        "id": "section-10",
+        "title": "roles"
+      },
+      {
+        "id": "section-11",
+        "title": "Deposition regimes"
+      },
+      {
+        "id": "section-12",
+        "title": "Bibliography"
+      },
+      {
+        "id": "section-13",
+        "title": "Myths"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0008",
+      "KSP-0009"
+    ],
+    "uri": "kf:spec:khb-0004",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "77b5700815ceac88b2d8145825fdd3e476d7a29bb7957e60ba697b0619d97cb4"
+  },
+  {
+    "id": "KSP-0008",
+    "title": "Multi-component plate composition and anti-pairing gates",
+    "family": "Standard Practice",
+    "summary": "Compose a focal anchor, foundation, counterweight, liquid bridge and dual-function accent.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Plate roles"
+      },
+      {
+        "id": "section-3",
+        "title": "AP-01 · Ferrous Iron–Seafood PUFA Oxidation"
+      },
+      {
+        "id": "section-4",
+        "title": "AP-02 · Unbuffered Tannin–Salivary PRP Friction"
+      },
+      {
+        "id": "section-5",
+        "title": "AP-03 · Sulfur / Allicin / Chemesthetic Overpowering"
+      },
+      {
+        "id": "section-6",
+        "title": "AP-04 · Acid-Driven Chlorophyll Pheophytinization"
+      },
+      {
+        "id": "section-7",
+        "title": "AP-05 · Isoelectric Casein Curdling (pH 4.6)"
+      },
+      {
+        "id": "section-8",
+        "title": "AP-06 · Anthocyanin / Betalain Bleeding and Alkaline Shift"
+      },
+      {
+        "id": "section-9",
+        "title": "AP-07 · Glassy Crust Capillary Wicking ($a_w$ Collapse)"
+      },
+      {
+        "id": "section-10",
+        "title": "AP-08 · Thermal Adjacency Wilting or Melting"
+      },
+      {
+        "id": "section-11",
+        "title": "AP-09 · Monochrome Beige/Brown Collapse"
+      },
+      {
+        "id": "section-12",
+        "title": "AP-10 · Triple-Mush Textural Monotony (Non-Clinical)"
+      },
+      {
+        "id": "section-13",
+        "title": "AP-11 · Unbuffered Double-Heavy Fat Overload"
+      },
+      {
+        "id": "section-14",
+        "title": "AP-12 · Competing Dominant Focal Sauces"
+      },
+      {
+        "id": "section-15",
+        "title": "LAW-01 · Flavor Bridge and Contrast"
+      },
+      {
+        "id": "section-16",
+        "title": "LAW-02 · Textural Dispersion"
+      },
+      {
+        "id": "section-17",
+        "title": "LAW-03 · Morphological Diversity"
+      },
+      {
+        "id": "section-18",
+        "title": "LAW-04 · Chromatic Complementarity"
+      },
+      {
+        "id": "section-19",
+        "title": "LAW-05 · Boundary Physics and Isolation"
+      },
+      {
+        "id": "section-20",
+        "title": "LAW-06 · Sensory-Specific Satiety Pacing"
+      },
+      {
+        "id": "section-21",
+        "title": "BEV-01 · Acidity Floor Law ($\\text{Acid}_{\\text{bev}} \\ge \\text{Acid}_{\\text{dish}}$)"
+      },
+      {
+        "id": "section-22",
+        "title": "BEV-02 · Tannin–Lipid and Protein Binding Law"
+      },
+      {
+        "id": "section-23",
+        "title": "BEV-03 · Sweetness Floor Law ($\\text{Sweet}_{\\text{bev}} \\ge \\text{Sweet}_{\\text{dish}}$)"
+      },
+      {
+        "id": "section-24",
+        "title": "BEV-04 · Ethanol–Capsaicin TRPV1 Potentiation Law"
+      },
+      {
+        "id": "section-25",
+        "title": "BEV-05 · Umami and Ferrous-Iron Seafood Laws"
+      },
+      {
+        "id": "section-26",
+        "title": "BEV-06 · Non-Alcoholic Structural Mapping"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004"
+    ],
+    "uri": "kf:spec:ksp-0008",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "7b30e756281246cd4b41944d015e0a9e32fee247094c0ec9ac1091643b6d05eb"
+  },
+  {
+    "id": "KSP-0009",
+    "title": "Terminal plating state, audit and service adaptation",
+    "family": "Standard Practice",
+    "summary": "Record terminal optical, thermal and physical measurements for each proposed service.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Terminal state"
+      },
+      {
+        "id": "section-3",
+        "title": "Rubric"
+      },
+      {
+        "id": "section-4",
+        "title": "Release bands"
+      },
+      {
+        "id": "section-5",
+        "title": "Adaptation"
+      },
+      {
+        "id": "section-6",
+        "title": "Clinical release"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0008"
+    ],
+    "uri": "kf:spec:ksp-0009",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "f78ee01f99a7502e25f5dd21807fc4e39eb9ead2f2df2f003a2e06c02727e2c1"
+  },
+  {
+    "id": "KTM-5201",
+    "title": "Calibrated CIELAB and vessel contrast",
+    "family": "Test Method",
+    "summary": "Calibrate to a common reference white. Measure adjacent surfaces and test both clinical LRV gaps.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Records"
+      },
+      {
+        "id": "section-3",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0009"
+    ],
+    "uri": "kf:spec:ktm-5201",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "cd0b925ba539692ebcfdebec606771b072e5bfc512af9ee2c96ba53824a68460"
+  },
+  {
+    "id": "KTM-5202",
+    "title": "Sauce yield stress and slump",
+    "family": "Test Method",
+    "summary": "Measure the flow curve at service temperature, fit the yield stress and verify the deposited shape after straining.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Records"
+      },
+      {
+        "id": "section-3",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0009"
+    ],
+    "uri": "kf:spec:ktm-5202",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "b839f9a6098c1b42109fc4d2b97a8f380a357fde430b714abe2072d77f67733e"
+  },
+  {
+    "id": "KTM-5203",
+    "title": "Vessel contact and thermal survival",
+    "family": "Test Method",
+    "summary": "Record vessel temperature, mass, geometry and timed probe measurements. Compare with the Table 4.4 simulation.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Records"
+      },
+      {
+        "id": "section-3",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0009"
+    ],
+    "uri": "kf:spec:ktm-5203",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "e0b3183791ce3b475431f914b5a2df4bccf40a7e059dd965ed18e67bd0073d3a"
+  },
+  {
+    "id": "KTM-5204",
+    "title": "Adult Level 4 and Level 5 plating checks",
+    "family": "Test Method",
+    "summary": "At serving temperature record fork-drip, fork-pressure, spoon-tilt, particle size and free liquid after tilting. Block an unverified batch.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Records"
+      },
+      {
+        "id": "section-3",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0009"
+    ],
+    "uri": "kf:spec:ktm-5204",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "d4c3a50edaed934ff18c30fa897a72e87f00d801e1d55b93bc8c70ea224c4d92"
+  },
+  {
+    "id": "KTM-5205",
+    "title": "Calibrated overhead pass photography",
+    "family": "Test Method",
+    "summary": "Fit the plate ellipse, segment the well, compare the clean rim against its reference and inspect directional highlights and free liquid.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Records"
+      },
+      {
+        "id": "section-3",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0009"
+    ],
+    "uri": "kf:spec:ktm-5205",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "7f44af8372cd8377769ca23970ee4d570cb286f877ea22c72ecc418fef779543"
+  },
+  {
+    "id": "KTM-5206",
+    "title": "Sensory balance and ferrous iron",
+    "family": "Test Method",
+    "summary": "Record the sensory vector and measured beverage iron. Screen marine lipids for iron contact and spicy components for ethanol.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Records"
+      },
+      {
+        "id": "section-3",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0009"
+    ],
+    "uri": "kf:spec:ktm-5206",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "202d557603654e4e64cdbb9e0432716d9317194c39110e9169da95f3607aefb9"
+  },
+  {
+    "id": "KKQ-5101",
+    "title": "Clinical plating station qualification",
+    "family": "Qualification",
+    "summary": "Demonstrate KPS-3323 through KPS-3325 on adult Level 4 and 5 batches. Record independent bedside test results and the two contrast measurements.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Records"
+      },
+      {
+        "id": "section-3",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0009",
+      "KPS-3323",
+      "KPS-3324",
+      "KPS-3325"
+    ],
+    "uri": "kf:spec:kkq-5101",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "cebaca0880c3cab96a585c515eac8fd2ca62dd77b99edd8e80a06cad542917d2"
+  },
+  {
+    "id": "KKQ-5102",
+    "title": "Pass lighting qualification",
+    "family": "Qualification",
+    "summary": "Measure 2700–3500 K at plate height. Target CRI 95 and R9 80 for meat and fine dining, CRI 90 and R9 50 for produce and memory care. Inspect glare.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Records"
+      },
+      {
+        "id": "section-3",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0004",
+      "KSP-0009"
+    ],
+    "uri": "kf:spec:kkq-5102",
+    "source": "packages/core/gastrophysics/catalog-v1.json",
+    "sourceHash": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+    "textHash": "4d485916e5f5d8f3bdc68344017364b21dfce47c2bf870779bbcc1bea952e23d"
   }
 ]

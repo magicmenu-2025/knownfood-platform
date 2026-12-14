@@ -19,4 +19,8 @@ GRANT SELECT, INSERT ON canonical_core.brands, canonical_core.canonical_products
 GRANT UPDATE ON canonical_core.brands, canonical_core.canonical_products, canonical_core.recall_events TO knownfood_ingest;
 GRANT UPDATE (is_current,effective_to) ON canonical_core.product_formulations TO knownfood_ingest;
 GRANT SELECT, INSERT, UPDATE ON canonical_core.ingest_checkpoints TO knownfood_ingest;
+GRANT SELECT ON canonical_core.evidence_references, canonical_core.debunked_myths,
+  canonical_core.plating_operations, canonical_core.pairing_rules, canonical_core.vessel_profiles,
+  canonical_core.pigment_reference_profiles, canonical_core.plate_audit_fixtures TO knownfood_ingest;
+GRANT INSERT ON canonical_core.plating_requests TO knownfood_api;
 COMMIT;

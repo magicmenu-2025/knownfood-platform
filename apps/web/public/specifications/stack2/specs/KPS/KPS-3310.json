@@ -1,0 +1,124 @@
+{
+  "id": "KPS-3310",
+  "type": "KPS",
+  "title": "Architectural Lean and Controlled Verticality",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3310",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Architectural Lean and Controlled Verticality",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3205",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3211",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P13",
+    "REF-P23"
+  ],
+  "related_myth_ids": [
+    "MYTH-P07"
+  ],
+  "data": {
+    "op_id": "PO-10",
+    "id": "KPS-3310",
+    "legacy_alias": "KPS-PLT-010",
+    "title": "Architectural Lean and Controlled Verticality",
+    "cluster": "C",
+    "input": "Slot 1 focal anchor, Slot 2 foundation, and Slot 3 structural vegetables (spears, glazed carrots, seared leeks). Upstream link: `UO-05`, `UO-11`, `PO-04`.",
+    "controls": "Build 3D relief by leaning Slot 1 at a $20\\text{--}35^\\circ$ incline against Slot 2 (or angling Slot 3 spears across Slot 1's shoulder), obeying Japanese *ten-shō chi-dai* (broad base, narrow peak). Enforce $H/W = 0.35\\text{--}0.65$ (hard ceiling 0.75) so center of mass remains inside the middle third of the footprint under server walking acceleration.",
+    "gates": "Survives a brisk 15 mm horizontal pass-slide check with zero slip or collapse; casts crisp shadow relief without shrinking perceived portion size.",
+    "recovery": "*Failure:* Precarious tower topples or looks stingy. *Recovery:* Drop height by one tier, widen footprint 20%, and anchor onto viscous puree (`PO-04`).",
+    "upstream": [
+      "UO-05",
+      "UO-11"
+    ],
+    "upstream_specs": [
+      "KPS-3205",
+      "KPS-3211"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P13",
+      "REF-P23"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P07"
+    ],
+    "control_params": {
+      "height_to_width": [
+        0.35,
+        0.65
+      ],
+      "height_to_width_max": 0.75
+    },
+    "completion_gates": {
+      "observation": "Survives a brisk 15 mm horizontal pass-slide check with zero slip or collapse; casts crisp shadow relief without shrinking perceived portion size."
+    },
+    "recovery_protocols": [
+      "*Failure:* Precarious tower topples or looks stingy. *Recovery:* Drop height by one tier, widen footprint 20%, and anchor onto viscous puree (`PO-04`)."
+    ],
+    "upstream_uo": [
+      "UO-05",
+      "UO-11"
+    ],
+    "myth_ids": [
+      "MYTH-P07"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Build 3D relief by leaning Slot 1 at a $20\\text{--}35^\\circ$ incline against Slot 2 (or angling Slot 3 spears across Slot 1's shoulder), obeying Japanese *ten-shō chi-dai* (broad base, narrow peak). Enforce $H/W = 0.35\\text{--}0.65$ (hard ceiling 0.75) so center of mass remains inside the middle third of the footprint under server walking acceleration.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Survives a brisk 15 mm horizontal pass-slide check with zero slip or collapse; casts crisp shadow relief without shrinking perceived portion size.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-10",
+      "upstream": [
+        "UO-05",
+        "UO-11"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

@@ -1,0 +1,127 @@
+{
+  "id": "KPS-3304",
+  "type": "KPS",
+  "title": "Puree Plinth / Cushion Deposition",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3304",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Puree Plinth / Cushion Deposition",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3212",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3223",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P20",
+    "REF-P23"
+  ],
+  "related_myth_ids": [
+    "MYTH-P11"
+  ],
+  "data": {
+    "op_id": "PO-04",
+    "id": "KPS-3304",
+    "legacy_alias": "KPS-PLT-004",
+    "title": "Puree Plinth / Cushion Deposition",
+    "cluster": "B",
+    "input": "Smooth, chinois-strained puree (`UO-12`, `UO-23`) at $68\\text{--}75^\\circ\\text{C}$ (hot) or $4\\text{--}8^\\circ\\text{C}$ (cold); static yield stress $\\tau_0 = 25\\text{--}60\\text{ Pa}$; viscosity $1{,}200\\text{--}3{,}500\\text{ mPa}\\cdot\\text{s}$ at $50\\text{ s}^{-1}$.",
+    "controls": "Deposit 60–90 g (home/bistro) or 40–60 g (fine dining) at focal anchor coordinates via spoon or #12/#16 disher; form a flat-topped cushion 8–12 mm thick, 75–95 mm diameter (preserving thermal mass and elevating Slot 1 above thin sauces).",
+    "gates": "Uniform glossy surface with zero air bubbles, zero fibrous lumps, and zero weeping aqueous halo after 30 s.",
+    "recovery": "*Failure:* Clear water ring weeps from edge (syneresis). *Recovery:* Re-emulsify off-heat with 5% warm butter or 0.15% xanthan gum under high shear (`UO-15`/`UO-23`) before replating.",
+    "upstream": [
+      "UO-12",
+      "UO-23"
+    ],
+    "upstream_specs": [
+      "KPS-3212",
+      "KPS-3223"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P20",
+      "REF-P23"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P11"
+    ],
+    "control_params": {
+      "thickness_mm": [
+        8,
+        12
+      ],
+      "diameter_mm": [
+        75,
+        95
+      ]
+    },
+    "completion_gates": {
+      "observation": "Uniform glossy surface with zero air bubbles, zero fibrous lumps, and zero weeping aqueous halo after 30 s."
+    },
+    "recovery_protocols": [
+      "*Failure:* Clear water ring weeps from edge (syneresis). *Recovery:* Re-emulsify off-heat with 5% warm butter or 0.15% xanthan gum under high shear (`UO-15`/`UO-23`) before replating."
+    ],
+    "upstream_uo": [
+      "UO-12",
+      "UO-23"
+    ],
+    "myth_ids": [
+      "MYTH-P11"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Deposit 60–90 g (home/bistro) or 40–60 g (fine dining) at focal anchor coordinates via spoon or #12/#16 disher; form a flat-topped cushion 8–12 mm thick, 75–95 mm diameter (preserving thermal mass and elevating Slot 1 above thin sauces).",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Uniform glossy surface with zero air bubbles, zero fibrous lumps, and zero weeping aqueous halo after 30 s.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-04",
+      "upstream": [
+        "UO-12",
+        "UO-23"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

@@ -1,0 +1,114 @@
+{
+  "id": "KPS-3315",
+  "type": "KPS",
+  "title": "Tableside / Side-Car Sauce Delivery (Crisp Preservation)",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3315",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Tableside / Side-Car Sauce Delivery (Crisp Preservation)",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3205",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3217",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P21",
+    "REF-P23"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-15",
+    "id": "KPS-3315",
+    "legacy_alias": "KPS-PLT-015",
+    "title": "Tableside / Side-Car Sauce Delivery (Crisp Preservation)",
+    "cluster": "D",
+    "input": "Ultra-crispy fried or seared Slot 1 anchor ($a_w < 0.55$) + hot thin jus or broth ($a_w > 0.96$) held at $75\\text{--}82^\\circ\\text{C}$ in pre-warmed spouted ceramic pitcher or mini-boat. Upstream link: `UO-05`, `UO-17`.",
+    "controls": "Isolate sauce throughout pass and transit; pour 30–60 mL smoothly around anchor base (zero contact with crispy top!) at table within 10 s of first bite, preserving brittle crust fracture and harnessing aroma/implied-motion cues.",
+    "gates": "Dripless spout; skin remains 100% dry and audibly brittle at first fork cut; sauce arrives $\\ge 68^\\circ\\text{C}$.",
+    "recovery": "*Failure:* Server pours across crispy skin. *Recovery:* Embed explicit expo callout (\"pour strictly at 4 o'clock well floor\") on server ticket.",
+    "upstream": [
+      "UO-05",
+      "UO-17"
+    ],
+    "upstream_specs": [
+      "KPS-3205",
+      "KPS-3217"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P21",
+      "REF-P23"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "crisp_aw_lt": 0.6
+    },
+    "completion_gates": {
+      "observation": "Dripless spout; skin remains 100% dry and audibly brittle at first fork cut; sauce arrives $\\ge 68^\\circ\\text{C}$."
+    },
+    "recovery_protocols": [
+      "*Failure:* Server pours across crispy skin. *Recovery:* Embed explicit expo callout (\"pour strictly at 4 o'clock well floor\") on server ticket."
+    ],
+    "upstream_uo": [
+      "UO-05",
+      "UO-17"
+    ],
+    "myth_ids": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Isolate sauce throughout pass and transit; pour 30–60 mL smoothly around anchor base (zero contact with crispy top!) at table within 10 s of first bite, preserving brittle crust fracture and harnessing aroma/implied-motion cues.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Dripless spout; skin remains 100% dry and audibly brittle at first fork cut; sauce arrives $\\ge 68^\\circ\\text{C}$.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-15",
+      "upstream": [
+        "UO-05",
+        "UO-17"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

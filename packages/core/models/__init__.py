@@ -18,8 +18,10 @@ from .operations import (
     RecallProduct,
     ReviewDecision,
 )
+from .plating import PLATING_TABLES
 
 __all__ = [
+    "PLATING_TABLES",
     "AllergenAssessment",
     "ApiKey",
     "ApiUsageEvent",

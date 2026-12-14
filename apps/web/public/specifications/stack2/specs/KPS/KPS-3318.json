@@ -1,0 +1,119 @@
+{
+  "id": "KPS-3318",
+  "type": "KPS",
+  "title": "Functional Crisp and Tuile Integration",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3318",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Functional Crisp and Tuile Integration",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3201",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3205",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P21",
+    "REF-P25"
+  ],
+  "related_myth_ids": [
+    "MYTH-P09"
+  ],
+  "data": {
+    "op_id": "PO-18",
+    "id": "KPS-3318",
+    "legacy_alias": "KPS-PLT-018",
+    "title": "Functional Crisp and Tuile Integration",
+    "cluster": "E",
+    "input": "Dry brittle Slot 5 crisp ($a_w < 0.45$, fracture force 5–20 N: tuile, crispy shallots, toasted nuts, parsnip chips, sourdough pangrattato) held in airtight dry warmer until plating. Upstream link: `UO-01`, `UO-05`.",
+    "controls": "Place at $t_{\\text{serve}} - 15\\text{ s}$ resting atop dry protein crest, angled $30\\text{--}45^\\circ$ into a puree crown for height, or in a dry lane away from steam; never bury under wet sauce (`AP-07`).",
+    "gates": "Audibly brittle at table with zero sagging or grease soaking; adds $\\ge 10\\text{--}15\\text{ mm}$ vertical relief and conceals component seams.",
+    "recovery": "*Failure:* Pass humidity softens tuile within 60 s. *Recovery:* Stage crisps inside a $50^\\circ\\text{C}$ dry warming box/dehydrator at expo; swap any softened piece before release.",
+    "upstream": [
+      "UO-01",
+      "UO-05"
+    ],
+    "upstream_specs": [
+      "KPS-3201",
+      "KPS-3205"
+    ],
+    "modes": [
+      "home",
+      "commercial"
+    ],
+    "ref_ids": [
+      "REF-P21",
+      "REF-P25"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P09"
+    ],
+    "control_params": {
+      "crisp_aw_lt": 0.45
+    },
+    "completion_gates": {
+      "observation": "Audibly brittle at table with zero sagging or grease soaking; adds $\\ge 10\\text{--}15\\text{ mm}$ vertical relief and conceals component seams."
+    },
+    "recovery_protocols": [
+      "*Failure:* Pass humidity softens tuile within 60 s. *Recovery:* Stage crisps inside a $50^\\circ\\text{C}$ dry warming box/dehydrator at expo; swap any softened piece before release."
+    ],
+    "upstream_uo": [
+      "UO-01",
+      "UO-05"
+    ],
+    "myth_ids": [
+      "MYTH-P09"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Place at $t_{\\text{serve}} - 15\\text{ s}$ resting atop dry protein crest, angled $30\\text{--}45^\\circ$ into a puree crown for height, or in a dry lane away from steam; never bury under wet sauce (`AP-07`).",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Audibly brittle at table with zero sagging or grease soaking; adds $\\ge 10\\text{--}15\\text{ mm}$ vertical relief and conceals component seams.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-18",
+      "upstream": [
+        "UO-01",
+        "UO-05"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

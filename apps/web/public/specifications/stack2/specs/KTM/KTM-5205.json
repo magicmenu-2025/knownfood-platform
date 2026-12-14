@@ -1,0 +1,39 @@
+{
+  "id": "KTM-5205",
+  "type": "KTM",
+  "title": "Calibrated overhead pass photography",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:ktm-5205",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Fit the plate ellipse, segment the well, compare the clean rim against its reference and inspect directional highlights and free liquid.",
+  "type_name": "Test Method",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P04",
+    "REF-P05",
+    "REF-P35",
+    "REF-P37",
+    "REF-P38"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "procedure": "Fit the plate ellipse, segment the well, compare the clean rim against its reference and inspect directional highlights and free liquid.",
+    "acceptance": "Use an overhead calibrated sRGB image and aligned label mask. Require ellipse intersection-over-union ≥0.95. Each connected rim anomaly above ΔE00 4 requires correction. Record IR and physical checks separately."
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Draft service specification. Validate the operating limits locally."
+}

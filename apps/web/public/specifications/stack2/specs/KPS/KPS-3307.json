@@ -1,0 +1,110 @@
+{
+  "id": "KPS-3307",
+  "type": "KPS",
+  "title": "Ring-Mold / Timbale Grain and Starch Foundation",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3307",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Ring-Mold / Timbale Grain and Starch Foundation",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3212",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P20",
+    "REF-P23"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-07",
+    "id": "KPS-3307",
+    "legacy_alias": "KPS-PLT-007",
+    "title": "Ring-Mold / Timbale Grain and Starch Foundation",
+    "cluster": "B",
+    "input": "Properly hydrated, non-gummy cooked grains/rice (`UO-12`) or diced tartare lightly bound with 3–5% fat/emulsion for transient cohesion.",
+    "controls": "Lightly oil stainless ring mold (65–80 mm entree; 50–60 mm starter); pack gently to 20–30 mm height ($H/W \\le 0.45$); lift straight upward smoothly after 3 s dwell.",
+    "gates": "Crisp vertical walls holding shape with $<10\\%$ slump and zero stray grain scatter $>5\\text{ mm}$ from base.",
+    "recovery": "*Failure 1:* Cylinder collapses (grains too dry). *Recovery:* Fold in 5 mL warm butter/stock or transition cleanly to a peaked *Yama no katachi* mound. *Failure 2:* Dense gummy puck from over-tamping. *Recovery:* Loosen with fork and remold lightly.",
+    "upstream": [
+      "UO-12"
+    ],
+    "upstream_specs": [
+      "KPS-3212"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P20",
+      "REF-P23"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "entree_ring_mm": [
+        65,
+        80
+      ],
+      "dwell_sec": 3
+    },
+    "completion_gates": {
+      "observation": "Crisp vertical walls holding shape with $<10\\%$ slump and zero stray grain scatter $>5\\text{ mm}$ from base."
+    },
+    "recovery_protocols": [
+      "*Failure 1:* Cylinder collapses (grains too dry). *Recovery:* Fold in 5 mL warm butter/stock or transition cleanly to a peaked *Yama no katachi* mound. *Failure 2:* Dense gummy puck from over-tamping. *Recovery:* Loosen with fork and remold lightly."
+    ],
+    "upstream_uo": [
+      "UO-12"
+    ],
+    "myth_ids": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Lightly oil stainless ring mold (65–80 mm entree; 50–60 mm starter); pack gently to 20–30 mm height ($H/W \\le 0.45$); lift straight upward smoothly after 3 s dwell.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Crisp vertical walls holding shape with $<10\\%$ slump and zero stray grain scatter $>5\\text{ mm}$ from base.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-07",
+      "upstream": [
+        "UO-12"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

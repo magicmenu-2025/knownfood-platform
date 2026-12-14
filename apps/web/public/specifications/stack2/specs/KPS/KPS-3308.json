@@ -1,0 +1,128 @@
+{
+  "id": "KPS-3308",
+  "type": "KPS",
+  "title": "Precision Bias Slicing and Interior Reveal",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3308",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Precision Bias Slicing and Interior Reveal",
+  "type_name": "Process Specification",
+  "source_sha256": "85fe91b734669719b268cc25febcfcd52b509e348d52e043022c083a96dcca03",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3203",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3205",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3209",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P23",
+    "REF-P25"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-08",
+    "id": "KPS-3308",
+    "legacy_alias": "KPS-PLT-008",
+    "title": "Precision Bias Slicing and Interior Reveal",
+    "cluster": "C",
+    "input": "Rested, carryover-equilibrated protein (`UO-05`, `UO-09`, purge reabsorbed) or whole roasted centerpiece vegetable (`UO-03`).",
+    "controls": "Slice perpendicular to muscle fibers using a sharp non-serrated blade ($15\\text{--}18^\\circ$ edge) held at a $35\\text{--}45^\\circ$ bias angle to maximize cut-face reveal; uniform slice thickness 8–12 mm (variance $\\le 2\\text{ mm}$); blot underside briefly on clean warm towel before lifting. Slice $\\le 20\\text{ s}$ prior to plating to curb evaporative cooling.",
+    "gates": "Intact crispy crust/skin with zero tearing; uniform rosy oxymyoglobin interior (beef/duck/lamb) or pearlescent flake (fish); zero blood/purge weeping onto well.",
+    "recovery": "*Failure:* Unrested meat leaks gray-pink purge across plate. *Recovery:* Blot base on warm absorbent towel, rest 90 s on warm rack, and anchor beneath glossy dark jus (`PO-12`).",
+    "upstream": [
+      "UO-03",
+      "UO-05",
+      "UO-09"
+    ],
+    "upstream_specs": [
+      "KPS-3203",
+      "KPS-3205",
+      "KPS-3209"
+    ],
+    "modes": [
+      "home",
+      "commercial"
+    ],
+    "ref_ids": [
+      "REF-P23",
+      "REF-P25"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "bias_deg": [
+        35,
+        45
+      ],
+      "slice_thickness_mm": [
+        8,
+        12
+      ]
+    },
+    "completion_gates": {
+      "observation": "Intact crispy crust/skin with zero tearing; uniform rosy oxymyoglobin interior (beef/duck/lamb) or pearlescent flake (fish); zero blood/purge weeping onto well."
+    },
+    "recovery_protocols": [
+      "*Failure:* Unrested meat leaks gray-pink purge across plate. *Recovery:* Blot base on warm absorbent towel, rest 90 s on warm rack, and anchor beneath glossy dark jus (`PO-12`)."
+    ],
+    "upstream_uo": [
+      "UO-03",
+      "UO-05",
+      "UO-09"
+    ],
+    "myth_ids": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Slice perpendicular to muscle fibers using a sharp non-serrated blade ($15\\text{--}18^\\circ$ edge) held at a $35\\text{--}45^\\circ$ bias angle to maximize cut-face reveal; uniform slice thickness 8–12 mm (variance $\\le 2\\text{ mm}$); blot underside briefly on clean warm towel before lifting. Slice $\\le 20\\text{ s}$ prior to plating to curb evaporative cooling.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Intact crispy crust/skin with zero tearing; uniform rosy oxymyoglobin interior (beef/duck/lamb) or pearlescent flake (fish); zero blood/purge weeping onto well.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-08",
+      "upstream": [
+        "UO-03",
+        "UO-05",
+        "UO-09"
+      ]
+    }
+  },
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}
