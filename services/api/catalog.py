@@ -136,6 +136,7 @@ def formulation_dto(db: Session, row: ProductFormulation) -> FormulationSchema:
         effective_from=row.effective_from,
         effective_to=row.effective_to,
         is_current=row.is_current,
+        diet_additive_flags_jsonb=row.diet_additive_flags_jsonb,
         ingredient_statement_raw=row.ingredient_statement_raw,
         nutrition_jsonb=row.nutrition_jsonb,
         packaging_hierarchy_jsonb=row.packaging_hierarchy_jsonb,

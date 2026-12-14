@@ -122,6 +122,17 @@ class ProductFormulation(Identity, Base):
             postgresql_where=sa.text("is_current"),
         ),
         *(
+            sa.Index(
+                name, sa.text(f"((diet_additive_flags_jsonb->>'{key}')::{cast})"),
+                postgresql_where=sa.text("is_current = true"),
+            )
+            for name, key, cast in (
+                ("ix_current_diet_phosphate", "has_inorganic_phosphate_additive", "boolean"),
+                ("ix_current_diet_kcl", "has_kcl_salt_substitute", "boolean"),
+                ("ix_current_diet_glp1", "glp1_compatibility_score", "numeric"),
+            )
+        ),
+        *(
             sa.Index("ix_formulation_" + col, col, postgresql_using="gin")
             for col in ("nutrition_jsonb", "packaging_hierarchy_jsonb", "storage_profile_jsonb")
         ),
@@ -134,6 +145,7 @@ class ProductFormulation(Identity, Base):
     )
     effective_to: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
     is_current: Mapped[bool] = mapped_column(server_default=sa.true())
+    diet_additive_flags_jsonb: Mapped[JSONDict | None] = mapped_column(JSONB(none_as_null=True))
     ingredient_statement_raw: Mapped[str | None]
     nutrition_jsonb: Mapped[JSONDict] = mapped_column(JSONB)
     storage_profile_jsonb: Mapped[JSONDict] = mapped_column(JSONB)
@@ -150,6 +162,7 @@ class IngredientNode(Identity, Base):
     __table_args__ = {"schema": CORE}
     name: Mapped[str]
     description: Mapped[str | None]
+    diet_compounds_jsonb: Mapped[JSONDict | None] = mapped_column(JSONB(none_as_null=True))
     linked_fdc_generic_id: Mapped[int | None] = mapped_column(sa.BigInteger)
 
 

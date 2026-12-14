@@ -1,0 +1,174 @@
+{
+  "id": "KDP-1002",
+  "title": "Glp1 Phase B Active Loss",
+  "type": "KDP",
+  "type_name": "Diet Protocol",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "first_party_policy",
+  "summary": "Computable GLP1 constraints for Glp1 Phase B Active Loss.",
+  "uri": "kf:spec:kdp-1002",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    }
+  ],
+  "source": "packages/core/diets/seed_data/protocols.json",
+  "source_sha256": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+  "data": {
+    "code": "KDP-1002",
+    "slug": "glp1-phase-b-active-loss",
+    "category": "GLP1",
+    "tier": 4,
+    "authority": "GLP1_JOINT_2025",
+    "bounds": [
+      {
+        "key": "protein_g",
+        "scope": "PER_KG_RBW",
+        "min": 1.2,
+        "max": 1.6,
+        "profile": "GLP1_JOINT_2025"
+      },
+      {
+        "key": "protein_g",
+        "scope": "PER_100KCAL",
+        "min": 10,
+        "max": null,
+        "profile": "GLP1_JOINT_2025"
+      },
+      {
+        "key": "leucine_g",
+        "scope": "PER_MEAL",
+        "min": 2.5,
+        "max": null,
+        "profile": "GLP1_JOINT_2025"
+      },
+      {
+        "key": "fluid_ml",
+        "scope": "PER_DAY",
+        "min": 2000,
+        "max": null,
+        "profile": "GLP1_JOINT_2025"
+      },
+      {
+        "key": "meal_volume_ml",
+        "scope": "PER_MEAL",
+        "min": null,
+        "max": 500,
+        "profile": "GLP1_JOINT_2025"
+      },
+      {
+        "key": "total_fat_g",
+        "scope": "PER_MEAL",
+        "min": null,
+        "max": 20,
+        "profile": "GLP1_JOINT_2025"
+      },
+      {
+        "key": "total_fiber_g",
+        "scope": "PER_DAY",
+        "min": 25,
+        "max": 30,
+        "profile": "GLP1_JOINT_2025"
+      },
+      {
+        "key": "total_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": 20,
+        "max": 30,
+        "profile": "GLP1_JOINT_2025"
+      },
+      {
+        "key": "sat_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 10,
+        "exclusive": true,
+        "profile": "US_FED_DGA_2025",
+        "lens": true
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 2300,
+        "exclusive": true,
+        "profile": "US_FED_DGA_2025",
+        "lens": true
+      },
+      {
+        "key": "sat_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 6,
+        "exclusive": true,
+        "profile": "AHA_CARDIO_STRICT",
+        "lens": true
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 1500,
+        "exclusive": true,
+        "profile": "AHA_CARDIO_STRICT",
+        "lens": true
+      },
+      {
+        "key": "sat_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 10,
+        "exclusive": true,
+        "profile": "ADA_2026",
+        "lens": true
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 2300,
+        "exclusive": true,
+        "profile": "ADA_2026",
+        "lens": true
+      },
+      {
+        "key": "sat_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 10,
+        "exclusive": true,
+        "profile": "KDIGO_RENAL_2026",
+        "lens": true
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 2000,
+        "exclusive": true,
+        "profile": "KDIGO_RENAL_2026",
+        "lens": true
+      }
+    ],
+    "exclude": [],
+    "require": [
+      "fluid_meal_separation_30_min"
+    ],
+    "alerts": [
+      "thiamine",
+      "vitamin_b12",
+      "vitamin_d",
+      "calcium",
+      "iron",
+      "zinc",
+      "magnesium",
+      "potassium",
+      "folate",
+      "choline"
+    ],
+    "citation": "Knowing Food DIET/V2 (2026-12-14), §3.2–3.5, KDP-1002"
+  }
+}

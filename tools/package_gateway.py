@@ -39,6 +39,7 @@ def build(destination: Path) -> None:
             check=True,
         )
         for src, dest in (
+            ("packages/mcp", "packages/mcp"),
             ("services/gateway", "services/gateway"),
             ("services/physics", "services/physics"),
             ("platforms/librekitchen/app", "app"),

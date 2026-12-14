@@ -18,6 +18,7 @@ from packages.core.enums import (
     declared_source_state,
 )
 
+from .diets import DietAdditiveFlags, DietCompounds
 from .profiles import (
     Confidence,
     Contract,
@@ -84,6 +85,7 @@ class AllergenAssessmentDTO(Contract):
 
 
 class IngredientGraphNode(Contract):
+    diet_compounds_jsonb: DietCompounds | None = None
     id: UUID
     name: Text
     description: str | None = None
@@ -120,6 +122,7 @@ class FormulationSchema(Contract):
     effective_from: AwareDatetime
     effective_to: AwareDatetime | None = None
     is_current: bool
+    diet_additive_flags_jsonb: DietAdditiveFlags | None = None
     ingredient_statement_raw: str | None = None
     nutrition_jsonb: NutritionProfile
     storage_profile_jsonb: StorageProfile

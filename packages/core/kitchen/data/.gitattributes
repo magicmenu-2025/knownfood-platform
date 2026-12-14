@@ -1,0 +1,2 @@
+# Preserve the published USDA CSV bytes for evidence checksums across platforms.
+usda-*.csv -text whitespace=cr-at-eol

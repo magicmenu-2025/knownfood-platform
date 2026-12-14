@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 const read =
   /^(?:dags(?:\/[a-z0-9-]+(?:\/pull-requests)?)?|diets(?:\/[a-z0-9-]+)?|twins|revisions\/[\da-f-]+\/verify|runs\/[\da-f-]+(?:\/(?:compliance|fhir-intake))?|reservations\/[\da-f-]+\/prep-card)$/;
 const write =
-  /^(?:offers\/search|sourcing\/consolidate-prep-window|personas|personas\/[\da-f-]+\/tokens\/compile|compile\/evaluate|diets\/check-conflicts|reservations\/persona-handoff|pull-requests\/[\da-f-]+\/merge|revisions\/[\da-f-]+\/ratings|dags\/[\da-f-]+\/forks)$/;
+  /^(?:offers\/search|sourcing\/consolidate-prep-window|personas|personas\/[\da-f-]+\/tokens\/compile|compile\/evaluate|diets\/(?:check-conflicts|resolve-stack|evaluate-product|evaluate-recipe|adapt-recipe|fhir\/nutrition-order)|reservations\/persona-handoff|pull-requests\/[\da-f-]+\/merge|revisions\/[\da-f-]+\/ratings|dags\/[\da-f-]+\/forks)$/;
 function offersUnavailable(
   code = "SUPPLIER_OFFERS_UNAVAILABLE",
   detail = "Supplier-offer search is unavailable. No current supplier quotes could be retrieved.",

@@ -47,7 +47,7 @@ def credentials(request: Request) -> dict[str, str]:
 
 
 async def call(
-    owner: str, method: str, path: str, *, headers=None, params=None, content=None, payload=None
+    owner: str, method: str, path: str, *, headers: dict[str, str] | None=None, params: Any=None, content: bytes | None=None, payload: Any=None
 ) -> httpx.Response:
     if not path.startswith("/v1/") or any(c in path for c in ("..", "?", "#", "\\", "%")):
         raise HTTPException(422, "Invalid service path")
@@ -86,7 +86,7 @@ def headers_for(response: httpx.Response) -> dict[str, str]:
 
 
 async def dag_record(
-    identifier: str, headers: dict[str, str], params=None
+    identifier: str, headers: dict[str, str], params: Any=None
 ) -> tuple[dict[str, Any], dict[str, str]]:
     match = DAG_ID.fullmatch(identifier)
     if not match:
@@ -144,6 +144,17 @@ async def relay(owner: str, request: Request) -> Response:
         headers["content-type"] = request.headers["content-type"]
     path = request.url.path
     content = await request.body()
+    # Versioned v1 diet URIs and old conflict requests still belong to the kitchen service.
+    if owner == "food" and (path == "/v1/diets" or path.startswith("/v1/diets/")):
+        if request.query_params.get("edition") == "v1" or path.startswith(("/v1/diets/lk:", "/v1/diets/kf:")):
+            owner = "kitchen"
+        elif path == "/v1/diets/check-conflicts" and content:
+            try:
+                legacy_input = json.loads(content)
+            except ValueError:
+                legacy_input = None
+            if isinstance(legacy_input, dict) and "linked_diet_uris" in legacy_input:
+                owner = "kitchen"
     pinned_diet = None
     if owner == "kitchen":
         parts = path.split("/")

@@ -7,6 +7,7 @@ from fastapi import HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import TypeAdapter, ValidationError
 
+from packages.mcp.diets import TOOLS as DIET_TOOLS
 from services.gateway import jobs
 from services.gateway.authoring import AuditRequest, SynthesisRequest
 from services.gateway.main import physics_audit, synthesis
@@ -37,6 +38,7 @@ def authoring_schema(model):
 
 
 TOOLS = {
+    **{name: (builder.__doc__, model.model_json_schema()) for name,(model,builder,_) in DIET_TOOLS.items()},
     "knowing_food_search": (
         "Search canonical food products.",
         {
@@ -104,7 +106,15 @@ async def dispatch(rpc: dict, request: Request):
         name = params["name"]
         args = params.get("arguments", {})
         try:
-            if name == "knowing_food_search":
+            if name in DIET_TOOLS:
+                _, builder, path = DIET_TOOLS[name]
+                response = await call("food","POST","/v1/diets/"+path,headers=credentials(request),payload=builder(args))
+                data = response.json()
+                if "clinical_governance" not in data:
+                    raise ValueError("Diet service returned no clinical governance")
+                if not response.is_success:
+                    return envelope | {"result":{"content":[{"type":"text","text":json.dumps(data)}],"isError":True}}
+            elif name == "knowing_food_search":
                 if set(args) != {"q"} or not isinstance(args["q"], str) or len(args["q"]) > 200:
                     raise ValueError("Expected a search query of at most 200 characters")
                 response = await call(
@@ -131,7 +141,12 @@ async def dispatch(rpc: dict, request: Request):
                 data = json.loads(bytes(data.body))
             result = {"content": [{"type": "text", "text": json.dumps(data)}], "isError": False}
         except (HTTPException, ValueError, ValidationError) as exc:
-            result = {"content": [{"type": "text", "text": str(exc)[:900]}], "isError": True}
+            message = str(exc)[:900]
+            if name in DIET_TOOLS:
+                message=json.dumps({"detail":"Diet tool request failed","clinical_governance":{
+                    "clinical_disclaimer":"Review the clinical input before use.","requires_rd_supervision":True,
+                    "evidence_citations":[],"calculation_trace":[]}})
+            result = {"content": [{"type": "text", "text": message}], "isError": True}
     else:
         return envelope | {"error": {"code": -32601, "message": "Unknown method"}}
     return envelope | {"result": result}

@@ -10,6 +10,16 @@ from .catalog import (
     ProductFormulation,
     ProductIdentifier,
 )
+from .diets import (
+    DietAuthorityProfile,
+    DietConflictResolution,
+    DietDrugInteraction,
+    DietIngredientRule,
+    DietNutrientBound,
+    DietProcessRule,
+    DietProtocol,
+    ProductDietEvaluation,
+)
 from .operations import (
     ApiKey,
     ApiUsageEvent,
@@ -20,6 +30,15 @@ from .operations import (
 )
 
 __all__ = [
+    "DietAuthorityProfile",
+    "DietProtocol",
+    "DietNutrientBound",
+    "DietIngredientRule",
+    "DietProcessRule",
+    "DietDrugInteraction",
+    "DietConflictResolution",
+    "ProductDietEvaluation",
+
     "AllergenAssessment",
     "ApiKey",
     "ApiUsageEvent",

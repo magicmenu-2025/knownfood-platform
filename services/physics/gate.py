@@ -116,7 +116,7 @@ class Dag(BaseModel):
     edges: list[Edge] = Field(max_length=5000)
 
     @model_validator(mode="after")
-    def connected_identifiers(self):
+    def connected_identifiers(self) -> "Dag":
         ids = {node.node_id for node in self.nodes}
         if len(ids) != len(self.nodes):
             raise ValueError("Duplicate node IDs")

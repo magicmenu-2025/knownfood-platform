@@ -40,6 +40,11 @@
       "title": "RecipeDAGRevisionV11",
       "path": "kff/dag.v1.1.json",
       "sha256": "c13ebc0ba9e1b94bebd07ae80d592ee3c2dcf64feab9117b97862c21a0c46d4e"
+    },
+    {
+      "title": "ResolveStackRequest",
+      "path": "kff/diet-stack.v2.json",
+      "sha256": "8d9ba4db9b058d678987fe7508b489da6fb730bc076a975f3746f7461d6a2907"
     }
   ]
 }

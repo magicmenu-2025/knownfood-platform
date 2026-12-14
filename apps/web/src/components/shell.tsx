@@ -98,9 +98,11 @@ export function Shell({
     [draft, setDraft] = useState(""),
     [auth, setAuth] = useState(false),
     [menu, setMenu] = useState(false);
+  const [kitchenMode,setKitchenMode]=useState<"home"|"commercial">("home");
   const pathname = usePathname();
   const isWorkspace = /^(?:\/recipes|\/dags|\/diets|\/ops|\/reserve)(?:\/|$)/.test(pathname);
   useEffect(() => {
+    setKitchenMode(localStorage.getItem("kitchen_mode")==="commercial"?"commercial":"home");
     const dark = localStorage.getItem("lk-theme");
     if (dark) document.documentElement.dataset.theme = dark;
   }, []);
@@ -110,7 +112,7 @@ export function Shell({
     (url === "/kitchens" && /^\/(?:ops|reserve|diets)(?:\/|$)/.test(pathname));
   return (
     <QueryClientProvider client={client}>
-      <Context.Provider value={{ demo, apiKey: key }}>
+      <Context.Provider value={{ demo, apiKey: key, kitchenMode }}>
         <header className="site-header">
           <div className="editorial-wrap header-row">
             <Link className="brand-lockup" href="/" aria-label={`${SITE_NAME} home`}>
@@ -174,6 +176,10 @@ export function Shell({
             </div>
           </div>
         </header>
+        {isWorkspace && <div className="editorial-wrap"><label>Kitchen mode <select value={kitchenMode} onChange={e=>{
+          const value=e.target.value==="commercial"?"commercial":"home";
+          setKitchenMode(value);localStorage.setItem("kitchen_mode",value);
+        }}><option value="home">Home Kitchen</option><option value="commercial">Commercial / Clinical Kitchen</option></select></label></div>}
         <main id="content">{children}</main>
         <footer className="band site-footer">
           <div className="editorial-wrap">

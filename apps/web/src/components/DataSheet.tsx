@@ -322,6 +322,15 @@ export function DataSheet({
             </span>
           </div>
         ))}
+      {f?.diet_additive_flags_jsonb && (
+        <div className="badges">
+          {f.diet_additive_flags_jsonb.glp1_compatibility_score != null && (
+            <span className="badge">GLP-1 score {f.diet_additive_flags_jsonb.glp1_compatibility_score} / 100</span>
+          )}
+          {f.diet_additive_flags_jsonb.has_inorganic_phosphate_additive && <span className="badge may">Inorganic phosphate additive</span>}
+          {f.diet_additive_flags_jsonb.has_kcl_salt_substitute && <span className="badge may">Potassium chloride salt substitute</span>}
+        </div>
+      )}
       <Matrix form={f} />
       {f && (
         <>

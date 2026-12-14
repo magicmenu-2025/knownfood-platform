@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "PatientContextDTO": {
+      "additionalProperties": false,
+      "properties": {
+        "weight_kg": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight Kg"
+        },
+        "reference_body_weight_kg": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Body Weight Kg"
+        },
+        "age_years": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age Years"
+        },
+        "is_pregnant": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Pregnant"
+        },
+        "is_dialysis": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Dialysis"
+        },
+        "urine_output_ml": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Urine Output Ml"
+        },
+        "daily_vit_k_target_ug": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Daily Vit K Target Ug"
+        },
+        "prescribed_ketogenic_ratio": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prescribed Ketogenic Ratio"
+        },
+        "prescribed_phenylalanine_mg_day": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prescribed Phenylalanine Mg Day"
+        },
+        "prescribed_bcaa_mg_day": {
+          "additionalProperties": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "leucine_mg",
+              "isoleucine_mg",
+              "valine_mg"
+            ]
+          },
+          "title": "Prescribed Bcaa Mg Day",
+          "type": "object"
+        },
+        "frail_elderly": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frail Elderly"
+        },
+        "eating_disorder_history": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eating Disorder History"
+        },
+        "insulin_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Insulin Dependent"
+        },
+        "allergen_kas_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allergen Kas Codes",
+          "type": "array"
+        },
+        "kitchen_mode": {
+          "default": "home",
+          "enum": [
+            "home",
+            "commercial"
+          ],
+          "title": "Kitchen Mode",
+          "type": "string"
+        }
+      },
+      "title": "PatientContextDTO",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "protocol_slugs": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "maxItems": 120,
+      "title": "Protocol Slugs",
+      "type": "array"
+    },
+    "authority_profile_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Authority Profile Code"
+    },
+    "patient_context": {
+      "$ref": "#/$defs/PatientContextDTO"
+    },
+    "kitchen_mode": {
+      "anyOf": [
+        {
+          "enum": [
+            "home",
+            "commercial"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kitchen Mode"
+    },
+    "fhir_nutrition_order": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fhir Nutrition Order"
+    }
+  },
+  "title": "ResolveStackRequest",
+  "type": "object"
+}

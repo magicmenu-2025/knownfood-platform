@@ -3,6 +3,7 @@ import { presets, type Preset } from "./domain";
 export interface Session {
   demo: boolean;
   apiKey: string;
+  kitchenMode?: "home" | "commercial";
 }
 export async function request<T>(
   session: Session,
