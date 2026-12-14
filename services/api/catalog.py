@@ -29,6 +29,7 @@ from packages.core.schemas.catalog import (
     IngredientEdge,
     IngredientGraphNode,
     NutrientLocator,
+    PhysicalChemistry,
     PriceEstimateDTO,
     RecallDTO,
 )
@@ -185,7 +186,29 @@ def product_sheet(db: Session, product: CanonicalProduct) -> ProductDataSheet:
         .where(ProductIdentifier.product_id == product.id)
         .order_by(ProductIdentifier.identifier_type, ProductIdentifier.identifier_value)
     )
+    chemistry = None
+    if form and form.source_evidence_id:
+        artifact = db.get(EvidenceArtifact, form.source_evidence_id)
+        if (
+            artifact
+            and artifact.source_system == "usda_fdc"
+            and artifact.license_tier == "PUBLIC_DOMAIN_US_GOV"
+        ):
+            raw = artifact.raw_excerpt_jsonb
+            if raw.get("dataType") in {"Foundation", "SR Legacy"}:
+                for fact in raw.get("foodNutrients") or []:
+                    nutrient = fact.get("nutrient") or {}
+                    amount = fact.get("amount")
+                    if (
+                        nutrient.get("id") == 1051
+                        and str(nutrient.get("unitName")).lower() == "g"
+                        and type(amount) in {int, float}
+                        and 0 <= amount <= 100
+                    ):
+                        chemistry = PhysicalChemistry(evidence_id=artifact.id, moisture_pct=amount)
+                        break
     return ProductDataSheet(
+        physical_chemistry=chemistry,
         id=product.id,
         slug=product.slug,
         item_domain=product.item_domain,

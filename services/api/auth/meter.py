@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from packages.core.enums import ApiTier
 from packages.core.models import ApiKey, ApiUsageEvent
+from services.api.auth.scopes import verified_scopes
 
 LIMITS = {ApiTier.FREE: (500, 10), ApiTier.DEV: (50000, 300)}
 LOG = logging.getLogger("knownfood.meter")
@@ -22,6 +23,7 @@ class Principal:
     reviewer_id: str | None
     quota: int
     rpm: int
+    scopes: frozenset[str]
 
 
 class AdmissionError(Exception):
@@ -64,14 +66,24 @@ def admit(
         if row is None:
             raise AdmissionError(401, "Invalid API key")
         tier_quota, tier_rpm = LIMITS.get(row.tier, (row.monthly_quota, row.rate_limit_rpm))
+        legacy = key.startswith("kf_") and not key.startswith("kf_v1.")
+        if legacy and row.tier == ApiTier.FREE:
+            tier_quota, tier_rpm = 5000, 60
         quota, rpm = min(tier_quota, row.monthly_quota), min(tier_rpm, row.rate_limit_rpm)
-        principal = Principal(row.id, row.tier, row.rd_reviewer_id, quota, rpm)
+        scopes = verified_scopes(key, bool(row.rd_reviewer_id))
+        if route != "GET /v1/keys/usage":
+            required = "rd:review" if route.endswith("/reviews") else "food:read"
+            if required not in scopes:
+                raise AdmissionError(403, "Missing scope " + required)
+        principal = Principal(row.id, row.tier, row.rd_reviewer_id, quota, rpm, scopes)
         event = None
         if billable:
             now = db.scalar(select(func.clock_timestamp()))
             assert now is not None
             units = 2 if route == "GET /v1/search" or route.endswith(("/graph", "/versions")) else 1
-            if batch_size is not None:
+            if legacy:
+                units = 1
+            if batch_size is not None and not legacy:
                 maximum = 5 if row.tier == ApiTier.FREE else 100
                 if batch_size > maximum:
                     raise AdmissionError(422, f"Batch limit is {maximum} items")
@@ -83,11 +95,13 @@ def admit(
                     max(1, int((next_month(now) - now).total_seconds())),
                 )
             midnight = now.astimezone(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
-            if row.tier == ApiTier.FREE and usage(db, row.id, midnight) + units > 50:
+            if not legacy and row.tier == ApiTier.FREE and usage(db, row.id, midnight) + units > 50:
                 retry = max(1, int((midnight + timedelta(days=1) - now).total_seconds()))
                 raise AdmissionError(429, "Daily quota exceeded", retry)
             requests = db.scalar(
-                select(func.count()).select_from(ApiUsageEvent).where(
+                select(func.count())
+                .select_from(ApiUsageEvent)
+                .where(
                     ApiUsageEvent.api_key_id == row.id,
                     ApiUsageEvent.occurred_at >= now - timedelta(seconds=60),
                 )

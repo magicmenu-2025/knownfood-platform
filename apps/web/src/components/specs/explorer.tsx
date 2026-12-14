@@ -46,7 +46,7 @@ export function SpecExplorer({ entries }: { entries: SearchEntry[] }) {
           <label className="sp-explorer-search"><span className="sr-only">Search specifications</span><Search size={21} aria-hidden="true" /><input type="search" placeholder="Search a food, requirement or document ID…" value={query} onChange={(event) => update({ q: event.target.value })} aria-describedby="search-help" /></label>
           <div className="sp-search-options"><label>Sort by <select value={sort} onChange={(event) => update({ sort: event.target.value })}><option value="id">Document ID</option><option value="title">Title A–Z</option></select></label><div className="sp-view-toggle" role="group" aria-label="Display results"><button aria-label="Card view" aria-pressed={view === "grid"} onClick={() => update({ view: "" })}><LayoutGrid size={18} /></button><button aria-label="List view" aria-pressed={view === "list"} onClick={() => update({ view: "list" })}><List size={18} /></button></div></div>
         </div>
-        <p id="search-help" className="sp-search-help">Search the full text of all 82 documents, including configuration numbers.</p>
+        <p id="search-help" className="sp-search-help">Search the full text of all {entries.length} documents, including configuration numbers.</p>
         <div className="sp-count"><span role="status" aria-live="polite">{matches.length} of {entries.length} specifications</span>{(family || query) && <button onClick={() => update({ q: "", family: "" })}><X size={14} /> Clear filters</button>}</div>
         {matches.length ? <ul className={"sp-result-list sp-view-" + view}>{matches.slice(0, limit).map((entry) => {
           const code = entry.id.split("-")[0];

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { editorialMetadata } from "@/lib/site";
-import { stack2Base as base, stack2ArchiveHash } from "@/lib/stack2";
+import { stack2Base as base, stack2ArchiveHash, stack2Records } from "@/lib/stack2";
 export const metadata = editorialMetadata(
   base + "/resources",
   "Specification downloads and examples",
@@ -31,7 +31,7 @@ export default async function Resources() {
         <p className="sp-label">Stack 2 · Rev NC</p>
         <h1>Downloads and examples</h1>
         <p>
-          Take the 82 draft documents offline in Markdown and JSON, with their
+          Take the {stack2Records.length} draft documents offline in Markdown and JSON, with their
           registry, schemas and synthetic test records.
         </p>
         <div className="sp-actions">

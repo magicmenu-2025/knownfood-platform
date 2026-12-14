@@ -226,11 +226,14 @@ export function Catalog() {
                           : "Unrated"}
                       </span>
                     </div>
+                    {r.revision.physics_audit && <Link className="link" href={"/physics?dag=" + encodeURIComponent(`kf:dag:${r.slug}@${r.revision.semver}`)}>
+                      {r.revision.physics_audit.passed ? "Tier 1P · Plan verified" : "View physics audit"} →
+                    </Link>}
                     <h3>
                       <Link href={"/dags/" + r.slug}>{r.title}</Link>
                     </h3>
                     <code className="uri">
-                      {r.canonical_uri}@{r.revision.semver}
+                      {`kf:dag:${r.slug}@${r.revision.semver}`}
                     </code>
                     <div className="badges">
                       {["tree_nuts", "milk"].map((a) => (

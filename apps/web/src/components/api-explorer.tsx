@@ -12,7 +12,7 @@ export function ApiExplorer({ apiOrigin }: { apiOrigin: string }) {
   const controller = useRef<AbortController | null>(null);
   useEffect(() => () => { controller.current?.abort(); controller.current = null; }, []);
   const selected = endpoints[endpoint];
-  const publicPath = { food: "/v1/search", recipes: "/v1/recipes", diets: "/v1/diets" }[endpoint];
+  const publicPath = { food: "/v1/search", recipes: "/v1/dags", diets: "/v1/diets" }[endpoint];
   const params = selected.parameter && query ? "?" + new URLSearchParams({ [selected.parameter]: query }) : "";
   const example = `curl --request GET '${apiOrigin}${publicPath}${params}'`;
   async function run() {

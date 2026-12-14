@@ -1,0 +1,24 @@
+{
+  "id": "KTM-5103",
+  "title": "Salinity and pH Verification",
+  "type": "KTM",
+  "type_name": "Test Method",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "Test procedure for salinity and ph verification under recorded service conditions.",
+  "uri": "kf:spec:ktm-5103",
+  "references": [
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "procedure": "Homogenize a representative sample, record dilution and sample temperature. Calibrate the pH meter with buffers bracketing the sample. Determine salt using a matrix-appropriate validated chloride method. Keep titratable acidity distinct from pH.",
+    "records": "Replicates, calibration, pH, grams NaCl per 100 g and measurement uncertainty."
+  }
+}

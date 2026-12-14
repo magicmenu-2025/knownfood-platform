@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dusty-dequine/openfood-schemas/main/schemas/librekitchen/dag.v1.1.json",
+  "title": "RecipeDAGRevisionV11",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "revision_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "recipe_uri": {
+      "type": "string",
+      "pattern": "^(?:kf|lk):dag:[a-z0-9]+(?:-[a-z0-9]+)*(?:@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:[-+][0-9A-Za-z.-]+)?)?$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-(?:(?:0|[1-9][0-9]*)|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:(?:0|[1-9][0-9]*)|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "license": {
+      "type": "string",
+      "enum": [
+        "CC-BY-SA-4.0",
+        "CC0-1.0"
+      ]
+    },
+    "content_hash_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "trust_tier": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "attestations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Attestation"
+      },
+      "uniqueItems": true
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DagNode"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DagEdge"
+      },
+      "uniqueItems": true
+    },
+    "physics_audit": {
+      "type": "object",
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "trust_tier_eligible": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "missing_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "revision_id",
+    "recipe_uri",
+    "name",
+    "version",
+    "license",
+    "content_hash_sha256",
+    "trust_tier",
+    "attestations",
+    "nodes",
+    "edges"
+  ],
+  "$defs": {
+    "Attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "signer_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "key_id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "algorithm": {
+          "type": "string",
+          "enum": [
+            "Ed25519",
+            "ES256",
+            "PS256"
+          ]
+        },
+        "signature_base64url": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{16,}$"
+        },
+        "payload_hash_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "signer_uri",
+        "key_id",
+        "algorithm",
+        "signature_base64url",
+        "payload_hash_sha256",
+        "signed_at"
+      ]
+    },
+    "DagNode": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/IngredientNode"
+        },
+        {
+          "$ref": "#/$defs/ProcessNode"
+        },
+        {
+          "$ref": "#/$defs/SubRecipeNode"
+        },
+        {
+          "$ref": "#/$defs/ConsumptionNode"
+        }
+      ]
+    },
+    "IngredientNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "type": "string",
+          "const": "INGREDIENT"
+        },
+        "concept_uri": {
+          "type": "string",
+          "pattern": "^kf:concept:[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "si_unit": {
+          "$ref": "#/$defs/SiUnit"
+        },
+        "physics_state": {
+          "$ref": "#/$defs/PhysicsState"
+        }
+      },
+      "required": [
+        "node_id",
+        "type",
+        "concept_uri",
+        "quantity",
+        "si_unit"
+      ]
+    },
+    "ProcessNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "type": "string",
+          "const": "PROCESS"
+        },
+        "hardware_capability": {
+          "$ref": "#/$defs/HardwareCapability"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "CUT",
+            "MIX",
+            "HEAT",
+            "COOK",
+            "COOL",
+            "CHILL",
+            "FREEZE",
+            "HOLD",
+            "BLEND",
+            "PORTION"
+          ]
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "target_temp_c": {
+          "type": "number",
+          "minimum": -273.15
+        },
+        "physics_state": {
+          "$ref": "#/$defs/PhysicsState"
+        },
+        "uo_id": {
+          "type": "string",
+          "pattern": "^UO-(?:0[1-9]|[12][0-9]|30)$"
+        },
+        "process_spec_ref": {
+          "type": "string",
+          "pattern": "^kf:spec:kps-32(?:0[1-9]|[12][0-9]|30)$"
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "node_id",
+        "type",
+        "hardware_capability",
+        "operation"
+      ]
+    },
+    "SubRecipeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "type": "string",
+          "const": "SUB_RECIPE"
+        },
+        "recipe_uri": {
+          "type": "string",
+          "pattern": "^(?:kf|lk):dag:[a-z0-9]+(?:-[a-z0-9]+)*(?:@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:[-+][0-9A-Za-z.-]+)?)?$"
+        },
+        "recipe_version": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-(?:(?:0|[1-9][0-9]*)|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:(?:0|[1-9][0-9]*)|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+        },
+        "recipe_content_hash_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "servings": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "physics_state": {
+          "$ref": "#/$defs/PhysicsState"
+        }
+      },
+      "required": [
+        "node_id",
+        "type",
+        "recipe_uri",
+        "recipe_version",
+        "recipe_content_hash_sha256",
+        "servings"
+      ]
+    },
+    "ConsumptionNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "type": "string",
+          "const": "CONSUMPTION"
+        },
+        "servings": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "service_mode": {
+          "type": "string",
+          "enum": [
+            "IMMEDIATE",
+            "CHILL_AND_REHEAT",
+            "HOLD_AND_SERVE"
+          ]
+        },
+        "physics_state": {
+          "$ref": "#/$defs/PhysicsState"
+        }
+      },
+      "required": [
+        "node_id",
+        "type",
+        "servings",
+        "service_mode"
+      ]
+    },
+    "DagEdge": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PrecedesEdge"
+        },
+        {
+          "$ref": "#/$defs/WindowEdge"
+        },
+        {
+          "$ref": "#/$defs/SubstituteEdge"
+        }
+      ]
+    },
+    "PrecedesEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from_node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "to_node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "type": "string",
+          "const": "PRECEDES"
+        }
+      },
+      "required": [
+        "from_node_id",
+        "to_node_id",
+        "type"
+      ]
+    },
+    "WindowEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from_node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "to_node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "type": "string",
+          "const": "WINDOW"
+        },
+        "min_delay_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_delay_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "from_node_id",
+        "to_node_id",
+        "type",
+        "min_delay_seconds",
+        "max_delay_seconds"
+      ]
+    },
+    "SubstituteEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from_node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "to_node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "type": "string",
+          "const": "SUBSTITUTE"
+        },
+        "quantity_multiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "from_node_id",
+        "to_node_id",
+        "type",
+        "quantity_multiplier"
+      ]
+    },
+    "SiUnit": {
+      "type": "string",
+      "enum": [
+        "g",
+        "ml",
+        "each"
+      ]
+    },
+    "HardwareCapability": {
+      "type": "string",
+      "enum": [
+        "DRY_HEAT",
+        "STEAM",
+        "COMBI_HEAT",
+        "INDUCTION",
+        "MICROWAVE",
+        "PRESSURE_COOK",
+        "BLEND",
+        "CHILL",
+        "FREEZE",
+        "MIX",
+        "HOLD_HOT",
+        "HOLD_COLD",
+        "MANUAL_PREP",
+        "VENTILATION",
+        "THERMOMETER"
+      ]
+    },
+    "PhysicsState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mass_g": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "thickness_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "core_temp_c": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -273.15
+        },
+        "surface_temp_c": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -273.15
+        },
+        "surface_aw": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "surface_free_water_g": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ph": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 14
+        },
+        "salinity_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "fat_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "euc_mg_100g": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "collagen_hydrolysis_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "emulsion_phase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "viscosity_regime": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

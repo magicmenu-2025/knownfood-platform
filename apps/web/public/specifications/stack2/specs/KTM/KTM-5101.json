@@ -1,0 +1,24 @@
+{
+  "id": "KTM-5101",
+  "title": "Thermal Surface and Core Profiling",
+  "type": "KTM",
+  "type_name": "Test Method",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "Test procedure for thermal surface and core profiling under recorded service conditions.",
+  "uri": "kf:spec:ktm-5101",
+  "references": [
+    {
+      "ref": "KTM-3001",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "procedure": "Use a calibrated contact probe at the surface and coldest core. Log timestamps, thickness, geometry, sensor placement and calibration. Record the minimum dwell temperature. Keep projected carryover separate from observations.",
+    "records": "Core and surface time series in °C, elapsed seconds and instrument uncertainty."
+  }
+}

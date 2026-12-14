@@ -11,18 +11,18 @@ export function FoundationHome() {
       <section className="editorial-wrap pb-14 pt-10 md:pb-20 md:pt-16">
         <p className="eyebrow">Food-as-Medicine · Hospitality SaaS · Food AI</p>
         <h1 className="t-hero mt-5">The Connected <span className="grad">Food Intelligence API.</span></h1>
-        <p className="t-lede mt-8">Explore food data, computable recipes, clinical diet protocols and kitchen physics. Paid API plans include multi-tenant SaaS caching rights. The unified gateway and hosted MCP server are planned.</p>
+        <p className="t-lede mt-8">Explore food data, computable recipes, clinical diet protocols and kitchen physics. Paid API plans include multi-tenant SaaS caching rights. Explore all four libraries through the REST API or the hosted MCP server.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link className="btn" href="/developers">Get Commercial API Key</Link>
           <a className="btn btn-line" href="#founding-partner">Book a Founding Partner Pilot</a>
         </div>
         <div className="label knownfood-surface mt-8"><SearchBox instant includeSpecs /></div>
       </section>
-      <section className="editorial-wrap pb-14" aria-label="Three unified libraries">
+      <section className="editorial-wrap pb-14" aria-label="Four libraries">
         <Facets />
         <div className="editorial-grid">
           <article className="editorial-panel d-food"><h2>Food Ground Truth</h2>
-            <p>Retail and foodservice SKUs, case-to-serving pack math, six-state allergen evidence and usable-unit price bands. Explore 82 aerospace-style specifications and the roadmap for federal UPF markers, FSMA 204 traceability and FDA/FSIS recalls.</p>
+            <p>Retail and foodservice SKUs, case-to-serving pack math, six-state allergen evidence and usable-unit price bands. Explore the Stack 2 specifications and the roadmap for federal UPF markers, FSMA 204 traceability and FDA/FSIS recalls.</p>
             <Link href="/food">Explore products →</Link> · <Link href="/specs">Search specifications →</Link></article>
           <article className="editorial-panel d-recipes"><h2>Computable Recipes &amp; Clinical Diets</h2>
             <p>Follow executable recipe DAGs and test diabetic, cardiac and renal ESKD protocol conflicts. Cooked-nutrition analysis using USDA cooking yields and nutrient retention is in the launch sprint.</p>
@@ -30,6 +30,9 @@ export function FoundationHome() {
           <article className="editorial-panel d-kitchens"><h2>Kitchen Physics &amp; Execution</h2>
             <p>Model a Kitchen Twin, inspect FDA Food Code HACCP critical control points, FoodKeeper shelf life, thermal proofs and FHIR R4 intake export. Real-time probe telemetry is reserved at <code>{STREAM_URL}</code>.</p>
             <Link href="/kitchens">Explore kitchen execution →</Link></article>
+          <article className="editorial-panel d-physics"><h2>Knowing Physics</h2>
+            <p>Trace recipe operations, simulate heat transfer and compare five worked culinary audits against the Stack 2 specifications.</p>
+            <Link href="/physics">Open the physics workbench →</Link></article>
         </div>
       </section>
       <section id="founding-partner" className="band">

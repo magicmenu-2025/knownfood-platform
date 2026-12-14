@@ -1,0 +1,795 @@
+{
+  "id": "KHB-0003",
+  "title": "Handbook, Volume III — Culinary Physics, Thermodynamics and Flavor Engineering",
+  "type": "KHB",
+  "type_name": "Handbook",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "Reference material properties, transformation windows, service ratios and sensory models.",
+  "uri": "kf:spec:khb-0003",
+  "references": [
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "tables": {
+      "cookware": [
+        {
+          "Material / Matrix": "Copper (C11000, lined)",
+          "Thermal Conductivity k (W/m·K)": "398–400",
+          "Density ρ (kg/m³)": "8,960",
+          "Specific Heat c_p (J/kg·K)": "385",
+          "Thermal Diffusivity α (mm²/s)": "115.4",
+          "Typical Gauge (mm)": "2.5",
+          "Areal Thermal Mass (kJ/m²·K)": "8.62",
+          "Primary Culinary Role & Trade-Off": "Fastest thermal response and lateral evenness; premier for sugar work, sauces, and emulsions; reactive unless tin/SS-lined."
+        },
+        {
+          "Material / Matrix": "Aluminum (Pure 1100)",
+          "Thermal Conductivity k (W/m·K)": "222–235",
+          "Density ρ (kg/m³)": "2,710",
+          "Specific Heat c_p (J/kg·K)": "904",
+          "Thermal Diffusivity α (mm²/s)": "90.6",
+          "Typical Gauge (mm)": "3.0",
+          "Areal Thermal Mass (kJ/m²·K)": "7.35",
+          "Primary Culinary Role & Trade-Off": "Highest heat capacity per unit mass; lightweight and affordable; soft and acid-reactive unless anodized or clad."
+        },
+        {
+          "Material / Matrix": "Aluminum (3003/3004 cookware alloy)",
+          "Thermal Conductivity k (W/m·K)": "162",
+          "Density ρ (kg/m³)": "2,730",
+          "Specific Heat c_p (J/kg·K)": "893",
+          "Thermal Diffusivity α (mm²/s)": "66.5",
+          "Typical Gauge (mm)": "3.0",
+          "Areal Thermal Mass (kJ/m²·K)": "7.31",
+          "Primary Culinary Role & Trade-Off": "~42% of copper's k at 440°F, yet ~1.65× copper's diffusivity per pound; core engine of clad pans and sheet trays."
+        },
+        {
+          "Material / Matrix": "3-Ply Clad Stainless (0.4 SS / 1.7 Al / 0.5 430 SS)",
+          "Thermal Conductivity k (W/m·K)": "113.4 (lat) / 47.8 (norm)",
+          "Density ρ (kg/m³)": "4,497 (eff.)",
+          "Specific Heat c_p (J/kg·K)": "643 (eff.)",
+          "Thermal Diffusivity α (mm²/s)": "39.2 (lat)",
+          "Typical Gauge (mm)": "2.6",
+          "Areal Thermal Mass (kJ/m²·K)": "7.52",
+          "Primary Culinary Role & Trade-Off": "Optimal all-around compromise: inert 18/10 surface, induction-ready 430 base, rapid lateral spreading via thick Al core."
+        },
+        {
+          "Material / Matrix": "Carbon Steel (1018/1020)",
+          "Thermal Conductivity k (W/m·K)": "46–54 (51)",
+          "Density ρ (kg/m³)": "7,870",
+          "Specific Heat c_p (J/kg·K)": "486",
+          "Thermal Diffusivity α (mm²/s)": "13.3",
+          "Typical Gauge (mm)": "2.5",
+          "Areal Thermal Mass (kJ/m²·K)": "9.56",
+          "Primary Culinary Role & Trade-Off": "Same conductivity as cast iron at thinner gauge; responsive and tossable for woks and sauté pans; requires seasoning."
+        },
+        {
+          "Material / Matrix": "Gray Cast Iron (Class 30)",
+          "Thermal Conductivity k (W/m·K)": "50",
+          "Density ρ (kg/m³)": "7,200",
+          "Specific Heat c_p (J/kg·K)": "460",
+          "Thermal Diffusivity α (mm²/s)": "15.1",
+          "Typical Gauge (mm)": "4.5",
+          "Areal Thermal Mass (kJ/m²·K)": "14.90",
+          "Primary Culinary Role & Trade-Off": "Massive areal thermal mass for searing and frying, but low k creates severe burner hot spots without slow preheating."
+        },
+        {
+          "Material / Matrix": "Enameled Cast Iron (4.5 CI + 2×0.4 Enamel)",
+          "Thermal Conductivity k (W/m·K)": "42.6 (lat) / 6.5 (norm)",
+          "Density ρ (kg/m³)": "6,491 (eff.)",
+          "Specific Heat c_p (J/kg·K)": "480 (eff.)",
+          "Thermal Diffusivity α (mm²/s)": "13.7 (lat)",
+          "Typical Gauge (mm)": "5.3",
+          "Areal Thermal Mass (kJ/m²·K)": "16.50",
+          "Primary Culinary Role & Trade-Off": "Non-reactive Dutch ovens for acidic braises and sourdough baking; insulating enamel (k = 1.1) buffers scorch but risks thermal shock."
+        },
+        {
+          "Material / Matrix": "Unclad Stainless Steel (304 / 18-10)",
+          "Thermal Conductivity k (W/m·K)": "15.9–16.2",
+          "Density ρ (kg/m³)": "8,000",
+          "Specific Heat c_p (J/kg·K)": "500",
+          "Thermal Diffusivity α (mm²/s)": "4.05",
+          "Typical Gauge (mm)": "2.5",
+          "Areal Thermal Mass (kJ/m²·K)": "10.00",
+          "Primary Culinary Role & Trade-Off": "~25× worse conductor than copper; severe localized scorching if unclad; unsuitable alone for reductions."
+        },
+        {
+          "Material / Matrix": "Pyrex Borosilicate Glass",
+          "Thermal Conductivity k (W/m·K)": "1.14",
+          "Density ρ (kg/m³)": "2,230",
+          "Specific Heat c_p (J/kg·K)": "750",
+          "Thermal Diffusivity α (mm²/s)": "0.68",
+          "Typical Gauge (mm)": "5.0",
+          "Areal Thermal Mass (kJ/m²·K)": "8.36",
+          "Primary Culinary Role & Trade-Off": "Thermal insulator; unsuitable for stovetop conduction, ideal for gentle oven baking where slow edge browning is desired."
+        },
+        {
+          "Material / Matrix": "Liquid Water (20°C / 100°C)",
+          "Thermal Conductivity k (W/m·K)": "0.598 / 0.679",
+          "Density ρ (kg/m³)": "998 / 958",
+          "Specific Heat c_p (J/kg·K)": "4,184 / 4,216",
+          "Thermal Diffusivity α (mm²/s)": "0.143 / 0.168",
+          "Typical Gauge (mm)": "—",
+          "Areal Thermal Mass (kJ/m²·K)": "—",
+          "Primary Culinary Role & Trade-Off": "High-c_p thermal sink; dominates specific heat and diffusivity of fresh animal and plant tissues."
+        },
+        {
+          "Material / Matrix": "Lean Beef (75%–79% water)",
+          "Thermal Conductivity k (W/m·K)": "0.48 (⊥) / 0.43 (∥)",
+          "Density ρ (kg/m³)": "1,070",
+          "Specific Heat c_p (J/kg·K)": "3,520",
+          "Thermal Diffusivity α (mm²/s)": "0.127",
+          "Typical Gauge (mm)": "—",
+          "Areal Thermal Mass (kJ/m²·K)": "—",
+          "Primary Culinary Role & Trade-Off": "Thermal conductivity varies 15%–30% across vs. along muscle fibers; low α creates steep radial gradients during searing."
+        },
+        {
+          "Material / Matrix": "Potato (78% water)",
+          "Thermal Conductivity k (W/m·K)": "0.55",
+          "Density ρ (kg/m³)": "1,080",
+          "Specific Heat c_p (J/kg·K)": "3,600",
+          "Thermal Diffusivity α (mm²/s)": "0.141",
+          "Typical Gauge (mm)": "—",
+          "Areal Thermal Mass (kJ/m²·K)": "—",
+          "Primary Culinary Role & Trade-Off": "High water and starch density; uniform isotropic conduction."
+        },
+        {
+          "Material / Matrix": "Bread Dough (45% water)",
+          "Thermal Conductivity k (W/m·K)": "0.40",
+          "Density ρ (kg/m³)": "1,150",
+          "Specific Heat c_p (J/kg·K)": "2,800",
+          "Thermal Diffusivity α (mm²/s)": "0.124",
+          "Typical Gauge (mm)": "—",
+          "Areal Thermal Mass (kJ/m²·K)": "—",
+          "Primary Culinary Role & Trade-Off": "Low k insulates loaf core during early oven spring, extending yeast CO₂ generation before thermal kill."
+        },
+        {
+          "Material / Matrix": "Vegetable Oil (20°C / 180°C)",
+          "Thermal Conductivity k (W/m·K)": "0.17 / 0.15",
+          "Density ρ (kg/m³)": "920 / 810",
+          "Specific Heat c_p (J/kg·K)": "1,950 / 2,350",
+          "Thermal Diffusivity α (mm²/s)": "0.095 / 0.079",
+          "Typical Gauge (mm)": "—",
+          "Areal Thermal Mass (kJ/m²·K)": "—",
+          "Primary Culinary Role & Trade-Off": "Roughly half the volumetric heat capacity of water; fills microscopic surface voids between food and pan to displace insulating air."
+        },
+        {
+          "Material / Matrix": "Dry Oven Air (356°F / 180°C)",
+          "Thermal Conductivity k (W/m·K)": "0.037",
+          "Density ρ (kg/m³)": "0.78",
+          "Specific Heat c_p (J/kg·K)": "1,020",
+          "Thermal Diffusivity α (mm²/s)": "46.5",
+          "Typical Gauge (mm)": "—",
+          "Areal Thermal Mass (kJ/m²·K)": "—",
+          "Primary Culinary Role & Trade-Off": "Extremely low volumetric heat capacity (0.001 MJ/m³·K); ~4,000× less heat stored per volume than water."
+        }
+      ],
+      "diffusion": [
+        {
+          "Diffusing Solute Class": "NaCl Ions (Measured MRI low)",
+          "Effective D_eff in Meat (m²/s)": "3.0 × 10⁻¹⁰",
+          "Modeled Depth @ 1 hr": "1.5 mm",
+          "Modeled Depth @ 4 hr": "2.9 mm",
+          "Modeled Depth @ 12 hr": "5.1 mm",
+          "Modeled Depth @ 24 hr": "7.2 mm",
+          "Empirical Culinary Reality": "Requires 12–24 hr to season a 25 mm (1 in) cut from both faces."
+        },
+        {
+          "Diffusing Solute Class": "NaCl Ions (Measured MRI high)",
+          "Effective D_eff in Meat (m²/s)": "7.0 × 10⁻¹⁰",
+          "Modeled Depth @ 1 hr": "2.2 mm",
+          "Modeled Depth @ 4 hr": "4.5 mm",
+          "Modeled Depth @ 12 hr": "7.8 mm",
+          "Modeled Depth @ 24 hr": "11.0 mm",
+          "Empirical Culinary Reality": "Matches ~24 hr for ~1 in dual-face penetration benchmark."
+        },
+        {
+          "Diffusing Solute Class": "Small Organic Acids / Sugars (Model)",
+          "Effective D_eff in Meat (m²/s)": "~1.0 × 10⁻¹⁰",
+          "Modeled Depth @ 1 hr": "0.8 mm",
+          "Modeled Depth @ 4 hr": "1.7 mm",
+          "Modeled Depth @ 12 hr": "2.9 mm",
+          "Modeled Depth @ 24 hr": "4.2 mm",
+          "Empirical Culinary Reality": "Acid denatures outer 1–3 mm into a chalky/mushy rind before reaching core."
+        },
+        {
+          "Diffusing Solute Class": "Hydrophobic Aroma VOCs / Marinades (Model)",
+          "Effective D_eff in Meat (m²/s)": "~1.0 × 10⁻¹¹",
+          "Modeled Depth @ 1 hr": "0.3 mm",
+          "Modeled Depth @ 4 hr": "0.5 mm",
+          "Modeled Depth @ 12 hr": "0.9 mm",
+          "Modeled Depth @ 24 hr": "1.3 mm",
+          "Empirical Culinary Reality": "Strictly a surface glaze (1–3 mm even after 18 hr immersion)."
+        }
+      ],
+      "proteins": [
+        {
+          "Protein Matrix & Specific Subunit": "Cold-Water Fish Myosin (tuna, salmon, cod, herring)",
+          "Denaturation / Transition Window (°F / °C)": "90–111°F (32–44°C)",
+          "Physical & Structural Consequence": "Earliest setting; flesh turns from translucent raw to velvety opaque flakes",
+          "Culinary Target & Failure Boundary": "Wild/farmed salmon chef pull: 120–130°F (49–54°C); whitefish: 130–140°F (54–60°C); USDA min: 145°F (62.8°C)"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Fish Sarcoplasmic Proteins / Albumin",
+          "Denaturation / Transition Window (°F / °C)": "122–140°F (50–60°C)",
+          "Physical & Structural Consequence": "Above 140°F (60°C), contracting fibers squeeze unsightly white coagulated albumin onto salmon surfaces",
+          "Culinary Target & Failure Boundary": "Brief 15-min brine + pulling ≤125–130°F virtually eliminates white albumin squeeze-out"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Fish Actin (cod, salmon, tuna, herring)",
+          "Denaturation / Transition Window (°F / °C)": "136–172°F (58–78°C)",
+          "Physical & Structural Consequence": "Complete actin contraction dries fillets into chalky, crumbling flakes",
+          "Culinary Target & Failure Boundary": "Hard failure ceiling for delicate finfish; never exceed 145–150°F"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Shellfish (shrimp, lobster, sea scallops)",
+          "Denaturation / Transition Window (°F / °C)": "115–138°F (46–59°C)",
+          "Physical & Structural Consequence": "Tender snap and loose \"C\"-shape curl at 120–135°F; tight rubbery \"O\" above 145°F",
+          "Culinary Target & Failure Boundary": "Scallops: 120–125°F (49–52°C); Shrimp: 125–135°F (52–57°C); Lobster: 135–138°F (57–59°C)"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Mammalian & Poultry Sarcoplasmic Proteins (incl. myoglobin)",
+          "Denaturation / Transition Window (°F / °C)": "104–153°F (40–67°C)",
+          "Physical & Structural Consequence": "Aggregates into tender interfibrillar gel; myoglobin shifts red → pink → tan-gray near 140°F (60°C)",
+          "Culinary Target & Failure Boundary": "Rapid heating preserves redder hue at identical core temp compared to prolonged holds"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Mammalian & Poultry Myosin",
+          "Denaturation / Transition Window (°F / °C)": "104–136°F (40–58°C; DSC peak 54–58°C)",
+          "Physical & Structural Consequence": "Lateral sarcomere contraction shifts texture from chewy raw viscoelastic to tender biteable elastic solid",
+          "Culinary Target & Failure Boundary": "Beef/lamb rare 125°F (52°C), med-rare 130–135°F (54–57°C); pork whole cut 140–145°F (60–63°C)"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Intramuscular Collagen Shrinkage",
+          "Denaturation / Transition Window (°F / °C)": "127–149°F (53–65°C)",
+          "Physical & Structural Consequence": "Hydrogen bonds break; unrestrained perimysial collagen contracts to 1/4 resting length (~64°C), expelling fluid",
+          "Culinary Target & Failure Boundary": "Onset of steep cooking moisture loss; tough cuts enter chewy zone unless held long"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Mammalian & Poultry Actin & Longitudinal Contraction",
+          "Denaturation / Transition Window (°F / °C)": "150–165°F (66–74°C) onset; DSC peak 167–181°F (75–83°C)",
+          "Physical & Structural Consequence": "Severe longitudinal fiber shrinkage expels 25%–38% moisture; lean cuts turn chalky and dry",
+          "Culinary Target & Failure Boundary": "Poultry paradox: Instant USDA kill is 165°F (dry), whereas holding 5%-fat chicken at 150°F (65.6°C) for 2.8 min achieves identical 7-log₁₀ safety with juicy myosin-only texture"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Egg White — Ovotransferrin",
+          "Denaturation / Transition Window (°F / °C)": "142–144°F (61–62°C)",
+          "Physical & Structural Consequence": "First egg-white protein to denature; turns clear albumen milky and softly thickened",
+          "Culinary Target & Failure Boundary": "Enables 63–65°C precision sous-vide eggs with custardy barely-set whites"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Egg Yolk Proteins (livetin, phosvitin, lipoproteins)",
+          "Denaturation / Transition Window (°F / °C)": "149–158°F (65–70°C)",
+          "Physical & Structural Consequence": "Thickens into silky custard around 65°C, sets fully firm near 70°C (158°F)",
+          "Culinary Target & Failure Boundary": "Sugar/dairy dilution elevates custard coagulation above 70°C while staying below 84°C scrambling point"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Egg White — Ovalbumin",
+          "Denaturation / Transition Window (°F / °C)": "176–183°F (80–84°C)",
+          "Physical & Structural Consequence": "Cross-links into firm, opaque, rubbery solid",
+          "Culinary Target & Failure Boundary": "Soft-boiled eggs set outer white near ~84°C while insulated center yolk stays <65°C"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Dairy Whey Proteins (BSA, β-Lg, α-La; ~20% of milk protein)",
+          "Denaturation / Transition Window (°F / °C)": "149–203°F (65–95°C)",
+          "Physical & Structural Consequence": "Unfolds above 65°C to ~100% by 85–95°C; binds casein micelles",
+          "Culinary Target & Failure Boundary": "Scalding milk to 180–185°F (82–85°C) strengthens yogurt/bread structure"
+        },
+        {
+          "Protein Matrix & Specific Subunit": "Dairy Casein Micelles (~80% of milk protein)",
+          "Denaturation / Transition Window (°F / °C)": "Heat-stable >212°F (100°C); precipitates at pH 4.6",
+          "Physical & Structural Consequence": "Stable to boiling at neutral milk pH; protonation near pH 4.6 collapses stability and curdles instantly",
+          "Culinary Target & Failure Boundary": "Acid + heat curdles low-fat milk instantly; ≥36% fat heavy cream strongly resists acid curdling"
+        }
+      ],
+      "starches": [
+        {
+          "Starch Source": "Wheat Flour (Roux)",
+          "Amylose %": "~22%–27%",
+          "Gelatinization Onset–Peak (°F / °C)": "138–147°F (59–64°C); full ~194–203°F",
+          "Clarity (Hot / Cold)": "Opaque / Opaque",
+          "Peak Viscosity & Gel Character": "Moderate (needs ~1.5–2× mass vs. pure starch); firm elastic gel",
+          "Shear, Acid & Prolonged Heat Stability": "High shear/heat tolerance; dark roux dextrinizes and weakens gel",
+          "Freeze-Thaw & Hot-Hold Durability": "Best native starch for hot-holding / steam tables; poor freeze-thaw"
+        },
+        {
+          "Starch Source": "Native Cornstarch",
+          "Amylose %": "22%–27%",
+          "Gelatinization Onset–Peak (°F / °C)": "144–158°F (62–70°C); full 203°F (95°C)",
+          "Clarity (Hot / Cold)": "Clear / Cloudy matte",
+          "Peak Viscosity & Gel Character": "High; cools into stiff opaque sliceable gel",
+          "Shear, Acid & Prolonged Heat Stability": "Moderate heat stability; acid inhibits & degrades thickening",
+          "Freeze-Thaw & Hot-Hold Durability": "Fails freeze-thaw (spongy syneresis); short hot-hold <170°F"
+        },
+        {
+          "Starch Source": "Waxy Corn / Waxy Rice",
+          "Amylose %": "<2%",
+          "Gelatinization Onset–Peak (°F / °C)": "~145–162°F (63–72°C)",
+          "Clarity (Hot / Cold)": "Clear / Clear",
+          "Peak Viscosity & Gel Character": "Moderate-high; cohesive soft non-slicing paste",
+          "Shear, Acid & Prolonged Heat Stability": "Native waxy is shear-sensitive; modified waxy resists acid/shear/heat",
+          "Freeze-Thaw & Hot-Hold Durability": "Excellent freeze-thaw stability; minimal retrogradation"
+        },
+        {
+          "Starch Source": "Potato Starch",
+          "Amylose %": "~21%",
+          "Gelatinization Onset–Peak (°F / °C)": "136–151°F (58–66°C)",
+          "Clarity (Hot / Cold)": "Crystal Clear / Clear",
+          "Peak Viscosity & Gel Character": "Highest peak viscosity (10–100 µm granules); glossy/ropy",
+          "Shear, Acid & Prolonged Heat Stability": "Poor prolonged heat & shear stability—granules burst and thin",
+          "Freeze-Thaw & Hot-Hold Durability": "Poor steam-table hold; add strictly at finish off-boil"
+        },
+        {
+          "Starch Source": "Tapioca Starch (Cassava)",
+          "Amylose %": "Low amylose",
+          "Gelatinization Onset–Peak (°F / °C)": "126–149°F (52–65°C)",
+          "Clarity (Hot / Cold)": "Crystal Clear / Clear",
+          "Peak Viscosity & Gel Character": "High, glossy viscous fluid; non-slicing",
+          "Shear, Acid & Prolonged Heat Stability": "Thins under vigorous stirring or prolonged boiling",
+          "Freeze-Thaw & Hot-Hold Durability": "Excellent freeze-thaw stability; ideal for fruit glazes & frozen sauces"
+        },
+        {
+          "Starch Source": "Arrowroot Starch",
+          "Amylose %": "Variable",
+          "Gelatinization Onset–Peak (°F / °C)": "~140–158°F (60–70°C)",
+          "Clarity (Hot / Cold)": "Crystal Clear / Clear",
+          "Peak Viscosity & Gel Character": "Silky clear glossy coat; softer gel",
+          "Shear, Acid & Prolonged Heat Stability": "Low-temp thickening; thins under prolonged boil/shear",
+          "Freeze-Thaw & Hot-Hold Durability": "Good freeze-thaw stability; poor extended steam-table hold"
+        },
+        {
+          "Starch Source": "Rice Grains (Long vs. Med vs. Waxy)",
+          "Amylose %": "Long 22–30%; Waxy 0–2%",
+          "Gelatinization Onset–Peak (°F / °C)": "154–172°F (68–78°C)",
+          "Clarity (Hot / Cold)": "Opaque tender gel",
+          "Peak Viscosity & Gel Character": "High amylose = fluffy; medium = creamy risotto; waxy = mochi",
+          "Shear, Acid & Prolonged Heat Stability": "Cooling drives amylose retrogradation (ideal for dry fried-rice grains)",
+          "Freeze-Thaw & Hot-Hold Durability": "Refrigerating cooked long-grain rice firms exterior"
+        }
+      ],
+      "TAB-4.1": [
+        {
+          "Food Category": "Clear Soups & Consommés",
+          "Target % NaCl": "0.85%",
+          "Range": "0.50%–1.00%",
+          "Denominator": "Finished liquid wt",
+          "g / 1,000 g": "8.5"
+        },
+        {
+          "Food Category": "Thick Soups, Stews & Pan Sauces",
+          "Target % NaCl": "0.95%",
+          "Range": "0.80%–1.20%",
+          "Denominator": "Finished wt (post-reduction)",
+          "g / 1,000 g": "9.5"
+        },
+        {
+          "Food Category": "Chilled Soups & Cold Dressings",
+          "Target % NaCl": "1.15%",
+          "Range": "1.00%–1.40%",
+          "Denominator": "Finished cold wt",
+          "g / 1,000 g": "11.5"
+        },
+        {
+          "Food Category": "Dry-Brined Beef, Pork & Poultry",
+          "Target % NaCl": "1.00%",
+          "Range": "0.50%–1.50%",
+          "Denominator": "Raw trimmed meat wt",
+          "g / 1,000 g": "10.0"
+        },
+        {
+          "Food Category": "Dry-Brined Fish & Shellfish",
+          "Target % NaCl": "0.70%",
+          "Range": "0.50%–0.85%",
+          "Denominator": "Raw fillet wt",
+          "g / 1,000 g": "7.0"
+        },
+        {
+          "Food Category": "Ground Meat (Burgers/Meatballs)",
+          "Target % NaCl": "1.25%",
+          "Range": "1.00%–1.50%",
+          "Denominator": "Raw meat + fat wt",
+          "g / 1,000 g": "12.5"
+        },
+        {
+          "Food Category": "Fresh Sausages & Forcemeats",
+          "Target % NaCl": "1.65%",
+          "Range": "1.50%–2.00%",
+          "Denominator": "Total meat + fat wt",
+          "g / 1,000 g": "16.5"
+        },
+        {
+          "Food Category": "Equilibrium Cures (Bacon/Ham)",
+          "Target % NaCl": "2.25%",
+          "Range": "2.00%–3.00%",
+          "Denominator": "Raw meat wt (+0.25% Cure #1/#2)",
+          "g / 1,000 g": "22.5"
+        },
+        {
+          "Food Category": "Timed Wet Brine (Poultry/Pork)",
+          "Target % NaCl": "5.00%",
+          "Range": "3.50%–6.00%",
+          "Denominator": "Water wt only (≤24 hr)",
+          "g / 1,000 g": "50.0"
+        },
+        {
+          "Food Category": "Equilibrium Wet Brine",
+          "Target % NaCl": "1.50%",
+          "Range": "1.20%–1.80%",
+          "Denominator": "*(Meat + Water)* wt",
+          "g / 1,000 g": "15.0"
+        },
+        {
+          "Food Category": "Pasta Boiling Water",
+          "Target % NaCl": "1.00%",
+          "Range": "0.50%–1.50%",
+          "Denominator": "Water wt (NOT 3.5% sea)",
+          "g / 1,000 g": "10.0"
+        },
+        {
+          "Food Category": "Blanching Water (Greens)",
+          "Target % NaCl": "1.25%",
+          "Range": "1.00%–1.50%",
+          "Denominator": "Water wt",
+          "g / 1,000 g": "12.5"
+        },
+        {
+          "Food Category": "Roasted / Sautéed Vegetables",
+          "Target % NaCl": "1.00%",
+          "Range": "0.50%–1.25%",
+          "Denominator": "Raw trimmed veg wt",
+          "g / 1,000 g": "10.0"
+        },
+        {
+          "Food Category": "Cooked Rice & Whole Grains",
+          "Target % NaCl": "0.75%",
+          "Range": "0.50%–1.00%",
+          "Denominator": "Cooking liquid wt",
+          "g / 1,000 g": "7.5"
+        },
+        {
+          "Food Category": "Dried Bean Brining Soak",
+          "Target % NaCl": "1.40%",
+          "Range": "1.00%–1.80%",
+          "Denominator": "Soaking water wt",
+          "g / 1,000 g": "14.0"
+        },
+        {
+          "Food Category": "Lean Yeast Bread Dough",
+          "Target % NaCl": "2.00%",
+          "Range": "1.60%–2.40%",
+          "Denominator": "Flour wt (Baker's %)",
+          "g / 1,000 g": "20.0"
+        },
+        {
+          "Food Category": "Sweet Pastry & Custards",
+          "Target % NaCl": "0.40%",
+          "Range": "0.25%–0.60%",
+          "Denominator": "Total batter/base wt",
+          "g / 1,000 g": "4.0"
+        },
+        {
+          "Food Category": "Lacto-Fermented Vegetables",
+          "Target % NaCl": "2.50%",
+          "Range": "2.00%–3.50%",
+          "Denominator": "Total *(Veg + Water)* wt",
+          "g / 1,000 g": "25.0"
+        }
+      ],
+      "TAB-4.2": [
+        {
+          "subject": "Lean Bread",
+          "value": "**5 Flour : 3 Water** (+2% salt, 1% yeast)",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Fresh Egg Pasta",
+          "value": "**3 Flour : 2 Egg**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Pie Dough (*Pâte Brisée*)",
+          "value": "**3 Flour : 2 Fat : 1 Water**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Biscuit",
+          "value": "**3 Flour : 1 Fat : 2 Liquid**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Shortbread",
+          "value": "**3 Flour : 2 Fat : 1 Sugar**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Pâte à Choux",
+          "value": "**2 Water : 1 Butter : 1 Flour : 2 Egg**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Pound Cake",
+          "value": "**1:1:1:1**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Muffin/Quick Bread",
+          "value": "**2 Flour : 2 Liq : 1 Egg : 1 Fat**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Crêpe",
+          "value": "**1 Liq : 1 Egg : 0.5 Flour**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Popover",
+          "value": "**2 Liq : 1 Egg : 1 Flour**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "GF Bread Binder",
+          "value": "**3%–5% Psyllium** (+10–15 g water/g) or **0.5%–1.0% Xanthan** (cakes)",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Bone Stock",
+          "value": "**3 Water : 2 Bones**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Consommé",
+          "value": "**12:3:1:1**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Roux",
+          "value": "**3 Flour : 2 Fat** (**10:1** liq:roux)",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Vinaigrette",
+          "value": "**3 Oil : 1 Acid**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Mayo",
+          "value": "**20 Oil : 1 Liq** (+ yolk; vegan aquafaba 30%–40% oil)",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Hollandaise",
+          "value": "**5 Butter : 1 Yolk : 1 Acid**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Sodium Citrate Cheese Sauce",
+          "value": "**100 Cheese : 85–93 Liq : 3–4 Sodium Citrate**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Baked Custard",
+          "value": "**2 Liq : 1 Egg**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Anglaise",
+          "value": "**4 Dairy : 1 Yolk : 1 Sugar**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Ganache",
+          "value": "**1:1**",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Sausage",
+          "value": "**3 Meat : 1 Fat** (60:1 salt)",
+          "reference": "TAB-4.2"
+        },
+        {
+          "subject": "Mousseline",
+          "value": "**8 Meat : 4 Cream : 1 Egg**.",
+          "reference": "TAB-4.2"
+        }
+      ],
+      "TAB-4.3": [
+        {
+          "subject": "EVOO** (~375°F smoke; 75–78% MUFA + polyphenols)",
+          "value": "Highest oxidative stability @ 180°C/6 hr -> `UO-06`, `UO-07`, `UO-09`, `UO-11` ≤400°F, `UO-22`, `UO-28`.",
+          "reference": "TAB-4.3"
+        },
+        {
+          "subject": "Verified Pure Refined Avocado** (~520°F; 68–71% MUFA)",
+          "value": "High-heat `UO-08`, `UO-10`, `UO-11` >400°F.",
+          "reference": "TAB-4.3"
+        },
+        {
+          "subject": "Ghee / Beef Tallow** (High SFA+MUFA)",
+          "value": "Premier thermal stability -> `UO-08`, `UO-09`, `UO-10`, `UO-21`, `UO-23`.",
+          "reference": "TAB-4.3"
+        },
+        {
+          "subject": "Whole Butter** (W/O emulsion)",
+          "value": "`UO-06`, `UO-24`, `UO-25`, baking.",
+          "reference": "TAB-4.3"
+        },
+        {
+          "subject": "Refined Peanut/Safflower** (~450°F)",
+          "value": "`UO-07`, `UO-09`, `UO-10` (avoid repeated cool-reheat).",
+          "reference": "TAB-4.3"
+        },
+        {
+          "subject": "Canola/Grapeseed/Corn** (400–468°F; high PUFA)",
+          "value": "`UO-22` cold mayo, short baking; avoid prolonged reuse.",
+          "reference": "TAB-4.3"
+        },
+        {
+          "subject": "Virgin Coconut / Toasted Sesame** (~350°F)",
+          "value": "Light sauté (coconut) / strictly `UO-28` finish (toasted sesame).",
+          "reference": "TAB-4.3"
+        },
+        {
+          "subject": "Walnut / Flaxseed** (225–320°F)",
+          "value": "Strictly cold `UO-22`, `UO-28`.",
+          "reference": "TAB-4.3"
+        }
+      ],
+      "TAB-4.4": [
+        {
+          "subject": "Acids:** Lemon/lime pH 2.0–2.8 (~5% citric); Distilled white vinegar pH 2.4–2.7 (5–7% acetic); Wine/sherry vinegar pH 2.6–3.2 (5–8%); ACV pH 2.8–3.5 (4–5%); Rice vinegar pH 3.0–3.5 (4.2–4.4%); Balsamic pH 2.8–3.2 (≥6%); Buttermilk pH 4.4–4.8 (lactic); Pure 2% solutions",
+          "value": "Tartaric 2.17, Malic 2.19, Citric 2.34, Ascorbic 2.38, GDL 2.68, Lactic 3.00.",
+          "reference": "TAB-4.4"
+        },
+        {
+          "subject": "Umami (mg/100 g):** Dried Kombu (Glu 1,260–3,380, bench 2,240); 24-mo Parmigiano (Glu 1,200–1,680); Dried Porcini (Glu 1,140) / Dried Shiitake (Glu 150–1,060, **GMP ~150**); Soy Sauce (Glu 400–1,090); Fish Sauce (Glu 950); Sun-Dried Tomato (Glu 650–1,140; fresh 140–250); Aged Miso (Glu 400–780); Katsuobushi (Glu 30–40, **IMP 470–1,300**); Anchovy/Dried Sardine (Glu 330–480, **IMP ~540**); Fresh Tuna/Mackerel (**IMP 188–215**); Beef/Pork/Chicken (Glu 22–33, **IMP ~185**).",
+          "value": "**Umami (mg/100 g):** Dried Kombu (Glu 1,260–3,380, bench 2,240); 24-mo Parmigiano (Glu 1,200–1,680); Dried Porcini (Glu 1,140) / Dried Shiitake (Glu 150–1,060, **GMP ~150**); Soy Sauce (Glu 400–1,090); Fish Sauce (Glu 950); Sun-Dried Tomato (Glu 650–1,140; fresh 140–250); Aged Miso (Glu 400–780); Katsuobushi (Glu 30–40, **IMP 470–1,300**); Anchovy/Dried Sardine (Glu 330–480, **IMP ~540**); Fresh Tuna/Mackerel (**IMP 188–215**); Beef/Pork/Chicken (Glu 22–33, **IMP ~185**).",
+          "reference": "TAB-4.4"
+        }
+      ],
+      "TAB-4.5": [
+        {
+          "subject": "Salmon (25 mm):** +3°F carryover; pull 120–122°F chef (142°F USDA); rest 3 min.",
+          "value": "**Salmon (25 mm):** +3°F carryover; pull 120–122°F chef (142°F USDA); rest 3 min.",
+          "reference": "TAB-4.5"
+        },
+        {
+          "subject": "Chicken Breast (20 mm):** +3–5°F; pull 148–150°F -> 153–155°F (5 min rest clears FSIS 7-log",
+          "value": "2.8 min @ 150°F / 48 s @ 155°F).",
+          "reference": "TAB-4.5"
+        },
+        {
+          "subject": "Whole Chicken (425°F):** +5–10°F; pull 155°F breast / 175°F thigh; rest 15–20 min.",
+          "value": "**Whole Chicken (425°F):** +5–10°F; pull 155°F breast / 175°F thigh; rest 15–20 min.",
+          "reference": "TAB-4.5"
+        },
+        {
+          "subject": "Beef Steak (25–50 mm):** +5–10°F (1 in) / +10–15°F (2 in high) / +3–5°F (reverse-sear); pull 115–125°F -> 130–135°F.",
+          "value": "**Beef Steak (25–50 mm):** +5–10°F (1 in) / +10–15°F (2 in high) / +3–5°F (reverse-sear); pull 115–125°F -> 130–135°F.",
+          "reference": "TAB-4.5"
+        },
+        {
+          "subject": "Prime Rib (2–4 kg):** +10–15°F high (up to 25°F) / +5°F low; rest 20–45 min.",
+          "value": "**Prime Rib (2–4 kg):** +10–15°F high (up to 25°F) / +5°F low; rest 20–45 min.",
+          "reference": "TAB-4.5"
+        },
+        {
+          "subject": "Pork Loin (1–2 kg):** +15.5°F @ 425°F vs. +6.5°F @ 300°F -> target 145°F + 3 min rest (FSIS 6.5-log = 4 min @ 145°F).",
+          "value": "**Pork Loin (1–2 kg):** +15.5°F @ 425°F vs. +6.5°F @ 300°F -> target 145°F + 3 min rest (FSIS 6.5-log = 4 min @ 145°F).",
+          "reference": "TAB-4.5"
+        },
+        {
+          "subject": "Ground Beef/Pork:** Pull 158–160°F -> 160°F (FSIS instant 6.5-log ≥158°F).",
+          "value": "**Ground Beef/Pork:** Pull 158–160°F -> 160°F (FSIS instant 6.5-log ≥158°F).",
+          "reference": "TAB-4.5"
+        },
+        {
+          "subject": "Braised Chuck / Brisket:** Pull probe-tender 195–203°F; hold 145–155°F 1–12 hr.",
+          "value": "**Braised Chuck / Brisket:** Pull probe-tender 195–203°F; hold 145–155°F 1–12 hr.",
+          "reference": "TAB-4.5"
+        },
+        {
+          "subject": "Sous-Vide (`UO-16`):** **0°F carryover**, zero equilibration rest.",
+          "value": "**Sous-Vide (`UO-16`):** **0°F carryover**, zero equilibration rest.",
+          "reference": "TAB-4.5"
+        }
+      ]
+    },
+    "water": {
+      "latent_heat_j_g": 2257,
+      "specific_heat_j_g_k": 4.184,
+      "standard_pressure_kpa": 101.325,
+      "boiling_equation": "Antoine, pressure in mmHg"
+    },
+    "euc": {
+      "imp_coefficient": 1218,
+      "gmp_relative_weight": 2.3,
+      "gmp_coefficient_rounded": 2801
+    },
+    "ethanol_simmer": {
+      "minutes": [
+        15,
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "retained_pct": [
+        40,
+        35,
+        25,
+        20,
+        10,
+        5
+      ]
+    },
+    "references": {
+      "REF-01": "McGee *On Food and Cooking* (2004)",
+      "REF-02": "Myhrvold/Young/Bilet *Modernist Cuisine* (2011)",
+      "REF-03": "Damodaran & Parkin *Fennema's Food Chemistry* 5th Ed. (2017)",
+      "REF-04": "Belitz/Grosch/Schieberle *Food Chemistry*",
+      "REF-05": "McClements *Food Emulsions* 3rd Ed. (2015)",
+      "REF-06": "Hervé This *Molecular Gastronomy* (2005)",
+      "REF-07": "López-Alt *The Food Lab* (2015)",
+      "REF-08": "López-Alt *The Wok* (2022)",
+      "REF-09": "ATK *The Science of Good Cooking* (2012)",
+      "REF-10": "Brenner/Sörensen/Weitz *Science and Cooking* (2020)",
+      "REF-11": "Jeff Potter *Cooking for Geeks* 2nd Ed. (2015)",
+      "REF-12": "Nosrat *Salt, Fat, Acid, Heat* (2017)",
+      "REF-13": "Ruhlman *Ratio* (2009)",
+      "REF-14": "CIA *The Professional Chef* 9th Ed. (2011)",
+      "REF-15": "Pépin *New Complete Techniques* (2012)",
+      "REF-16": "Page & Dornenburg *The Flavor Bible* (2008)",
+      "REF-17": "Segnit *The Flavor Thesaurus* (2010/2023)",
+      "REF-18": "Briscione & Parkhurst *The Flavor Matrix* (2018)",
+      "REF-19": "Arielle Johnson *Flavorama* (2024)",
+      "REF-20": "Sharma *The Flavor Equation* (2020) & Redzepi/Zilber *Noma Guide to Fermentation* (2018)",
+      "REF-21": "HarvardX *Science & Cooking*",
+      "REF-22": "USDA FoodData Central (**CC0 1.0**)",
+      "REF-23": "FoodOn Ontology (**CC BY 4.0**)",
+      "REF-24": "Open Food Facts (**ODbL isolated**)",
+      "REF-25": "Cooklang / Wikibooks Cookbook / Public Domain Recipes (**CC BY-SA / Unlicense**)",
+      "REF-26": "Recipe1M+ / RecipeNLG / CulinaryDB (**NON-COMMERCIAL ONLY**)",
+      "REF-27": "FlavorDB2 (**CC BY-NC-ND**) & FooDB (**CC BY-NC**)",
+      "REF-28": "Mori et al. (2014) & Yamakata et al. (2020) Recipe Flow Graph Corpus",
+      "REF-29": "USDA FSIS Revised Appendices A & B (2021) & FDA Food Code (2022) (**Gov Public Domain**)",
+      "REF-30": "Baldwin (2010/2012) Sous Vide Conduction & Pasteurization",
+      "REF-31": "USDA Nutrient Retention Factors Release 6 / Augustin et al. (1992) Alcohol Retention (**Gov Public Domain**)",
+      "REF-32": "Tornberg (2005) & Offer & Trinick (1983) Meat Proteins",
+      "REF-33": "Yamaguchi (1967/1971) EUC & Umami Information Center",
+      "REF-34": "Ahn et al. (2011) Flavor Network",
+      "REF-35": "De Alzaa et al. (2018) & Casal et al. (2010) Cooking Oil Stability",
+      "REF-36": "Talavera (2005) TRPM5, Chandrashekar (2009) CA4, Hagura (2013) Sanshool, Breslin & Beauchamp (1995/1997) Bitter Suppression",
+      "REF-37": "Van Boekel Maillard Kinetics, Ak/Cliver/Kaspar (1994) Cutting Boards, USDA (2019) Poultry Wash Study, CARE v2.0 / RecipeRAG Neuro-Symbolic AI (2025/2026)",
+      "REF-38": "Chris Young (Combustion Inc.)",
+      "REF-39": "Lan Lam / ATK *Techniquely*",
+      "REF-40": "Ethan Chlebowski / Cook Well",
+      "REF-41": "J. Kenji López-Alt",
+      "REF-42": "Helen Rennie",
+      "REF-43": "Chinese Cooking Demystified",
+      "REF-44": "ChefSteps",
+      "REF-45": "MinuteFood & ChainBaker",
+      "REF-46": "Adam Ragusea, Brian Lagerstrom, Pro Home Cooks"
+    },
+    "basis": {
+      "equations": "C",
+      "tabulated_typical_values": "T",
+      "governing_limits": "S"
+    },
+    "source_kind": {
+      "empirical_literature": "LIT",
+      "government_tables": "GOV"
+    }
+  }
+}

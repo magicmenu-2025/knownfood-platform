@@ -1,0 +1,24 @@
+{
+  "id": "KTM-5105",
+  "title": "Water Activity and Crust Moisture Test",
+  "type": "KTM",
+  "type_name": "Test Method",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "Test procedure for water activity and crust moisture test under recorded service conditions.",
+  "uri": "kf:spec:ktm-5105",
+  "references": [
+    {
+      "ref": "KSP-0002",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "procedure": "Calibrate the water activity meter with reference standards bracketing the expected range. Sample crust and interior separately, equilibrate at a reported temperature and repeat after holding.",
+    "records": "Sample location, temperature, elapsed time, water activity and crispness assessment."
+  }
+}

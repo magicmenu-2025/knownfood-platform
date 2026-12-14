@@ -1,0 +1,73 @@
+{
+  "id": "KPS-3214",
+  "title": "Braise / Stew",
+  "type": "KPS",
+  "type_name": "Process Specification",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-13",
+  "derivation": "drafted_llm",
+  "summary": "UO-14 defines operating conditions, completion and recovery for braise / stew.",
+  "uri": "kf:spec:kps-3214",
+  "references": [
+    {
+      "ref": "KSP-0007",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3101",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0003",
+      "internal": true
+    }
+  ],
+  "source": "docs/monographs/culinary-physics-dag-monograph.md",
+  "source_sha256": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+  "data": {
+    "classes": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Operating conditions",
+        "limit": "Phase 1 sear (`UO-08`) + aromatics (`UO-06`) + deglaze (`UO-19`). Phase 2 submerge 50%–75% (braise) or 100% (stew), pin liquid **185–205°F (85–96°C)** (300°F oven, lid cracked 15 mm ajar; NEVER rolling 212°F boil) for 2.5–5 hr (or 15 psi / 250°F pressure).",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "KHB-0003"
+      },
+      {
+        "id": "R2",
+        "parameter": "Completion gate",
+        "limit": "**zero-resistance probe-tender** (~195–205°F).",
+        "criticality": "major",
+        "monitor": "Record per node and per batch.",
+        "source": "UO-14"
+      },
+      {
+        "id": "R3",
+        "parameter": "Applicable safety controls",
+        "limit": "Law → KSP → KAS → KFS/KPS → KTM/KKQ → KHB. Apply the governing safety limit before optimizing a quality target.",
+        "criticality": "safety",
+        "monitor": "Record per node and per batch.",
+        "source": "KPS-3101 / KAS-0000"
+      }
+    ],
+    "output": {
+      "state": "**zero-resistance probe-tender** (~195–205°F).",
+      "allergen": "Retain input assessments and station cross-contact evidence.",
+      "texture": "**zero-resistance probe-tender** (~195–205°F).",
+      "nutrition": "Use measured yield and documented retention factors.",
+      "lethality": "Evaluate the applicable KPS-3101 class independently.",
+      "yield": "Measured mass at operation exit."
+    },
+    "dag": {
+      "process_spec_ref": "kf:spec:kps-3214",
+      "uo_id": "UO-14",
+      "hardware_capabilities": [
+        "DRY_HEAT"
+      ]
+    },
+    "mechanism": "Moist heat"
+  }
+}

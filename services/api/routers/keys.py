@@ -1,20 +1,23 @@
-import secrets
 from datetime import UTC, datetime
 from typing import Any
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 
 from packages.core.enums import ApiTier
 from packages.core.models import ApiKey
 from services.api.auth.meter import LIMITS, key_hash, month_start, next_month, usage
+from services.api.auth.scopes import PUBLIC_SCOPES, KeyRequest, issue_token
 from services.api.dependencies import DB, require_principal
 
 router = APIRouter(prefix="/v1/keys", tags=["Keys"])
 
 
 @router.post("", status_code=201)
-def issue(db: DB) -> dict[str, Any]:
-    raw = "kf_" + secrets.token_urlsafe(32)
+def issue(db: DB, payload: KeyRequest | None = None) -> dict[str, Any]:
+    scopes = set(payload.scopes) if payload else set(PUBLIC_SCOPES)
+    if "rd:review" in scopes:
+        raise HTTPException(403, "RD review requires a reviewer grant")
+    raw = issue_token(scopes)
     quota, rpm = LIMITS[ApiTier.FREE]
     row = ApiKey(
         key_hash=key_hash(raw),
@@ -26,6 +29,7 @@ def issue(db: DB) -> dict[str, Any]:
     db.add(row)
     return {
         "api_key": raw,
+        "scopes": sorted(scopes),
         "prefix": row.prefix,
         "tier": row.tier,
         "monthly_quota": quota,
@@ -41,6 +45,8 @@ def current_usage(request: Request, db: DB) -> dict[str, Any]:
     count = usage(db, principal.key_id, start)
     return {
         "tier": principal.tier,
+        "key_id": principal.key_id,
+        "scopes": sorted(principal.scopes),
         "used": count,
         "monthly_quota": principal.quota,
         "remaining": max(0, principal.quota - count),

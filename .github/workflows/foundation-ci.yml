@@ -79,6 +79,8 @@ jobs:
       - run: ruff check .
       - run: mypy packages/core services/api services/pipelines
       - run: pytest
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
@@ -104,6 +106,8 @@ jobs:
           terraform -chdir=infra/terraform/envs/prod validate
           terraform -chdir=infra/terraform/envs/knowing-food-web init -backend=false -input=false
           terraform -chdir=infra/terraform/envs/knowing-food-web validate
+          terraform -chdir=infra/terraform/envs/knowing-food-api init -backend=false -input=false
+          terraform -chdir=infra/terraform/envs/knowing-food-api validate
       - name: Verify optional runtime permissions with mocked AWS
         run: |
           terraform -chdir=infra/terraform/modules/web init -backend=false -input=false

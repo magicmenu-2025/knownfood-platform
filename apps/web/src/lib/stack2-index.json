@@ -4690,5 +4690,2426 @@
     "source": "src/KHB/KHB-0001.md",
     "sourceHash": "20e3a41e5aeb69fc74872f7678f2457f9903b1f6a08839a51132f593eed4e300",
     "textHash": "ed221e539cb5100707d95ba4f0cc531e9fc23fc5388b6a5f97e4e25c73327e89"
+  },
+  {
+    "id": "KSP-0007",
+    "title": "Culinary Physics State Propagation and Deterministic DAG Linting",
+    "family": "Standard Practice",
+    "summary": "Propagate material state along recipe edges and evaluate deterministic physics constraints.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and precedence"
+      },
+      {
+        "id": "section-2",
+        "title": "State propagation"
+      },
+      {
+        "id": "R-T1",
+        "title": "PHY-T1"
+      },
+      {
+        "id": "R-T2",
+        "title": "PHY-T2"
+      },
+      {
+        "id": "R-T3",
+        "title": "PHY-T3"
+      },
+      {
+        "id": "R-T4",
+        "title": "PHY-T4"
+      },
+      {
+        "id": "R-C1",
+        "title": "PHY-C1"
+      },
+      {
+        "id": "R-C2",
+        "title": "PHY-C2"
+      },
+      {
+        "id": "R-C3",
+        "title": "PHY-C3"
+      },
+      {
+        "id": "R-C4",
+        "title": "PHY-C4"
+      },
+      {
+        "id": "R-R1",
+        "title": "PHY-R1"
+      },
+      {
+        "id": "R-R2",
+        "title": "PHY-R2"
+      },
+      {
+        "id": "R-R3",
+        "title": "PHY-R3"
+      },
+      {
+        "id": "R-R4",
+        "title": "PHY-R4"
+      },
+      {
+        "id": "R-W1",
+        "title": "PHY-W1"
+      },
+      {
+        "id": "R-W2",
+        "title": "PHY-W2"
+      },
+      {
+        "id": "R-W3",
+        "title": "PHY-W3"
+      },
+      {
+        "id": "eligibility",
+        "title": "Tier 1P eligibility"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0001",
+      "KSP-0002",
+      "KSP-0006",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:ksp-0007",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "1752777e6f9a345e73420a8e024cdd45fbd9203a401ffb2b7dcd59ae91bef814"
+  },
+  {
+    "id": "KHB-0003",
+    "title": "Handbook, Volume III — Culinary Physics, Thermodynamics and Flavor Engineering",
+    "family": "Handbook",
+    "summary": "Reference material properties, transformation windows, service ratios and sensory models.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Basis and provenance"
+      },
+      {
+        "id": "section-3",
+        "title": "Cookware Materials"
+      },
+      {
+        "id": "section-4",
+        "title": "The 212°F"
+      },
+      {
+        "id": "section-5",
+        "title": "Fickian Diffusion"
+      },
+      {
+        "id": "section-6",
+        "title": "Protein Denaturation"
+      },
+      {
+        "id": "section-7",
+        "title": "Carbohydrates:"
+      },
+      {
+        "id": "section-8",
+        "title": "TAB-4.1"
+      },
+      {
+        "id": "section-9",
+        "title": "TAB-4.2"
+      },
+      {
+        "id": "section-10",
+        "title": "TAB-4.3"
+      },
+      {
+        "id": "section-11",
+        "title": "TAB-4.4"
+      },
+      {
+        "id": "section-12",
+        "title": "TAB-4.5"
+      },
+      {
+        "id": "section-13",
+        "title": "Reference Registry"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0002",
+      "KPS-3101"
+    ],
+    "uri": "kf:spec:khb-0003",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "36c978f9ab52b24b5c700aa03a7b880252b1f8de4a9569b71b1b36c347083377"
+  },
+  {
+    "id": "KPS-3201",
+    "title": "Dry-Brine",
+    "family": "Process Specification",
+    "summary": "UO-01 defines operating conditions, completion and recovery for dry-brine.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3201",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "1f13fce339f815af6f39d8773050e903af3e238a8e2cfcbfbf03f544f8fd8d89"
+  },
+  {
+    "id": "KPS-3202",
+    "title": "Wet-Brine",
+    "family": "Process Specification",
+    "summary": "UO-02 defines operating conditions, completion and recovery for wet-brine.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3202",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "a457604f6df579d678b7c47446157bf41b8dc8565ee1da4055f4eae04b8fc9c2"
+  },
+  {
+    "id": "KPS-3203",
+    "title": "Cure",
+    "family": "Process Specification",
+    "summary": "UO-03 defines operating conditions, completion and recovery for cure.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3203",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "624f88befe12139f066b949d4c7fee16abfb4f43c2057a83c8f615c0cef6136c"
+  },
+  {
+    "id": "KPS-3204",
+    "title": "Velveting / Alkaline Pre-Treatment",
+    "family": "Process Specification",
+    "summary": "UO-04 defines operating conditions, completion and recovery for velveting / alkaline pre-treatment.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3204",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "ce13c592fcfdbb1622cae102a1b497fa09155088d6da8898a23aec41897b5e90"
+  },
+  {
+    "id": "KPS-3205",
+    "title": "Precision Geometric Prep & Uniformity Sizing",
+    "family": "Process Specification",
+    "summary": "UO-05 defines operating conditions, completion and recovery for precision geometric prep & uniformity sizing.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3205",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "5f89171a64bb808a1ecaa4b26ad1835fd5d77a606af3d1ec4f4f09c87246646b"
+  },
+  {
+    "id": "KPS-3206",
+    "title": "Sweat",
+    "family": "Process Specification",
+    "summary": "UO-06 defines operating conditions, completion and recovery for sweat.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3206",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "d1a63b5ee73d4907cf888c995c8e56fe28d35104d4ac577eaa7b06f6a79b0d29"
+  },
+  {
+    "id": "KPS-3207",
+    "title": "Sauté",
+    "family": "Process Specification",
+    "summary": "UO-07 defines operating conditions, completion and recovery for sauté.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3207",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "50e4620ffd85fd2370ad590008266a86e395a6987235846b16ec526cc3130eed"
+  },
+  {
+    "id": "KPS-3208",
+    "title": "Sear",
+    "family": "Process Specification",
+    "summary": "UO-08 defines operating conditions, completion and recovery for sear.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3208",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "560c15d274fb2ed92a3dfaeb6881a93ee24e233c243c392b9d4df8aa92cc64e3"
+  },
+  {
+    "id": "KPS-3209",
+    "title": "Shallow / Pan Fry",
+    "family": "Process Specification",
+    "summary": "UO-09 defines operating conditions, completion and recovery for shallow / pan fry.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3209",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "b6e8095e96dec4ee98fa37e4d72151b4463ecf85a1d63123248f4a44d7f1b4b7"
+  },
+  {
+    "id": "KPS-3210",
+    "title": "Deep Fry",
+    "family": "Process Specification",
+    "summary": "UO-10 defines operating conditions, completion and recovery for deep fry.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3210",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "95bb3f912267cbedeeafc5db42bd46e7ae35955c1920ff8cfefe224e777f3e8d"
+  },
+  {
+    "id": "KPS-3211",
+    "title": "Roast",
+    "family": "Process Specification",
+    "summary": "UO-11 defines operating conditions, completion and recovery for roast.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3211",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "a97b37efe8d24d924fcc5ad4d0c53b5fb1dc7b1b4b39608e4bafae3d680ef4bc"
+  },
+  {
+    "id": "KPS-3212",
+    "title": "Reverse-Sear / Low-Temp Equilibrium Roast",
+    "family": "Process Specification",
+    "summary": "UO-12 defines operating conditions, completion and recovery for reverse-sear / low-temp equilibrium roast.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3212",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "eaa897f40b54ea76270b428dfb6f0a2e8dadde5566b0f5ca38090ab1be9da9fb"
+  },
+  {
+    "id": "KPS-3213",
+    "title": "Broil / Salamander Char",
+    "family": "Process Specification",
+    "summary": "UO-13 defines operating conditions, completion and recovery for broil / salamander char.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3213",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "37c870d2fd7725bcac4ea32420184d97aae0b9eaf246822a4e109fa4c607e5d0"
+  },
+  {
+    "id": "KPS-3214",
+    "title": "Braise / Stew",
+    "family": "Process Specification",
+    "summary": "UO-14 defines operating conditions, completion and recovery for braise / stew.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3214",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "4397e6d2f4483278e1eff7895f12590e761b470021e6e128de73d048cb9bc030"
+  },
+  {
+    "id": "KPS-3215",
+    "title": "Simmer / Poach",
+    "family": "Process Specification",
+    "summary": "UO-15 defines operating conditions, completion and recovery for simmer / poach.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3215",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "301ab8162f435859d688c083d68b9b2afa5b2c882b82b8e8703b383152089e5a"
+  },
+  {
+    "id": "KPS-3216",
+    "title": "Sous-Vide Equilibrium & Pasteurization",
+    "family": "Process Specification",
+    "summary": "UO-16 defines operating conditions, completion and recovery for sous-vide equilibrium & pasteurization.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3216",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "ead2a1d4d1e54cfd8e3ef01d2bdfad5472784d104570f9f5708c73e971e8ad50"
+  },
+  {
+    "id": "KPS-3217",
+    "title": "Steam",
+    "family": "Process Specification",
+    "summary": "UO-17 defines operating conditions, completion and recovery for steam.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3217",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "92baa7992b8f349629764aa45fa5b56bea0753cdceac0b1de63d35ea1cc46edc"
+  },
+  {
+    "id": "KPS-3218",
+    "title": "Blanch & Shock",
+    "family": "Process Specification",
+    "summary": "UO-18 defines operating conditions, completion and recovery for blanch & shock.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3218",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "2678240667b5711c4413d8f642a59fa6af4dd5b9cd00cb4f091eb20ff0b5410b"
+  },
+  {
+    "id": "KPS-3219",
+    "title": "Deglaze",
+    "family": "Process Specification",
+    "summary": "UO-19 defines operating conditions, completion and recovery for deglaze.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3219",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "35978b37b5301b4199be1760ff5a3223af7e45b34fc63cdda72404aef88218ce"
+  },
+  {
+    "id": "KPS-3220",
+    "title": "Reduce",
+    "family": "Process Specification",
+    "summary": "UO-20 defines operating conditions, completion and recovery for reduce.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3220",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "667d380c4c3a04d63778280a2f80e9c9cf85fc6ceb48ed092fea81148405068c"
+  },
+  {
+    "id": "KPS-3221",
+    "title": "Bloom / Temper Aromatics",
+    "family": "Process Specification",
+    "summary": "UO-21 defines operating conditions, completion and recovery for bloom / temper aromatics.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3221",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "afa157495fb899a7b772717347fed634be3248999c87ac6a02be182fdfadfeb8"
+  },
+  {
+    "id": "KPS-3222",
+    "title": "Cold Emulsification",
+    "family": "Process Specification",
+    "summary": "UO-22 defines operating conditions, completion and recovery for cold emulsification.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3222",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "dfee3a12a048eef09f896a1676cc820da3af4cace2278e8e6e5ffaa0a44fe4cd"
+  },
+  {
+    "id": "KPS-3223",
+    "title": "Warm Emulsification",
+    "family": "Process Specification",
+    "summary": "UO-23 defines operating conditions, completion and recovery for warm emulsification.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3223",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "3d9c7422c62a933c2647d525158a04f5d339df17727e93686aaeb96097d2452f"
+  },
+  {
+    "id": "KPS-3224",
+    "title": "Mount / Monter au Beurre",
+    "family": "Process Specification",
+    "summary": "UO-24 defines operating conditions, completion and recovery for mount / monter au beurre.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3224",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "8679bec4cc2c998ed341a32282f97d2471ed5b59a8ef565fdacd6ab48bc839a9"
+  },
+  {
+    "id": "KPS-3225",
+    "title": "Roux / Starch Slurry Thickening",
+    "family": "Process Specification",
+    "summary": "UO-25 defines operating conditions, completion and recovery for roux / starch slurry thickening.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3225",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "fef65706803dd5259d7a3351bd69a13222c9736f53eff2b3fe1cf17b6ee9f38f"
+  },
+  {
+    "id": "KPS-3226",
+    "title": "Temper Dairy & Egg Matrices",
+    "family": "Process Specification",
+    "summary": "UO-26 defines operating conditions, completion and recovery for temper dairy & egg matrices.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3226",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "5d3bbfefcd8b4f7190bfa4096370df54da3c69e96c100c014baf58236898dd55"
+  },
+  {
+    "id": "KPS-3227",
+    "title": "Rest, Carryover & Thermal Equilibration",
+    "family": "Process Specification",
+    "summary": "UO-27 defines operating conditions, completion and recovery for rest, carryover & thermal equilibration.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3227",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "9261de3e5bf5d348edcb74858de4fa89b5221bc59698b90a8f9007dbacc850d7"
+  },
+  {
+    "id": "KPS-3228",
+    "title": "Acid-Finish & Volatile Top-Note Deployment",
+    "family": "Process Specification",
+    "summary": "UO-28 defines operating conditions, completion and recovery for acid-finish & volatile top-note deployment.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3228",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "d29a3395a713df3849715b8351664860c613b59c142ccc09e6eee0151d7f4ebd"
+  },
+  {
+    "id": "KPS-3229",
+    "title": "Purée, Homogenize & Pass",
+    "family": "Process Specification",
+    "summary": "UO-29 defines operating conditions, completion and recovery for purée, homogenize & pass.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3229",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "fc699745fd687cdf494757e614a13c4df96be403aa9e4a8d9526c314118beb1c"
+  },
+  {
+    "id": "KPS-3230",
+    "title": "Quick-Pickle & Lacto-Fermentation",
+    "family": "Process Specification",
+    "summary": "UO-30 defines operating conditions, completion and recovery for quick-pickle & lacto-fermentation.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope and classes"
+      },
+      {
+        "id": "section-2",
+        "title": "Applicable documents"
+      },
+      {
+        "id": "section-3",
+        "title": "Materials control"
+      },
+      {
+        "id": "section-4",
+        "title": "Equipment and facility"
+      },
+      {
+        "id": "section-5",
+        "title": "Personnel"
+      },
+      {
+        "id": "section-6",
+        "title": "Procedure"
+      },
+      {
+        "id": "section-7",
+        "title": "Process controls"
+      },
+      {
+        "id": "section-8",
+        "title": "Output state"
+      },
+      {
+        "id": "section-9",
+        "title": "Qualification"
+      },
+      {
+        "id": "section-10",
+        "title": "Acceptance"
+      },
+      {
+        "id": "section-11",
+        "title": "Nonconformance"
+      },
+      {
+        "id": "section-12",
+        "title": "Records"
+      },
+      {
+        "id": "section-13",
+        "title": "Recipe-graph binding"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007",
+      "KPS-3101",
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:kps-3230",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "7f6d29188ce00bf034fa0b2d1eacc9e4b363839b907319cf0de1320e2e106f44"
+  },
+  {
+    "id": "KTM-5101",
+    "title": "Thermal Surface and Core Profiling",
+    "family": "Test Method",
+    "summary": "Test procedure for thermal surface and core profiling under recorded service conditions.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Measurement procedure"
+      },
+      {
+        "id": "section-3",
+        "title": "Result and uncertainty"
+      },
+      {
+        "id": "section-4",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KTM-3001"
+    ],
+    "uri": "kf:spec:ktm-5101",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "c3458724395d86ee2efba64271ee3f620815d84fe3cca9357cb789323a2d5a1d"
+  },
+  {
+    "id": "KTM-5102",
+    "title": "TRPM5-Calibrated Closed-Loop Tasting",
+    "family": "Test Method",
+    "summary": "Test procedure for trpm5-calibrated closed-loop tasting under recorded service conditions.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Measurement procedure"
+      },
+      {
+        "id": "section-3",
+        "title": "Result and uncertainty"
+      },
+      {
+        "id": "section-4",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0007"
+    ],
+    "uri": "kf:spec:ktm-5102",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "c94c3c73a77ba28e99c1e94e64f985cbf62700c1ceba3475f12554cbfa7391aa"
+  },
+  {
+    "id": "KTM-5103",
+    "title": "Salinity and pH Verification",
+    "family": "Test Method",
+    "summary": "Test procedure for salinity and ph verification under recorded service conditions.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Measurement procedure"
+      },
+      {
+        "id": "section-3",
+        "title": "Result and uncertainty"
+      },
+      {
+        "id": "section-4",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0002"
+    ],
+    "uri": "kf:spec:ktm-5103",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "d6426e56380802db26b79964abfdf7ff80f8b002868dc56196026964c617aa35"
+  },
+  {
+    "id": "KTM-5104",
+    "title": "Emulsion Hot-Hold Shear Test",
+    "family": "Test Method",
+    "summary": "Test procedure for emulsion hot-hold shear test under recorded service conditions.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Measurement procedure"
+      },
+      {
+        "id": "section-3",
+        "title": "Result and uncertainty"
+      },
+      {
+        "id": "section-4",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KHB-0003"
+    ],
+    "uri": "kf:spec:ktm-5104",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "397d0746c50b23248ef8c6d5bc2e33a7f74964194a30a07c76ad05b9d6a213ef"
+  },
+  {
+    "id": "KTM-5105",
+    "title": "Water Activity and Crust Moisture Test",
+    "family": "Test Method",
+    "summary": "Test procedure for water activity and crust moisture test under recorded service conditions.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Measurement procedure"
+      },
+      {
+        "id": "section-3",
+        "title": "Result and uncertainty"
+      },
+      {
+        "id": "section-4",
+        "title": "Acceptance"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0002"
+    ],
+    "uri": "kf:spec:ktm-5105",
+    "source": "docs/monographs/culinary-physics-dag-monograph.md",
+    "sourceHash": "bdf5dad0ed79aa41dbf40564ce9fe7801161a5b9a7b22c1790812df6617f5968",
+    "textHash": "8b444b031500711ae999acd12576461a8ed2f2c1ca5d1e71d5b9dc3fab20fe38"
   }
 ]

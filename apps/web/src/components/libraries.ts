@@ -25,5 +25,13 @@ export const LIBRARIES = [
     holds: "Techniques, equipment, processes and measured evidence",
     short: "How it is made",
   },
+  {
+    id: "physics" as const,
+    cls: "d-physics",
+    name: "Knowing Physics",
+    question: "How will this recipe behave in the kitchen?",
+    holds: "Culinary operations, heat transfer, flavor and recipe audits",
+    short: "How a recipe behaves",
+  },
 ]
 
