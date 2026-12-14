@@ -1,5 +1,7 @@
 # Knowing Food
 
+The production gateway serves food, recipe and kitchen operations under `https://api.knowing.food/v1`. Explore [the API contract](https://api.knowing.food/docs), [the physics workbench](https://knowing.food/physics) and [the Stack 2 monograph](https://knowing.food/specs/monograph). MCP clients connect to `https://api.knowing.food/mcp`. Verified synthesis responses include a schema-validated `dag_v1_1` export with propagated state and a verification trace.
+
 Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business. The [public site](https://knowingfood.org) offers a food data API for software teams. The active application in [apps/web](apps/web/README.md) connects product data sheets and search with LibreKitchen’s recipe catalog and authorized kitchen workspaces.
 
 The full LibreKitchen source is preserved unchanged under [`platforms/librekitchen`](platforms/librekitchen/). Its backend, credentials, migrations and deployment remain separate. See the [foundation architecture and rollout notes](docs/KNOWINGFOOD_FOUNDATION.md) and the [source import and rights record](docs/LIBREKITCHEN_IMPORT.md). Verify all 220 imported files with `python tools/check_librekitchen_import.py`.

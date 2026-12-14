@@ -1,5 +1,7 @@
 # LibreKitchen source import and provenance
 
+Current production clients use the [Knowing Food API](https://api.knowing.food/docs) and the [physics workbench](https://knowing.food/physics). This historical record identifies the original services by their former hostnames. Both former API hostnames are compatibility aliases with a December 31, 2028 sunset.
+
 The complete LibreKitchen source snapshot is preserved under [`platforms/librekitchen/`](../platforms/librekitchen/). Its backend, schemas, migrations, frontend, deployment definitions, tests, documentation and assets are included. The active combined website is [`apps/web/`](../apps/web/); it adapts a separate copy of the LibreKitchen frontend to the existing KnownFood application.
 
 ## Pinned sources

@@ -1,5 +1,7 @@
 # Knowing Food web integration
 
+Current production clients use the [Knowing Food API](https://api.knowing.food/docs) and the [physics workbench](https://knowing.food/physics). This historical record identifies the original services by their former hostnames. Both former API hostnames are compatibility aliases with a December 31, 2028 sunset.
+
 Knowing Food is wholly owned by MagicMenu, Inc. It is a commercial business. The public site at `https://knowingfood.org` connects food products, recipes and kitchen practice while preserving each service’s operational boundary.
 
 ## Current scope and status

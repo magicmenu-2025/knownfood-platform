@@ -263,7 +263,7 @@ export function PhysicsWorkbench({
     [intent, setIntent] = useState("Roasted Brussels sprouts with garlic"),
     [servings, setServings] = useState(4);
   const [elevation, elevate] = useState(0),
-    [pan, setPan] = useState("cast_iron_10in"),
+    [pan, setPan] = useState("clad_ss_3ply_12in"),
     [diets, setDiets] = useState<string[]>([]),
     [repair, setRepair] = useState(false);
   const [ingredients, setIngredients] = useState(""),
