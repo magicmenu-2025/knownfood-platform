@@ -32,6 +32,7 @@ type Audit = {
 export type Report = Partial<Audit> & {
   dag?: Graph;
   repaired_dag?: Graph;
+  dag_v1_1?: Graph;
   repair_audit?: Audit;
   physics_audit?: Audit;
   status?: string;
@@ -266,7 +267,8 @@ export function PhysicsWorkbench({
     [diets, setDiets] = useState<string[]>([]),
     [repair, setRepair] = useState(false);
   const [ingredients, setIngredients] = useState(""),
-    [prior, setPrior] = useState("auto");
+    [prior, setPrior] = useState("auto"),
+    [exportLicense, setExportLicense] = useState("CC-BY-SA-4.0");
   const [report, showReport] = useState<Report | undefined>(initialReport),
     [busy, working] = useState(false),
     [error, setError] = useState(""),
@@ -302,6 +304,7 @@ export function PhysicsWorkbench({
           .map((x) => x.trim())
           .filter(Boolean),
         flavor_prior: prior,
+        output_license: exportLicense,
         demo: true,
         kitchen_context: env,
         diet_preferences: diets,
@@ -478,6 +481,13 @@ export function PhysicsWorkbench({
                   />
                 </label>
                 <label>
+                  Generated revision license
+                  <select value={exportLicense} onChange={(e) => setExportLicense(e.target.value)}>
+                    <option value="CC-BY-SA-4.0">CC BY-SA 4.0</option>
+                    <option value="CC0-1.0">CC0 1.0</option>
+                  </select>
+                </label>
+                <label>
                   Flavor pairing
                   <select
                     value={prior}
@@ -629,7 +639,7 @@ export function PhysicsWorkbench({
                       onClick={() =>
                         download(
                           "recipe.dag.json",
-                          JSON.stringify(report.dag, null, 2),
+                          JSON.stringify(report.dag_v1_1 ?? report.dag, null, 2),
                           "application/json",
                         )
                       }

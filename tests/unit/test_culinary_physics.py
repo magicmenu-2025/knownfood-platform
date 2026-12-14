@@ -47,6 +47,10 @@ def test_synthesis_uses_real_gate_offline(monkeypatch):
     assert result["status"] == "VERIFIED"
     assert [r["passed"] for r in result["verification_trace"]] == [False, True]
     assert result["dag"]["dag_id"].startswith("kf:dag:")
+    wire = result["dag_v1_1"]
+    assert wire["recipe_uri"] == result["dag"]["dag_id"]
+    assert wire["trust_tier"] == 1 and wire["physics_audit"]["passed"]
+    assert all(n["physics_state"]["mass_g"] > 0 for n in wire["nodes"])
 
 
 def test_uncertain_safety_blocks_eligibility():

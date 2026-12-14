@@ -13,6 +13,7 @@ from fastapi import HTTPException
 from pydantic import Field, ValidationError, model_validator
 
 from services.gateway.blueprint import Blueprint
+from services.gateway.revision import export_revision
 from services.gateway.upstream import call, dag_record
 from services.gateway.validation import lint_plan
 from services.physics.gate import CulinaryPhysicsGate, Dag, Json
@@ -56,6 +57,7 @@ class SynthesisRequest(Environment):
     available_ingredients: list[str] = Field(default_factory=list, max_length=24)
     servings: int = Field(4, ge=1, le=100)
     flavor_prior: Literal["western_harmonic", "east_south_asian_contrast", "auto"] = "auto"
+    output_license: Literal["CC-BY-SA-4.0", "CC0-1.0"] = "CC-BY-SA-4.0"
     demo: bool = False
 
 
@@ -418,6 +420,7 @@ async def synthesize(
     trace = []
     graph = None
     report = {}
+    revision = None
     for round_no in range(1, 4):
         try:
             if not os.getenv("PHYSICS_MODEL_ID"):
@@ -444,6 +447,8 @@ async def synthesize(
                         report.update(passed=False, trust_tier_eligible=None)
             assess_diets(report, graph, req)
             report["structural_lint"] = lint
+            if report["passed"]:
+                revision = export_revision(graph, report, req.intent, req.output_license)
             trace.append({"iteration": round_no, **report})
             if report["passed"]:
                 break
@@ -454,6 +459,8 @@ async def synthesize(
                 missing_evidence=report["missing_evidence"],
             )
         except (ValidationError, ValueError) as exc:
+            if report:
+                report.update(passed=False, trust_tier_eligible=None)
             trace.append({"iteration": round_no, "passed": False, "error": str(exc)[:1400]})
             prompt["repair_error"] = trace[-1]["error"]
     passed = trace[-1]["passed"]
@@ -464,4 +471,5 @@ async def synthesize(
         "dag": graph.model_dump(exclude_none=True) if graph else None,
         "physics_audit": report,
         "resolved_ingredients": ingredients,
+        "dag_v1_1": revision,
     }

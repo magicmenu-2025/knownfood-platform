@@ -47,6 +47,10 @@ def build(destination: Path) -> None:
             shutil.copytree(
                 ROOT / src, target / dest, ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
             )
+        shutil.copyfile(
+            ROOT / "apps/web/public/specifications/stack2/schemas/kff/dag.v1.1.json",
+            target / "services/gateway/contracts/dag.v1.1.json",
+        )
         (target / "services/__init__.py").touch()
         with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
             for p in sorted(target.rglob("*")):

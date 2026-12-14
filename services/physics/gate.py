@@ -475,7 +475,9 @@ class CulinaryPhysicsGate:
             incomplete.append("Completed structural, mass and allergen lint required")
         passed = not incomplete and not any(v["criticality"] != "minor" for v in violations)
         return dict(
-            dag_id=(dag.dag_id or "kf:dag:draft@0.1.0").replace("lk:dag:", "kf:dag:", 1),
+            dag_id=(dag.dag_id or getattr(dag, "recipe_uri", None) or "kf:dag:draft@0.1.0").replace(
+                "lk:dag:", "kf:dag:", 1
+            ),
             passed=passed,
             trust_tier_eligible="Tier 1P · Lint & Physics Verified" if passed else None,
             verification_scope="Recipe plan",
