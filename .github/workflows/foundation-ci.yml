@@ -114,3 +114,4 @@ jobs:
         run: |
           terraform -chdir=infra/terraform/modules/web init -backend=false -input=false
           terraform -chdir=infra/terraform/modules/web test -filter=tests/runtime_configuration.tftest.hcl
+          terraform -chdir=infra/terraform/modules/web test -filter=tests/www_redirect.tftest.hcl

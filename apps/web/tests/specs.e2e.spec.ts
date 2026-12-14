@@ -83,6 +83,8 @@ test("document contents and adjacent document navigation work", async ({ page })
   await expect(page.locator('.sp-desktop-toc a[href="#section-3"]')).toHaveAttribute("aria-current", "location");
   await page.getByRole("navigation", { name: "Adjacent specifications" }).getByRole("link", { name: /Next specification/ }).click();
   await expect(page).toHaveURL(/ksp-0002$/);
+  await page.goto("/specs/stack2/kps-3230#R1");
+  await expect(page.locator("td:target")).toHaveText("R1");
 });
 
 for (const [width, theme] of [[1280, "light"], [390, "dark"], [320, "light"]] as const) {

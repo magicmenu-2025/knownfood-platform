@@ -115,7 +115,17 @@ export default async function Document({ params }: Props) {
                           </Link>
                         </td>
                       ) : (
-                        <td>{children}</td>
+                        <td
+                          id={
+                            s.title === "Process controls" &&
+                            typeof children === "string" &&
+                            /^R[1-9]\d*$/.test(children)
+                              ? children
+                              : undefined
+                          }
+                        >
+                          {children}
+                        </td>
                       ),
                   }}
                 >
