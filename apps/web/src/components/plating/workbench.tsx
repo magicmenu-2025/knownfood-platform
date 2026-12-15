@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "@/components/shell";
 import { request } from "@/lib/api-client";
+import { API_ORIGIN } from "@/lib/site";
 import { edition } from "./edition";
 import { Filter, Prose } from "./library";
 import { MythCalloutBadge, SourcePedigreePill } from "./pedigree";
@@ -89,7 +90,7 @@ function planFields(mode: string, i: number) {
 const pretty = (v: unknown) => JSON.stringify(v, null, 2);
 function command(path: string, body: string) {
   return (
-    "curl --request POST 'https://api.knowing.food/v1/" +
+    "curl --request POST '" + API_ORIGIN + "/v1/" +
     path +
     "' -H 'Content-Type: application/json' -H \"X-API-Key: $KNOWINGFOOD_API_KEY\" --data-binary " +
     "'" +
