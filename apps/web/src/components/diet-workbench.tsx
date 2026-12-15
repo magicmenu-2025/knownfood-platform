@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import handbook from "../../public/specifications/stack2/specs/KHB/KHB-0005.json";
+import { DIET_PROTOCOL_CODE_SYSTEM } from "@/lib/site";
 import { request } from "@/lib/api-client";
 import { useSession, ErrorText } from "./shell";
 
@@ -134,8 +135,7 @@ function DietForm({
               type: selected.map((code) => ({
                 coding: [
                   {
-                    system:
-                      "https://knowing.food/fhir/CodeSystem/diet-protocol",
+                    system: DIET_PROTOCOL_CODE_SYSTEM,
                     code,
                   },
                 ],
