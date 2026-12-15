@@ -1,21 +1,24 @@
 """Stateless MCP Streamable HTTP endpoint with JSON responses."""
 
 import json
+from typing import Any, cast
 from uuid import UUID
 
 from fastapi import HTTPException, Request, Response
 from fastapi.responses import JSONResponse
-from pydantic import TypeAdapter, ValidationError
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from services.gateway import jobs
+from services.gateway import jobs, plating_tools
 from services.gateway.authoring import AuditRequest, SynthesisRequest
 from services.gateway.main import physics_audit, synthesis
 from services.gateway.upstream import call, credentials
 from services.physics.calculators import diagnose, simulate
 from services.physics.models import Simulation, Taste
 
+SIMULATOR: TypeAdapter[Simulation] = TypeAdapter(cast("type[Simulation]", Simulation))
 
-def authoring_schema(model):
+
+def authoring_schema(model: type[BaseModel]) -> dict[str, Any]:
     schema = model.model_json_schema()
     definitions = schema.pop("$defs", {})
     return {
@@ -37,6 +40,7 @@ def authoring_schema(model):
 
 
 TOOLS = {
+    **plating_tools.TOOLS,
     "knowing_food_search": (
         "Search canonical food products.",
         {
@@ -60,16 +64,17 @@ TOOLS = {
     ),
     "knowing_food_simulate_physics": (
         "Calculate a culinary physics reference estimate.",
-        {"type": "object", **TypeAdapter(Simulation).json_schema()},
+        {"type": "object", **SIMULATOR.json_schema()},
     ),
 }
 
 
-async def dispatch(rpc: dict, request: Request):
+async def dispatch(rpc: dict[str, Any], request: Request) -> dict[str, Any] | Response:
     if request.headers.get("origin") not in {None, "https://knowing.food"}:
         raise HTTPException(403, "Unrecognized MCP browser origin")
     identifier = rpc.get("id")
     envelope = {"jsonrpc": "2.0", "id": identifier}
+    result: dict[str, Any]
     method = rpc.get("method")
     if rpc.get("jsonrpc") != "2.0" or not isinstance(method, str):
         return envelope | {"error": {"code": -32600, "message": "Invalid request"}}
@@ -104,7 +109,9 @@ async def dispatch(rpc: dict, request: Request):
         name = params["name"]
         args = params.get("arguments", {})
         try:
-            if name == "knowing_food_search":
+            if name in plating_tools.PATHS:
+                data = await plating_tools.execute(name, args, request)
+            elif name == "knowing_food_search":
                 if set(args) != {"q"} or not isinstance(args["q"], str) or len(args["q"]) > 200:
                     raise ValueError("Expected a search query of at most 200 characters")
                 response = await call(
@@ -126,7 +133,7 @@ async def dispatch(rpc: dict, request: Request):
             elif name == "knowing_food_diagnose_taste":
                 data = diagnose(Taste.model_validate(args))
             else:
-                data = simulate(TypeAdapter(Simulation).validate_python(args))
+                data = simulate(SIMULATOR.validate_python(args))
             if isinstance(data, JSONResponse):
                 data = json.loads(bytes(data.body))
             result = {"content": [{"type": "text", "text": json.dumps(data)}], "isError": False}

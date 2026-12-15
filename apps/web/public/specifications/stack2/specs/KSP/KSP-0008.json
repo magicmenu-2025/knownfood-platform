@@ -1,0 +1,552 @@
+{
+  "id": "KSP-0008",
+  "type": "KSP",
+  "title": "Multi-component plate composition and anti-pairing gates",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:ksp-0008",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Compose a focal anchor, foundation, counterweight, liquid bridge and dual-function accent.",
+  "type_name": "Standard Practice",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P18",
+    "REF-P19",
+    "REF-P21",
+    "REF-P22",
+    "REF-P23",
+    "REF-P24",
+    "REF-P25",
+    "REF-P26",
+    "REF-P28",
+    "REF-P29",
+    "REF-P30",
+    "REF-P32",
+    "REF-P33",
+    "REF-P34"
+  ],
+  "related_myth_ids": [
+    "MYTH-P03",
+    "MYTH-P08"
+  ],
+  "data": {
+    "rules": [
+      {
+        "id": "AP-01",
+        "title": "Ferrous Iron–Seafood PUFA Oxidation",
+        "category": "Chemical and Volatile Clashes",
+        "mechanism": "Ferrous Iron–Seafood PUFA Oxidation: Ferrous ions ($\\text{Fe}^{2+}$) in red wine reductions or iron-rich sauces oxidize marine polyunsaturated fatty acids into fishy, metallic aldehydes (hexanal, heptanal, 1-octen-3-one, $(E,Z)$-2,4-heptadienal).",
+        "example": "High-iron Cabernet/Bordeaux reduction pooled under seared sea scallops, oily mackerel, or salmon.",
+        "recovery": "Swap to white wine/verjus beurre blanc, citrus-herb oil, or verified low-iron reduction ($<1.5\\text{ mg/L Fe}$).",
+        "severity": "critical",
+        "ref_ids": [
+          "REF-P34"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [
+          "MYTH-P03"
+        ],
+        "myth_ids": [
+          "MYTH-P03"
+        ]
+      },
+      {
+        "id": "AP-02",
+        "title": "Unbuffered Tannin–Salivary PRP Friction",
+        "category": "Chemical and Volatile Clashes",
+        "mechanism": "Unbuffered Tannin–Salivary PRP Friction: Condensed tannins bind and precipitate salivary proline-rich proteins (PRPs), driving harsh astringency and bitterness when dietary lipid/protein is too low to intercept them.",
+        "example": "Tannic walnut-skin pesto, unblanched bitter chicory, or heavy red-wine glaze paired with lean poached white fish or high-acid goat cheese.",
+        "recovery": "Match tannic sauces strictly to marbled/fatty proteins ($>12\\%$ lipid) or emulsify butter/cream directly into the sauce.",
+        "severity": "major",
+        "ref_ids": [
+          "REF-P33"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-03",
+        "title": "Sulfur / Allicin / Chemesthetic Overpowering",
+        "category": "Chemical and Volatile Clashes",
+        "mechanism": "Sulfur / Allicin / Chemesthetic Overpowering: Potent allyl/sulfur volatiles (raw crushed garlic allicin, over-steamed brassica $\\text{H}_2\\text{S}$) or competing high-SHU trigeminal heat drown delicate marine/floral VOCs.",
+        "example": "Raw garlic aioli + pungent raw red onion + horseradish sauce beside delicate poached Dover sole or sweet crab.",
+        "recovery": "Match aromatic volatility weight across slots; roast or gently sweat alliums (`UO-06`/`UO-07`) beside delicate anchors.",
+        "severity": "major",
+        "ref_ids": [
+          "REF-P30"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-04",
+        "title": "Acid-Driven Chlorophyll Pheophytinization",
+        "category": "pH and Color Cross-Contamination",
+        "mechanism": "Acid-Driven Chlorophyll Pheophytinization: Acidic sauces/dressings ($\\text{pH} < 4.5$) touching hot green vegetables strip $\\text{Mg}^{2+}$ from chlorophyll $\\rightarrow$ army-olive pheophytin within minutes.",
+        "example": "Lemon-caper piccata sauce or warm sherry vinaigrette poured directly over hot blanched green beans or broccoli on a warm plate.",
+        "recovery": "Isolate Slot 3 green veg $\\ge 15\\text{ mm}$ (`PO-06`); glaze with neutral butter/oil and add finishing citrus only at pass (`UO-11`/`PO-17`).",
+        "severity": "major",
+        "ref_ids": [
+          "REF-P19"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-05",
+        "title": "Isoelectric Casein Curdling (pH 4.6)",
+        "category": "pH and Color Cross-Contamination",
+        "mechanism": "Isoelectric Casein Curdling (pH 4.6): High-acid sauces contacting unstabilized hot dairy sauces push pH toward casein's isoelectric point (pH 4.6), collapsing negative $\\kappa$-casein repulsion into grainy curds.",
+        "example": "Unstabilized cream Alfredo or warm crème fraîche pooled directly into sharp balsamic glaze or acidic tomato-lemon jus on a $60^\\circ\\text{C}$ plate.",
+        "recovery": "Stabilize dairy sauces with blond roux (`UO-13`) or 0.5–1.0% sodium citrate (`UO-20`), or maintain $\\ge 15\\text{ mm}$ spatial separation.",
+        "severity": "critical",
+        "ref_ids": [
+          "REF-P24"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-06",
+        "title": "Anthocyanin / Betalain Bleeding and Alkaline Shift",
+        "category": "pH and Color Cross-Contamination",
+        "mechanism": "Anthocyanin / Betalain Bleeding and Alkaline Shift: Water-soluble beet betalains or red-cabbage anthocyanins wick into pale starches, staining them gray-pink—or shifting blue-green at $\\text{pH} \\ge 7$.",
+        "example": "Wet roasted red beets or red-cabbage braise plated directly atop white cauliflower puree, risotto, or burrata.",
+        "recovery": "Dry-roast/glaze cleanly, place on hydrophobic oil slick or dark leaf, separate spatially, or substitute golden beets.",
+        "severity": "major",
+        "ref_ids": [
+          "REF-P19"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [
+          "MYTH-P10"
+        ],
+        "myth_ids": [
+          "MYTH-P10"
+        ]
+      },
+      {
+        "id": "AP-07",
+        "title": "Glassy Crust Capillary Wicking ($a_w$ Collapse)",
+        "category": "Structural and Moisture Sabotage",
+        "mechanism": "Glassy Crust Capillary Wicking ($a_w$ Collapse): High-$a_w$ liquids or weeping veg ($a_w > 0.93$) directly contacting crispy crusts ($a_w < 0.60$) plasticize them soggy in 60–120 s.",
+        "example": "Crispy-skin salmon laid skin-down in beurre blanc; fried schnitzel drowned in mushroom gravy; cutlet touching wet coleslaw.",
+        "recovery": "Plate crispy anchor skin-side up atop viscous puree plinth (`PO-04`) above shallow sauce, or deploy tableside pour (`PO-15`).",
+        "severity": "critical",
+        "ref_ids": [
+          "REF-P21"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-08",
+        "title": "Thermal Adjacency Wilting or Melting",
+        "category": "Structural and Moisture Sabotage",
+        "mechanism": "Thermal Adjacency Wilting or Melting: Hot food ($>60^\\circ\\text{C}$) or pre-warmed ceramic ($55^\\circ\\text{C}$) touching raw dressed greens or cold emulsions/frozen quenelles wilts turgid leaves or melts cold phases instantly.",
+        "example": "Dressed baby arugula salad mounded next to hot seared steak and jus on a $55^\\circ\\text{C}$ dinner plate.",
+        "recovery": "Serve cold raw salads in a separate chilled side vessel (`PO-03`), or substitute sturdy warm/charred greens on the hot plate.",
+        "severity": "critical",
+        "ref_ids": [
+          "REF-P21",
+          "REF-P25"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-09",
+        "title": "Monochrome Beige/Brown Collapse",
+        "category": "Sensory Redundancy Failures",
+        "mechanism": "Monochrome Beige/Brown Collapse: All plate elements cluster within $\\Delta E_{00} < 15$ and $abs(\\Delta L^*) < 15$, depressing early visual cortex salience.",
+        "example": "Pale poached chicken + white mashed potatoes + beige gravy on white plate; shredded pot roast + boiled brown potatoes + brown gravy.",
+        "recovery": "Inject high-chroma Slot 3/5 pigments (emerald, orange, ruby) and high-contrast vessel (`PO-01`/`PO-23`).",
+        "severity": "major",
+        "ref_ids": [
+          "REF-P19"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-10",
+        "title": "Triple-Mush Textural Monotony (Non-Clinical)",
+        "category": "Sensory Redundancy Failures",
+        "mechanism": "Triple-Mush Textural Monotony (Non-Clinical): All components occupy soft/yielding tiers (T3/T4) with zero fracture contrast (T1/T2), inducing oral fatigue.",
+        "example": "Braised meatloaf + mashed potatoes + creamed spinach + smooth gravy (in standard `home`/`commercial` mode).",
+        "recovery": "Add a T1/T2 counterweight: crispy shallots (`PO-18`), crisp-tender blanched beans, or toasted pangrattato. (Exempt in `clinical_iddsi`.)",
+        "severity": "major",
+        "ref_ids": [
+          "REF-P21",
+          "REF-P32"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-11",
+        "title": "Unbuffered Double-Heavy Fat Overload",
+        "category": "Sensory Redundancy Failures",
+        "mechanism": "Unbuffered Double-Heavy Fat Overload: Combining two high-lipid dishes ($>20\\%$ fat each) with zero acidic ($\\text{pH} < 4.2$) or bitter relief creates persistent oral lipid coating.",
+        "example": "Deep-fried pork belly + butter-cream mac & cheese + bacon cream sauce with zero acid/bitter element.",
+        "recovery": "Cut lipid load with a bright acidic/bitter Slot 3 (quick-pickled cabbage/fennel, pH 3.3–3.8, or lemon-dressed bitter greens).",
+        "severity": "major",
+        "ref_ids": [
+          "REF-P32",
+          "REF-P33"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "AP-12",
+        "title": "Competing Dominant Focal Sauces",
+        "category": "Sensory Redundancy Failures",
+        "mechanism": "Competing Dominant Focal Sauces: Two bold, high-intensity, chemically unrelated sauces colliding in one well muddy retronasal aroma and destroy focal hierarchy.",
+        "example": "Sweet balsamic reduction drizzled over smoky chipotle BBQ ribs beside pungent blue-cheese dressing on one plate.",
+        "recovery": "Enforce one primary unifying sauce (Slot 4) plus at most one complementary micro-accent oil or segregated condiment.",
+        "severity": "major",
+        "ref_ids": [
+          "REF-P23",
+          "REF-P30"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "LAW-01",
+        "title": "Flavor Bridge and Contrast",
+        "mechanism": "Combine olfactory/reaction bridging (adjusted for Western positive vs. East/South Asian negative compound-sharing norms) with whole-plate 5-axis taste equilibrium (acid/bitter cutting lipid/umami).",
+        "ref_ids": [
+          "REF-P28",
+          "REF-P29"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [
+          "MYTH-P08"
+        ],
+        "myth_ids": [
+          "MYTH-P08"
+        ]
+      },
+      {
+        "id": "LAW-02",
+        "title": "Textural Dispersion",
+        "mechanism": "Enforce $\\ge 3$ mechanical tiers (T1–T5, including $\\ge 1$ brittle/turgid fracture element) on standard plates; override to IDDSI rheological compliance plus chromatic/aromatic dispersion in `clinical_iddsi`.",
+        "ref_ids": [
+          "REF-P18",
+          "REF-P21"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "LAW-03",
+        "title": "Morphological Diversity",
+        "mechanism": "Pair geometric precision against organic forms and flat foundations against angled/vertical anchors; contrast food geometry with vessel shape.",
+        "ref_ids": [
+          "REF-P23",
+          "REF-P26"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "LAW-04",
+        "title": "Chromatic Complementarity",
+        "mechanism": "Supply missing lightness ($\\Delta L^*$), hue quadrant, and gloss across Slots 2–5 ($\\ge 3$ pigment families, pairwise $\\Delta E_{00} \\ge 15$, 70:20:10 *Goshiki* area ratio).",
+        "ref_ids": [
+          "REF-P19",
+          "REF-P22"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "LAW-05",
+        "title": "Boundary Physics and Isolation",
+        "mechanism": "Protect glassy crusts ($a_w < 0.60$) from high-$a_w$ liquids ($>0.93$) and isolate cold raw greens from hot sauces/vessels via plinths, viscous dams, air gaps, or chilled side vessels.",
+        "ref_ids": [
+          "REF-P21"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "LAW-06",
+        "title": "Sensory-Specific Satiety Pacing",
+        "mechanism": "Embed small contrasting acid, bitter, or aromatic reset elements (Slot 3/5) to offset ~2-minute hedonic habituation across a 20-minute meal.",
+        "ref_ids": [
+          "REF-P32"
+        ],
+        "basis": "CRAFT",
+        "pedigree_basis": "KF-S",
+        "evidence_tier": "CRAFT_CONSENSUS",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [
+          "MYTH-P09"
+        ],
+        "myth_ids": [
+          "MYTH-P09"
+        ]
+      },
+      {
+        "id": "BEV-01",
+        "title": "Acidity Floor Law ($\\text{Acid}_{\\text{bev}} \\ge \\text{Acid}_{\\text{dish}}$)",
+        "mechanism": "Food more acidic than the beverage renders wine flat, flabby, and metallic. Koone et al. (2014) confirmed higher wine acidity significantly improved perceived match with both high-acid chèvre ($\\beta = +0.09, p < 0.01$) and rich brie ($\\beta = +0.07, p < 0.05$).",
+        "ref_ids": [
+          "REF-P33"
+        ],
+        "basis": "LIT",
+        "pedigree_basis": "KF-B",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "BEV-02",
+        "title": "Tannin–Lipid and Protein Binding Law",
+        "mechanism": "Red wine condensed tannins (1–6 g/L) precipitate salivary proline-rich proteins (PRPs) into oral friction; dietary proteins and lipids intercept tannins and lubricate mucosa, softening astringency. Koone et al. (2014) demonstrated wine tannin positively predicted match with fatty, protein-rich spicy Italian salami ($\\beta = +0.13, p < 0.001$) while strongly degrading match with lean acidic chèvre ($\\beta = -0.21, p < 0.001$).",
+        "ref_ids": [
+          "REF-P33"
+        ],
+        "basis": "LIT",
+        "pedigree_basis": "KF-B",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "BEV-03",
+        "title": "Sweetness Floor Law ($\\text{Sweet}_{\\text{bev}} \\ge \\text{Sweet}_{\\text{dish}}$)",
+        "mechanism": "Sweet dishes suppress perceived sweetness and sharpen sourness/bitterness in dry wines; Koone et al. (2014) found wine sweetness was the dominant positive predictor of match with milk chocolate ($\\beta = +0.14$).",
+        "ref_ids": [
+          "REF-P33"
+        ],
+        "basis": "LIT",
+        "pedigree_basis": "KF-B",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "BEV-04",
+        "title": "Ethanol–Capsaicin TRPV1 Potentiation Law",
+        "mechanism": "Trevisani et al. (2002, *Nature Neuroscience*) demonstrated mechanistically that ethanol directly sensitizes the heat/capsaicin receptor TRPV1, dropping its thermal activation threshold from ~$42^\\circ\\text{C}$ to ~$34^\\circ\\text{C}$ (below body temperature) and potentiating capsaicin-gated currents by $165 \\pm 21\\%$ at just 3% ethanol. Separately, 13% ethanol exacerbates salivary protein–tannin precipitation and astringency. **API rule:** for spicy dishes (`chemesthesis_shu > moderate`), reject high-ABV ($>13.5\\%$) tannic reds and prescribe chilled ($<10^\\circ\\text{C}$), low-ABV (7–11%), slightly off-dry wines (e.g., Kabinett/Spätlese Riesling) or sparkling/lightly sweet zero-proof drinks.",
+        "ref_ids": [
+          "REF-P34"
+        ],
+        "basis": "LIT",
+        "pedigree_basis": "KF-B",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "BEV-05",
+        "title": "Umami and Ferrous-Iron Seafood Laws",
+        "mechanism": "High unbuffered umami (mushrooms, asparagus, blue cheese, dashi) flattens fruit and amplifies metallic bitterness in tannic reds—mitigated either by seasoning the food with salt and lemon (buffering bitterness and aligning pH) or pairing low-tannin umami-harmonizing drinks (dry sake, or aged Champagne leveraging glutamate-nucleotide synergy with oysters). For seafood, Tamura et al. (2009, *JAFC*) established across 38 red and 26 white wines paired with scallops that ferrous ion ($\\text{Fe}^{2+}$) concentration—removable via EDTA chelation—drives fishy aldehyde formation, explaining why low-iron, low-tannin reds can cleanly pair with oily fish.",
+        "ref_ids": [
+          "REF-P34"
+        ],
+        "basis": "LIT",
+        "pedigree_basis": "KF-B",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      },
+      {
+        "id": "BEV-06",
+        "title": "Non-Alcoholic Structural Mapping",
+        "mechanism": "Zero-proof pairings obey identical structural vectors: brewed black or oolong teas provide tunable polyphenol tannins for red meats and hard cheeses; green tea enhances *koku* and umami for fish and vegetables unless over-steeped; verjus, citrus, and vinegar-based shrubs supply fat-cutting acidity; carbonation delivers trigeminal palate scrubbing and perceived acidity lift for fried or creamy foods; and chilled lightly sweet botanicals soothe capsaicin without TRPV1 ethanol amplification.",
+        "ref_ids": [
+          "REF-P33"
+        ],
+        "basis": "LIT",
+        "pedigree_basis": "KF-B",
+        "evidence_tier": "LIT_CONTEXT_DEPENDENT",
+        "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+        "related_myth_ids": [],
+        "myth_ids": []
+      }
+    ],
+    "roles": {
+      "columns": [
+        "Slot ID",
+        "Functional Role",
+        "Primary Culinary Function",
+        "Canonical Examples (Omnivore / Plant-Based / Global)",
+        "Typical Plate Area Share"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Slot 1",
+            "Primary Focal Anchor",
+            "Visual hero, dominant umami/Maillard/protein or centerpiece mass, structural anchor of the plate.",
+            "Seared duck breast, crispy-skin salmon, braised short rib, miso-glazed roasted maitake cluster, charred cauliflower steak, stuffed tofu.",
+            "30–40% of food area"
+          ],
+          "ref_ids": [
+            "REF-P23",
+            "REF-P32"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Slot 2",
+            "Structural / Textural Foundation",
+            "Caloric grounding, carbohydrate/starch matrix, moisture sponge or viscous cushion supporting Slot 1 elevation.",
+            "Pommes purée, parsnip silk, toasted farro, saffron risotto, steamed short-grain rice, charred sourdough plinth, polenta.",
+            "25–35% of food area"
+          ],
+          "ref_ids": [
+            "REF-P23",
+            "REF-P32"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Slot 3",
+            "Secondary Contrast and Freshness Counterweight",
+            "Chromatic relief (emerald, orange, ruby), cellular crispness/turgor, bitter or acidic palate cut against Slot 1/2 richness.",
+            "Blanched/glazed haricots verts, charred broccolini, shaved fennel-citrus salad, quick-pickled red onion/daikon, bitter chicory/radicchio, *tsukemono*.",
+            "20–30% of food area"
+          ],
+          "ref_ids": [
+            "REF-P23",
+            "REF-P32"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Slot 4",
+            "Unifying Liquid / Lubricant Bridge",
+            "Oral lubrication, volatile-aroma carriage, specular gloss, chemical bridge tying Slots 1–3 together.",
+            "Mounted pan jus (`UO-15`), beurre blanc, reduced braising demi-glace, romesco, herb-oil broken vinaigrette, thickened IDDSI Level 4 velouté.",
+            "10–20% (under/beside)"
+          ],
+          "ref_ids": [
+            "REF-P23",
+            "REF-P32"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Slot 5",
+            "High-Impact Functional Accent / Micro-Garnish",
+            "Final 10% chromatic pop, brittle fracture crunch, high-volatility fresh top notes (terpenes/citrus oils), or surface salinity (`UO-22`).",
+            "Toasted hazelnut dukkah, crispy shallots, parmesan tuile, microplaned lemon zest, torn tarragon/shiso, flaky Maldon salt, chili-oil dots.",
+            "3–8% (vertical crown)"
+          ],
+          "ref_ids": [
+            "REF-P23",
+            "REF-P32"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        }
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Draft service specification. Validate the operating limits locally."
+}

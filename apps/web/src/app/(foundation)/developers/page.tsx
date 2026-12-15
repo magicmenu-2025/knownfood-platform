@@ -1,3 +1,5 @@
+import {Composer, Labs} from "@/components/plating/workbench";
+import "@/components/plating/plating.css";
 import { ApiExplorer } from "@/components/api-explorer";
 import { Console } from "@/components/Console";
 import { foodPlans, commercialTerms } from "@/lib/food-plans";
@@ -46,9 +48,10 @@ export default function DevelopersPage() {
       <p>Explore the <a href={API_ORIGIN + "/docs"}>Knowing Food API</a> or try the <a href="/physics">physics workbench</a>.</p>
       {routes.map(([name, paths]) => <article key={name}><h3>{name}</h3><code>{paths}</code></article>)}
       <ApiExplorer apiOrigin={API_ORIGIN} />
+      <details className="plate-book"><summary>Plating and pairing API explorer</summary><p>Compose and specify cost 3 credits each. Pairing audit costs 2, pass audit costs 5, and simulations and knowledge reads cost 1.</p><a href={API_ORIGIN+"/openapi.json"}>OpenAPI schemas</a><Composer withPlan/><Labs/></details>
     </section>
     <section className="editorial-section"><h2 className="t-h2">Official MCP quickstart</h2>
-      <p>Connect a remote HTTP MCP client to <code>{MCP_URL}</code> for food search, recipe auditing, synthesis, taste diagnosis and physics simulation.</p>
+      <p>Connect a remote HTTP MCP client to <code>{MCP_URL}</code> for food search, recipe auditing, synthesis, taste diagnosis and physics simulation. The plating tools are compose_plate_pairing, audit_plate_pairing, specify_plating_dag, audit_plated_dish, simulate_plating_physics and lookup_debunked_myths.</p>
       <h3>Remote HTTP clients</h3><p>Add this entry to a compatible client such as Cursor’s <code>.cursor/mcp.json</code>.</p>
       <pre className="code"><code>{JSON.stringify(desktop, null, 2)}</code></pre>
       <h3>Codex</h3><p>Set <code>KNOWINGFOOD_API_KEY</code> in your environment and add the hosted server to <code>~/.codex/config.toml</code>.</p>

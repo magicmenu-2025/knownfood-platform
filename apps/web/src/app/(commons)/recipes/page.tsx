@@ -144,7 +144,7 @@ export default function RecipesPage() {
         </div>
       </section>
 
-      <OtherLibraries current="recipes" />
+      <section className="editorial-wrap"><a className="link" href="/pairing#composer">Compose sides &amp; plating spec →</a></section><OtherLibraries current="recipes" />
     </div>
   )
 }

@@ -6,6 +6,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from packages.core.gastrophysics.state import PlatingState
 from services.physics.calculators import boiling_point, required_hold, simulate
 from services.physics.models import Cookware, KitchenContext, Pan, Payload, Percent, Umami
 from services.physics.operations import WINDOWS
@@ -93,6 +94,7 @@ class Node(BaseModel):
     type: Literal["INGREDIENT", "PROCESS", "CONSUMPTION", "SUB_RECIPE"]
     uo_id: Operation | None = None
     params: Parameters = Field(default_factory=Parameters)
+    plating_state: PlatingState | None = None
     physics_state: PhysicsState = Field(default_factory=PhysicsState)
     quantity: Nonnegative | None = None
     si_unit: str | None = None
@@ -116,10 +118,19 @@ class Dag(BaseModel):
     edges: list[Edge] = Field(max_length=5000)
 
     @model_validator(mode="after")
-    def connected_identifiers(self):
+    def connected_identifiers(self) -> "Dag":
         ids = {node.node_id for node in self.nodes}
         if len(ids) != len(self.nodes):
             raise ValueError("Duplicate node IDs")
+        types = {n.node_id: n.type for n in self.nodes}
+        plated = {n.node_id for n in self.nodes if n.plating_state is not None}
+        if any(types[n] not in {"PROCESS", "CONSUMPTION"} for n in plated):
+            raise ValueError("Plating state requires a terminal process or consumption node")
+        if any(
+            e.from_node_id in plated and types.get(e.to_node_id) != "CONSUMPTION"
+            for e in self.edges
+        ):
+            raise ValueError("A plating state can feed only terminal consumption")
         seen = set()
         for edge in self.edges:
             key = (edge.from_node_id, edge.to_node_id, edge.type)

@@ -1,6 +1,7 @@
 """Translate identifier fields at the HTTP boundary, preserving signed source documents."""
 
 import re
+from typing import Any
 
 IDENTIFIER = re.compile(r"^(?:lk|kf):(dag|diet|run|twin):([\w.\-@]+)$")
 FIELDS = {
@@ -26,7 +27,7 @@ SIGNED_DOCUMENTS = {
 }
 
 
-def translate(data, prefix, field=None):
+def translate(data: Any, prefix: str, field: str | None = None) -> Any:
     if field in SIGNED_DOCUMENTS:
         return data
     if isinstance(data, dict):

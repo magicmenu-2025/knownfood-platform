@@ -1,0 +1,38 @@
+{
+  "id": "KTM-5201",
+  "type": "KTM",
+  "title": "Calibrated CIELAB and vessel contrast",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:ktm-5201",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Calibrate to a common reference white. Measure adjacent surfaces and test both clinical LRV gaps.",
+  "type_name": "Test Method",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P17",
+    "REF-P19",
+    "REF-P38"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "procedure": "Calibrate to a common reference white. Measure adjacent surfaces and test both clinical LRV gaps.",
+    "acceptance": "Food/vessel ΔE00 ≥20 and adjacent ΔE00 ≥15 in standard service. In memory care both food/vessel and vessel/table must differ by at least 30 LRV points."
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Draft service specification. Validate the operating limits locally."
+}

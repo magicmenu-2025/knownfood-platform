@@ -15,7 +15,8 @@ async def lint_plan(dag: Dag) -> Json:
     graph_data = {
         "nodes": [
             n.model_dump(
-                exclude_unset=True, exclude={"physics_state", "params", "uo_id", "process_spec_ref"}
+                exclude_unset=True,
+                exclude={"plating_state", "physics_state", "params", "uo_id", "process_spec_ref"},
             )
             for n in dag.nodes
         ],

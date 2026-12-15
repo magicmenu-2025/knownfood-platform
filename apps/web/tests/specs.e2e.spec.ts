@@ -5,7 +5,7 @@ import { stack2ArchiveHash, stack2Records } from "../src/lib/stack2";
 test("the specifications section presents only the preserved Stack 2 library", async ({ page, request }) => {
   await page.goto("/specs");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shared standards.Better food.");
-  await expect(page.getByRole("status")).toHaveText("119 of 119 specifications");
+  await expect(page.getByRole("status")).toHaveText(`${stack2Records.length} of ${stack2Records.length} specifications`);
   await expect(page.locator('a[href*="/specs/stack1"], a[href*="/specs/stack3"]')).toHaveCount(0);
   await expect(page.locator(".sp-result-list li")).toHaveCount(24);
   await page.getByRole("button", { name: /Show more specifications/ }).click();
@@ -25,7 +25,7 @@ test("the specifications section presents only the preserved Stack 2 library", a
 test("search, family filters, views and sort survive a shareable URL", async ({ page }) => {
   await page.goto("/specs");
   await page.getByRole("button", { name: /KFS Food specifications/ }).click();
-  await expect(page.getByRole("status")).toHaveText("10 of 119 specifications");
+  await expect(page.getByRole("status")).toHaveText(`10 of ${stack2Records.length} specifications`);
   await page.getByLabel("Search specifications").fill("chicken");
   await expect(page.locator(".sp-result-list li")).toHaveCount(3);
   await page.getByRole("button", { name: "List view", exact: true }).click();
@@ -39,7 +39,7 @@ test("search, family filters, views and sort survive a shareable URL", async ({ 
   await page.getByLabel("Search specifications").fill("unfindablexyz");
   await expect(page.getByRole("heading", { name: "No specifications found" })).toBeVisible();
   await page.getByRole("button", { name: "Reset search" }).click();
-  await expect(page.getByRole("status")).toHaveText("119 of 119 specifications");
+  await expect(page.getByRole("status")).toHaveText(`${stack2Records.length} of ${stack2Records.length} specifications`);
 });
 
 test("full-text results include matching passages from inside documents", async ({ page }) => {
@@ -54,7 +54,7 @@ test("configuration search preserves document, anchor, feedback and downloads on
   await page.goto("/specs/stack2");
   await expect(page).toHaveURL(/\/specs$/);
   await page.getByLabel("Search specifications").fill("KFS-3101-0001");
-  await expect(page.getByRole("status")).toHaveText("1 of 119 specifications");
+  await expect(page.getByRole("status")).toHaveText(`1 of ${stack2Records.length} specifications`);
   await page.locator(".sp-result-list li a").click();
   await expect(page).toHaveURL(/kfs-3101#KFS-3101-0001$/);
   await expect(page.locator("#KFS-3101-0001")).toBeVisible();
@@ -92,7 +92,7 @@ for (const [width, theme] of [[1280, "light"], [390, "dark"], [320, "light"]] as
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     await page.goto("/specs");
-    await expect(page.getByRole("status")).toContainText("119 of 119");
+    await expect(page.getByRole("status")).toContainText(`${stack2Records.length} of ${stack2Records.length}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     expect(await page.locator(".sp-hero h1").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Archivo");
     await page.screenshot({ path: `test-results/specs-${width}-${theme}.png` });

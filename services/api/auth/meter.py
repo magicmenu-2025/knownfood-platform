@@ -83,6 +83,8 @@ def admit(
             units = 2 if route == "GET /v1/search" or route.endswith(("/graph", "/versions")) else 1
             if legacy:
                 units = 1
+            units = {"POST /v1/pairings/compose": 3, "POST /v1/pairings/audit": 2,
+                     "POST /v1/plating/specify": 3, "POST /v1/plating/audit": 5}.get(route.rstrip("/"), units)
             if batch_size is not None and not legacy:
                 maximum = 5 if row.tier == ApiTier.FREE else 100
                 if batch_size > maximum:

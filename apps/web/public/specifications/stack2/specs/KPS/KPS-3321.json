@@ -1,0 +1,121 @@
+{
+  "id": "KPS-3321",
+  "type": "KPS",
+  "title": "Thermal Survival and Service-Window Audit",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3321",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Thermal Survival and Service-Window Audit",
+  "type_name": "Process Specification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3302",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3303",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3320",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P24",
+    "REF-P25"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-21",
+    "id": "KPS-3321",
+    "legacy_alias": "KPS-PLT-021",
+    "title": "Thermal Survival and Service-Window Audit",
+    "cluster": "F",
+    "input": "Completed plate ready for runner/tray dispatch. Upstream link: `PO-02`/`PO-03`, `PO-20`.",
+    "controls": "Verify surface temp via non-contact IR thermometer (or batch sentinel probe): hot entrees $\\ge 60^\\circ\\text{C}$ ($140^\\circ\\text{F}$) at pass (minimum $\\ge 57.2^\\circ\\text{C} / 135^\\circ\\text{F}$ FDA Food Code floor); cold dishes $\\le 7^\\circ\\text{C}$ ($45^\\circ\\text{F}$). Enforce geometry-specific pass-to-table countdown (`PO-05` swoosh $\\le 60\\text{--}90\\text{ s}$; `PO-09` shingled slices $\\le 150\\text{ s}$; `PO-04`/`PO-24` compact dome $\\le 240\\text{--}300\\text{ s}$). Apply pre-warmed tray dome in healthcare runs (except over crispy crusts `PO-18`, where trapped steam collapses $a_w$).",
+    "gates": "Temperature gate passed; transit countdown inside thermal budget; zero condensation drip inside tray cover.",
+    "recovery": "*Failure:* Plate stalls $>3\\text{ min}$ under pass infrared lamp (splits sauces, grays greens). *Recovery:* Cap heat-lamp dwell at 90 s; refire fresh sauce/veg wave if delayed longer.",
+    "upstream": [],
+    "upstream_specs": [
+      "KPS-3302",
+      "KPS-3303",
+      "KPS-3320"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P24",
+      "REF-P25"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "hot_pass_temp_c_target": 60,
+      "model_threshold_c": 57.2
+    },
+    "completion_gates": {
+      "observation": "Temperature gate passed; transit countdown inside thermal budget; zero condensation drip inside tray cover."
+    },
+    "recovery_protocols": [
+      "*Failure:* Plate stalls $>3\\text{ min}$ under pass infrared lamp (splits sauces, grays greens). *Recovery:* Cap heat-lamp dwell at 90 s; refire fresh sauce/veg wave if delayed longer."
+    ],
+    "upstream_uo": [],
+    "myth_ids": [],
+    "upstream_plating_operations": [
+      "PO-02",
+      "PO-03",
+      "PO-20"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Verify surface temp via non-contact IR thermometer (or batch sentinel probe): hot entrees $\\ge 60^\\circ\\text{C}$ ($140^\\circ\\text{F}$) at pass (minimum $\\ge 57.2^\\circ\\text{C} / 135^\\circ\\text{F}$ FDA Food Code floor); cold dishes $\\le 7^\\circ\\text{C}$ ($45^\\circ\\text{F}$). Enforce geometry-specific pass-to-table countdown (`PO-05` swoosh $\\le 60\\text{--}90\\text{ s}$; `PO-09` shingled slices $\\le 150\\text{ s}$; `PO-04`/`PO-24` compact dome $\\le 240\\text{--}300\\text{ s}$). Apply pre-warmed tray dome in healthcare runs (except over crispy crusts `PO-18`, where trapped steam collapses $a_w$).",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Temperature gate passed; transit countdown inside thermal budget; zero condensation drip inside tray cover.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-21",
+      "upstream": [
+        "PO-02",
+        "PO-03",
+        "PO-20"
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

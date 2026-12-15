@@ -1,0 +1,124 @@
+{
+  "id": "KPS-3322",
+  "type": "KPS",
+  "title": "Steam-Table-to-Plate Transfer Defense",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3322",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Steam-Table-to-Plate Transfer Defense",
+  "type_name": "Process Specification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3220",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3211",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3221",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P19",
+    "REF-P25"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-22",
+    "id": "KPS-3322",
+    "legacy_alias": "KPS-PLT-022",
+    "title": "Steam-Table-to-Plate Transfer Defense",
+    "cluster": "G",
+    "input": "Hot-held commercial hotel pans maintained at $60\\text{--}66^\\circ\\text{C}$ ($140\\text{--}150^\\circ\\text{F}$) per `UO-20`, with shallow half-pans fired in 15-minute waves for green vegetables.",
+    "controls": "Extract steamed vegetables and jus-held proteins with perforated spoodles/slotted spoons drained 2 s over the pan; gently stir roux/cheese sauces (`UO-13`/`UO-20`) without whipping air; portion with calibrated dishers (#8 = 4 oz, #12 = 2.7 oz, #16 = 2 oz) into separated clock quadrants; refresh surface sheen and aroma with a 2 s brush of seasoned butter or herb/citrus zest (`PO-16`/`PO-17`) after pan extraction.",
+    "gates": "Zero watery steam-table purge flooding well; vivid emerald greens ($a^* < -5$, vented lid hold); smooth sauces free of skinning or oil slick.",
+    "recovery": "*Failure:* Un-drained solid spoon dumps gray vegetable water into mashed potatoes. *Recovery:* Switch immediately to perforated utensil, blot plate edge cleanly, and rotate in fresh 15-minute veg wave pan.",
+    "upstream": [
+      "UO-20",
+      "UO-11",
+      "UO-21"
+    ],
+    "upstream_specs": [
+      "KPS-3220",
+      "KPS-3211",
+      "KPS-3221"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P19",
+      "REF-P25"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "drain_time_sec": 2
+    },
+    "completion_gates": {
+      "observation": "Zero watery steam-table purge flooding well; vivid emerald greens ($a^* < -5$, vented lid hold); smooth sauces free of skinning or oil slick."
+    },
+    "recovery_protocols": [
+      "*Failure:* Un-drained solid spoon dumps gray vegetable water into mashed potatoes. *Recovery:* Switch immediately to perforated utensil, blot plate edge cleanly, and rotate in fresh 15-minute veg wave pan."
+    ],
+    "upstream_uo": [
+      "UO-20",
+      "UO-11",
+      "UO-21"
+    ],
+    "myth_ids": [],
+    "upstream_plating_operations": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Extract steamed vegetables and jus-held proteins with perforated spoodles/slotted spoons drained 2 s over the pan; gently stir roux/cheese sauces (`UO-13`/`UO-20`) without whipping air; portion with calibrated dishers (#8 = 4 oz, #12 = 2.7 oz, #16 = 2 oz) into separated clock quadrants; refresh surface sheen and aroma with a 2 s brush of seasoned butter or herb/citrus zest (`PO-16`/`PO-17`) after pan extraction.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Zero watery steam-table purge flooding well; vivid emerald greens ($a^* < -5$, vented lid hold); smooth sauces free of skinning or oil slick.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-22",
+      "upstream": [
+        "UO-20",
+        "UO-11",
+        "UO-21"
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

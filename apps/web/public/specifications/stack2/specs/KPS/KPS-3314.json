@@ -1,0 +1,118 @@
+{
+  "id": "KPS-3314",
+  "type": "KPS",
+  "title": "Broken-Oil / Herb-Oil Suspension Drizzle and Perimeter Ring",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3314",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Broken-Oil / Herb-Oil Suspension Drizzle and Perimeter Ring",
+  "type_name": "Process Specification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3206",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3312",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P20",
+    "REF-P23"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-14",
+    "id": "KPS-3314",
+    "legacy_alias": "KPS-PLT-014",
+    "title": "Broken-Oil / Herb-Oil Suspension Drizzle and Perimeter Ring",
+    "cluster": "D",
+    "input": "Vibrant pigment-infused oil (blanched herb oil, smoked paprika oil, chili oil; $\\eta = 40\\text{--}60\\text{ mPa}\\cdot\\text{s}$) at $20\\text{--}30^\\circ\\text{C}$ over aqueous broth, cream soup, or contrasting puree (`PO-12`).",
+    "controls": "Dispense 3–8 mL total (strict ceiling preventing \"greasy\" perception) via 1.5 mm squeeze tip or spoon droplets in a broken ring or light figure-eight; oil must cover $\\le 15\\%$ of liquid surface.",
+    "gates": "Distinct circular jewel-like oil beads ($\\Delta E_{00} \\ge 25$ vs. base) floating cleanly; zero greasy rim transfer.",
+    "recovery": "*Failure:* Excess oil merges into a continuous greasy slick. *Recovery:* Drag absorbent paper-towel corner lightly across surface to wick excess, then re-dot sparingly.",
+    "upstream": [
+      "UO-06"
+    ],
+    "upstream_specs": [
+      "KPS-3206",
+      "KPS-3312"
+    ],
+    "modes": [
+      "home",
+      "commercial"
+    ],
+    "ref_ids": [
+      "REF-P20",
+      "REF-P23"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "oil_volume_ml": [
+        3,
+        8
+      ]
+    },
+    "completion_gates": {
+      "observation": "Distinct circular jewel-like oil beads ($\\Delta E_{00} \\ge 25$ vs. base) floating cleanly; zero greasy rim transfer."
+    },
+    "recovery_protocols": [
+      "*Failure:* Excess oil merges into a continuous greasy slick. *Recovery:* Drag absorbent paper-towel corner lightly across surface to wick excess, then re-dot sparingly."
+    ],
+    "upstream_uo": [
+      "UO-06"
+    ],
+    "myth_ids": [],
+    "upstream_plating_operations": [
+      "PO-12"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Dispense 3–8 mL total (strict ceiling preventing \"greasy\" perception) via 1.5 mm squeeze tip or spoon droplets in a broken ring or light figure-eight; oil must cover $\\le 15\\%$ of liquid surface.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Distinct circular jewel-like oil beads ($\\Delta E_{00} \\ge 25$ vs. base) floating cleanly; zero greasy rim transfer.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-14",
+      "upstream": [
+        "UO-06",
+        "PO-12"
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

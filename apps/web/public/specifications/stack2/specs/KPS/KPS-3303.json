@@ -1,0 +1,115 @@
+{
+  "id": "KPS-3303",
+  "type": "KPS",
+  "title": "Cryogenic / Cold Vessel Conditioning",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3303",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Cryogenic / Cold Vessel Conditioning",
+  "type_name": "Process Specification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3214",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P24",
+    "REF-P25"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-03",
+    "id": "KPS-3303",
+    "legacy_alias": "KPS-PLT-003",
+    "title": "Cryogenic / Cold Vessel Conditioning",
+    "cluster": "A",
+    "input": "Chilled dish components (crudo, tartare, raw dressed salads, panna cotta, frozen desserts) at $2\\text{--}10^\\circ\\text{C}$. Upstream link: `PO-01` parallel to `UO-14`.",
+    "controls": "Chill non-porous porcelain, glass, or slate to $2\\text{--}7^\\circ\\text{C}$ ($35\\text{--}45^\\circ\\text{F}$) for 15–20 min in reach-in cooler (avoid freezer-chilling porous earthenware prone to thermal-shock cracking).",
+    "gates": "Crisp chilled touch; zero frost crystals or pooled condensation in well.",
+    "recovery": "*Failure:* Humid pass air condenses water film onto cold ceramic, diluting dressings. *Recovery:* Wipe well dry with chilled lint-free towel 5 s before depositing Slot 2/4.",
+    "upstream": [
+      "UO-14"
+    ],
+    "upstream_specs": [
+      "KPS-3214"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P24",
+      "REF-P25"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "vessel_temp_c": [
+        2,
+        7
+      ],
+      "conditioning_min": [
+        15,
+        20
+      ]
+    },
+    "completion_gates": {
+      "observation": "Crisp chilled touch; zero frost crystals or pooled condensation in well."
+    },
+    "recovery_protocols": [
+      "*Failure:* Humid pass air condenses water film onto cold ceramic, diluting dressings. *Recovery:* Wipe well dry with chilled lint-free towel 5 s before depositing Slot 2/4."
+    ],
+    "upstream_uo": [
+      "UO-14"
+    ],
+    "myth_ids": [],
+    "upstream_plating_operations": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Chill non-porous porcelain, glass, or slate to $2\\text{--}7^\\circ\\text{C}$ ($35\\text{--}45^\\circ\\text{F}$) for 15–20 min in reach-in cooler (avoid freezer-chilling porous earthenware prone to thermal-shock cracking).",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Crisp chilled touch; zero frost crystals or pooled condensation in well.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-03",
+      "upstream": [
+        "UO-14"
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

@@ -1,3 +1,4 @@
+import {PassStation} from "@/components/plating/site-panels";
 import { API_ORIGIN } from "@/lib/site";
 import { editorialMetadata } from "@/lib/site";
 export const dynamic = "force-dynamic";
@@ -192,6 +193,7 @@ export default function Kitchens() {
         </div>
       </section>
 
+      <PassStation/>
       <OtherLibraries current="kitchens" />
     </div>
   )
