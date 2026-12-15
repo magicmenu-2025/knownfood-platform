@@ -60,6 +60,7 @@ resource "aws_lambda_function" "gateway" {
   publish          = true
   environment {
     variables = {
+      DIET_API_ORIGIN    = aws_apigatewayv2_api.diet_origin.api_endpoint
       FOOD_ORIGIN        = "https://xhtc40zn6j.execute-api.us-east-1.amazonaws.com"
       KITCHEN_ORIGIN     = "https://e891v7h9v0.execute-api.us-east-1.amazonaws.com"
       PHYSICS_WORKER     = aws_lambda_function.worker.function_name

@@ -58,11 +58,15 @@ async def call(
 ) -> httpx.Response:
     if not path.startswith("/v1/") or any(c in path for c in ("..", "?", "#", "\\", "%")):
         raise HTTPException(422, "Invalid service path")
+    origin = ORIGINS[owner]
+    if owner == "food" and (path == "/v1/diets" or path.startswith("/v1/diets/")):
+        # The legacy food front door forwards this family back to the unified gateway.
+        origin = os.getenv("DIET_API_ORIGIN") or origin
     try:
         async with httpx.AsyncClient(timeout=10, follow_redirects=False) as client:
             return await client.request(
                 method,
-                ORIGINS[owner] + path,
+                origin + path,
                 headers=headers,
                 params=params,
                 content=content,
