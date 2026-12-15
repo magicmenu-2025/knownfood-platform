@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { origin as foodOrigin } from "@/lib/catalog-server";
 import {
   kitchenUrl,
   environment,
@@ -78,7 +79,8 @@ async function proxy(
     );
   }
   const offer = route === "offers/search";
-  let upstream = kitchenUrl(route);
+  const foodRoute = route.startsWith("plating/") || route.startsWith("pairings/");
+  let upstream = foodRoute ? foodOrigin() + "/v1/" + route : kitchenUrl(route);
   if (offer) {
     // The product API exposes modeled prices, not supplier offers. Only an
     // explicitly connected offer service may answer this request.
