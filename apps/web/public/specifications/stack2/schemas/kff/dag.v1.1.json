@@ -245,6 +245,9 @@
         },
         "params": {
           "type": "object"
+        },
+        "plating_state": {
+          "$ref": "#/$defs/PlatingState"
         }
       },
       "required": [
@@ -321,6 +324,9 @@
         },
         "physics_state": {
           "$ref": "#/$defs/PhysicsState"
+        },
+        "plating_state": {
+          "$ref": "#/$defs/PlatingState"
         }
       },
       "required": [
@@ -556,6 +562,162 @@
           ]
         }
       }
+    },
+    "PlatingState": {
+      "additionalProperties": false,
+      "properties": {
+        "vessel_sku": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Vessel Sku",
+          "type": "string"
+        },
+        "vessel_cie_lab": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 160,
+              "minimum": -160,
+              "type": "number"
+            },
+            {
+              "maximum": 160,
+              "minimum": -160,
+              "type": "number"
+            }
+          ],
+          "title": "Vessel Cie Lab",
+          "type": "array"
+        },
+        "vessel_lrv": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Vessel Lrv",
+          "type": "number"
+        },
+        "vessel_temp_c": {
+          "maximum": 180,
+          "minimum": -10,
+          "title": "Vessel Temp C",
+          "type": "number"
+        },
+        "well_fill_pct": {
+          "minimum": 0,
+          "title": "Well Fill Pct",
+          "type": "number"
+        },
+        "delboeuf_ratio": {
+          "minimum": 0,
+          "title": "Delboeuf Ratio",
+          "type": "number"
+        },
+        "min_adjacent_de00": {
+          "minimum": 0,
+          "title": "Min Adjacent De00",
+          "type": "number"
+        },
+        "food_to_plate_de00": {
+          "minimum": 0,
+          "title": "Food To Plate De00",
+          "type": "number"
+        },
+        "clinical_delta_lrv": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Clinical Delta Lrv",
+          "type": "number"
+        },
+        "height_to_width_ratio": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height To Width Ratio"
+        },
+        "visual_com_offset_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Com Offset Pct"
+        },
+        "thermal_survival_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thermal Survival Sec"
+        },
+        "max_yield_stress_pa": {
+          "minimum": 0,
+          "title": "Max Yield Stress Pa",
+          "type": "number"
+        },
+        "syneresis_detected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Syneresis Detected"
+        },
+        "rim_anomalies": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rim Anomalies"
+        }
+      },
+      "required": [
+        "vessel_sku",
+        "vessel_cie_lab",
+        "vessel_lrv",
+        "vessel_temp_c",
+        "well_fill_pct",
+        "delboeuf_ratio",
+        "min_adjacent_de00",
+        "food_to_plate_de00",
+        "clinical_delta_lrv",
+        "max_yield_stress_pa"
+      ],
+      "title": "PlatingState",
+      "type": "object"
     }
   }
 }

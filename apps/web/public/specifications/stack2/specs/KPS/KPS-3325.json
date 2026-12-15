@@ -1,0 +1,114 @@
+{
+  "id": "KPS-3325",
+  "type": "KPS",
+  "title": "IDDSI Level 5 Cohesive Minced-and-Moist Composed Plating",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3325",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "IDDSI Level 5 Cohesive Minced-and-Moist Composed Plating",
+  "type_name": "Process Specification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3223",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3323",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P18"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-25",
+    "id": "KPS-3325",
+    "legacy_alias": "KPS-PLT-025",
+    "title": "IDDSI Level 5 Cohesive Minced-and-Moist Composed Plating",
+    "cluster": "G",
+    "input": "Soft, tender, fully moistened protein and veg particles minced uniformly to $\\le 4\\text{ mm}$ (fitting cleanly between dinner-fork prongs; zero crusts, skins, or fibers) bound completely in smooth IDDSI Level 3/4 thickened sauce (`UO-23`).",
+    "controls": "Form cleanly using 65 mm ring molds (`PO-07`) or calibrated scoops pressed gently into defined 18–25 mm mounds on pre-warmed high-contrast plate (`PO-23`); garnish strictly with Level 4–5 compliant smooth aromatic purees or herb oil micro-dots (`PO-13`/`PO-14`—never crisps, nuts, or whole herbs). Run $45^\\circ$ Plate-Tilt Gate and Spoon-Tilt Test prior to release.",
+    "gates": "Zero particle $>4\\text{ mm}$; zero separate thin liquid draining at $45^\\circ$ tilt; cohesive non-sticky Spoon-Tilt release; crisp chromatic separation across quadrants.",
+    "recovery": "*Failure:* Pouring thin Level 0 gravy over chopped meat creates dual solid + thin-liquid aspiration hazard. *Recovery:* Drain thin gravy, thicken to Level 3/4 with roux/modified starch (`UO-13`/`UO-23`), fold uniformly into minced meat, and re-verify $45^\\circ$ tilt.",
+    "upstream": [
+      "UO-23"
+    ],
+    "upstream_specs": [
+      "KPS-3223",
+      "KPS-3323"
+    ],
+    "modes": [
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P18"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "adult_particle_mm_max": 4,
+      "tilt_deg": 45,
+      "free_liquid_allowed": false
+    },
+    "completion_gates": {
+      "observation": "Zero particle $>4\\text{ mm}$; zero separate thin liquid draining at $45^\\circ$ tilt; cohesive non-sticky Spoon-Tilt release; crisp chromatic separation across quadrants."
+    },
+    "recovery_protocols": [
+      "*Failure:* Pouring thin Level 0 gravy over chopped meat creates dual solid + thin-liquid aspiration hazard. *Recovery:* Drain thin gravy, thicken to Level 3/4 with roux/modified starch (`UO-13`/`UO-23`), fold uniformly into minced meat, and re-verify $45^\\circ$ tilt."
+    ],
+    "upstream_uo": [
+      "UO-23"
+    ],
+    "myth_ids": [],
+    "upstream_plating_operations": [
+      "PO-23"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Form cleanly using 65 mm ring molds (`PO-07`) or calibrated scoops pressed gently into defined 18–25 mm mounds on pre-warmed high-contrast plate (`PO-23`); garnish strictly with Level 4–5 compliant smooth aromatic purees or herb oil micro-dots (`PO-13`/`PO-14`—never crisps, nuts, or whole herbs). Run $45^\\circ$ Plate-Tilt Gate and Spoon-Tilt Test prior to release.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Zero particle $>4\\text{ mm}$; zero separate thin liquid draining at $45^\\circ$ tilt; cohesive non-sticky Spoon-Tilt release; crisp chromatic separation across quadrants.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-25",
+      "upstream": [
+        "UO-23",
+        "PO-23"
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

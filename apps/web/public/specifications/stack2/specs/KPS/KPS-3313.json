@@ -1,0 +1,119 @@
+{
+  "id": "KPS-3313",
+  "type": "KPS",
+  "title": "Viscoplastic Dot and Fluid-Gel Placement",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3313",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Viscoplastic Dot and Fluid-Gel Placement",
+  "type_name": "Process Specification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3214",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3223",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P20",
+    "REF-P39"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "op_id": "PO-13",
+    "id": "KPS-3313",
+    "legacy_alias": "KPS-PLT-013",
+    "title": "Viscoplastic Dot and Fluid-Gel Placement",
+    "cluster": "D",
+    "input": "Degassed fluid gel (0.1–0.3% gellan or 0.6–0.9% agar), aioli, or xanthan-stabilized puree (`UO-14`, `UO-23`) with $\\tau_0 = 20\\text{--}55\\text{ Pa}$ and $n < 0.40$, loaded in clean squeeze bottle (2.0–3.5 mm tip) or piping bag.",
+    "controls": "Hold nozzle perpendicular ($90^\\circ$) 3–4 mm above well; squeeze steadily to graded rhythm (1 large 16–18 mm, 2 medium 10–12 mm, 2–3 small 6–8 mm), release pressure fully, then lift vertically straight up to prevent peaked tails. Arrange along negative-space arc framing Slot 1.",
+    "gates": "Glossy hemispherical domes (height 4–6 mm) maintaining crisp circular footprints $\\ge 5\\text{ min}$ with zero spreading, weeping, or tails.",
+    "recovery": "*Failure 1:* Dots slump flat ($\\tau_0 < 15\\text{ Pa}$). *Recovery:* High-shear blend 0.15–0.25% xanthan or chill slightly. *Failure 2:* Trapped air sputters splatter. *Recovery:* Tap bottle firmly on folded towel to burp air before plating; lift mis-dots with damp cotton swab.",
+    "upstream": [
+      "UO-14",
+      "UO-23"
+    ],
+    "upstream_specs": [
+      "KPS-3214",
+      "KPS-3223"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P20",
+      "REF-P39"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [],
+    "control_params": {
+      "yield_stress_pa": [
+        20,
+        55
+      ]
+    },
+    "completion_gates": {
+      "observation": "Glossy hemispherical domes (height 4–6 mm) maintaining crisp circular footprints $\\ge 5\\text{ min}$ with zero spreading, weeping, or tails."
+    },
+    "recovery_protocols": [
+      "*Failure 1:* Dots slump flat ($\\tau_0 < 15\\text{ Pa}$). *Recovery:* High-shear blend 0.15–0.25% xanthan or chill slightly. *Failure 2:* Trapped air sputters splatter. *Recovery:* Tap bottle firmly on folded towel to burp air before plating; lift mis-dots with damp cotton swab."
+    ],
+    "upstream_uo": [
+      "UO-14",
+      "UO-23"
+    ],
+    "myth_ids": [],
+    "upstream_plating_operations": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Hold nozzle perpendicular ($90^\\circ$) 3–4 mm above well; squeeze steadily to graded rhythm (1 large 16–18 mm, 2 medium 10–12 mm, 2–3 small 6–8 mm), release pressure fully, then lift vertically straight up to prevent peaked tails. Arrange along negative-space arc framing Slot 1.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Glossy hemispherical domes (height 4–6 mm) maintaining crisp circular footprints $\\ge 5\\text{ min}$ with zero spreading, weeping, or tails.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-13",
+      "upstream": [
+        "UO-14",
+        "UO-23"
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "KKQ-5102",
+  "type": "KKQ",
+  "title": "Pass lighting qualification",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kkq-5102",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Measure 2700–3500 K at plate height. Target CRI 95 and R9 80 for meat and fine dining, CRI 90 and R9 50 for produce and memory care. Inspect glare.",
+  "type_name": "Qualification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P17",
+    "REF-P19"
+  ],
+  "related_myth_ids": [
+    "MYTH-P14"
+  ],
+  "data": {
+    "procedure": "Measure 2700–3500 K at plate height. Target CRI 95 and R9 80 for meat and fine dining, CRI 90 and R9 50 for produce and memory care. Inspect glare.",
+    "acceptance": "Check CCT, CRI and R9 independently at plate height. Correct glare and repeat the readings after changing a light source."
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Draft service specification. Validate the operating limits locally."
+}

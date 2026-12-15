@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import handbook from "../../public/specifications/stack2/specs/KHB/KHB-0004.json";
+import handbook from "../../public/specifications/stack2/specs/KHB/KHB-0005.json";
 import { request } from "@/lib/api-client";
 import { useSession, ErrorText } from "./shell";
 

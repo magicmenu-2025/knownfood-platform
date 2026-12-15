@@ -7,7 +7,7 @@ from typing import Any
 
 from packages.core.models.base import JSONDict
 
-POLICY_SOURCE = "https://api.knowing.food/v1/specs/KHB-0004"
+POLICY_SOURCE = "https://api.knowing.food/v1/specs/KHB-0005"
 
 
 @cache

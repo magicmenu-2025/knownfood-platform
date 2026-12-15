@@ -1,0 +1,121 @@
+{
+  "id": "KPS-3317",
+  "type": "KPS",
+  "title": "Directional Micro-Crystalline and Aromatic Dusting",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3317",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Directional Micro-Crystalline and Aromatic Dusting",
+  "type_name": "Process Specification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3218",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3222",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P23",
+    "REF-P32"
+  ],
+  "related_myth_ids": [
+    "MYTH-P09"
+  ],
+  "data": {
+    "op_id": "PO-17",
+    "id": "KPS-3317",
+    "legacy_alias": "KPS-PLT-017",
+    "title": "Directional Micro-Crystalline and Aromatic Dusting",
+    "cluster": "E",
+    "input": "Flaky finishing salt (1–3 mm crystals), unwaxed citrus, fine spice, or hard aged cheese. Upstream link: `UO-18`, `UO-22` (Low-Sodium Surface-Salting Leverage).",
+    "controls": "Deposit strictly atop food surfaces—never across empty rims (contamination penalty). Apply flaky salt at 0.3–0.6 g on protein cut faces (delivering $2\\text{--}3\\times$ perceived salinity per mg Na in `UO-22` low-sodium dishes); microplane citrus zest from 40–60 mm height at $t_{\\text{serve}} - 10\\text{ s}$ so volatile essential-oil mist lands onto warm lipid films.",
+    "gates": "Sparkling crystalline facets visible under pass lighting; bright zest confined within food boundary; zero dusty rim fallout.",
+    "recovery": "*Failure:* Early salt ($>2\\text{ min}$ pre-service) dissolves into matte brine; spice dusts rim. *Recovery:* Wipe rim (`PO-20`) and re-apply fresh crystals strictly at expo call.",
+    "upstream": [
+      "UO-18",
+      "UO-22"
+    ],
+    "upstream_specs": [
+      "KPS-3218",
+      "KPS-3222"
+    ],
+    "modes": [
+      "home",
+      "commercial"
+    ],
+    "ref_ids": [
+      "REF-P23",
+      "REF-P32"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P09"
+    ],
+    "control_params": {
+      "directional_application": true
+    },
+    "completion_gates": {
+      "observation": "Sparkling crystalline facets visible under pass lighting; bright zest confined within food boundary; zero dusty rim fallout."
+    },
+    "recovery_protocols": [
+      "*Failure:* Early salt ($>2\\text{ min}$ pre-service) dissolves into matte brine; spice dusts rim. *Recovery:* Wipe rim (`PO-20`) and re-apply fresh crystals strictly at expo call."
+    ],
+    "upstream_uo": [
+      "UO-18",
+      "UO-22"
+    ],
+    "myth_ids": [
+      "MYTH-P09"
+    ],
+    "upstream_plating_operations": [],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Deposit strictly atop food surfaces—never across empty rims (contamination penalty). Apply flaky salt at 0.3–0.6 g on protein cut faces (delivering $2\\text{--}3\\times$ perceived salinity per mg Na in `UO-22` low-sodium dishes); microplane citrus zest from 40–60 mm height at $t_{\\text{serve}} - 10\\text{ s}$ so volatile essential-oil mist lands onto warm lipid films.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Sparkling crystalline facets visible under pass lighting; bright zest confined within food boundary; zero dusty rim fallout.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-17",
+      "upstream": [
+        "UO-18",
+        "UO-22"
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

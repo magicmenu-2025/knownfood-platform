@@ -1,4 +1,6 @@
 "use client";
+import {Composer, type TerminalStep} from "./plating/workbench";
+import "./plating/plating.css";
 import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { expandedView } from "@/lib/domain";
@@ -41,6 +43,7 @@ export function Article({
     [subs, setSubs] = useState(true),
     [modal, setModal] = useState(action === "fork" ? "fork" : ""),
     [copy, setCopy] = useState(false);
+  const [plating,setPlating]=useState<{revision:string;steps:TerminalStep[]}|null>(null);
   const q = new URLSearchParams({
     servings: String(servings),
     expand_subrecipes: String(
@@ -80,6 +83,26 @@ export function Article({
   const links: Connection[] = visible.edges.filter(
     (edge) => subs || edge.type !== "SUBSTITUTE",
   );
+  const upstreamOperations = [...new Set(visible.nodes.flatMap(n =>
+    "uo_id" in n && typeof n.uo_id === "string" && /^UO-(0[1-9]|1[0-9]|2[0-4])$/.test(n.uo_id) ? [n.uo_id] : []
+  ))];
+  if (plating?.revision === key && plating.steps.length) {
+    const consumption = new Set(visible.nodes.filter(n => n.type === "CONSUMPTION").map(n => n.node_id));
+    const passEdges = links.filter(edge => consumption.has(edge.to_node_id));
+    const parents = passEdges.length
+      ? [...new Set(passEdges.map(edge => edge.from_node_id))]
+      : visible.nodes.filter(n => !consumption.has(n.node_id) && !links.some(e => e.from_node_id === n.node_id)).map(n => n.node_id);
+    const destinations = new Set(passEdges.map(edge => edge.to_node_id));
+    for (const edge of passEdges) links.splice(links.indexOf(edge), 1);
+    plating.steps.forEach((step, index) => {
+      const id = "plating:" + step.op_id;
+      cards.push({id, data: {kind: "PLATING", label: step.op_id, detail: step.action}});
+      for (const parent of index ? ["plating:" + plating.steps[index - 1].op_id] : parents)
+        links.push({from_node_id: parent, to_node_id: id, type: "FINISH"});
+    });
+    for (const destination of destinations)
+      links.push({from_node_id: "plating:" + plating.steps[plating.steps.length - 1].op_id, to_node_id: destination, type: "FINISH"});
+  }
   if (subs) {
     for (const swap of e?.applied_substitutions ?? []) {
       if (!cards.some((c) => c.id === swap.node_id)) continue;
@@ -191,6 +214,7 @@ export function Article({
           label="Recipe directed acyclic graph"
         />
       </section>
+      <details className="plate-book"><summary>Compose sides &amp; plating spec</summary><Composer key={key} withPlan recipeTitle={d.title} upstreamOperations={upstreamOperations} onSteps={steps=>setPlating({revision:key,steps})}/></details>
       <PersonaOverlayBar
         key={key}
         dag={d}

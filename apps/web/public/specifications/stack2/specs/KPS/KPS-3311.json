@@ -1,0 +1,131 @@
+{
+  "id": "KPS-3311",
+  "type": "KPS",
+  "title": "Focal Coordinate and Orientation Anchoring",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:kps-3311",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Focal Coordinate and Orientation Anchoring",
+  "type_name": "Process Specification",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0009",
+      "internal": true
+    },
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3301",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3309",
+      "internal": true
+    },
+    {
+      "ref": "KPS-3310",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P09",
+    "REF-P10",
+    "REF-P11"
+  ],
+  "related_myth_ids": [
+    "MYTH-P01",
+    "MYTH-P06"
+  ],
+  "data": {
+    "op_id": "PO-11",
+    "id": "KPS-3311",
+    "legacy_alias": "KPS-PLT-011",
+    "title": "Focal Coordinate and Orientation Anchoring",
+    "cluster": "C",
+    "input": "Positioned Slots 1–3 prior to sauce and garnish. Upstream link: `PO-01`, `PO-09`, `PO-10`.",
+    "controls": "Keep composite visual center of mass within $\\le 15\\%$ radius offset from plate center (capturing the replicated centered-balance WTP advantage of $+31.8\\%$ over lopsided edge crowding); in clock-face service, place Slot 1 at 6 o'clock, Slot 2 at 9–11 o'clock, Slot 3 at 1–3 o'clock; point tapered tips upward/away (12 o'clock / $0^\\circ \\pm 15^\\circ$) or right-ascending ($+25\\text{--}35^\\circ$), strictly prohibiting 6 o'clock downward pointing.",
+    "gates": "Balanced visual torque around plate centroid; Slot 1 unambiguously dominates first gaze; ergonomic cutting access for diner.",
+    "recovery": "*Failure:* Heavy components crowded against left rim. *Recovery:* Rotate plate $180^\\circ$ or counterweight empty quadrant with Slot 3 or Slot 4 pool.",
+    "upstream": [],
+    "upstream_specs": [
+      "KPS-3301",
+      "KPS-3309",
+      "KPS-3310"
+    ],
+    "modes": [
+      "home",
+      "commercial",
+      "clinical_iddsi"
+    ],
+    "ref_ids": [
+      "REF-P09",
+      "REF-P10",
+      "REF-P11"
+    ],
+    "basis": "CRAFT",
+    "pedigree_basis": "KF-S",
+    "evidence_tier": "CRAFT_CONSENSUS",
+    "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions.",
+    "related_myth_ids": [
+      "MYTH-P01",
+      "MYTH-P06"
+    ],
+    "control_params": {
+      "com_offset_pct_max": 15
+    },
+    "completion_gates": {
+      "observation": "Balanced visual torque around plate centroid; Slot 1 unambiguously dominates first gaze; ergonomic cutting access for diner."
+    },
+    "recovery_protocols": [
+      "*Failure:* Heavy components crowded against left rim. *Recovery:* Rotate plate $180^\\circ$ or counterweight empty quadrant with Slot 3 or Slot 4 pool."
+    ],
+    "upstream_uo": [],
+    "myth_ids": [
+      "MYTH-P01",
+      "MYTH-P06"
+    ],
+    "upstream_plating_operations": [
+      "PO-01",
+      "PO-09",
+      "PO-10"
+    ],
+    "parameters": [
+      {
+        "id": "R1",
+        "parameter": "Control",
+        "limit": "Keep composite visual center of mass within $\\le 15\\%$ radius offset from plate center (capturing the replicated centered-balance WTP advantage of $+31.8\\%$ over lopsided edge crowding); in clock-face service, place Slot 1 at 6 o'clock, Slot 2 at 9–11 o'clock, Slot 3 at 1–3 o'clock; point tapered tips upward/away (12 o'clock / $0^\\circ \\pm 15^\\circ$) or right-ascending ($+25\\text{--}35^\\circ$), strictly prohibiting 6 o'clock downward pointing.",
+        "criticality": "major",
+        "source": "KHB-0004"
+      },
+      {
+        "id": "R2",
+        "parameter": "Acceptance",
+        "limit": "Balanced visual torque around plate centroid; Slot 1 unambiguously dominates first gaze; ergonomic cutting access for diner.",
+        "criticality": "major",
+        "source": "KSP-0009"
+      }
+    ],
+    "dag": {
+      "op_id": "PO-11",
+      "upstream": [
+        "PO-01",
+        "PO-09",
+        "PO-10"
+      ]
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Monograph operating target. Confirm with measurements under the actual service conditions."
+}

@@ -1,0 +1,507 @@
+{
+  "id": "KSP-0009",
+  "type": "KSP",
+  "title": "Terminal plating state, audit and service adaptation",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "drafted_llm",
+  "uri": "kf:spec:ksp-0009",
+  "source": "packages/core/gastrophysics/catalog-v1.json",
+  "summary": "Record terminal optical, thermal and physical measurements for each proposed service.",
+  "type_name": "Standard Practice",
+  "source_sha256": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
+  "references": [
+    {
+      "ref": "KHB-0004",
+      "internal": true
+    },
+    {
+      "ref": "KSP-0008",
+      "internal": true
+    }
+  ],
+  "ref_ids": [
+    "REF-P17",
+    "REF-P18",
+    "REF-P19",
+    "REF-P21",
+    "REF-P23"
+  ],
+  "related_myth_ids": [],
+  "data": {
+    "rubric": {
+      "columns": [
+        "Rubric Axis",
+        "Code",
+        "Max Pts",
+        "Deterministic Measurement and Pass Criteria",
+        "Zero / Fail Triggers"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Chromatic Contrast and Pigment Diversity",
+            "V1",
+            "12",
+            "$\\ge 3$ distinct pigment tones (or intentional high-contrast monochrome); pairwise adjacent $\\Delta E_{00} \\ge 15$; food-to-plate $\\Delta E_{00} \\ge 20$ ($\\Delta\\text{LRV} \\ge 30$ clinical); 70:20:10 area ratio; zero pheophytin/metmyoglobin/blue-bleed defects.",
+            "Monochrome beige/brown ($\\Delta E_{00} < 12$); clinical $\\Delta\\text{LRV} < 30$; olive-gray veg."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Spatial Fill and Negative Space Gate",
+            "V2",
+            "10",
+            "Active fill ratio inside tier band (fine dining 30–45% total, bistro/home 50–65% well, commercial/clinical 65–75% well); Delboeuf ratio matched to portion.",
+            "Overcrowded $>85\\%$ (spilling onto rim) or dwarfed $<20\\%$ on oversized platter."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Focal Hierarchy, Height, and Alignment",
+            "V3",
+            "10",
+            "Single unambiguous focal hero (Slot 1); balanced visual COM ($\\le 15\\%$ offset unless expressive vessel); $H/W = 0.35\\text{--}0.65$; upward/right-ascending orientation.",
+            "Flat undifferentiated heap ($H/W < 0.15$), unstable tower ($H/W > 0.85$), or downward-pointing tips."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Specular Gloss and Freshness Index",
+            "V4",
+            "10",
+            "Positive-skew specular highlights aligned to 3D food contours on sauces/glazes/proteins; turgid botanicals; zero matte desiccation.",
+            "Chalky dry crust, skinned/broken oily slick, wilted garnish, or watery syneresis halo."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Rim Integrity and Boundary Cleanliness",
+            "V5",
+            "8",
+            "Zero stray droplets, thumbprints, grease smears, or spice dust across clean perimeter margin ($\\ge 15\\text{ mm}$ coupe or full rim).",
+            "Visible rim smudges or contamination smears."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "5-Axis Cross-Component Flavor Balance",
+            "P1",
+            "12",
+            "Whole-plate equilibrium across Salt, Acid (pH counterpoint to lipid), Umami synergy, Fat/Sweetness rounding, and Aromatic/Bitter lift.",
+            "Flat/unseasoned, unbuffered double-fat overload (`AP-11`), or single-axis monotony."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Textural Dispersion Index",
+            "P2",
+            "10",
+            "Standard modes: $\\ge 3$ distinct mechanical tiers (T1–T5) including $\\ge 1$ brittle/turgid fracture contrast (T1/T2). Clinical IDDSI Override: Verified smooth cohesion, zero lumps, passing Fork-Drip + Spoon-Tilt tests.",
+            "Triple-mush plate (`AP-10`) in standard mode; sticky/lumpy/over-gelled bolus in IDDSI mode."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Morphological and Cut-Geometry Diversity",
+            "P3",
+            "8",
+            "$\\ge 2$ contrasting morphological classes (geometric cuts vs. organic forms; horizontal base vs. angled/sliced anchor); uniform knife cuts within batch.",
+            "Identical cut/scoop geometry repeated across every slot (e.g., 3 identical scoops)."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Moisture and Thermal Boundary Safety",
+            "P4",
+            "10",
+            "Crispy crusts ($a_w < 0.60$) isolated from high-$a_w$ liquids; cold raw veg isolated from hot plates/sauces; pre-warmed vessel matched to geometry cooling budget.",
+            "Crispy skin submerged in jus (`AP-07`); wilted hot-adjacent salad (`AP-08`); cold-plate shock."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Zero Critical Anti-Pairing Violations",
+            "P5",
+            "10",
+            "Zero triggers across `AP-01`–`AP-12` (no iron-seafood metallic clash, acid-chlorophyll browning, casein curdling, anthocyanin bleed, or competing sauces).",
+            "Deduct 4–5 pts per minor clash; 8–10 pts for critical chemical/moisture sabotage."
+          ],
+          "ref_ids": [
+            "REF-P18",
+            "REF-P19",
+            "REF-P21",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        }
+      ]
+    },
+    "translation": {
+      "columns": [
+        "Engineering Dimension",
+        "`home` Mode (Elevated Home Kitchen)",
+        "`commercial` — Fine Dining / Bistro",
+        "`commercial` — Clinical Memory Care and IDDSI"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Target Fill-Factor (Well)",
+            "50–65% (generous family proportion; 25.4 cm narrow-rim plate).",
+            "30–45% total / 35–55% well (wide-rim 28–30.5 cm porcelain/coupe).",
+            "65–75% well with $\\ge 15\\text{ mm}$ separation gaps between items (25.4 cm lip plate)."
+          ],
+          "ref_ids": [
+            "REF-P17",
+            "REF-P18",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Color and Contrast Gate",
+            "$\\ge 3$ pigments; food-to-plate $\\Delta E_{00} \\ge 20$; white or dark neutral ceramic.",
+            "Intentional 70:20:10 *Goshiki*; white porcelain for vivid/dark food, black slate for pale food.",
+            "Mandatory DSDC $\\Delta\\text{LRV} \\ge 30$ (table-to-plate & plate-to-food); matte Royal Blue/Red for pale meals; zero speckles."
+          ],
+          "ref_ids": [
+            "REF-P17",
+            "REF-P18",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Thermal Pre-Conditioning",
+            "$150\\text{--}170^\\circ\\text{F}$ low oven 5 min OR boiling-water soak + dry wipe (never weak tap water).",
+            "Dedicated $55\\text{--}60^\\circ\\text{C}$ commercial plate warmer; IR pass audit $\\ge 60^\\circ\\text{C}$; strict $\\le 90\\text{ s}$ swoosh countdown.",
+            "Low-temp warmer $50\\text{--}55^\\circ\\text{C}$ (safe hand touch); pre-warmed insulated tray domes; FDA $\\ge 135^\\circ\\text{F}$ ($57.2^\\circ\\text{C}$) floor."
+          ],
+          "ref_ids": [
+            "REF-P17",
+            "REF-P18",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Textural and Garnish Spec",
+            "$\\ge 3$ mechanical tiers (T1–T5); quick toasted nuts/herbs/zest; ban dead parsley.",
+            "Precision T1–T5 contrast; fluid gels (`PO-13`), tuiles (`PO-18`), tableside pours (`PO-15`), tweezer micro-herbs (`PO-19`).",
+            "T1/T2/T5 BANNED in IDDSI L4/L5; lump-free cohesion passing Fork-Drip, Fork-Pressure & Spoon-Tilt; smooth herb oil only."
+          ],
+          "ref_ids": [
+            "REF-P17",
+            "REF-P18",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Sauce Rheology and Holding",
+            "Off-heat *monter au beurre* (`UO-15`) or light reduction served immediately.",
+            "Chinois-strained fluid gels (gellan/agar), nappe pools, broken herb oils.",
+            "Steam-table stable blond roux, sodium citrate, modified waxy maize, or 0.25–0.4% xanthan (`UO-20`/`UO-23`); zero syneresis; ban foams."
+          ],
+          "ref_ids": [
+            "REF-P17",
+            "REF-P18",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        },
+        {
+          "cells": [
+            "Speed and Execution Target",
+            "60–90 s/plate (6 moves: warm, sauce, starch, protein 6h, veg 2h, garnish & wipe).",
+            "30–45 s/plate at pass with 2-station choreography.",
+            "20–30 s/plate on 50–80 resident tray line using pre-molded silicone trays, star-tip piping bags, and slotted wave-pan spoodles."
+          ],
+          "ref_ids": [
+            "REF-P17",
+            "REF-P18",
+            "REF-P23"
+          ],
+          "basis": "CRAFT",
+          "pedigree_basis": "KF-S",
+          "evidence_tier": "CRAFT_CONSENSUS",
+          "replication_caveat": "Representative monograph model or service target. Material, lighting and load affect transferability."
+        }
+      ]
+    },
+    "plating_state": {
+      "additionalProperties": false,
+      "properties": {
+        "vessel_sku": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Vessel Sku",
+          "type": "string"
+        },
+        "vessel_cie_lab": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "maximum": 160,
+              "minimum": -160,
+              "type": "number"
+            },
+            {
+              "maximum": 160,
+              "minimum": -160,
+              "type": "number"
+            }
+          ],
+          "title": "Vessel Cie Lab",
+          "type": "array"
+        },
+        "vessel_lrv": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Vessel Lrv",
+          "type": "number"
+        },
+        "vessel_temp_c": {
+          "maximum": 180,
+          "minimum": -10,
+          "title": "Vessel Temp C",
+          "type": "number"
+        },
+        "well_fill_pct": {
+          "minimum": 0,
+          "title": "Well Fill Pct",
+          "type": "number"
+        },
+        "delboeuf_ratio": {
+          "minimum": 0,
+          "title": "Delboeuf Ratio",
+          "type": "number"
+        },
+        "min_adjacent_de00": {
+          "minimum": 0,
+          "title": "Min Adjacent De00",
+          "type": "number"
+        },
+        "food_to_plate_de00": {
+          "minimum": 0,
+          "title": "Food To Plate De00",
+          "type": "number"
+        },
+        "clinical_delta_lrv": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Clinical Delta Lrv",
+          "type": "number"
+        },
+        "height_to_width_ratio": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height To Width Ratio"
+        },
+        "visual_com_offset_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Com Offset Pct"
+        },
+        "thermal_survival_sec": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thermal Survival Sec"
+        },
+        "max_yield_stress_pa": {
+          "minimum": 0,
+          "title": "Max Yield Stress Pa",
+          "type": "number"
+        },
+        "syneresis_detected": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Syneresis Detected"
+        },
+        "rim_anomalies": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rim Anomalies"
+        }
+      },
+      "required": [
+        "vessel_sku",
+        "vessel_cie_lab",
+        "vessel_lrv",
+        "vessel_temp_c",
+        "well_fill_pct",
+        "delboeuf_ratio",
+        "min_adjacent_de00",
+        "food_to_plate_de00",
+        "clinical_delta_lrv",
+        "max_yield_stress_pa"
+      ],
+      "title": "PlatingState",
+      "type": "object"
+    }
+  },
+  "basis": "CRAFT",
+  "evidence_tier": "CRAFT_CONSENSUS",
+  "pedigree_basis": "KF-S",
+  "replication_caveat": "Draft service specification. Validate the operating limits locally."
+}

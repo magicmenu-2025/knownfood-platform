@@ -80,7 +80,7 @@ def test_openapi_and_mcp():
         assert path in schema["paths"]
     rpc = client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
     tools = rpc.json()["result"]["tools"]
-    assert len(tools) == 9
+    assert len(tools) == 15
     assert all(t["inputSchema"]["type"] == "object" for t in tools)
 
 

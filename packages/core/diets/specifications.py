@@ -8,12 +8,12 @@ from packages.core.diets.registry import all_bounds, citation, corpus
 from packages.core.models.base import JSONDict
 
 SOURCE = "packages/core/diets/seed_data/protocols.json"
-IDS = ("KSP-0008", "KHB-0004", "KDP-1002", "KDP-2021", "KDP-3004", "KDP-DRUG-001")
+IDS = ("KSP-0010", "KHB-0005", "KDP-1002", "KDP-2021", "KDP-3004", "KDP-DRUG-001")
 
 
 def specification(identifier: str) -> JSONDict:
     source = corpus()
-    if identifier == "KSP-0008":
+    if identifier == "KSP-0010":
         title = "Dietary Protocol Constraint Algebra and Clinical Precedence"
         data = {
             "precedence": [
@@ -35,7 +35,7 @@ def specification(identifier: str) -> JSONDict:
             "outcomes": ["FEASIBLE_NARROWING", "SOFT_TENSION", "HARD_INFEASIBILITY"],
         }
         summary = "Intersect constraints on matching units, meal periods and intake bases. Record conflicts and the evidence for each resolution."
-    elif identifier == "KHB-0004":
+    elif identifier == "KHB-0005":
         title = "Handbook, Volume IV — Clinical, Pharmacological and Dietary Reference Allowables"
         data = {
             "authority_ledger": source["profiles"],
@@ -75,7 +75,7 @@ def specification(identifier: str) -> JSONDict:
         summary=summary,
         uri="kf:spec:" + identifier.lower(),
         references=[
-            dict(ref=r, internal=True) for r in (["KSP-0001"] if family == "KSP" else ["KSP-0008"])
+            dict(ref=r, internal=True) for r in (["KSP-0001"] if family == "KSP" else ["KSP-0010"])
         ],
         source=SOURCE,
         source_sha256=sha256(

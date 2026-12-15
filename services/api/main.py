@@ -16,7 +16,17 @@ from starlette.middleware.base import RequestResponseEndpoint
 from packages.core.db import database_url
 from services.api.auth.meter import AdmissionError, admit, finish
 from services.api.dependencies import DB
-from services.api.routers import diets, keys, products, recalls, resolve, reviews, search, sitemap
+from services.api.routers import (
+    diets,
+    keys,
+    plating,
+    products,
+    recalls,
+    resolve,
+    reviews,
+    search,
+    sitemap,
+)
 
 
 class JsonLog(logging.Formatter):
@@ -122,6 +132,9 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
             status = response.status_code
             if issuance or key or path.endswith("/reviews"):
                 response.headers["Cache-Control"] = "private, no-store"
+            if path.startswith(("/v1/plating/", "/v1/pairings/", "/v1/knowledge/")):
+                response.headers["X-Data-License"] = "PUBLIC_FACTUAL_CLEAN"
+                response.headers["X-Data-Attribution"] = "Knowing Food, KHB-0004"
             return response
         finally:
             if event is not None:
@@ -134,6 +147,12 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
             LOG.info(
                 "http_request", extra={"http": {"method": method, "path": path, "status": status}}
             )
+
+    @app.exception_handler(ValueError)
+    async def invalid_measurement(request: Request, exc: ValueError) -> JSONResponse:
+        if not request.url.path.startswith(("/v1/plating/", "/v1/pairings/")):
+            raise exc
+        return JSONResponse({"detail": str(exc)}, status_code=422)
 
     origins = [
         value.strip()
@@ -202,7 +221,7 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
             return JSONResponse({"status": "unavailable"}, status_code=503)
         return JSONResponse({"status": "ok"})
 
-    for module in (diets, keys, products, recalls, resolve, reviews, search, sitemap):
+    for module in (diets, keys, plating, products, recalls, resolve, reviews, search, sitemap):
         app.include_router(module.router)
     return app
 

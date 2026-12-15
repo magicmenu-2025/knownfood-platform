@@ -28,6 +28,7 @@ from .operations import (
     RecallProduct,
     ReviewDecision,
 )
+from .plating import PLATING_TABLES
 
 __all__ = [
     "DietAuthorityProfile",
@@ -39,6 +40,7 @@ __all__ = [
     "DietConflictResolution",
     "ProductDietEvaluation",
 
+    "PLATING_TABLES",
     "AllergenAssessment",
     "ApiKey",
     "ApiUsageEvent",

@@ -42,6 +42,7 @@ def build(destination: Path) -> None:
             ("packages/mcp", "packages/mcp"),
             ("services/gateway", "services/gateway"),
             ("services/physics", "services/physics"),
+            ("packages/core/gastrophysics", "packages/core/gastrophysics"),
             ("platforms/librekitchen/app", "app"),
             ("platforms/librekitchen/openfood_schemas", "openfood_schemas"),
         ):

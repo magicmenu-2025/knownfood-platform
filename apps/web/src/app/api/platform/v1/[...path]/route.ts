@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { origin as foodOrigin } from "@/lib/catalog-server";
 import {
   kitchenUrl,
   environment,
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 const read =
   /^(?:dags(?:\/[a-z0-9-]+(?:\/pull-requests)?)?|diets(?:\/[a-z0-9-]+)?|twins|revisions\/[\da-f-]+\/verify|runs\/[\da-f-]+(?:\/(?:compliance|fhir-intake))?|reservations\/[\da-f-]+\/prep-card)$/;
 const write =
-  /^(?:offers\/search|sourcing\/consolidate-prep-window|personas|personas\/[\da-f-]+\/tokens\/compile|compile\/evaluate|diets\/(?:check-conflicts|resolve-stack|evaluate-product|evaluate-recipe|adapt-recipe|fhir\/nutrition-order)|reservations\/persona-handoff|pull-requests\/[\da-f-]+\/merge|revisions\/[\da-f-]+\/ratings|dags\/[\da-f-]+\/forks)$/;
+  /^(?:pairings\/(?:compose|audit)|plating\/(?:specify|audit|simulate)|offers\/search|sourcing\/consolidate-prep-window|personas|personas\/[\da-f-]+\/tokens\/compile|compile\/evaluate|diets\/(?:check-conflicts|resolve-stack|evaluate-product|evaluate-recipe|adapt-recipe|fhir\/nutrition-order)|reservations\/persona-handoff|pull-requests\/[\da-f-]+\/merge|revisions\/[\da-f-]+\/ratings|dags\/[\da-f-]+\/forks)$/;
 function offersUnavailable(
   code = "SUPPLIER_OFFERS_UNAVAILABLE",
   detail = "Supplier-offer search is unavailable. No current supplier quotes could be retrieved.",
@@ -42,7 +43,7 @@ async function proxy(
     if (!req.headers.get("content-type")?.startsWith("application/json"))
       return new Response(null, { status: 415 });
     raw = await req.text();
-    if (raw.length > 200000) return new Response(null, { status: 413 });
+    if (raw.length > (route === "plating/audit" ? 2100000 : 200000)) return new Response(null, { status: 413 });
   }
   try {
     if (!apiKey && route === "reservations/persona-handoff") {
@@ -78,7 +79,8 @@ async function proxy(
     );
   }
   const offer = route === "offers/search";
-  let upstream = kitchenUrl(route);
+  const foodRoute = route.startsWith("plating/") || route.startsWith("pairings/") || /^diets\/(?:resolve-stack|evaluate-product|evaluate-recipe|adapt-recipe|fhir\/nutrition-order)$/.test(route);
+  let upstream = foodRoute ? foodOrigin() + "/v1/" + route : kitchenUrl(route);
   if (offer) {
     // The product API exposes modeled prices, not supplier offers. Only an
     // explicitly connected offer service may answer this request.

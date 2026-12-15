@@ -31,4 +31,8 @@ GRANT SELECT, INSERT, UPDATE ON
 GRANT INSERT, UPDATE ON canonical_core.product_diet_evaluations TO knownfood_api;
 GRANT UPDATE (diet_additive_flags_jsonb) ON canonical_core.product_formulations TO knownfood_ingest;
 GRANT UPDATE (diet_compounds_jsonb) ON canonical_core.ingredient_nodes TO knownfood_ingest;
+GRANT SELECT ON canonical_core.evidence_references, canonical_core.debunked_myths,
+  canonical_core.plating_operations, canonical_core.pairing_rules, canonical_core.vessel_profiles,
+  canonical_core.pigment_reference_profiles, canonical_core.plate_audit_fixtures TO knownfood_ingest;
+GRANT INSERT ON canonical_core.plating_requests TO knownfood_api;
 COMMIT;
