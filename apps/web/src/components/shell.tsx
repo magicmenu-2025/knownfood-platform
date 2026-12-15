@@ -12,6 +12,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import {
@@ -32,6 +33,18 @@ import { request, type Session } from "@/lib/api-client";
 import { FoundationEmblem, DivisionIcon } from "./brand-icons";
 import { LIBRARIES } from "./libraries";
 import { SITE_NAME, SITE_TAGLINE, STATUS_LINE } from "@/lib/site";
+
+function subscribeToKitchenMode(notify: () => void) {
+  window.addEventListener("storage", notify);
+  window.addEventListener("kitchen-mode-change", notify);
+  return () => {
+    window.removeEventListener("storage", notify);
+    window.removeEventListener("kitchen-mode-change", notify);
+  };
+}
+function readKitchenMode(): "home" | "commercial" {
+  return localStorage.getItem("kitchen_mode") === "commercial" ? "commercial" : "home";
+}
 
 const Context = createContext<Session>({ demo: false, apiKey: "" });
 export const useSession = () => useContext(Context);
@@ -98,11 +111,10 @@ export function Shell({
     [draft, setDraft] = useState(""),
     [auth, setAuth] = useState(false),
     [menu, setMenu] = useState(false);
-  const [kitchenMode,setKitchenMode]=useState<"home"|"commercial">("home");
+  const kitchenMode = useSyncExternalStore(subscribeToKitchenMode, readKitchenMode, () => "home" as const);
   const pathname = usePathname();
   const isWorkspace = /^(?:\/plating|\/pairing|\/developers|\/recipes|\/dags|\/diets|\/ops|\/reserve)(?:\/|$)/.test(pathname);
   useEffect(() => {
-    setKitchenMode(localStorage.getItem("kitchen_mode")==="commercial"?"commercial":"home");
     const dark = localStorage.getItem("lk-theme");
     if (dark) document.documentElement.dataset.theme = dark;
   }, []);
@@ -178,7 +190,8 @@ export function Shell({
         </header>
         {isWorkspace && <div className="editorial-wrap"><label>Kitchen mode <select value={kitchenMode} onChange={e=>{
           const value=e.target.value==="commercial"?"commercial":"home";
-          setKitchenMode(value);localStorage.setItem("kitchen_mode",value);
+          localStorage.setItem("kitchen_mode", value);
+          window.dispatchEvent(new Event("kitchen-mode-change"));
         }}><option value="home">Home Kitchen</option><option value="commercial">Commercial / Clinical Kitchen</option></select></label></div>}
         <main id="content">{children}</main>
         <footer className="band site-footer">
