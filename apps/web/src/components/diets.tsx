@@ -16,9 +16,10 @@ import {
   useSession,
 } from "./shell";
 export function DietDirectory({ slug }: { slug?: string }) {
-  const rows = useResource<Diet[]>("diets"),
+  const session = useSession();
+  const rows = useResource<Diet[]>(session.demo ? "diets" : "diets?edition=v1"),
     single = useResource<Diet>(
-      "diets/" + encodeURIComponent(slug ?? ""),
+      "diets/" + encodeURIComponent(slug ?? "") + (session.demo ? "" : "?edition=v1"),
       !!slug,
     ),
     d = single.data;

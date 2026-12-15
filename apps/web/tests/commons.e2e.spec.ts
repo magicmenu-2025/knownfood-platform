@@ -74,6 +74,7 @@ test("therapeutic and strict keto bounds identify the exact conflict", async ({
   page,
 }) => {
   await page.goto("/diets");
+  await page.getByText("Legacy DIET/V1 directory", {exact:true}).click();
   await page.getByRole("button", { name: "Diabetic friendly" }).click();
   await page.getByRole("button", { name: "Strict Keto" }).click();
   await page.getByRole("button", { name: "Check constraints" }).click();

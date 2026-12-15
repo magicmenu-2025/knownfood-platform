@@ -45,6 +45,11 @@
       "title": "PlatingState",
       "path": "kff/plating-state.v1.json",
       "sha256": "9fffc409bda21d2df7ceb4480017f3fcff43f5fe98bf32c714e5b4ec565e521b"
+    },
+    {
+      "title": "ResolveStackRequest",
+      "path": "kff/diet-stack.v2.json",
+      "sha256": "8d9ba4db9b058d678987fe7508b489da6fb730bc076a975f3746f7461d6a2907"
     }
   ]
 }

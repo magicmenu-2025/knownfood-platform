@@ -83,6 +83,10 @@ def admit(
             units = 2 if route == "GET /v1/search" or route.endswith(("/graph", "/versions")) else 1
             if legacy:
                 units = 1
+            if route.startswith("POST /v1/diets/"):
+                units = {"resolve-stack":2,"check-conflicts":2,"evaluate-product":2,
+                         "evaluate-recipe":3,"adapt-recipe":5,"fhir/nutrition-order":3}.get(
+                             route.removeprefix("POST /v1/diets/"),1)
             units = {"POST /v1/pairings/compose": 3, "POST /v1/pairings/audit": 2,
                      "POST /v1/plating/specify": 3, "POST /v1/plating/audit": 5}.get(route.rstrip("/"), units)
             if batch_size is not None and not legacy:

@@ -9396,5 +9396,173 @@
     "source": "packages/core/gastrophysics/catalog-v1.json",
     "sourceHash": "4425236b364993fb4be0368f5372ce0a5ffc686bfb4f04bf8ca1f9945c91ffea",
     "textHash": "4d485916e5f5d8f3bdc68344017364b21dfce47c2bf870779bbcc1bea952e23d"
+  },
+  {
+    "id": "KSP-0010",
+    "title": "Dietary Protocol Constraint Algebra and Clinical Precedence",
+    "family": "Standard Practice",
+    "summary": "Intersect constraints on matching units, meal periods and intake bases. Record conflicts and the evidence for each resolution.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Constraint intersection"
+      },
+      {
+        "id": "section-3",
+        "title": "Evidence"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0001"
+    ],
+    "uri": "kf:spec:ksp-0010",
+    "source": "packages/core/diets/seed_data/protocols.json",
+    "sourceHash": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+    "textHash": "3b7b8b1d88511c074935742ce187d8823a5dbea7bd0617a4edf648876a60d234"
+  },
+  {
+    "id": "KHB-0005",
+    "title": "Handbook, Volume IV — Clinical, Pharmacological and Dietary Reference Allowables",
+    "family": "Handbook",
+    "summary": "Trace institutional thresholds, authority differences and product-score calculations to their editions.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Authority ledger"
+      },
+      {
+        "id": "section-3",
+        "title": "Clinical tables"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0010"
+    ],
+    "uri": "kf:spec:khb-0005",
+    "source": "packages/core/diets/seed_data/protocols.json",
+    "sourceHash": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+    "textHash": "a22c78d0dbef0b2058a791df8a6f330c1598704d6e345fc7b273da7268364e5a"
+  },
+  {
+    "id": "KDP-1002",
+    "title": "Glp1 Phase B Active Loss",
+    "family": "Diet Protocol",
+    "summary": "Computable GLP1 constraints for Glp1 Phase B Active Loss.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Allowables"
+      },
+      {
+        "id": "section-3",
+        "title": "Verification"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0010"
+    ],
+    "uri": "kf:spec:kdp-1002",
+    "source": "packages/core/diets/seed_data/protocols.json",
+    "sourceHash": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+    "textHash": "14465c341330db05dcf6296b7532c41ad9fd4f2397fb3d7fff4cfbbff3f1c511"
+  },
+  {
+    "id": "KDP-2021",
+    "title": "Ckd Stage 3 5 Nd",
+    "family": "Diet Protocol",
+    "summary": "Computable CLINICAL constraints for Ckd Stage 3 5 Nd.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Allowables"
+      },
+      {
+        "id": "section-3",
+        "title": "Verification"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0010"
+    ],
+    "uri": "kf:spec:kdp-2021",
+    "source": "packages/core/diets/seed_data/protocols.json",
+    "sourceHash": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+    "textHash": "7ffa7d9a4137d1cf006f1ffa128e4f62985079aa108340815b4114c219c41f23"
+  },
+  {
+    "id": "KDP-3004",
+    "title": "Iddsi Level 4 Pureed",
+    "family": "Diet Protocol",
+    "summary": "Computable IDDSI constraints for Iddsi Level 4 Pureed.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Allowables"
+      },
+      {
+        "id": "section-3",
+        "title": "Verification"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0010"
+    ],
+    "uri": "kf:spec:kdp-3004",
+    "source": "packages/core/diets/seed_data/protocols.json",
+    "sourceHash": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+    "textHash": "82c3b5732dbb448076f202fdf1c467ee4225aa744def3122fb65b1e2fed24353"
+  },
+  {
+    "id": "KDP-DRUG-001",
+    "title": "Drug Warfarin",
+    "family": "Diet Protocol",
+    "summary": "Computable DRUG constraints for Drug Warfarin.",
+    "sections": [
+      {
+        "id": "section-1",
+        "title": "Scope"
+      },
+      {
+        "id": "section-2",
+        "title": "Allowables"
+      },
+      {
+        "id": "section-3",
+        "title": "Verification"
+      }
+    ],
+    "configs": [],
+    "refs": [
+      "KSP-0010"
+    ],
+    "uri": "kf:spec:kdp-drug-001",
+    "source": "packages/core/diets/seed_data/protocols.json",
+    "sourceHash": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+    "textHash": "2fdae00efcb53a52bb929071dcd3a7cfaa91f98662b63073a410c844bb0e7a5e"
   }
 ]

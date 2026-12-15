@@ -1,0 +1,139 @@
+{
+  "id": "KDP-2021",
+  "title": "Ckd Stage 3 5 Nd",
+  "type": "KDP",
+  "type_name": "Diet Protocol",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "first_party_policy",
+  "summary": "Computable CLINICAL constraints for Ckd Stage 3 5 Nd.",
+  "uri": "kf:spec:kdp-2021",
+  "references": [
+    {
+      "ref": "KSP-0010",
+      "internal": true
+    }
+  ],
+  "source": "packages/core/diets/seed_data/protocols.json",
+  "source_sha256": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+  "data": {
+    "code": "KDP-2021",
+    "slug": "ckd-stage-3-5-nd",
+    "category": "CLINICAL",
+    "tier": 3,
+    "authority": "KDIGO_RENAL_2026",
+    "bounds": [
+      {
+        "key": "protein_g",
+        "scope": "PER_KG_RBW",
+        "min": 0.6,
+        "max": 0.8,
+        "profile": "KDIGO_RENAL_2026"
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 2000,
+        "profile": "KDIGO_RENAL_2026"
+      },
+      {
+        "key": "potassium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 2000,
+        "labs": true,
+        "profile": "KDIGO_RENAL_2026"
+      },
+      {
+        "key": "bioavailable_phosphorus_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 1000,
+        "profile": "KDIGO_RENAL_2026"
+      },
+      {
+        "key": "sat_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 10,
+        "exclusive": true,
+        "profile": "US_FED_DGA_2025",
+        "lens": true
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 2300,
+        "exclusive": true,
+        "profile": "US_FED_DGA_2025",
+        "lens": true
+      },
+      {
+        "key": "sat_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 6,
+        "exclusive": true,
+        "profile": "AHA_CARDIO_STRICT",
+        "lens": true
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 1500,
+        "exclusive": true,
+        "profile": "AHA_CARDIO_STRICT",
+        "lens": true
+      },
+      {
+        "key": "sat_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 10,
+        "exclusive": true,
+        "profile": "ADA_2026",
+        "lens": true
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 2300,
+        "exclusive": true,
+        "profile": "ADA_2026",
+        "lens": true
+      },
+      {
+        "key": "sat_fat_pct_kcal",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 10,
+        "exclusive": true,
+        "profile": "KDIGO_RENAL_2026",
+        "lens": true
+      },
+      {
+        "key": "sodium_mg",
+        "scope": "PER_DAY",
+        "min": null,
+        "max": 2000,
+        "exclusive": true,
+        "profile": "KDIGO_RENAL_2026",
+        "lens": true
+      }
+    ],
+    "exclude": [
+      "has_inorganic_phosphate_additive",
+      "has_kcl_salt_substitute"
+    ],
+    "require": [],
+    "icd10": [
+      "N18.32"
+    ],
+    "citation": "Knowing Food DIET/V2 (2026-12-14), §5.1–5.5, KDP-2021"
+  }
+}

@@ -16,6 +16,11 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["ruff>=0.9,<1", "mypy>=1.14,<2", "pytest>=8,<10", "semver>=3,<4", "jsonschema>=4.23,<5", "uvicorn>=0.30,<1"]
 
+[tool.setuptools.package-data]
+"packages.core.gastrophysics" = ["catalog-v1.json"]
+"packages.core.kitchen" = ["data/*.csv"]
+"packages.core.diets" = ["seed_data/*.json"]
+
 [tool.setuptools.packages.find]
 include = ["packages*", "services*"]
 
@@ -38,6 +43,3 @@ plugins = ["pydantic.mypy"]
 testpaths = ["tests"]
 pythonpath = ["platforms/librekitchen"]
 addopts = "-ra"
-
-[tool.setuptools.package-data]
-"packages.core.gastrophysics" = ["catalog-v1.json"]

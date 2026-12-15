@@ -1,0 +1,94 @@
+{
+  "id": "KSP-0010",
+  "title": "Dietary Protocol Constraint Algebra and Clinical Precedence",
+  "type": "KSP",
+  "type_name": "Standard Practice",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "first_party_policy",
+  "summary": "Intersect constraints on matching units, meal periods and intake bases. Record conflicts and the evidence for each resolution.",
+  "uri": "kf:spec:ksp-0010",
+  "references": [
+    {
+      "ref": "KSP-0001",
+      "internal": true
+    }
+  ],
+  "source": "packages/core/diets/seed_data/protocols.json",
+  "source_sha256": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+  "data": {
+    "precedence": [
+      "acute life-safety",
+      "acute medical",
+      "organ protection",
+      "pharmacological adjunct",
+      "religious",
+      "lifestyle"
+    ],
+    "intersection": {
+      "floor": "max(all minima and hard floors)",
+      "ceiling": "min(all maxima and hard ceilings)"
+    },
+    "soft_tension": "feasible width < 0.15 * midpoint across competing protocols",
+    "missing_measurement": "UNKNOWN",
+    "default_reference_weight_kg": 70,
+    "conflict_templates": [
+      [
+        "GLP1_VS_CKD_PROTEIN",
+        "glp1-phase-b-active-loss",
+        "ckd-stage-3-5-nd",
+        "HARD_INFEASIBILITY",
+        "ckd-stage-3-5-nd",
+        {
+          "key": "protein_g",
+          "scope": "PER_DAY",
+          "min_rbw": 0.8,
+          "max_rbw": 1
+        },
+        "RD review of PLADO and leucine density before individualizing the renal protein order."
+      ],
+      [
+        "GLP1_OFFRAMP_VS_WARFARIN_VITK",
+        "glp1-phase-d-off-ramp",
+        "drug-warfarin",
+        "PRECEDENCE_OVERRIDE",
+        "drug-warfarin",
+        {
+          "key": "vitamin_k1_ug",
+          "scope": "PER_DAY",
+          "target_fraction": 0.15
+        },
+        "Use measured portions of lower-vitamin-K produce for volume."
+      ],
+      [
+        "LOW_FODMAP_VS_VEGAN_PROTEIN",
+        "ibs-low-fodmap-phase-1",
+        "vegan",
+        "SOFT_TENSION",
+        null,
+        {},
+        "Review measured portions of firm tofu and quinoa for protein adequacy."
+      ],
+      [
+        "IDDSI_ESKD_PROTEIN",
+        "iddsi-level-4-pureed",
+        "renal-eskd-hd",
+        "SOFT_TENSION",
+        "renal-eskd-hd",
+        {
+          "key": "protein_g",
+          "scope": "PER_DAY",
+          "min_rbw": 1.2,
+          "max_rbw": 1.2
+        },
+        "Check texture at service after renal fortification."
+      ]
+    ],
+    "outcomes": [
+      "FEASIBLE_NARROWING",
+      "SOFT_TENSION",
+      "HARD_INFEASIBILITY"
+    ]
+  }
+}

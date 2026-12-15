@@ -1,0 +1,2842 @@
+{
+  "id": "KHB-0005",
+  "title": "Handbook, Volume IV — Clinical, Pharmacological and Dietary Reference Allowables",
+  "type": "KHB",
+  "type_name": "Handbook",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "first_party_policy",
+  "summary": "Trace institutional thresholds, authority differences and product-score calculations to their editions.",
+  "uri": "kf:spec:khb-0005",
+  "references": [
+    {
+      "ref": "KSP-0010",
+      "internal": true
+    }
+  ],
+  "source": "packages/core/diets/seed_data/protocols.json",
+  "source_sha256": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+  "data": {
+    "authority_ledger": [
+      {
+        "code": "US_FED_DGA_2025",
+        "issuing_body": "USDA / HHS",
+        "document_title": "Dietary Guidelines for Americans, 2025–2030",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-S",
+        "url": "https://realfood.gov/"
+      },
+      {
+        "code": "AHA_CARDIO_STRICT",
+        "issuing_body": "American Heart Association",
+        "document_title": "Saturated Fat",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-A",
+        "url": "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/saturated-fats"
+      },
+      {
+        "code": "ADA_2026",
+        "issuing_body": "American Diabetes Association",
+        "document_title": "Standards of Care in Diabetes—2026",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-A",
+        "url": "https://professional.diabetes.org/standards-of-care"
+      },
+      {
+        "code": "KDIGO_RENAL_2026",
+        "issuing_body": "KDIGO",
+        "document_title": "Clinical Practice Guideline for the Evaluation and Management of CKD",
+        "publication_year": 2024,
+        "pedigree_tier": "KF-A",
+        "url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/"
+      },
+      {
+        "code": "GLP1_JOINT_2025",
+        "issuing_body": "ACLM, ASN, OMA and TOS",
+        "document_title": "Nutritional priorities to support GLP-1 therapy for obesity",
+        "publication_year": 2025,
+        "pedigree_tier": "KF-B",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40673264/"
+      },
+      {
+        "code": "FIMC_MTM_2026",
+        "issuing_body": "Food is Medicine Coalition",
+        "document_title": "Medically Tailored Meal Intervention Accreditation Criteria, v1.1",
+        "publication_year": 2023,
+        "pedigree_tier": "KF-B",
+        "url": "https://fimcoalition.org/wp-content/uploads/2025/09/Food-is-Medicine-Coalition-Medically-Tailored-Meal-Nutrition-Standards.pdf"
+      },
+      {
+        "code": "IDDSI_V2",
+        "issuing_body": "International Dysphagia Diet Standardisation Initiative",
+        "document_title": "IDDSI Framework, v2.0",
+        "publication_year": 2019,
+        "pedigree_tier": "KF-A",
+        "url": "https://www.iddsi.org/standards/framework"
+      },
+      {
+        "code": "ACG_AGA_GI",
+        "issuing_body": "Knowing Food (ACG/AGA lens)",
+        "document_title": "DIET/V2 §5.3 gastrointestinal policy",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-U",
+        "url": null
+      },
+      {
+        "code": "ESPEN_ASPEN",
+        "issuing_body": "Knowing Food (ESPEN/ASPEN lens)",
+        "document_title": "DIET/V2 §5.5 nutrition support policy",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-U",
+        "url": null
+      },
+      {
+        "code": "NASEM_DRI",
+        "issuing_body": "Knowing Food (DRI lens)",
+        "document_title": "DIET/V2 §5.6 life-stage policy",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-S",
+        "url": null
+      },
+      {
+        "code": "FDA_21CFR",
+        "issuing_body": "US Food and Drug Administration",
+        "document_title": "21 CFR 101.91, Gluten-free labeling of food",
+        "publication_year": 2013,
+        "pedigree_tier": "KF-A",
+        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/questions-and-answers-gluten-free-food-labeling-final-rule"
+      },
+      {
+        "code": "ACSM_ISSN",
+        "issuing_body": "Knowing Food (ACSM/ISSN lens)",
+        "document_title": "DIET/V2 §5.6 performance policy",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-U",
+        "url": null
+      },
+      {
+        "code": "RELIGIOUS_HALAL_KOSHER_DHARMIC",
+        "issuing_body": "Knowing Food",
+        "document_title": "DIET/V2 §5.6 religious practice options",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-U",
+        "url": null
+      },
+      {
+        "code": "LIFESTYLE_CANONICAL",
+        "issuing_body": "Knowing Food",
+        "document_title": "DIET/V2 §5.6 lifestyle options",
+        "publication_year": 2026,
+        "pedigree_tier": "KF-U",
+        "url": null
+      }
+    ],
+    "divergence": {
+      "US_FED_DGA_2025": {
+        "sat_fat_pct_kcal": 10,
+        "sodium_mg": 2300,
+        "dairy": "full-fat eligible"
+      },
+      "AHA_CARDIO_STRICT": {
+        "sat_fat_pct_kcal": 6,
+        "sodium_mg": 1500,
+        "dairy": "low-fat preferred"
+      },
+      "ADA_2026": {
+        "sat_fat_pct_kcal": 10,
+        "sodium_mg": 2300,
+        "dairy": "individualized"
+      },
+      "KDIGO_RENAL_2026": {
+        "sat_fat_pct_kcal": 10,
+        "sodium_mg": 2000,
+        "dairy": "individualized for phosphorus"
+      }
+    },
+    "protocols": [
+      {
+        "code": "KDP-1001",
+        "slug": "glp1-phase-a-initiation",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1.2,
+            "max": null
+          },
+          {
+            "key": "protein_g",
+            "scope": "PER_100KCAL",
+            "min": 8,
+            "max": null
+          },
+          {
+            "key": "leucine_g",
+            "scope": "PER_MEAL",
+            "min": 2,
+            "max": null
+          },
+          {
+            "key": "fluid_ml",
+            "scope": "PER_DAY",
+            "min": 2000,
+            "max": null
+          },
+          {
+            "key": "meal_volume_ml",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 350
+          },
+          {
+            "key": "total_fat_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 15
+          },
+          {
+            "key": "total_fiber_g",
+            "scope": "PER_DAY",
+            "min": 15,
+            "max": 20
+          },
+          {
+            "key": "total_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 25
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "fluid_meal_separation_30_min"
+        ],
+        "alerts": [
+          "thiamine",
+          "vitamin_b12",
+          "vitamin_d",
+          "calcium",
+          "iron",
+          "zinc",
+          "magnesium",
+          "potassium",
+          "folate",
+          "choline"
+        ]
+      },
+      {
+        "code": "KDP-1002",
+        "slug": "glp1-phase-b-active-loss",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1.2,
+            "max": 1.6
+          },
+          {
+            "key": "protein_g",
+            "scope": "PER_100KCAL",
+            "min": 10,
+            "max": null
+          },
+          {
+            "key": "leucine_g",
+            "scope": "PER_MEAL",
+            "min": 2.5,
+            "max": null
+          },
+          {
+            "key": "fluid_ml",
+            "scope": "PER_DAY",
+            "min": 2000,
+            "max": null
+          },
+          {
+            "key": "meal_volume_ml",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 500
+          },
+          {
+            "key": "total_fat_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 20
+          },
+          {
+            "key": "total_fiber_g",
+            "scope": "PER_DAY",
+            "min": 25,
+            "max": 30
+          },
+          {
+            "key": "total_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": 20,
+            "max": 30
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "fluid_meal_separation_30_min"
+        ],
+        "alerts": [
+          "thiamine",
+          "vitamin_b12",
+          "vitamin_d",
+          "calcium",
+          "iron",
+          "zinc",
+          "magnesium",
+          "potassium",
+          "folate",
+          "choline"
+        ]
+      },
+      {
+        "code": "KDP-1003",
+        "slug": "glp1-phase-c-maintenance",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1.2,
+            "max": 1.4
+          },
+          {
+            "key": "protein_g",
+            "scope": "PER_100KCAL",
+            "min": 7,
+            "max": null
+          },
+          {
+            "key": "leucine_g",
+            "scope": "PER_MEAL",
+            "min": 2.5,
+            "max": null
+          },
+          {
+            "key": "fluid_ml",
+            "scope": "PER_DAY",
+            "min": 2000,
+            "max": null
+          },
+          {
+            "key": "total_fiber_g",
+            "scope": "PER_DAY",
+            "min": 28,
+            "max": null
+          },
+          {
+            "key": "total_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": 25,
+            "max": 35
+          }
+        ],
+        "exclude": [],
+        "require": [],
+        "alerts": [
+          "thiamine",
+          "vitamin_b12",
+          "vitamin_d",
+          "calcium",
+          "iron",
+          "zinc",
+          "magnesium",
+          "potassium",
+          "folate",
+          "choline"
+        ]
+      },
+      {
+        "code": "KDP-1004",
+        "slug": "glp1-phase-d-off-ramp",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1.2,
+            "max": 1.5
+          },
+          {
+            "key": "protein_g",
+            "scope": "PER_100KCAL",
+            "min": 8,
+            "max": null
+          },
+          {
+            "key": "leucine_g",
+            "scope": "PER_MEAL",
+            "min": 2.5,
+            "max": null
+          },
+          {
+            "key": "fluid_ml",
+            "scope": "PER_DAY",
+            "min": 2500,
+            "max": null
+          },
+          {
+            "key": "total_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": 20,
+            "max": 30
+          },
+          {
+            "key": "energy_density_kcal_per_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 1.25
+          },
+          {
+            "key": "soluble_fiber_g",
+            "scope": "PER_DAY",
+            "min": 10,
+            "max": null
+          }
+        ],
+        "exclude": [],
+        "require": [],
+        "alerts": [
+          "thiamine",
+          "vitamin_b12",
+          "vitamin_d",
+          "calcium",
+          "iron",
+          "zinc",
+          "magnesium",
+          "potassium",
+          "folate",
+          "choline"
+        ]
+      },
+      {
+        "code": "KDP-1011",
+        "slug": "glp1-mod-nausea",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [
+          {
+            "key": "total_fat_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 10
+          }
+        ],
+        "exclude": [
+          "deep_fried"
+        ],
+        "require": [
+          "cool_service",
+          "low_aroma"
+        ],
+        "modifier": true,
+        "alerts": [
+          "thiamine_with_persistent_vomiting"
+        ]
+      },
+      {
+        "code": "KDP-1012",
+        "slug": "glp1-mod-constipation",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [
+          {
+            "key": "fluid_ml_per_kcal",
+            "scope": "PER_DAY",
+            "min": 1.5,
+            "max": null
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "fiber_ramp_5g_per_week"
+        ],
+        "modifier": true
+      },
+      {
+        "code": "KDP-1013",
+        "slug": "glp1-mod-gerd",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [
+          {
+            "key": "total_fat_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 10
+          },
+          {
+            "key": "meal_volume_ml",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 300
+          }
+        ],
+        "exclude": [
+          "deep_fried",
+          "peppermint",
+          "chocolate",
+          "caffeine",
+          "acid_below_ph_4"
+        ],
+        "require": [],
+        "modifier": true
+      },
+      {
+        "code": "KDP-1014",
+        "slug": "glp1-mod-diarrhea",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [
+          {
+            "key": "total_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 20
+          }
+        ],
+        "exclude": [
+          "sugar_alcohol",
+          "caffeine"
+        ],
+        "require": [
+          "low_lactose",
+          "low_fodmap"
+        ],
+        "modifier": true
+      },
+      {
+        "code": "KDP-1015",
+        "slug": "glp1-mod-dehydration",
+        "category": "GLP1",
+        "tier": 4,
+        "authority": "GLP1_JOINT_2025",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "fluid_equivalent_tracking",
+          "individualized_electrolytes"
+        ],
+        "modifier": true
+      },
+      {
+        "code": "KDP-2001",
+        "slug": "t1d",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ADA_2026",
+        "bounds": [
+          {
+            "key": "total_carb_g",
+            "scope": "PER_MEAL",
+            "min": 45,
+            "max": 60
+          },
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2300
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "carb_distribution"
+        ],
+        "icd10": [
+          "E10.9"
+        ]
+      },
+      {
+        "code": "KDP-2002",
+        "slug": "t2d",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ADA_2026",
+        "bounds": [
+          {
+            "key": "total_carb_g",
+            "scope": "PER_MEAL",
+            "min": 45,
+            "max": 60
+          },
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2300
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "carb_distribution"
+        ],
+        "icd10": [
+          "E11.9"
+        ]
+      },
+      {
+        "code": "KDP-2003",
+        "slug": "gdm",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ADA_2026",
+        "bounds": [
+          {
+            "key": "total_carb_g",
+            "scope": "PER_DAY",
+            "min": 175,
+            "max": null
+          },
+          {
+            "key": "total_carb_g",
+            "scope": "PER_MEAL",
+            "min": 15,
+            "max": 30,
+            "period": "breakfast"
+          },
+          {
+            "key": "total_carb_g",
+            "scope": "PER_MEAL",
+            "min": 30,
+            "max": 45,
+            "period": "lunch"
+          },
+          {
+            "key": "total_carb_g",
+            "scope": "PER_MEAL",
+            "min": 30,
+            "max": 45,
+            "period": "dinner"
+          },
+          {
+            "key": "total_carb_g",
+            "scope": "PER_MEAL",
+            "min": 15,
+            "max": 15,
+            "period": "bedtime"
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "bedtime_snack"
+        ]
+      },
+      {
+        "code": "KDP-2010",
+        "slug": "dash-standard",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "AHA_CARDIO_STRICT",
+        "bounds": [
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2300
+          },
+          {
+            "key": "potassium_mg",
+            "scope": "PER_DAY",
+            "min": 4700,
+            "max": null,
+            "labs": true
+          },
+          {
+            "key": "magnesium_mg",
+            "scope": "PER_DAY",
+            "min": 500,
+            "max": null
+          },
+          {
+            "key": "calcium_mg",
+            "scope": "PER_DAY",
+            "min": 1250,
+            "max": null
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 6
+          }
+        ],
+        "exclude": [],
+        "require": []
+      },
+      {
+        "code": "KDP-2011",
+        "slug": "dash-low-sodium",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "AHA_CARDIO_STRICT",
+        "bounds": [
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 1500
+          },
+          {
+            "key": "potassium_mg",
+            "scope": "PER_DAY",
+            "min": 4700,
+            "max": null,
+            "labs": true
+          },
+          {
+            "key": "magnesium_mg",
+            "scope": "PER_DAY",
+            "min": 500,
+            "max": null
+          },
+          {
+            "key": "calcium_mg",
+            "scope": "PER_DAY",
+            "min": 1250,
+            "max": null
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 6
+          }
+        ],
+        "exclude": [],
+        "require": []
+      },
+      {
+        "code": "KDP-2012",
+        "slug": "dyslipidemia",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "AHA_CARDIO_STRICT",
+        "bounds": [
+          {
+            "key": "sat_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 6,
+            "exclusive": true
+          },
+          {
+            "key": "soluble_fiber_g",
+            "scope": "PER_DAY",
+            "min": 10,
+            "max": null
+          },
+          {
+            "key": "plant_sterols_g",
+            "scope": "PER_DAY",
+            "min": 2,
+            "max": null
+          }
+        ],
+        "exclude": [],
+        "require": []
+      },
+      {
+        "code": "KDP-2013",
+        "slug": "heart-failure",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "AHA_CARDIO_STRICT",
+        "bounds": [
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 1500
+          },
+          {
+            "key": "fluid_ml",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 1500,
+            "labs": true
+          }
+        ],
+        "exclude": [],
+        "require": [],
+        "icd10": [
+          "I50.9"
+        ],
+        "mitigations": [
+          "UO-28: acid finish where permitted"
+        ]
+      },
+      {
+        "code": "KDP-2014",
+        "slug": "mediterranean",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "AHA_CARDIO_STRICT",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "mediterranean_food_pattern"
+        ]
+      },
+      {
+        "code": "KDP-2015",
+        "slug": "mind",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "AHA_CARDIO_STRICT",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "mind_weekly_food_groups"
+        ]
+      },
+      {
+        "code": "KDP-2020",
+        "slug": "ckd-stage-1-2",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "KDIGO_RENAL_2026",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 0.8,
+            "max": 1
+          },
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2000
+          }
+        ],
+        "exclude": [],
+        "require": []
+      },
+      {
+        "code": "KDP-2021",
+        "slug": "ckd-stage-3-5-nd",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "KDIGO_RENAL_2026",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 0.6,
+            "max": 0.8
+          },
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2000
+          },
+          {
+            "key": "potassium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2000,
+            "labs": true
+          },
+          {
+            "key": "bioavailable_phosphorus_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 1000
+          }
+        ],
+        "exclude": [
+          "has_inorganic_phosphate_additive",
+          "has_kcl_salt_substitute"
+        ],
+        "require": [],
+        "icd10": [
+          "N18.32"
+        ]
+      },
+      {
+        "code": "KDP-2022",
+        "slug": "renal-eskd-hd",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "KDIGO_RENAL_2026",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1,
+            "max": 1.2
+          },
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2000
+          },
+          {
+            "key": "potassium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2000,
+            "labs": true
+          }
+        ],
+        "exclude": [
+          "has_inorganic_phosphate_additive",
+          "has_kcl_salt_substitute"
+        ],
+        "require": [
+          "fluid_from_urine_output"
+        ],
+        "icd10": [
+          "N18.6"
+        ]
+      },
+      {
+        "code": "KDP-2023",
+        "slug": "renal-eskd-pd",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "KDIGO_RENAL_2026",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1.2,
+            "max": 1.3
+          },
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2000
+          },
+          {
+            "key": "potassium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 3000,
+            "labs": true
+          }
+        ],
+        "exclude": [
+          "has_inorganic_phosphate_additive",
+          "has_kcl_salt_substitute"
+        ],
+        "require": [
+          "fluid_from_urine_output"
+        ]
+      },
+      {
+        "code": "KDP-2024",
+        "slug": "renal-transplant",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "KDIGO_RENAL_2026",
+        "bounds": [],
+        "exclude": [
+          "grapefruit"
+        ],
+        "require": [
+          "transplant_stage",
+          "food_safety"
+        ]
+      },
+      {
+        "code": "KDP-2025",
+        "slug": "nephrolithiasis",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "KDIGO_RENAL_2026",
+        "bounds": [
+          {
+            "key": "fluid_ml",
+            "scope": "PER_DAY",
+            "min": 2500,
+            "max": null
+          },
+          {
+            "key": "sodium_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 2300
+          },
+          {
+            "key": "oxalate_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 50,
+            "exclusive": true
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "calcium_oxalate_pairing"
+        ]
+      },
+      {
+        "code": "KDP-2030",
+        "slug": "celiac",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "FDA_21CFR",
+        "bounds": [
+          {
+            "key": "gluten_ppm",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 20,
+            "exclusive": true
+          }
+        ],
+        "exclude": [
+          "gluten"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-2031",
+        "slug": "ibs-low-fodmap-phase-1",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "fodmap_stacking"
+        ]
+      },
+      {
+        "code": "KDP-2031-R",
+        "slug": "ibs-low-fodmap-phase-2",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "single_subclass_challenge"
+        ]
+      },
+      {
+        "code": "KDP-2031-P",
+        "slug": "ibs-low-fodmap-phase-3",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "personalized_tolerance"
+        ]
+      },
+      {
+        "code": "KDP-2032",
+        "slug": "ibd",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "ibd_flare_or_remission"
+        ]
+      },
+      {
+        "code": "KDP-2033",
+        "slug": "gerd",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [
+          {
+            "key": "total_fat_pct_kcal",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 30
+          },
+          {
+            "key": "total_fat_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 15
+          }
+        ],
+        "exclude": [
+          "peppermint",
+          "chocolate",
+          "caffeine",
+          "alcohol",
+          "acid_below_ph_4"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-2034",
+        "slug": "gastroparesis",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [
+          {
+            "key": "total_fat_g",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 40
+          },
+          {
+            "key": "total_fat_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 10
+          },
+          {
+            "key": "total_fiber_g",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 15
+          }
+        ],
+        "exclude": [
+          "deep_fried"
+        ],
+        "require": [
+          "small_particle"
+        ]
+      },
+      {
+        "code": "KDP-2035",
+        "slug": "diverticulitis",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "flare_or_remission"
+        ]
+      },
+      {
+        "code": "KDP-2036",
+        "slug": "eosinophilic-esophagitis",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "selected_elimination_foods"
+        ]
+      },
+      {
+        "code": "KDP-2037",
+        "slug": "alpha-gal",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [],
+        "exclude": [
+          "mammalian_meat",
+          "gelatin"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-2038",
+        "slug": "low-histamine",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [],
+        "exclude": [
+          "fermented",
+          "aged",
+          "cured",
+          "smoked"
+        ],
+        "require": [
+          "holding_history"
+        ]
+      },
+      {
+        "code": "KDP-2039",
+        "slug": "cirrhosis",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1.2,
+            "max": 1.5
+          },
+          {
+            "key": "total_carb_g",
+            "scope": "PER_MEAL",
+            "min": 50,
+            "max": null,
+            "period": "late-evening"
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "late_evening_protein_snack"
+        ]
+      },
+      {
+        "code": "KDP-2040",
+        "slug": "masld-mash",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [],
+        "exclude": [
+          "has_hfcs"
+        ],
+        "require": [
+          "mediterranean_food_pattern"
+        ]
+      },
+      {
+        "code": "KDP-2045",
+        "slug": "geriatric-anabolic-resistance",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1,
+            "max": null
+          },
+          {
+            "key": "protein_g",
+            "scope": "PER_MEAL",
+            "min": 25,
+            "max": null
+          },
+          {
+            "key": "calcium_mg",
+            "scope": "PER_DAY",
+            "min": 1200,
+            "max": null
+          },
+          {
+            "key": "vitamin_d_iu",
+            "scope": "PER_DAY",
+            "min": 800,
+            "max": null
+          }
+        ],
+        "exclude": [],
+        "require": []
+      },
+      {
+        "code": "KDP-2046",
+        "slug": "memory-care",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "finger_food_geometry",
+          "non_crumbling",
+          "high_contrast_plating"
+        ]
+      },
+      {
+        "code": "KDP-2050",
+        "slug": "oncology",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "scope": "PER_KG_RBW",
+            "min": 1.2,
+            "max": 1.5
+          },
+          {
+            "key": "energy_kcal",
+            "scope": "PER_KG_RBW",
+            "min": 25,
+            "max": 30
+          }
+        ],
+        "exclude": [
+          "unpasteurized_dairy",
+          "raw_sprouts",
+          "undercooked_animal_food"
+        ],
+        "require": [
+          "food_safety"
+        ]
+      },
+      {
+        "code": "KDP-2051",
+        "slug": "epilepsy-ketogenic",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "prescribed_ketogenic_ratio"
+        ]
+      },
+      {
+        "code": "KDP-2052",
+        "slug": "pku",
+        "category": "CLINICAL",
+        "tier": 2,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [],
+        "exclude": [
+          "aspartame"
+        ],
+        "require": [
+          "prescribed_phenylalanine_ceiling"
+        ]
+      },
+      {
+        "code": "KDP-2052-GAL",
+        "slug": "galactosemia",
+        "category": "CLINICAL",
+        "tier": 2,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [
+          {
+            "key": "galactose_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 0
+          },
+          {
+            "key": "lactose_g",
+            "scope": "PER_MEAL",
+            "min": null,
+            "max": 0
+          }
+        ],
+        "exclude": [],
+        "require": [],
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-2052-MSUD",
+        "slug": "msud",
+        "category": "CLINICAL",
+        "tier": 2,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "prescribed_bcaa_ceilings"
+        ],
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-2053",
+        "slug": "bariatric-surgery",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ESPEN_ASPEN",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "prescribed_bariatric_stage",
+          "fluid_meal_separation_30_min"
+        ]
+      },
+      {
+        "code": "KDP-2055",
+        "slug": "gout",
+        "category": "CLINICAL",
+        "tier": 3,
+        "authority": "ACG_AGA_GI",
+        "bounds": [
+          {
+            "key": "purine_mg",
+            "scope": "PER_DAY",
+            "min": null,
+            "max": 150,
+            "exclusive": true
+          }
+        ],
+        "exclude": [
+          "alcohol",
+          "has_hfcs",
+          "organ_meat"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-MTM-001",
+        "slug": "mtm-diabetes",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 500,
+            "max": 700,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 25,
+            "max": null,
+            "scope": "PER_MEAL",
+            "target": 35
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 600,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "min": null,
+            "max": 10,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          },
+          {
+            "key": "added_sugar_g",
+            "min": null,
+            "max": 5,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_fiber_g",
+            "min": 8,
+            "max": null,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_carb_g",
+            "min": 45,
+            "max": 60,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative"
+        ],
+        "require": [
+          "reheat_quality"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-MTM-002",
+        "slug": "mtm-cvd-htn",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 500,
+            "max": 700,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 20,
+            "max": null,
+            "scope": "PER_MEAL",
+            "target": 30
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 500,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "min": null,
+            "max": 6,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          },
+          {
+            "key": "added_sugar_g",
+            "min": null,
+            "max": 6,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_fiber_g",
+            "min": 8,
+            "max": null,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative"
+        ],
+        "require": [
+          "reheat_quality"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-MTM-003",
+        "slug": "mtm-chf",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 500,
+            "max": 650,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 25,
+            "max": null,
+            "scope": "PER_MEAL",
+            "target": 30
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 400,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "min": null,
+            "max": 7,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          },
+          {
+            "key": "added_sugar_g",
+            "min": null,
+            "max": 6,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_fiber_g",
+            "min": 8,
+            "max": null,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative"
+        ],
+        "require": [
+          "reheat_quality",
+          "free_water_tracking"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-MTM-004",
+        "slug": "mtm-renal-ckd-nd",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 550,
+            "max": 750,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 18,
+            "max": 25,
+            "scope": "PER_MEAL",
+            "target": 25
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 500,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "min": null,
+            "max": 7,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          },
+          {
+            "key": "added_sugar_g",
+            "min": null,
+            "max": 8,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_fiber_g",
+            "min": 7,
+            "max": null,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "potassium_mg",
+            "min": null,
+            "max": 650,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative",
+          "has_inorganic_phosphate_additive",
+          "has_kcl_salt_substitute"
+        ],
+        "require": [
+          "reheat_quality"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-MTM-005",
+        "slug": "mtm-renal-eskd",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 600,
+            "max": 800,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 30,
+            "max": null,
+            "scope": "PER_MEAL",
+            "target": 40
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 600,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "min": null,
+            "max": 10,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          },
+          {
+            "key": "added_sugar_g",
+            "min": null,
+            "max": 8,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_fiber_g",
+            "min": 7,
+            "max": null,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "potassium_mg",
+            "min": null,
+            "max": 650,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative",
+          "has_inorganic_phosphate_additive",
+          "has_kcl_salt_substitute"
+        ],
+        "require": [
+          "reheat_quality"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-MTM-006",
+        "slug": "mtm-oncology",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 650,
+            "max": 850,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 30,
+            "max": null,
+            "scope": "PER_MEAL",
+            "target": 40
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 750,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative"
+        ],
+        "require": [
+          "reheat_quality",
+          "food_safety"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-MTM-007",
+        "slug": "mtm-hiv-aids",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 650,
+            "max": 800,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 30,
+            "max": null,
+            "scope": "PER_MEAL",
+            "target": 35
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 650,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "min": null,
+            "max": 10,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          },
+          {
+            "key": "added_sugar_g",
+            "min": null,
+            "max": 8,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_fiber_g",
+            "min": 8,
+            "max": null,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative"
+        ],
+        "require": [
+          "reheat_quality",
+          "food_safety"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-MTM-008",
+        "slug": "mtm-maternal",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 600,
+            "max": 750,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 28,
+            "max": null,
+            "scope": "PER_MEAL",
+            "target": 35
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 600,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "min": null,
+            "max": 10,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          },
+          {
+            "key": "added_sugar_g",
+            "min": null,
+            "max": 5,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_fiber_g",
+            "min": 9,
+            "max": null,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative"
+        ],
+        "require": [
+          "reheat_quality",
+          "food_safety"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-MTM-009",
+        "slug": "mtm-pulmonary-copd",
+        "category": "MTM",
+        "tier": 3,
+        "authority": "FIMC_MTM_2026",
+        "bounds": [
+          {
+            "key": "energy_kcal",
+            "min": 600,
+            "max": 800,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "protein_g",
+            "min": 28,
+            "max": null,
+            "scope": "PER_MEAL",
+            "target": 35
+          },
+          {
+            "key": "sodium_mg",
+            "min": null,
+            "max": 600,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "sat_fat_pct_kcal",
+            "min": null,
+            "max": 10,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          },
+          {
+            "key": "added_sugar_g",
+            "min": null,
+            "max": 6,
+            "scope": "PER_MEAL"
+          },
+          {
+            "key": "total_fiber_g",
+            "min": 8,
+            "max": null,
+            "scope": "PER_MEAL"
+          }
+        ],
+        "exclude": [
+          "has_artificial_dye",
+          "has_artificial_sweetener",
+          "has_hfcs",
+          "has_trans_fat",
+          "has_synthetic_preservative"
+        ],
+        "require": [
+          "reheat_quality"
+        ],
+        "billing": [
+          "S5170",
+          "97802",
+          "97803"
+        ],
+        "section": "4.1"
+      },
+      {
+        "code": "KDP-3000",
+        "slug": "iddsi-level-0-thin",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_level_0"
+        ],
+        "level": 0,
+        "refs": [],
+        "parameters": {
+          "residual_ml_lt": 1
+        }
+      },
+      {
+        "code": "KDP-3001",
+        "slug": "iddsi-level-1-slightly-thick",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_level_1"
+        ],
+        "level": 1,
+        "refs": [],
+        "parameters": {
+          "residual_ml_gt": 1,
+          "residual_ml_lt": 4
+        }
+      },
+      {
+        "code": "KDP-3002",
+        "slug": "iddsi-level-2-mildly-thick",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_level_2"
+        ],
+        "level": 2,
+        "refs": [],
+        "parameters": {
+          "residual_ml_gt": 4,
+          "residual_ml_lt": 8
+        }
+      },
+      {
+        "code": "KDP-3003",
+        "slug": "iddsi-level-3-moderately-thick",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_level_3"
+        ],
+        "level": 3,
+        "refs": [],
+        "parameters": {
+          "residual_ml_gt": 8,
+          "flow": true
+        }
+      },
+      {
+        "code": "KDP-3004",
+        "slug": "iddsi-level-4-pureed",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_level_4"
+        ],
+        "level": 4,
+        "refs": [
+          "KPS-620",
+          "KKQ-620",
+          "UO-29"
+        ],
+        "parameters": {
+          "smooth": true,
+          "cohesive": true,
+          "syneresis": false,
+          "spoon_tilt": true
+        }
+      },
+      {
+        "code": "KDP-3005",
+        "slug": "iddsi-level-5-minced-moist",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_level_5"
+        ],
+        "level": 5,
+        "refs": [],
+        "parameters": {
+          "max_width_mm": 4,
+          "max_length_mm": 15,
+          "adult_only": true
+        }
+      },
+      {
+        "code": "KDP-3006",
+        "slug": "iddsi-level-6-soft-bite-sized",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_level_6"
+        ],
+        "level": 6,
+        "refs": [],
+        "parameters": {
+          "max_width_mm": 15,
+          "max_length_mm": 15,
+          "dual_consistency": false,
+          "adult_only": true
+        }
+      },
+      {
+        "code": "KDP-3007",
+        "slug": "iddsi-level-7-easy-to-chew",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_level_7"
+        ],
+        "level": 7,
+        "refs": [],
+        "parameters": {
+          "easy_to_chew": true
+        }
+      },
+      {
+        "code": "KDP-3013",
+        "slug": "iddsi-level-3-liquidized",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_liquidized"
+        ],
+        "level": 3,
+        "parameters": {
+          "fork_drip_pass": true,
+          "spoon_tilt_pass": true,
+          "smooth": true,
+          "syneresis": false
+        }
+      },
+      {
+        "code": "KDP-3014",
+        "slug": "iddsi-level-4-extremely-thick",
+        "category": "IDDSI",
+        "tier": 1,
+        "authority": "IDDSI_V2",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "iddsi_test_extremely_thick"
+        ],
+        "level": 4,
+        "parameters": {
+          "fork_drip_pass": true,
+          "spoon_tilt_pass": true,
+          "smooth": true,
+          "syneresis": false,
+          "zero_flow": true
+        }
+      },
+      {
+        "code": "KDP-DRUG-001",
+        "slug": "drug-warfarin",
+        "category": "DRUG",
+        "tier": 2,
+        "authority": "FDA_21CFR",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "vitamin_k_consistency"
+        ],
+        "mechanism": "VITAMIN_K_CONSISTENCY",
+        "drug": "warfarin",
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-DRUG-002",
+        "slug": "drug-maoi",
+        "category": "DRUG",
+        "tier": 2,
+        "authority": "FDA_21CFR",
+        "bounds": [
+          {
+            "key": "tyramine_mg",
+            "min": null,
+            "max": 6,
+            "scope": "PER_MEAL",
+            "exclusive": true
+          }
+        ],
+        "exclude": [
+          "aged_cheese",
+          "cured_meat",
+          "tap_beer"
+        ],
+        "require": [],
+        "mechanism": "TYRAMINE_CEILING",
+        "drug": "maoi",
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-DRUG-003",
+        "slug": "drug-cyp3a4",
+        "category": "DRUG",
+        "tier": 2,
+        "authority": "FDA_21CFR",
+        "bounds": [],
+        "exclude": [
+          "grapefruit",
+          "seville_orange",
+          "pomelo",
+          "tangelo"
+        ],
+        "require": [],
+        "mechanism": "CYP3A4_INHIBITION",
+        "drug": "cyp3a4",
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-DRUG-004",
+        "slug": "drug-levodopa",
+        "category": "DRUG",
+        "tier": 2,
+        "authority": "FDA_21CFR",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "evening_protein_redistribution"
+        ],
+        "mechanism": "AMINO_ACID_COMPETITION",
+        "drug": "levodopa",
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-DRUG-005",
+        "slug": "drug-lithium",
+        "category": "DRUG",
+        "tier": 2,
+        "authority": "FDA_21CFR",
+        "bounds": [
+          {
+            "key": "sodium_variance_pct",
+            "min": null,
+            "max": 10,
+            "scope": "DAILY_VARIANCE_PCT"
+          }
+        ],
+        "exclude": [],
+        "require": [
+          "sodium_day_to_day",
+          "stable_hydration"
+        ],
+        "mechanism": "SODIUM_CLEARANCE_LOCK",
+        "drug": "lithium",
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-DRUG-006",
+        "slug": "drug-acei-arb",
+        "category": "DRUG",
+        "tier": 2,
+        "authority": "FDA_21CFR",
+        "bounds": [],
+        "exclude": [
+          "has_kcl_salt_substitute"
+        ],
+        "require": [],
+        "mechanism": "HYPERKALEMIA_RISK",
+        "drug": "acei-arb",
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-DRUG-007",
+        "slug": "drug-chelation",
+        "category": "DRUG",
+        "tier": 2,
+        "authority": "FDA_21CFR",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "prescribed_dose_separation"
+        ],
+        "mechanism": "CHELATION_TIMING",
+        "drug": "chelation",
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-DRUG-008",
+        "slug": "drug-incretin-insulin",
+        "category": "DRUG",
+        "tier": 2,
+        "authority": "FDA_21CFR",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "prescribed_hypoglycemia_rescue"
+        ],
+        "mechanism": "DELAYED_GASTRIC_EMPTYING",
+        "drug": "incretin-insulin",
+        "section": "5.5"
+      },
+      {
+        "code": "KDP-4001",
+        "slug": "vegan",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [
+          "has_hidden_animal_derivative",
+          "animal_origin"
+        ],
+        "require": [],
+        "alerts": [
+          "vitamin_b12",
+          "omega_3",
+          "calcium",
+          "zinc",
+          "iron"
+        ]
+      },
+      {
+        "code": "KDP-4002",
+        "slug": "wfpb",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [
+          "ultra_processed",
+          "refined_sugar"
+        ],
+        "require": [
+          "wfpb_variant"
+        ]
+      },
+      {
+        "code": "KDP-4003",
+        "slug": "lacto-ovo-vegetarian",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [
+          "meat",
+          "fish",
+          "gelatin",
+          "animal_rennet"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-4004",
+        "slug": "pescatarian",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [
+          "terrestrial_meat"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-4005",
+        "slug": "flexitarian",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "weekly_meat_portions"
+        ]
+      },
+      {
+        "code": "KDP-4006",
+        "slug": "raw-vegan",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [
+          "animal_origin",
+          "heat_treatment"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-4006-F",
+        "slug": "fruitarian",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "fruit_pattern"
+        ],
+        "alerts": [
+          "protein",
+          "vitamin_b12",
+          "calcium",
+          "iron",
+          "zinc",
+          "omega_3"
+        ]
+      },
+      {
+        "code": "KDP-4010",
+        "slug": "nutritional-keto",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [
+          {
+            "key": "net_carb_g",
+            "min": null,
+            "max": 50,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "sodium_mg",
+            "min": 3000,
+            "max": 5000,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "potassium_mg",
+            "min": 3000,
+            "max": 4000,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "magnesium_mg",
+            "min": 400,
+            "max": null,
+            "scope": "PER_DAY"
+          }
+        ],
+        "exclude": [],
+        "require": []
+      },
+      {
+        "code": "KDP-4011",
+        "slug": "low-carb-lchf",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "individualized_carbohydrate_target"
+        ]
+      },
+      {
+        "code": "KDP-4012",
+        "slug": "paleo-aip",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [
+          "grain",
+          "legume",
+          "dairy",
+          "refined_sugar"
+        ],
+        "require": [
+          "aip_variant"
+        ]
+      },
+      {
+        "code": "KDP-4013",
+        "slug": "carnivore",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "animal_origin"
+        ],
+        "alerts": [
+          "fiber",
+          "vitamin_c",
+          "folate",
+          "potassium",
+          "saturated_fat"
+        ]
+      },
+      {
+        "code": "KDP-4014",
+        "slug": "whole30",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [
+          "grain",
+          "legume",
+          "dairy",
+          "added_sugar",
+          "alcohol"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-4020",
+        "slug": "zero-upf",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [
+          "ultra_processed"
+        ],
+        "require": [
+          "nova_1_or_2"
+        ]
+      },
+      {
+        "code": "KDP-4021",
+        "slug": "nordic",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "nordic_food_pattern"
+        ]
+      },
+      {
+        "code": "KDP-4022",
+        "slug": "okinawan",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "okinawan_food_pattern"
+        ]
+      },
+      {
+        "code": "KDP-4023",
+        "slug": "anti-inflammatory",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "anti-inflammatory_food_pattern"
+        ]
+      },
+      {
+        "code": "KDP-4024",
+        "slug": "gut-health",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "gut-health_food_pattern"
+        ]
+      },
+      {
+        "code": "KDP-4025",
+        "slug": "volumetric",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "volumetric_food_pattern"
+        ]
+      },
+      {
+        "code": "KDP-4030",
+        "slug": "intermittent-fasting",
+        "category": "LIFESTYLE",
+        "tier": 6,
+        "authority": "LIFESTYLE_CANONICAL",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "feeding_window"
+        ],
+        "contraindications": [
+          "t1d",
+          "gdm",
+          "pregnancy-lactation",
+          "pediatric",
+          "frail_elderly",
+          "eating_disorder"
+        ]
+      },
+      {
+        "code": "KDP-5001",
+        "slug": "kosher",
+        "category": "RELIGIOUS",
+        "tier": 5,
+        "authority": "RELIGIOUS_HALAL_KOSHER_DHARMIC",
+        "bounds": [],
+        "exclude": [
+          "non_kosher_species",
+          "meat_with_dairy"
+        ],
+        "require": [
+          "kosher_equipment_segregation",
+          "kosher_certification"
+        ]
+      },
+      {
+        "code": "KDP-5002",
+        "slug": "halal",
+        "category": "RELIGIOUS",
+        "tier": 5,
+        "authority": "RELIGIOUS_HALAL_KOSHER_DHARMIC",
+        "bounds": [],
+        "exclude": [
+          "has_trace_ethanol_or_haram",
+          "blood",
+          "non_zabihah_meat"
+        ],
+        "require": [
+          "halal_certification"
+        ]
+      },
+      {
+        "code": "KDP-5003",
+        "slug": "hindu-sattvic",
+        "category": "RELIGIOUS",
+        "tier": 5,
+        "authority": "RELIGIOUS_HALAL_KOSHER_DHARMIC",
+        "bounds": [],
+        "exclude": [
+          "beef"
+        ],
+        "require": [
+          "sattvic_variant"
+        ]
+      },
+      {
+        "code": "KDP-5004",
+        "slug": "jain",
+        "category": "RELIGIOUS",
+        "tier": 5,
+        "authority": "RELIGIOUS_HALAL_KOSHER_DHARMIC",
+        "bounds": [],
+        "exclude": [
+          "root_tuber",
+          "honey",
+          "fermented"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-5005",
+        "slug": "buddhist",
+        "category": "RELIGIOUS",
+        "tier": 5,
+        "authority": "RELIGIOUS_HALAL_KOSHER_DHARMIC",
+        "bounds": [],
+        "exclude": [
+          "pungent_allium"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-5006",
+        "slug": "seventh-day-adventist",
+        "category": "RELIGIOUS",
+        "tier": 5,
+        "authority": "RELIGIOUS_HALAL_KOSHER_DHARMIC",
+        "bounds": [],
+        "exclude": [
+          "pork"
+        ],
+        "require": [
+          "adventist_variant"
+        ]
+      },
+      {
+        "code": "KDP-5007",
+        "slug": "rastafari-ital",
+        "category": "RELIGIOUS",
+        "tier": 5,
+        "authority": "RELIGIOUS_HALAL_KOSHER_DHARMIC",
+        "bounds": [],
+        "exclude": [
+          "added_salt",
+          "artificial_additives"
+        ],
+        "require": []
+      },
+      {
+        "code": "KDP-6001",
+        "slug": "pregnancy-lactation",
+        "category": "LIFESTAGE",
+        "tier": 2,
+        "authority": "NASEM_DRI",
+        "bounds": [
+          {
+            "key": "caffeine_mg",
+            "min": null,
+            "max": 200,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "alcohol_g",
+            "min": null,
+            "max": 0,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "folate_ug_dfe",
+            "min": 600,
+            "max": null,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "iron_mg",
+            "min": 27,
+            "max": null,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "choline_mg",
+            "min": 450,
+            "max": null,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "iodine_ug",
+            "min": 220,
+            "max": null,
+            "scope": "PER_DAY"
+          },
+          {
+            "key": "dha_mg",
+            "min": 200,
+            "max": null,
+            "scope": "PER_DAY"
+          }
+        ],
+        "exclude": [
+          "raw_sprouts",
+          "unpasteurized_dairy",
+          "high_mercury_fish"
+        ],
+        "require": [
+          "deli_meat_165f"
+        ]
+      },
+      {
+        "code": "KDP-6002",
+        "slug": "infants-pediatrics",
+        "category": "LIFESTAGE",
+        "tier": 1,
+        "authority": "NASEM_DRI",
+        "bounds": [],
+        "exclude": [],
+        "require": [
+          "age_dependent_food_safety"
+        ]
+      },
+      {
+        "code": "KDP-6010",
+        "slug": "sports-endurance",
+        "category": "PERFORMANCE",
+        "tier": 6,
+        "authority": "ACSM_ISSN",
+        "bounds": [
+          {
+            "key": "total_carb_g",
+            "min": 5,
+            "max": 12,
+            "scope": "PER_KG_RBW"
+          },
+          {
+            "key": "energy_availability_kcal_per_kg_ffm",
+            "min": 30,
+            "max": null,
+            "scope": "PER_DAY"
+          }
+        ],
+        "exclude": [],
+        "require": []
+      },
+      {
+        "code": "KDP-6010-S",
+        "slug": "sports-strength",
+        "category": "PERFORMANCE",
+        "tier": 6,
+        "authority": "ACSM_ISSN",
+        "bounds": [
+          {
+            "key": "protein_g",
+            "min": 1.6,
+            "max": 2.2,
+            "scope": "PER_KG_RBW"
+          }
+        ],
+        "exclude": [],
+        "require": []
+      }
+    ],
+    "glp1_score": {
+      "weights": {
+        "PCD": 0.35,
+        "GI": 0.25,
+        "MD": 0.2,
+        "HF": 0.1,
+        "UPF": 0.1
+      },
+      "daily_values": {
+        "vitamin_b12_ug": 2.4,
+        "vitamin_d_iu": 800.0,
+        "calcium_mg": 1300.0,
+        "iron_mg": 18.0,
+        "potassium_mg": 4700.0,
+        "magnesium_mg": 420.0,
+        "zinc_mg": 11.0,
+        "folate_ug_dfe": 400.0
+      },
+      "hydration_fiber": "KnownFood convention: 50 points for hydration plus 50 times soluble fiber fraction. Phase A halves HF above 8 g insoluble fiber. C/D adds 10 capped points for soluble fiber and density ≤1.25 kcal/g."
+    },
+    "pedigree": {
+      "KF-A": "Direct high-certainty recommendation or regulation",
+      "KF-B": "Conditional guidance or observational evidence",
+      "KF-S": "Reference standard or consensus benchmark",
+      "KF-U": "Unreviewed institutional policy or insufficient evidence"
+    },
+    "grading": "GRADE or EAL grades require rule-specific assessment. Implementation policy does not inherit the grade of its background reference."
+  }
+}

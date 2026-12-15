@@ -15,6 +15,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from packages.core.db import database_url
+from services.pipelines.backfill_diet_facets import backfill
 from services.pipelines.connectors import openfda_recalls, usda_cn, usda_fdc
 from services.pipelines.connectors.public_bids import BidFeed
 from services.pipelines.enrichment.batches import ingest_batches
@@ -47,9 +48,18 @@ def pricing_writer(engine: Engine) -> Iterator[None]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "job", choices=["recalls", "pricing", "fdc", "cn", "reprice_all", "physics_foundation"]
+        "job", choices=["recalls", "pricing", "fdc", "cn", "reprice_all", "physics_foundation", "backfill_diet_facets"]
     )
     job = parser.parse_args().job
+    if job == "backfill_diet_facets":
+        engine = create_engine(database_url(), pool_pre_ping=True)
+        try:
+            with Session(engine) as db:
+                processed = backfill(db)
+            print(json.dumps({"job": job, "processed": processed}))
+        finally:
+            engine.dispose()
+        return
     location = urlsplit(os.environ["FEED_CONFIG_S3_URI"])
     if location.scheme != "s3" or not location.netloc:
         raise ValueError("FEED_CONFIG_S3_URI requires an S3 object address")

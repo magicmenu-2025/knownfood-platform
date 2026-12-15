@@ -364,6 +364,11 @@ export interface components {
         };
         /** FormulationSchema */
         FormulationSchema: {
+            diet_additive_flags_jsonb?: {
+                glp1_compatibility_score?: number | null;
+                has_inorganic_phosphate_additive?: boolean | null;
+                has_kcl_salt_substitute?: boolean | null;
+            } | null;
             /**
              * Id
              * Format: uuid

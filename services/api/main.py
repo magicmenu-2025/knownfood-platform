@@ -16,7 +16,17 @@ from starlette.middleware.base import RequestResponseEndpoint
 from packages.core.db import database_url
 from services.api.auth.meter import AdmissionError, admit, finish
 from services.api.dependencies import DB
-from services.api.routers import keys, plating, products, recalls, resolve, reviews, search, sitemap
+from services.api.routers import (
+    diets,
+    keys,
+    plating,
+    products,
+    recalls,
+    resolve,
+    reviews,
+    search,
+    sitemap,
+)
 
 
 class JsonLog(logging.Formatter):
@@ -77,7 +87,8 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
         if sitemap_read:
             key = None
         issuance = path == "/v1/keys" and method == "POST"
-        protected = any(
+        diet_path = path == "/v1/diets" or path.startswith("/v1/diets/")
+        protected = diet_path or any(
             (path.startswith("/v1/resolve/"), path.endswith("/reviews"), path == "/v1/keys/usage")
         )
         event = None
@@ -157,6 +168,30 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
     )
 
     @app.middleware("http")
+    async def diet_governance(request: Request, call_next: RequestResponseEndpoint) -> Response:
+        if request.url.path != "/v1/diets" and not request.url.path.startswith("/v1/diets/"):
+            return await call_next(request)
+        try:
+            response = await call_next(request)
+            if response.status_code < 400:
+                return response
+            raw = b"".join([part async for part in response.body_iterator])  # type: ignore[attr-defined]
+            payload = json.loads(raw)
+            # Validation details can contain patient data supplied by the caller.
+            detail = payload.get("detail")
+            if not isinstance(detail, str):
+                detail = "Invalid diet request"
+            status = response.status_code
+            headers = {k:v for k,v in response.headers.items() if k not in {"content-length","content-type"}}
+        except (ValueError, KeyError, TypeError, AttributeError):
+            status, detail, headers = 422, "Invalid or unsupported diet input", {}
+        headers["Cache-Control"] = "private, no-store"
+        return JSONResponse({"detail": detail, "clinical_governance": {
+            "clinical_disclaimer": "Evaluation unavailable. Review the request before clinical use.",
+            "requires_rd_supervision": True, "evidence_citations": [], "calculation_trace": [],
+        }},status_code=status,headers=headers)
+
+    @app.middleware("http")
     async def legacy_domain(request: Request, call_next: RequestResponseEndpoint) -> Response:
         response = await call_next(request)
         domain = request.scope.get("aws.event", {}).get("requestContext", {}).get("domainName")
@@ -168,6 +203,16 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
             )
         return response
 
+    @app.get("/v1/specs/{identifier}",tags=["Specifications"])
+    def diet_specification(identifier: str) -> dict[str, object]:
+        from fastapi import HTTPException
+
+        from packages.core.diets.specifications import IDS, specification
+
+        if identifier.upper() not in IDS:
+            raise HTTPException(404,"Unknown diet specification")
+        return specification(identifier.upper())
+
     @app.get("/health", tags=["Health"])
     def health(db: DB) -> Response:
         try:
@@ -176,7 +221,7 @@ def create_app(engine: Engine | None = None, *, odbl_engine: Engine | None = Non
             return JSONResponse({"status": "unavailable"}, status_code=503)
         return JSONResponse({"status": "ok"})
 
-    for module in (keys, plating, products, recalls, resolve, reviews, search, sitemap):
+    for module in (diets, keys, plating, products, recalls, resolve, reviews, search, sitemap):
         app.include_router(module.router)
     return app
 

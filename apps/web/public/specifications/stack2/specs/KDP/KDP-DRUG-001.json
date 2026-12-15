@@ -1,0 +1,36 @@
+{
+  "id": "KDP-DRUG-001",
+  "title": "Drug Warfarin",
+  "type": "KDP",
+  "type_name": "Diet Protocol",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "first_party_policy",
+  "summary": "Computable DRUG constraints for Drug Warfarin.",
+  "uri": "kf:spec:kdp-drug-001",
+  "references": [
+    {
+      "ref": "KSP-0010",
+      "internal": true
+    }
+  ],
+  "source": "packages/core/diets/seed_data/protocols.json",
+  "source_sha256": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+  "data": {
+    "code": "KDP-DRUG-001",
+    "slug": "drug-warfarin",
+    "category": "DRUG",
+    "tier": 2,
+    "authority": "FDA_21CFR",
+    "bounds": [],
+    "exclude": [],
+    "require": [
+      "vitamin_k_consistency"
+    ],
+    "mechanism": "VITAMIN_K_CONSISTENCY",
+    "drug": "warfarin",
+    "section": "5.5",
+    "citation": "Knowing Food DIET/V2 (2026-12-14), §5.5, KDP-DRUG-001"
+  }
+}

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+// Stable FHIR coding identity shared by staging and production orders.
+export const DIET_PROTOCOL_CODE_SYSTEM = "https://knowing.food/fhir/CodeSystem/diet-protocol";
 export const SITE_NAME = "Knowing.Food";
 // SITE_URL remains a server fallback for existing deployments.
 export const SITE_ORIGIN = new URL(process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://knowing.food").origin;

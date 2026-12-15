@@ -1,0 +1,45 @@
+{
+  "id": "KDP-3004",
+  "title": "Iddsi Level 4 Pureed",
+  "type": "KDP",
+  "type_name": "Diet Protocol",
+  "rev": "NC",
+  "status": "DRAFT",
+  "date": "2026-12-14",
+  "derivation": "first_party_policy",
+  "summary": "Computable IDDSI constraints for Iddsi Level 4 Pureed.",
+  "uri": "kf:spec:kdp-3004",
+  "references": [
+    {
+      "ref": "KSP-0010",
+      "internal": true
+    }
+  ],
+  "source": "packages/core/diets/seed_data/protocols.json",
+  "source_sha256": "4f78749e4a06a97a2f71b8c9d8339721ea123104db04a02f11e28951c684c8fa",
+  "data": {
+    "code": "KDP-3004",
+    "slug": "iddsi-level-4-pureed",
+    "category": "IDDSI",
+    "tier": 1,
+    "authority": "IDDSI_V2",
+    "bounds": [],
+    "exclude": [],
+    "require": [
+      "iddsi_test_level_4"
+    ],
+    "level": 4,
+    "refs": [
+      "KPS-620",
+      "KKQ-620",
+      "UO-29"
+    ],
+    "parameters": {
+      "smooth": true,
+      "cohesive": true,
+      "syneresis": false,
+      "spoon_tilt": true
+    },
+    "citation": "Knowing Food DIET/V2 (2026-12-14), §5.4, KDP-3004"
+  }
+}

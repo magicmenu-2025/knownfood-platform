@@ -9,6 +9,7 @@ from packages.core.db import database_url
 from services.pipelines.connectors import openfda_recalls, pricing_indices, usda_cn, usda_fdc
 from services.pipelines.enrichment.normalize_silver import evidence_for
 from services.pipelines.enrichment.publish_gold import publish_gold
+from services.pipelines.seed_diets import seed_diets
 
 FIXTURES = Path(__file__).resolve().parents[2] / "tests" / "fixtures"
 FIXTURE_DATE = date(2026, 1, 1)
@@ -37,6 +38,7 @@ def main() -> None:
     try:
         with Session(engine) as db, db.begin():
             total, changed = seed(db)
+            seed_diets(db)
         print(f"Processed {total} fixture products. Published {changed} formulation versions.")
     finally:
         engine.dispose()
