@@ -1,4 +1,4 @@
-import handbook from "../../../../../public/specifications/stack2/specs/KHB/KHB-0004.json";
+import handbook from "../../../../../public/specifications/stack2/specs/KHB/KHB-0005.json";
 import { DietWorkbench } from "@/components/diet-workbench";
 import { DietDirectory } from "@/components/diets";
 import { PublicPage, articleMetadata } from "@/lib/public-pages";
